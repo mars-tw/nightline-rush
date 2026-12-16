@@ -66,7 +66,16 @@ private final class Nightline: NSObject, GKMatchDelegate {
         UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }
           .flatMap { $0.windows }.first { $0.isKeyWindow }?.rootViewController
     }
+    func trace(_ line: String) {
+        #if targetEnvironment(simulator)
+        let path=folder.appendingPathComponent("sim-events.log")
+        let old=(try? String(contentsOf:path,encoding:.utf8)) ?? ""
+        if old.count<2600 {try? (old+line+"\n").write(to:path,atomically:true,encoding:.utf8)}
+        #endif
+    }
     func install() {
+        trace("init")
+        js.exceptionHandler = { [weak self] _,error in self?.trace("JS "+(error?.toString() ?? "exception")) }
         js.evaluateScript(String(decoding: Data(base64Encoded: compiledSimulation)!, as: UTF8.self))
         try? files.removeItem(at: folder.appendingPathComponent("nightline_out.json"))
         Timer.scheduledTimer(withTimeInterval: 1.0 / 60, repeats: true) { [weak self] _ in self?.poll() }
@@ -78,6 +87,7 @@ private final class Nightline: NSObject, GKMatchDelegate {
         }
     }
     func emit(_ p: Packet) {
+        if p["type"] as? String != "state" {trace("emit "+(p["type"] as? String ?? "empty"))}
         if p["type"] as? String == "state" && pending.last?["type"] as? String == "state" { pending.removeLast() }
         pending.append(p)
     }
@@ -86,12 +96,14 @@ private final class Nightline: NSObject, GKMatchDelegate {
         let output = folder.appendingPathComponent("nightline_out.json")
         if !pending.isEmpty && !files.fileExists(atPath: output.path),
            let d = try? JSONSerialization.data(withJSONObject:pending[0]) {
+            if pending[0]["type"] as? String != "state" {trace("sending packet")}
             do { try d.write(to:output, options:.atomic); pending.removeFirst() } catch { return }
         }
         let file = folder.appendingPathComponent("nightline_req.json")
         guard files.fileExists(atPath:file.path), let d = try? Data(contentsOf:file),
               let a = try? JSONSerialization.jsonObject(with:d) as? Packet else { return }
         try? files.removeItem(at:file)
+        if a["op"] as? String != "input" {trace("received "+(a["op"] as? String ?? "nil"))}
         switch a["op"] as? String {
         case "config":
             emit(["type":"config","url":endpoint,"lab":lab])
@@ -189,6 +201,7 @@ private final class Nightline: NSObject, GKMatchDelegate {
         }
     }
     func invoke(_ name:String,_ args:[Any])->Packet {
+        if name != "advance" {trace("invoke "+name)}
         guard let result = js.objectForKeyedSubscript("NL")?.invokeMethod(name,withArguments:args),
               let text = js.objectForKeyedSubscript("JSON")?.invokeMethod("stringify",withArguments:[result])?.toString(),
               let data=text.data(using:.utf8),
@@ -206,7 +219,9 @@ private final class Nightline: NSObject, GKMatchDelegate {
         started=false;participants=[];requests=[:];masks=[:];host="";pending=[]
     }
     func beginPractice() {
+        trace("start practice")
         stop()
+        trace("reset done")
         let payload=invoke("guest",[])
         let car=invoke("car",[])
         guard payload["p"] != nil, car["id"] != nil else { message("Practice unavailable."); return }

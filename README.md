@@ -42,6 +42,7 @@ node tools/verify-export.mjs release/ios-7 --testflight
 $qa = (New-Item -ItemType Directory -Force .cache/boot).FullName
 node tests/native-fixture.mjs release/ios-7/NightlineRush/dummy.swift "$qa/frames7.json"
 godot --path app --audio-driver Dummy --script "$PWD/tests/launch_harness.gd" -- --view=mobile --capture-sprint "$qa"
+godot --headless --path app --script ../tests/stream.gd -- "$qa/sections.json"
 ```
 
 模擬器用的 Mobile playability 工作流程只接受手動執行，檢查乾淨安裝後能否載入試駕、送出控制指令並取得不同時間的比賽畫面。該工作流程不需要簽章金鑰。

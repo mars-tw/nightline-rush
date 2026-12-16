@@ -1,3 +1,4 @@
+import {dirname,join} from 'node:path'
 import {runInNewContext} from 'node:vm'
 import {readFileSync,writeFileSync} from 'node:fs'
 import assert from 'node:assert/strict'
@@ -21,3 +22,5 @@ for(let i=0;i<170;i++){
  r.frames.push(N.advance([key]).state)
 }
 writeFileSync(process.argv[3]||'.cache/frames7.json',JSON.stringify(r))
+const routes=Array.from({length:9},(_,track)=>N.start({mid:'play0',track,grid:[{spec:N.car()}]}).cfg)
+writeFileSync(join(dirname(process.argv[3]||'.cache/frames7.json'),'sections.json'),JSON.stringify(routes))

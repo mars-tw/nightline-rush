@@ -14,6 +14,10 @@ var rng=RandomNumberGenerator.new()
 var step=2.0
 var offset=120.0
 var root:Node3D
+var section= -48
+var stream_nodes=[]
+var current_section:Node3D
+var compact=false
 var surface=SurfaceTool.new()
 var signmat:StandardMaterial3D
 const LIGHT=Color("fff1cf")
@@ -85,7 +89,7 @@ func commit(limit=350):
 	body.material_override=signmat
 	body.visibility_range_end=limit
 	body.visibility_range_end_margin=22.0
-	root.add_child(body)
+	current_section.add_child(body)
 func text_sign(d,x,y,caption,scale_factor,tint):
 	var n=Label3D.new()
 	n.text=caption
@@ -97,7 +101,7 @@ func text_sign(d,x,y,caption,scale_factor,tint):
 	n.position=loc(d,x,y)
 	n.rotation.y=-heading(d)
 	n.visibility_range_end=150
-	root.add_child(n)
+	current_section.add_child(n)
 
 func background():
 	sky=MeshInstance3D.new()
@@ -130,7 +134,25 @@ func tarmac():
 	n.fractal_octaves=4
 	var tex=ImageTexture.create_from_image(n.get_seamless_image(256,256))
 	mat=ShaderMaterial.new()
-	mat.shader=ROAD
+	if compact:
+		var simple=Shader.new()
+		simple.code="""shader_type spatial;
+		render_mode unshaded,cull_disabled;
+		uniform vec3 accent : source_color;
+		uniform vec2 driver;
+		void fragment(){
+			float w=abs(UV.x);
+			float d=UV.y;
+			vec3 base=vec3(.038,.052,.08)+.018*vec3(sin(d*.34));
+			float stripe=max(1.-smoothstep(.055,.1,abs(w-6.4)),(1.-smoothstep(.055,.1,abs(w-2.26)))*step(mod(d,10.),4.));
+			base=mix(base,vec3(.67,.77,.83),stripe);
+			base=mix(base,mix(vec3(.86,.09,.02),accent,step(2.,mod(d,4.))),step(6.8,w));
+			vec2 local=UV-driver;
+			float spot=1.-smoothstep(1.,10.,length(local-vec2(0.,6.)));
+			ALBEDO=base+vec3(.09,.13,.17)*spot;
+		}"""
+		mat.shader=simple
+	else:mat.shader=ROAD
 	mat.set_shader_parameter("grit",tex)
 	mat.set_shader_parameter("accent",color)
 	mat.set_shader_parameter("wet",1.0 if cfg.wet else .23)
@@ -218,6 +240,7 @@ func buildings(d,s):
 
 func build(parent):
 	root=parent
+	compact=RenderingServer.get_current_rendering_method()=="gl_compatibility"
 	signmat=StandardMaterial3D.new()
 	signmat.vertex_color_use_as_albedo=true
 	signmat.vertex_color_is_srgb=true
@@ -225,9 +248,23 @@ func build(parent):
 	signmat.cull_mode=BaseMaterial3D.CULL_DISABLED
 	background()
 	tarmac()
-	for batch in range(-48,int(cfg.length)+216,192):
+	current_section=root
+	begin()
+	girder(0,0)
+	girder(cfg.length,1)
+	commit(0)
+	extend(192)
+
+func extend(ahead:float):
+	var stride=96
+	while section<ahead&&section<cfg.length+216:
+		var batch=section
+		section+=stride
+		current_section=Node3D.new()
+		root.add_child(current_section)
+		stream_nodes.append([section,current_section])
 		begin()
-		for d in range(batch,batch+192,4):
+		for d in range(batch,section,4):
 			var a=center(d)
 			var b=center(d+4)
 			var r=right(d)
@@ -295,7 +332,7 @@ func build(parent):
 								plane(bottom-arm,bottom+f,peak,peak,Color("0e1827"),Color("1b3644"))
 								plane(bottom+f,bottom+arm,peak,peak,Color("0b1120"),Color("183040"))
 								arm*=.75
-					elif d%20==0:buildings(d,s)
+					elif d%(40 if compact else 20)==0:buildings(d,s)
 				if s*curve_here<-.0034&&d%12==0:arrow(d,s,7.12,2.22)
 			if tunnel:
 				long_panel(a,b,r,t,-6.6,6.83,6.6,6.83,Color("0c1628"))
@@ -322,13 +359,13 @@ func build(parent):
 						var st=pad+f*j*.79
 						for sign2 in [-1,1]:
 							plane(st+r*1.22*sign2,st+f*.62,st+f*.88,st+r*1.22*sign2+f*.26,color)
-		commit()
-	begin()
-	girder(0,0)
-	girder(cfg.length,1)
-	commit(0)
+		commit(225 if compact else 350)
 
 func update(car: Array,inputs:int):
+	extend(car[0]+(214 if compact else 350))
+	while stream_nodes.size()&&stream_nodes[0][0]<car[0]-90:
+		var old=stream_nodes.pop_front()
+		old[1].queue_free()
 	sky.global_position=Vector3(center(car[0]).x,0,center(car[0]).z)
 	mat.set_shader_parameter("driver",Vector2(car[1],car[0]))
 	mat.set_shader_parameter("gas",car[16])

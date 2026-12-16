@@ -1,10 +1,35 @@
 extends Node
-const TRACK=preload("res://world.gd")
-const UI=preload("res://art/Noto.otf")
+var UI:Font
+var vp:SubViewport
+var scene_ready=false
+var beta_draw_busy=false
+var first_race_frame=false
+var is_compatibility=false
+var audio_ready=false
+var beta_test=false
+var beta_targets=[]
+var beta_target=0
+var beta_return_pool=false
+var beta_cars=["c01"]
+var beta_tickets=0
+var beta_pity=0
+var beta_car="c01"
+var beta_message=""
+var beta_active=false
+var load_cycle=0
+var sim_log=false
+func trace_stage(stage):
+	if !native_enabled:return
+	print("NL_STAGE ",Time.get_ticks_msec()," ",stage)
+	if sim_log:
+		var f=FileAccess.open("user://stage.txt",FileAccess.WRITE)
+		if f:
+			f.store_string(str(Time.get_ticks_msec())+" "+stage)
+			f.close()
 const FAST=preload("res://art/Speed.ttf")
-const PORT=preload("res://art/garage.png")
-const SKY=preload("res://art/harbor.png")
-const ZERO=preload("res://art/xuan.png")
+var PORT:Texture2D
+var SKY:Texture2D
+var ZERO:Texture2D
 const WHITE=Color("f6f8ff")
 const HINT=Color("b7c5df")
 const INK=Color("080d19")
@@ -111,8 +136,15 @@ func _notification(what):
 		get_tree().quit()
 func _ready():
 	if OS.get_name()=="Windows":get_tree().auto_accept_quit=false
-	C=JSON.parse_string(FileAccess.get_file_as_string("res://data/catalog.json"))
-	for item in C.missions:missions[item.id]=item
+	native_enabled=OS.get_name()=="iOS"
+	is_compatibility=RenderingServer.get_current_rendering_method()=="gl_compatibility"
+	if native_enabled:
+		sim_log=OS.get_cmdline_user_args().has("--capture-sprint")
+		trace_stage("root_ready")
+		# The UI and 3D buffers are independent of the Retina framebuffer.
+		get_window().content_scale_mode=Window.CONTENT_SCALE_MODE_VIEWPORT
+		if is_compatibility:get_window().content_scale_size=Vector2i(800,450)
+		get_window().msaa_3d=Viewport.MSAA_DISABLED
 	var cl=CanvasLayer.new()
 	cl.layer=-15
 	add_child(cl)
@@ -120,26 +152,12 @@ func _ready():
 	backdrop.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	backdrop.expand_mode=TextureRect.EXPAND_IGNORE_SIZE
 	backdrop.stretch_mode=TextureRect.STRETCH_KEEP_ASPECT_COVERED
-	backdrop.texture=PORT
-	world=TRACK.new()
-	world.library=C
-	var vp=SubViewport.new()
-	vp.transparent_bg=true
-	vp.size=Vector2i(1440,810)
-	vp.msaa_3d=Viewport.MSAA_2X
-	vp.own_world_3d=true
-	vp.render_target_update_mode=SubViewport.UPDATE_ALWAYS
-	add_child(vp)
-	vp.add_child(world)
-	var space=TextureRect.new()
-	scene_view=space
-	screen_fx=ShaderMaterial.new()
-	screen_fx.shader=preload("res://velocity.gdshader")
-	cl.add_child(space)
-	space.texture=vp.get_texture()
-	space.expand_mode=TextureRect.EXPAND_IGNORE_SIZE
-	space.stretch_mode=TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	space.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	scene_view=TextureRect.new()
+	scene_view.visible=false
+	scene_view.expand_mode=TextureRect.EXPAND_IGNORE_SIZE
+	scene_view.stretch_mode=TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	cl.add_child(scene_view)
+	scene_view.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	cl=CanvasLayer.new()
 	add_child(cl)
 	cl.add_child(ui)
@@ -155,7 +173,6 @@ func _ready():
 	add_child(engine)
 	add_child(road_noise)
 	add_child(tires_audio)
-	setup_audio()
 	for x in OS.get_cmdline_user_args():
 		if x.begins_with("url="):url=x.trim_prefix("url=")
 		if x.begins_with("token="):token=x.trim_prefix("token=")
@@ -168,15 +185,61 @@ func _ready():
 		if x=="--en":lang=1
 	if OS.get_name()=="Windows"&&OS.get_executable_path().get_file().to_lower()=="nightlinerush-arcade.exe":arcade_preview=true
 	lang=int(ProjectSettings.get_setting("nightline/language",lang))
-	if OS.get_name()=="iOS" and !OS.get_locale_language().begins_with("zh"):lang=1
+	if OS.get_name()=="iOS":lang=0 if OS.get_locale_language().begins_with("zh") else 1
 	if FileAccess.file_exists("user://lang.txt"):lang=int(FileAccess.get_file_as_string("user://lang.txt"))%2
 	local=url.begins_with("http://127.0.0.1:")
-	native_enabled=OS.get_name()=="iOS"
 	if native_enabled:
+		# Give UIKit a cheap first frame before starting the game, audio or any SDK.
+		txt(80,265,1210,141,"NIGHTLINE   /   RUSH",107,LIME,true)
+		block(84,445,316,6,AQUA)
+		await RenderingServer.frame_post_draw
+		await get_tree().process_frame
+		trace_stage("title_drawn")
+	UI=ThemeDB.fallback_font if native_enabled&&lang==1 else load("res://art/Noto.otf")
+	C=JSON.parse_string(FileAccess.get_file_as_string("res://data/catalog.json"))
+	for item in C.missions:missions[item.id]=item
+	if native_enabled:
+		welcome()
+		await RenderingServer.frame_post_draw
+		await get_tree().process_frame
+		trace_stage("menu_drawn")
+		scene_ready=true
 		native({"op":"config"})
+		return
+	PORT=load("res://art/garage.png")
+	SKY=load("res://art/harbor.png")
+	ensure_world()
+	setup_audio()
 	if local:send({"op":"profile"},boot)
 	elif OS.get_name()=="Windows":launch_preview()
 	else:welcome()
+
+func ensure_world():
+	if world!=null:return
+	if !PORT:PORT=load("res://art/garage.png")
+	if !SKY:SKY=load("res://art/harbor.png")
+	world=load("res://world.gd").new()
+	world.library=C
+	vp=SubViewport.new()
+	vp.transparent_bg=true
+	vp.size=Vector2i(512,288) if is_compatibility else (Vector2i(1280,720) if native_enabled else Vector2i(1440,810))
+	vp.msaa_3d=Viewport.MSAA_DISABLED if is_compatibility||native_enabled else Viewport.MSAA_2X
+	vp.own_world_3d=true
+	vp.render_target_update_mode=SubViewport.UPDATE_DISABLED
+	add_child(vp)
+	vp.add_child(world)
+	scene_view.texture=vp.get_texture()
+	screen_fx=ShaderMaterial.new()
+	screen_fx.shader=load("res://velocity.gdshader")
+	trace_stage("world_loaded")
+
+func show_world(enabled):
+	scene_view.visible=enabled
+	if enabled:ensure_world()
+	if world:
+		world.visible=enabled
+		vp.render_target_update_mode=SubViewport.UPDATE_ALWAYS if enabled else SubViewport.UPDATE_DISABLED
+		if !enabled:world.clear()
 
 func launch_preview():
 	var base=OS.get_executable_path().get_base_dir().get_base_dir()
@@ -211,6 +274,8 @@ func reflow():
 	ui.position=(size-ui.size*ui.scale)*.5
 
 func setup_audio():
+	if audio_ready:return
+	audio_ready=true
 	var sample=AudioStreamWAV.new()
 	sample.mix_rate=22050
 	sample.format=AudioStreamWAV.FORMAT_16_BITS
@@ -337,6 +402,7 @@ func toast(s):
 	if is_instance_valid(bar)&&v<=msg_serial:bar.queue_free()
 
 func clear(page):
+	load_cycle+=1
 	pad=null
 	current=page
 	for n in ui.get_children():
@@ -345,12 +411,12 @@ func clear(page):
 	active_touches.clear()
 	buttons.clear()
 	if page!="race":
+		first_race_frame=false
 		engine.stop();road_noise.stop();tires_audio.stop()
 		scene_view.material=null
+		show_world(page in ["home","garage","paint","arcade"])
 		backdrop.texture=PORT
 		backdrop.modulate=Color.WHITE
-		world.visible=page in ["home","garage","paint","arcade"]
-		if !world.visible:world.clear()
 		if page not in ["home","garage","paint","arcade","apex","details"]:shade(Color("070d19f9"),Color("0a1225d8"))
 
 func status(title,tab=0):
@@ -394,24 +460,113 @@ func received(_result,code,_headers,body):
 	if obj.has("p"):ctx=obj;p=ctx.p
 	if next_call.is_valid():next_call.call()
 func act(a,cb):send(a,cb)
+func practice():
+	if !scene_ready:return
+	clear("preparing")
+	var epoch=load_cycle
+	txt(100,276,1240,116,tr2("準備賽道","PREPARING CIRCUIT"),54,LIME,false,1)
+	block(420,436,600,7,Color("354154"))
+	var bar=block(420,436,100,7,AQUA)
+	btn(520,531,400,74,tr2("返回","Back"),cancel_load)
+	await RenderingServer.frame_post_draw
+	await get_tree().process_frame
+	if epoch!=load_cycle:return
+	ensure_world()
+	bar.size.x=315
+	await RenderingServer.frame_post_draw
+	await get_tree().process_frame
+	if epoch!=load_cycle:return
+	setup_audio()
+	bar.size.x=520
+	await RenderingServer.frame_post_draw
+	await get_tree().process_frame
+	if epoch!=load_cycle:return
+	trace_stage("practice_request")
+	native({"op":"guest","car":beta_car if beta_active else "c01"})
+	await get_tree().create_timer(18).timeout
+	if current=="preparing"&&load_cycle==epoch:
+		cancel_load()
+		toast(tr2("試駕尚未就緒，請再試一次。","Practice could not start. Please try again."))
+
+func cancel_load():
+	native({"op":"stop"})
+	if beta_active:beta_view()
+	else:welcome()
+
 func welcome():
+	beta_active=false
 	clear("welcome")
 	txt(70,145,1000,136,"NIGHTLINE RUSH",104,LIME,true)
 	para(76,290,930,106,tr2("登入 Game Center 同步車庫與比賽紀錄。","Sign in with Game Center to sync your garage and progress."),27)
 	btn(76,466,468,82,tr2("登入 Game Center","Connect Game Center"),func():native({"op":"auth"}),LIME)
 	if native_enabled:
 		btn(76,600,355,61,tr2("隱私權政策","Privacy policy"),func():OS.shell_open(POLICY))
-		btn(570,466,380,82,tr2("離線試駕","Practice offline"),func():native({"op":"guest"}))
+		btn(570,466,380,82,tr2("離線試駕","Practice offline"),practice)
 		btn(1210,83,134,67,tr2("EN","繁中"),language)
+	if beta_test:
+		btn(978,466,384,82,tr2("廣告抽車測試","Test ad & draw"),beta_open,GOLD)
+		txt(76,374,1220,45,tr2("左右滑動控制球。直線點煞車，轉向時按住甩尾，出彎按氮氣。","Steer with the stick. Tap to brake. Hold while turning to drift. Boost on exit."),22,AQUA)
 	if device_lab:btn(978,466,365,82,"Device Lab",func():native({"op":"pair"}),GOLD)
 	if !native_enabled:para(76,550,1080,100,tr2("電腦試玩請從 Play.cmd 啟動。","Use Play.cmd for the desktop preview."),24)
+func beta_open():
+	if !beta_test:return
+	beta_return_pool=current=="pool"
+	beta_active=true
+	beta_message=""
+	native({"op":"betaGarage"})
+
+func beta_close():
+	beta_active=false
+	if beta_return_pool:show_pool()
+	else:welcome()
+
+func beta_view():
+	if !beta_active||beta_targets.is_empty():return
+	clear("beta")
+	var id=beta_targets[posmod(beta_target,beta_targets.size())]
+	txt(76,48,1000,70,"TESTFLIGHT   /   "+tr2("廣告抽車測試","REWARDED AD TEST"),38,LIME)
+	btn(1156,60,206,65,tr2("返回","Back"),beta_close)
+	para(78,139,1263,88,tr2("看完 Google 示範廣告可領 1 張測試券。測試券與抽到的車僅限本次試玩，關閉遊戲就會清除。","Complete a Google demo ad to earn one test ticket. Test tickets and cars reset when the app closes."),23,HINT)
+	block(76,244,1289,214,PANEL)
+	txt(108,263,880,61,namecar(id),35,WHITE)
+	txt(108,328,1030,47,tr2("指定車 12%   ·   材料 88%   ·   再 %d 抽保底","Target 12%   /   Materials 88%   /   Guaranteed within %d draws")%(8-beta_pity),22,GOLD)
+	txt(108,386,1080,48,tr2("測試券 %d 張","Test tickets  %d")%beta_tickets,25,AQUA)
+	btn(1070,278,251,76,tr2("切換車款","Next target"),func():beta_target+=1;beta_view())
+	txt(78,471,1260,56,beta_message,23,WHITE)
+	btn(77,551,407,86,tr2("看測試廣告領券","Watch test ad"),beta_ad if !ad_loading else null,LIME if !ad_loading else PANEL)
+	btn(506,551,396,86,tr2("用 1 張券抽車","Draw with 1 ticket"),request_beta_draw.bind(id) if beta_tickets>0&&!beta_draw_busy else null,GOLD if beta_tickets>0 else PANEL)
+	if beta_return_pool:
+		txt(931,555,409,82,tr2("回首頁試駕測試車","Reopen from launch to drive"),18,HINT)
+	else:btn(924,551,441,86,tr2("試駕  ","Drive  ")+namecar(beta_car),practice,PANEL,21)
+	txt(76,685,1200,43,tr2("抽中車輛後，試駕按鈕會換成新車。","The drive button selects the latest car you win."),19,HINT)
+
+func request_beta_draw(id):
+	if beta_draw_busy||beta_tickets<=0:return
+	beta_draw_busy=true
+	native({"op":"betaDraw","target":id})
+
+func beta_ad():
+	if ad_loading||!beta_test:return
+	ad_loading=true
+	beta_message=tr2("正在載入示範廣告…","Loading the test ad…")
+	beta_view()
+	native({"op":"prepareAd"})
+	var epoch=load_cycle
+	await get_tree().create_timer(28).timeout
+	if ad_loading&&epoch==load_cycle&&current=="beta":
+		ad_loading=false
+		beta_message=tr2("連線逾時，請稍後再試。","Request timed out. Please retry.")
+		beta_view()
+
 func language():
 	lang=1-lang
+	if lang==0:UI=load("res://art/Noto.otf")
 	var f=FileAccess.open("user://lang.txt",FileAccess.WRITE)
 	f.store_string(str(lang));f.close()
 	if p.is_empty():welcome()
 	else:home()
 func boot():
+	if !audio_ready:setup_audio()
 	guest=false
 	print("NL_READY ",p.car," ",ctx.allowed.size())
 	if arcade_preview&&local:arcade_menu()
@@ -559,6 +714,7 @@ func apex():
 	if p.ex==10:choice("decision");return
 	if p.ex==13:choice("legacy");return
 	clear("apex")
+	if !ZERO:ZERO=load("res://art/xuan.png")
 	backdrop.texture=ZERO
 	shade(Color("090a10e8"),Color("090a1000"))
 	txt(62,82,875,61,"BLACK APEX     /     000" + ("     —     EXHIBITION" if exhibition else ""),47,GOLD,true)
@@ -635,6 +791,7 @@ func details(v):
 	clear("details")
 	m=v;mode=m.kind
 	if mode=="apex"||m.id=="m80":
+		if !ZERO:ZERO=load("res://art/xuan.png")
 		backdrop.texture=ZERO;shade(Color("020309fd"),Color("0a0a1433"))
 	else:
 		if mode=="open":backdrop.texture=SKY
@@ -807,8 +964,9 @@ func show_pool():
 	if pool>=3:
 		var text=tr2("看廣告領 1 張券","Watch ad for 1 ticket")
 		if device_lab:text=tr2("示範廣告領測試券","Demo ad for test ticket")
+		if beta_test:text=tr2("前往獨立廣告抽車測試","Open isolated test draw")
 		if local:text=tr2("本機測試領 1 張券","Simulate 1 ticket")
-		btn(405,552,570,76,text+"    ·    %d / 5"%p.ads.n,ad_dialog if p.ads.n<5&&!ad_loading else null,Color("243348"),21,GOLD)
+		btn(405,552,570,76,text if beta_test else text+"    ·    %d / 5"%p.ads.n,beta_open if beta_test else (ad_dialog if p.ads.n<5&&!ad_loading else null),Color("243348"),21,GOLD)
 		txt(990,565,355,47,tr2("券與保底跨週保留","Pity carries over"),18,HINT)
 	else:txt(406,550,882,68,tr2("重複車輛會轉換為 12 份材料。","Duplicate cars yield 12 materials."),21,HINT)
 func ad_dialog():
@@ -898,7 +1056,10 @@ func stop_race():
 	if socket:socket.close();socket=null
 	if native_enabled:native({"op":"stop"})
 	if guest:
-		guest=false;p={};welcome();return
+		guest=false;p={};packet={};mask=0
+		if beta_active:beta_view()
+		else:welcome()
+		return
 	packet={};mask=0
 	if in_sprint:arcade_menu()
 	else:races()
@@ -913,17 +1074,23 @@ func handle_packet(data):
 			pos=snap.cars.duplicate(true)
 			countdown=data.delay/1000.0
 			clear("race")
-			world.visible=true
+			show_world(true)
+			if !audio_ready:setup_audio()
 			backdrop.texture=SKY
+			trace_stage("track_geometry")
 			world.race(data)
 			mask=0
 			engine.play()
 			if world.ride:
-				scene_view.material=screen_fx
+				if !is_compatibility:scene_view.material=screen_fx
 				road_noise.play()
 				tires_audio.play()
 			build_hud()
 			print("NL_RACE ",data.grid.size()," ",m.id)
+			trace_stage("grid_built")
+			if native_enabled:
+				first_race_frame=true
+				wait_for_track(load_cycle)
 		"state":
 			if current=="race"&&int(data.tick)>int(snap.tick):snap=data;packet_age=0.
 		"result":
@@ -936,11 +1103,20 @@ func handle_packet(data):
 		"error":
 			stop_race()
 			toast(tr2("連線中斷，本場未結算。","No result. Connection interrupted."))
+func wait_for_track(epoch):
+	await RenderingServer.frame_post_draw
+	await get_tree().process_frame
+	if current!="race"||epoch!=load_cycle:return
+	trace_stage("race_visible")
+	first_race_frame=false
+	last_mask=-1
+	elapsed=0.
+
 func build_hud():
 	meta={}
 	var desktop=OS.get_name()=="Windows"&&qa_mode!="mobile"
 	if world.ride:
-		meta.gauge=preload("res://telemetry.gd").new()
+		meta.gauge=load("res://telemetry.gd").new()
 		meta.gauge.mobile=!desktop
 		meta.gauge.english=lang==1
 		ui.add_child(meta.gauge)
@@ -965,7 +1141,7 @@ func build_hud():
 	var touch=[[58,608,136,127,"‹",1],[212,608,136,127,"›",2],[970,610,127,125,tr2("煞車","Brake"),4],[1113,610,127,125,tr2("甩尾","Drift"),8],[1256,610,127,125,"N₂O",16]]
 	if world.ride&&desktop:touch=[]
 	if !desktop&&packet.cfg.get("arcade",0)==3:
-		pad=preload("res://touch_drive.gd").new()
+		pad=load("res://touch_drive.gd").new()
 		pad.english=lang==1
 		pad.pickup=packet.cfg.items
 		ui.add_child(pad)
@@ -1026,7 +1202,7 @@ func _input(e):
 
 func _process(dt):
 	if replaying:return
-	if native_enabled:native_events()
+	if native_enabled&&scene_ready:native_events()
 	if socket:
 		socket.poll()
 		var state=socket.get_ready_state()
@@ -1044,7 +1220,7 @@ func _process(dt):
 			if current in ["race","wait"]&&reconnect<2:
 				reconnect+=1;connect_race()
 			else:stop_race();toast(tr2("連線中斷","Disconnected"))
-	if current!="race"||!snap.has("cars"):return
+	if current!="race"||!snap.has("cars")||first_race_frame:return
 	countdown-=dt
 	elapsed+=dt
 	packet_age+=dt
@@ -1060,7 +1236,7 @@ func _process(dt):
 		seq+=1
 		var data={"type":"key","seq":seq,"mask":mask}
 		if socket&&socket.get_ready_state()==WebSocketPeer.STATE_OPEN:socket.send_text(JSON.stringify(data))
-		elif native_enabled:native({"op":"input","mask":mask})
+		elif native_enabled:native({"op":"input","mask":mask,"ready":true})
 		elapsed=0
 	for i in pos.size():
 		var row=snap.cars[i]
@@ -1136,11 +1312,18 @@ func native_events():
 	match msg.get("type",""):
 		"config":
 			url=msg.url
+			beta_test=msg.get("testflight",false)
 			device_lab=msg.get("lab",false)
-			if current=="welcome":welcome()
+			if current=="welcome":
+				welcome()
+				if msg.get("capture",false):
+					await RenderingServer.frame_post_draw
+					await get_tree().process_frame
+					if current=="welcome":practice()
 		"labcode":
 			if device_lab:send({"op":"redeemTrial","pass":msg.value},func():send({"op":"profile"},boot))
 		"practice":
+			if current!="preparing":return
 			guest=true;ctx=msg.payload;p=ctx.p;m=missions.play0
 			sim_shots=msg.get("capture",false)
 			handle_packet(msg.start)
@@ -1149,12 +1332,38 @@ func native_events():
 		"identity":
 			url=msg.endpoint
 			send(msg,boot)
+		"betaGarage":
+			if !beta_test:return
+			beta_draw_busy=false
+			beta_tickets=int(msg.tickets)
+			beta_pity=int(msg.pity)
+			beta_cars=msg.cars
+			beta_targets=msg.targets
+			match msg.result:
+				"ticket":beta_message=tr2("已領取 1 張測試券。","One test ticket received.")
+				"ink":beta_message=tr2("抽到改色材料，保底次數已更新。","Pigment received. Guarantee updated.")
+				"":pass
+				_:
+					if C.cars.has(msg.result):
+						beta_car=msg.result
+						beta_message=tr2("抽到  ","Won  ")+namecar(beta_car)
+			if beta_active&&current not in ["race","preparing"]:beta_view()
 		"adReady":
 			ad_loading=false
+			if beta_test:
+				if current=="beta"&&beta_active:
+					beta_message=tr2("完整看完才會發券，提前關閉不扣券。","Watch to the end for a ticket. Closing early spends nothing.")
+					beta_view()
+					native({"op":"ad","intent":"testflight"})
+				return
 			if current=="ad_loading":act({"op":"adIntent"},present_reward)
 			elif current=="pool":show_pool()
 		"adUnavailable":
 			ad_loading=false
+			if current=="beta":
+				beta_message=tr2("示範廣告暫時無法播放，請稍後再試。","Test ad unavailable. Please try again.")
+				beta_view()
+				return
 			if current in ["ad_loading","pool"]:show_pool()
 			if current=="pool":toast(tr2("暫時沒有可播放的廣告，請稍後再試。","No ad available. Please try again later."))
 		"reward":
@@ -1299,5 +1508,6 @@ func sim_capture():
 	var img=get_viewport().get_texture().get_image()
 	img.convert(Image.FORMAT_RGB8)
 	img.save_png((qa_dir+"/" if qa&&!qa_dir.is_empty() else "user://")+"race-%d.png"%n)
+	trace_stage("shot_"+str(n)+"_tick_"+str(snap.tick))
 	capture_pending=false
 

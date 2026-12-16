@@ -5,7 +5,9 @@ const dir=process.argv[2]||'release/ios'
 const folder=join(dir,'NightlineRush')
 const env=process.env
 const ad=JSON.parse(readFileSync('store/admob.json','utf8'))
-const settings=[['NightlineEndpoint',env.NIGHTLINE_API||''],['GADApplicationIdentifier',env.ADMOB_APP_ID||ad.applicationId],['NightlineAdUnit',env.ADMOB_REWARDED||ad.unit]]
+const internal=process.argv.includes('--testflight')
+if(internal&&process.argv.includes('--store'))throw Error('Select TestFlight or App Store, not both')
+const settings=[['NightlineEndpoint',env.NIGHTLINE_API||''],['GADApplicationIdentifier',env.ADMOB_APP_ID||ad.applicationId],['NightlineAdUnit',internal?'ca-app-pub-3940256099942544/1712485313':env.ADMOB_REWARDED||ad.unit]]
 if(settings[0][1]&&!/^https:\/\/[a-z0-9.-]+$/.test(settings[0][1]))throw Error('Use an HTTPS origin')
 if(settings.slice(1).some(([,v])=>v&&!/^ca-app-pub-\d+[~/]\d+$/.test(v)))throw Error('Invalid ad identifier')
 if(process.argv.includes('--store')&&(!env.NIGHTLINE_API||!ad.ssvConfigured||!ad.applicationId||!ad.unit||settings.some(([,v])=>v.includes('3940256099942544'))))throw Error('Missing production configuration')
@@ -25,8 +27,8 @@ const info=join(folder,'NightlineRush-Info.plist')
 const ids=JSON.parse(read('store/skadnetwork.json'))
 if(!ids.includes('cstr6suwn9.skadnetwork')||ids.some(x=>! /^[a-z0-9]{10}\.skadnetwork$/.test(x)))throw Error('Invalid ad network list')
 const adKeys='<key>GADDelayAppMeasurementInit</key><true/>\n<key>SKAdNetworkItems</key><array>'+ids.map(x=>'<dict><key>SKAdNetworkIdentifier</key><string>'+x+'</string></dict>').join('')+'</array>\n'
-const plist=read(info).replace(/<key>GADDelayAppMeasurementInit<\/key><true\/>\n<key>SKAdNetworkItems<\/key><array>[\s\S]*?<\/array>\n/,'').replace(/<key>(?:NightlineEndpoint|GADApplicationIdentifier|NightlineAdUnit)<\/key><string>[^<]*<\/string>\n?/g,'')
-writeFileSync(info,plist.replace(/<\/dict>\s*<\/plist>/,adKeys+settings.map(([k,v])=>'<key>'+k+'</key><string>'+v+'</string>').join('\n')+'\n</dict>\n</plist>'))
+const plist=read(info).replace(/<key>NightlineTestFlight<\/key><true\/>\n?/g,'').replace(/<key>GADDelayAppMeasurementInit<\/key><true\/>\n<key>SKAdNetworkItems<\/key><array>[\s\S]*?<\/array>\n/,'').replace(/<key>(?:NightlineEndpoint|GADApplicationIdentifier|NightlineAdUnit)<\/key><string>[^<]*<\/string>\n?/g,'')
+writeFileSync(info,plist.replace(/<\/dict>\s*<\/plist>/,(internal?'<key>NightlineTestFlight</key><true/>\n':'')+adKeys+settings.map(([k,v])=>'<key>'+k+'</key><string>'+v+'</string>').join('\n')+'\n</dict>\n</plist>'))
 const project=join(dir,'NightlineRush.xcodeproj/project.pbxproj')
 let pb=read(project)
 function add(after,text){if(!pb.includes(after))throw Error(after);pb=pb.replace(after,after+'\n'+text)}

@@ -17,7 +17,26 @@ private final class Nightline: NSObject, GKMatchDelegate {
     static let shared = Nightline()
     let files = FileManager.default
     let folder = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)[0]
-    let js = JSContext()!
+    lazy var js: JSContext? = {
+        guard let context = JSContext(), let source = Data(base64Encoded: compiledSimulation) else { return nil }
+        context.evaluateScript(String(decoding: source, as: UTF8.self))
+        return context
+    }()
+    var waitingForScene = false
+    var testFlight: Bool { Bundle.main.object(forInfoDictionaryKey:"NightlineTestFlight") as? Bool == true }
+    var lastBonus: UUID?
+    var consentStarted = false
+    func updateConsent() {
+        guard !consentStarted else {return}
+        consentStarted = true
+        MobileAds.shared.requestConfiguration.maxAdContentRating = GADMaxAdContentRating.general
+        ConsentInformation.shared.requestConsentInfoUpdate(with: RequestParameters()) { [weak self] error in
+            DispatchQueue.main.async {
+                self?.consentReady = error == nil || ConsentInformation.shared.canRequestAds
+                if self?.consentReady == false {self?.consentStarted=false}
+            }
+        }
+    }
     var pending: [Packet] = []
     var game: GKMatch?
     var requests: [String: Packet] = [:]
@@ -67,15 +86,10 @@ private final class Nightline: NSObject, GKMatchDelegate {
           .flatMap { $0.windows }.first { $0.isKeyWindow }?.rootViewController
     }
     func install() {
-        js.evaluateScript(String(decoding: Data(base64Encoded: compiledSimulation)!, as: UTF8.self))
+        // Wait for a frame from the menu before allocating JavaScriptCore or any ad SDK.
         try? files.removeItem(at: folder.appendingPathComponent("nightline_out.json"))
-        Timer.scheduledTimer(withTimeInterval: 1.0 / 60, repeats: true) { [weak self] _ in self?.poll() }
-        if !endpoint.isEmpty {
-            MobileAds.shared.requestConfiguration.maxAdContentRating = GADMaxAdContentRating.general
-            ConsentInformation.shared.requestConsentInfoUpdate(with: RequestParameters()) { [weak self] error in
-                DispatchQueue.main.async { self?.consentReady = error == nil || ConsentInformation.shared.canRequestAds }
-            }
-        }
+        let poller=Timer(timeInterval:1.0 / 60,repeats:true){ [weak self] _ in self?.poll() }
+        RunLoop.main.add(poller,forMode:.common)
     }
     func emit(_ p: Packet) {
         if p["type"] as? String == "state" && pending.last?["type"] as? String == "state" { pending.removeLast() }
@@ -94,22 +108,26 @@ private final class Nightline: NSObject, GKMatchDelegate {
         try? files.removeItem(at:file)
         switch a["op"] as? String {
         case "config":
-            emit(["type":"config","url":endpoint,"lab":lab])
             #if targetEnvironment(simulator)
-            if ProcessInfo.processInfo.arguments.contains("--capture-sprint") {
-                captureSprint = true
-                beginPractice()
-            }
+            captureSprint = ProcessInfo.processInfo.arguments.contains("--capture-sprint")
             #endif
+            emit(["type":"config","url":endpoint,"lab":lab,"testflight":testFlight,"capture":captureSprint])
+            if !captureSprint && !endpoint.isEmpty { updateConsent() }
         case "pair": pairLab()
         case "auth": login()
-        case "guest": beginPractice()
+        case "guest": beginPractice(a["car"] as? String ?? "c01")
+        case "betaGarage":
+            guard testFlight else {return}
+            emit(invoke("betaGarage",[]))
+        case "betaDraw":
+            guard testFlight, let id=a["target"] as? String else {return}
+            emit(invoke("betaDraw",[id]))
         case "trial":
             stop()
             run = ["mid":"play0","track":0,"spec":invoke("car",[])]
             beginSolo()
         case "prepareAd": prepareAd()
-        case "ad": if let proof = a["intent"] as? String { showAd(proof) }
+        case "ad": if let proof = a["intent"] as? String, !testFlight || proof=="testflight" {showAd(proof)}
         case "privacy":
             Task { @MainActor in
                 do { try await ConsentForm.presentPrivacyOptionsForm(from:self.presenter) }
@@ -123,6 +141,7 @@ private final class Nightline: NSObject, GKMatchDelegate {
             else { beginSolo() }
         case "input":
             guard started else {return}
+            if a["ready"] as? Bool == true { waitingForScene=false }
             let v = a["mask"] as? Int ?? 0
             if game != nil && host != localID { transmit(["op":"keys","v":v],reliable:false) }
             else { masks[localID] = v }
@@ -160,10 +179,10 @@ private final class Nightline: NSObject, GKMatchDelegate {
             defer { loadingAd = false }
             guard let configuredUnit = Bundle.main.object(forInfoDictionaryKey:"NightlineAdUnit") as? String,
                   !configuredUnit.isEmpty else { emit(["type":"adUnavailable"]);return }
-            let unit = lab ? "ca-app-pub-3940256099942544/1712485313" : configuredUnit
+            let unit = (lab || testFlight) ? "ca-app-pub-3940256099942544/1712485313" : configuredUnit
             do {
                 if !lab {
-                    guard consentReady else {emit(["type":"adUnavailable"]);return}
+                    guard consentReady else {updateConsent();emit(["type":"adUnavailable"]);return}
                     try await ConsentForm.loadAndPresentIfRequired(from:presenter)
                     guard ConsentInformation.shared.canRequestAds else {emit(["type":"adUnavailable"]);return}
                     _ = await MobileAds.shared.start()
@@ -181,15 +200,24 @@ private final class Nightline: NSObject, GKMatchDelegate {
         guard let ad = currentAd, let vc = presenter, vc.presentedViewController == nil else {
             emit(["type":"adUnavailable"]);return
         }
-        let options = ServerSideVerificationOptions()
-        options.customRewardText = intent
-        ad.serverSideVerificationOptions = options
+        if !testFlight {
+            let options = ServerSideVerificationOptions()
+            options.customRewardText = intent
+            ad.serverSideVerificationOptions = options
+        }
+        let receipt=UUID()
+        lastBonus=receipt
         ad.present(from:vc) { [weak self] in
-            DispatchQueue.main.asyncAfter(deadline:.now()+2) { self?.emit(["type":"reward","intent":intent]) }
+            DispatchQueue.main.async {
+                guard let self=self,self.lastBonus==receipt else {return}
+                self.lastBonus=nil
+                if self.testFlight { self.emit(self.invoke("betaCredit",[])) }
+                else { self.emit(["type":"reward","intent":intent]) }
+            }
         }
     }
     func invoke(_ name:String,_ args:[Any])->Packet {
-        guard let result = js.objectForKeyedSubscript("NL")?.invokeMethod(name,withArguments:args),
+        guard let js=js, let result = js.objectForKeyedSubscript("NL")?.invokeMethod(name,withArguments:args),
               let text = js.objectForKeyedSubscript("JSON")?.invokeMethod("stringify",withArguments:[result])?.toString(),
               let data=text.data(using:.utf8),
               let packet=try? JSONSerialization.jsonObject(with:data) as? Packet else {
@@ -199,16 +227,17 @@ private final class Nightline: NSObject, GKMatchDelegate {
         return packet
     }
     func stop(){
+        if connectionTimeout != nil { GKMatchmaker.shared().cancel() }
         connectionTimeout?.cancel();connectionTimeout=nil
+        waitingForScene=false
         timer?.invalidate();timer=nil
-        GKMatchmaker.shared().cancel()
         game?.delegate=nil;game?.disconnect();game=nil
         started=false;participants=[];requests=[:];masks=[:];host="";pending=[]
     }
-    func beginPractice() {
+    func beginPractice(_ id:String) {
         stop()
         let payload=invoke("guest",[])
-        let car=invoke("car",[])
+        let car=invoke("car",[testFlight ? id : "c01"])
         guard payload["p"] != nil, car["id"] != nil else { message("Practice unavailable."); return }
         run = ["mid":"play0","track":0,"spec":car]
         host="local"
@@ -285,9 +314,12 @@ private final class Nightline: NSObject, GKMatchDelegate {
             emit(["type":"practice","payload":profile,"start":begin,"capture":captureSprint])
         } else {emit(begin)}
         let proofs=begin["proofs"] as? [String] ?? []
-        let time=Date().addingTimeInterval(3)
+        waitingForScene = game == nil
+        var time: Date? = waitingForScene ? nil : Date().addingTimeInterval(3)
         timer=Timer.scheduledTimer(withTimeInterval:0.05,repeats:true){ [weak self] timer in
-            guard let self=self,Date()>=time else {return}
+            guard let self=self,!self.waitingForScene else {return}
+            if time==nil {time=Date().addingTimeInterval(3)}
+            guard let start=time,Date()>=start else {return}
             let inputs = self.participants.map { self.masks[$0] ?? 0 }
             let step=self.invoke("advance",[inputs])
             guard let frame=step["state"] as? Packet else {return}

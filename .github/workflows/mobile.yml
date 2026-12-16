@@ -12,7 +12,7 @@ jobs:
       matrix:
         device: [phone, tablet]
     name: Test touches on ${{ matrix.device }}
-    runs-on: macos-15-intel
+    runs-on: macos-15
     timeout-minutes: 28
     env:
       DEVELOPER_DIR: /Applications/Xcode_26.3.app/Contents/Developer
@@ -74,7 +74,7 @@ jobs:
           node tools/verify-export.mjs
           cd release/ios
           xcodebuild -version
-          xcodebuild -project NightlineRush.xcodeproj -scheme NightlineRush -configuration Release -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath "$RUNNER_TEMP/DD" CODE_SIGNING_ALLOWED=NO ARCHS=x86_64 EXCLUDED_ARCHS=arm64 ONLY_ACTIVE_ARCH=NO build > "$RUNNER_TEMP/xcode.log" 2>&1 || {
+          xcodebuild -project NightlineRush.xcodeproj -scheme NightlineRush -configuration Release -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath "$RUNNER_TEMP/DD" CODE_SIGNING_ALLOWED=NO ARCHS=arm64 ONLY_ACTIVE_ARCH=NO build > "$RUNNER_TEMP/xcode.log" 2>&1 || {
             grep -iE 'error:|failed|cannot|missing' "$RUNNER_TEMP/xcode.log" | cut -c1-260 | tail -24
             exit 1
           }

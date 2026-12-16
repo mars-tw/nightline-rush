@@ -1,0 +1,154 @@
+// Route distance in metres. Each turn is a raised-cosine interpolation of heading.
+// Renderers integrate this same heading on a fixed two-metre arc-length grid.
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v))
+const sign=Math.sign
+const rad=Math.PI/180
+const layouts=[
+ [[104,132,52],[40,166,-29],[44,104,-64],[105,195,40],[23,125,9],[138,135,-46],[22,137,13],[80,118,0]],
+ [[78,106,-49],[25,156,46],[31,119,4],[16,96,-35],[24,153,67],[58,192,-51],[35,130,13],[69,100,0]],
+ [[118,170,-39],[45,136,17],[135,184,71],[72,210,-30],[68,152,5],[48,112,-45],[57,145,0]],
+ [[72,124,51],[24,130,-14],[28,106,33],[52,176,-64],[23,120,-6],[38,115,39],[42,94,0]]
+]
+export function design(cfg){
+ const seq=layouts[[0,1,2,3,2,3,0,1,1][cfg.track]]
+ const distanceScale=1+(cfg.seed%5-2)*.025
+ const flip=cfg.track===0?1:cfg.seed%2===0?1:-1
+ const bends=[]
+ let d=0,prev=0,i=0
+ while(d<cfg.length+220){
+  const [gap,len,angle]=seq[i++%seq.length]
+  d+=Math.round(gap*distanceScale)
+  const span=Math.round(len*distanceScale),end=angle*rad*flip
+  bends.push([d,span,prev,end-prev])
+  d+=span;prev=end
+ }
+ return {...cfg,arcade:2,bends}
+}
+export function curvature(q,d){
+ for(const [start,len,,swing] of q.bends){
+  if(d<start)return 0
+  if(d<start+len)return swing*Math.PI*.5/len*Math.sin(Math.PI*(d-start)/len)
+ }
+ return 0
+}
+export function dynamics(){
+ return {wheel:0,travel:0,slideFor:0,exit:0,impact:0,skid:0,gas:0,gear:1,rpm:.19,shift:0,drafting:0,contact:0,charge:0,angle:0}
+}
+function aim(s,k,o){
+ const q=s.cfg
+ const zone=Math.floor(Math.max(0,k.d)/108)
+ const skill=(o.skill||58)/100
+ const dice=((q.seed*193+k.i*449+zone*257)%991)/991
+ const miss=dice<(o.miss||8)/100
+ const forecast=curvature(q,k.d+k.v*(.19+.23*skill))
+ const next=curvature(q,k.d+27)
+ const preferred=[-5.35,5.35,-2.65,2.65,0,5.35][k.i]
+ let line=preferred*.93+Math.sin(k.i*5+k.d/72)*.44+clamp((forecast-next)*85,-.65,.65)
+ if(miss)line+=k.i%2===0?.77:-.77
+ for(const other of s.cars){
+  const gap=other.d-k.d
+  if(other.i===k.i||gap<0||gap>13||Math.abs(other.x-line)>2.08)continue
+  const options=[other.x-2.48,other.x+2.48].sort((a,b)=>Math.abs(k.x-a)-Math.abs(k.x-b))
+  for(const alt of options){
+   if(Math.abs(alt)>5.45||s.cars.some(v=>v.i!==k.i&&Math.abs(k.d-v.d)<7&&Math.abs(alt-v.x)<2.15))continue
+   line=alt;break
+  }
+ }
+ const slide=Math.abs(forecast)>.0075&&k.v>33&&['drift','all','brake'].includes(o.style)&&!miss
+ const steer=clamp((line-k.x)*.30-k.side*.062+clamp(forecast*k.v*k.v*.016,-.71,.71)*(slide?1.12:1),-1,1)
+ const sprint=(o.style==='nitro'||o.style==='all'||dice>.67)&&Math.abs(next)<.003&&k.n>22&&k.d>85
+ return {steer,drift:slide,nitro:sprint,use:true,err:miss}
+}
+export function pilot(s,k,o){return aim(s,k,o)}
+function transmission(k){
+ const gears=[0,18,30,44,59,76,94,122]
+ if(k.shift>0)k.shift--
+ if(!k.shift&&k.v>gears[k.gear]&&k.gear<7){k.gear++;k.shift=3}
+ else if(k.gear>1&&k.v<gears[k.gear-1]*.83){k.gear--;k.shift=2}
+ const low=k.gear===1?0:gears[k.gear-1]
+ const fraction=clamp((k.v-low)/(gears[k.gear]-low),0,1)
+ const rpm=(k.gear===1?.24+.73*fraction:.56+.43*fraction)+Math.abs(k.slip)*.12
+ k.rpm=clamp(k.rpm+(rpm-k.rpm)*.56,.19,1)
+}
+export function integrate(s,k,o,input,ai){
+ const q=s.cfg,st=o.stats,curve=curvature(q,k.d),turn=clamp(input.steer||0,-1,1)
+ const wet=q.wet&&o.style!=='rain'
+ const grip=(.84+.002*st[3])*(wet?.91:1)
+ const steerPower=.85+.00185*st[2]
+ const fast=clamp((k.v-12)/32,0,1)
+ const angleDemand=curve*k.v*k.v
+ const counter=turn*k.slip<-.12
+ const initiate=input.drift&&Math.abs(turn)>.15&&k.v>15&&k.lock===0&&!input.brake
+ const keeping=input.drift&&!input.brake&&k.v>14&&k.lock===0&&Math.abs(k.slip)>.13
+ if(k.contact>0)k.contact--
+ if(k.exit>0)k.exit--
+ if(k.lock>0)k.lock--
+ k.wheel+=(turn-k.wheel)*(counter?.54:.37)
+ if(keeping||initiate){
+  const direction=keeping?sign(k.slip):sign(turn)
+  const limit=clamp(.43+Math.abs(curve)*22+.16*fast+st[4]*.0009,.42,.97)
+  const yaw=direction*limit*(counter?.18:Math.abs(turn)<.1?.62:1)
+  k.slip+=(yaw-k.slip)*(counter?.4:.21)
+ }else k.slip*=counter?.55:.76
+ if(Math.abs(k.slip)<.025)k.slip=0
+ const slide=Math.abs(k.slip)
+ // While drifting the chassis points into the bend, but inertia keeps the rear moving outward.
+ const flow=clamp(curve*k.v*k.v*.23/grip,-9.6,9.6)
+ const turning=(k.wheel*(10.9+fast*3.5)*steerPower)*Math.min(1,k.v/9)
+ const sideTarget=turning*(1-slide*.38)-flow*(1-slide*.18)
+ const sideResponse=counter?.35:(.32-.195*slide)*grip
+ k.side+=(sideTarget-k.side)*sideResponse
+ if(k.v<1)k.side*=k.v
+ k.x+=k.side*.05
+ k.travel=Math.atan2(k.side,Math.max(15,k.v))
+ k.angle=clamp(k.travel+.62*k.slip+.047*k.wheel,-.79,.79)
+ k.skid=clamp((slide-.13)*1.4,0,1)
+ const loaded=slide>.26&&Math.abs(k.x)<6.18&&k.v>19&&!k.lock
+ if(loaded&&Math.abs(curve)>.0018&&k.slip*curve>0){
+  k.drift+=k.v*.05
+  k.slideFor++
+  k.charge=Math.min(1,k.charge+.071*grip)
+ }else if(!keeping&&!initiate){
+  if(k.slideFor>=8&&Math.abs(k.x)<6.02&&!k.lock&&!input.brake){
+   k.exit=7+Math.round(9*k.charge)
+   k.n=Math.min(100,k.n+8*k.charge)
+  }
+  k.slideFor=0;k.charge=0
+ }
+ let draft=0
+ for(const r of s.cars){
+  const gap=r.d-k.d
+  if(r.i!==k.i&&gap>4.35&&gap<23&&Math.abs(k.x-r.x)<1.45&&!r.t&&k.v>23)draft=1
+ }
+ k.drafting=clamp(k.drafting+(draft?.12:-.15),0,1)
+ const boost=input.nitro&&k.n>=1.45&&!input.brake&&k.lock===0
+ k.gas=boost?1:k.thrust>0?.9:k.exit>0?.62:0
+ if(boost)k.boost++
+ k.n=clamp(k.n+(boost?-1.43:loaded?.64:.14+.21*k.drafting),0,100)
+ const vbase=40+o.pi*.040+st[0]*.115
+ let top=vbase*(1+k.gas*(.186+st[5]*.001)+k.drafting*.046)
+ if(ai)top*=(.693+.245*(o.skill||60)/100+(o.style==='speed'?.012:0))*(input.err?.82:1)
+ const turnLoad=Math.max(0,Math.abs(angleDemand)-(14+slide*16)*grip)
+ top*=1-clamp(turnLoad*.0075,0,.37)
+ if(k.slow>0)top*=.67
+ const throttle=(6.3+o.pi*.005+st[1]*.052)*(1+.44*(1-fast))*(ai?.89:1)
+ const push=throttle*(k.shift>0?.46:1)+k.gas*14+2.8*k.drafting
+ k.v=clamp(k.v+(input.brake?-Math.min(k.v,1.66+.003*st[3]):clamp(top-k.v,-1.36,push*.05)),0,125)
+ k.impact*=.67
+ if(Math.abs(k.x)>6.42){
+  const signWall=sign(k.x)
+  k.x=signWall*6.14;k.side=-signWall*Math.max(1.25,Math.abs(k.side)*.32)
+  if(!k.shield&&!k.lock){
+   k.v*=.56;k.hits++;k.impact=signWall;k.lock=9
+  }else if(!k.shield)k.v*=.95
+  k.exit=0;k.slideFor=0;k.charge=0;k.slip*=.28
+ }
+ transmission(k)
+ const advance=k.v*.05*Math.max(.87,Math.cos(k.travel))*(1-.047*slide*slide)*(1+clamp(curve*k.x,-.04,.04))
+ k.d+=advance
+ if(k.d>=q.length)k.t=(s.tick-(k.d-q.length)/Math.max(.01,advance))*.05
+}
+export function extraFrame(k){
+ return [k.angle,k.wheel,k.gas,k.impact,k.rpm,k.gear,k.shift,k.exit,k.drafting,k.skid,k.charge]
+}
+

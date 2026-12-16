@@ -1,0 +1,1303 @@
+extends Node
+const TRACK=preload("res://world.gd")
+const UI=preload("res://art/Noto.otf")
+const FAST=preload("res://art/Speed.ttf")
+const PORT=preload("res://art/garage.png")
+const SKY=preload("res://art/harbor.png")
+const ZERO=preload("res://art/xuan.png")
+const WHITE=Color("f6f8ff")
+const HINT=Color("b7c5df")
+const INK=Color("080d19")
+const PANEL=Color("141e32f5")
+const LIME=Color("d5fa43")
+const CORAL=Color("ff6846")
+const GOLD=Color("ffcd6b")
+const AQUA=Color("75ecfa")
+const RANKS=[Color("c3d3e4"),Color("7aceff"),Color("b69aff"),GOLD,CORAL,LIME]
+var C:Dictionary
+var p={}
+var ctx={}
+var missions={}
+var url=""
+var token=""
+var world
+var ui=Control.new()
+var backdrop=TextureRect.new()
+var lang=0
+var current="home"
+var req:HTTPRequest
+var busy=false
+var next_call:Callable
+var base_name=""
+var audio_on=true
+var mode="main"
+var m={}
+var pool=0
+var target_index=0
+var scroll_amount=0
+var selected_slot=0
+var current_car=0
+var part_index=0
+var editing={}
+var lock=-1
+var track=0
+var last_view="home"
+var qa=false
+var exhibition=false
+var showroom=false
+var qa_dir=""
+var qa_mode=""
+var local=false
+var use_loan=false
+var msg_serial=0
+var socket:WebSocketPeer
+var waiting:Label
+var packet={}
+var snap={}
+var pos=[]
+var player=0
+var buttons={}
+var active_touches={}
+var mask=0
+var pad
+var sim_shots=false
+var shot_index=0
+var capture_pending=false
+var elapsed=0.0
+var last_mask=-1
+var packet_age=0.0
+var replaying=false
+var screen_fx
+var road_noise=AudioStreamPlayer.new()
+var tires_audio=AudioStreamPlayer.new()
+var scene_view:TextureRect
+var arcade_preview=false
+var in_sprint=false
+var countdown=0.0
+var seq=0
+var reconnect=0
+var meta={}
+var pause_confirm=false
+var loop=AudioStreamPlayer.new()
+var engine=AudioStreamPlayer.new()
+var prev_page=0
+var room_code=""
+var board=[]
+var native_enabled=false
+var device_lab=false
+var prior_tickets=0
+var ad_poll=0
+var ad_loading=false
+const POLICY="https://example.invalid/privacy"
+var guest=false
+var fade_time=0.0
+
+func tr2(zh,en):
+	return zh if lang==0 else en
+func l(arr):return str(arr[lang])
+func num(x):return str(int(x)).pad_zeros(2)
+func namecar(id):
+	var s=C.cars[id].name
+	return s if !lang else s.replace("赤焰 ","Blaze ").replace("夜鷹 ","Night ").replace("雪狼 ","Wolf ")
+func _notification(what):
+	if what in [NOTIFICATION_APPLICATION_FOCUS_OUT,NOTIFICATION_APPLICATION_PAUSED]:
+		active_touches.clear()
+		if is_instance_valid(pad):pad.reset()
+		mask=0;last_mask=-1
+	if what==NOTIFICATION_WM_CLOSE_REQUEST&&OS.get_name()=="Windows":
+		loop.stop();engine.stop();road_noise.stop();tires_audio.stop()
+		if socket:socket.close()
+		await get_tree().create_timer(.10).timeout
+		get_tree().quit()
+func _ready():
+	if OS.get_name()=="Windows":get_tree().auto_accept_quit=false
+	C=JSON.parse_string(FileAccess.get_file_as_string("res://data/catalog.json"))
+	for item in C.missions:missions[item.id]=item
+	var cl=CanvasLayer.new()
+	cl.layer=-15
+	add_child(cl)
+	cl.add_child(backdrop)
+	backdrop.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	backdrop.expand_mode=TextureRect.EXPAND_IGNORE_SIZE
+	backdrop.stretch_mode=TextureRect.STRETCH_KEEP_ASPECT_COVERED
+	backdrop.texture=PORT
+	world=TRACK.new()
+	world.library=C
+	var vp=SubViewport.new()
+	vp.transparent_bg=true
+	vp.size=Vector2i(1440,810)
+	vp.msaa_3d=Viewport.MSAA_2X
+	vp.own_world_3d=true
+	vp.render_target_update_mode=SubViewport.UPDATE_ALWAYS
+	add_child(vp)
+	vp.add_child(world)
+	var space=TextureRect.new()
+	scene_view=space
+	screen_fx=ShaderMaterial.new()
+	screen_fx.shader=preload("res://velocity.gdshader")
+	cl.add_child(space)
+	space.texture=vp.get_texture()
+	space.expand_mode=TextureRect.EXPAND_IGNORE_SIZE
+	space.stretch_mode=TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	space.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	cl=CanvasLayer.new()
+	add_child(cl)
+	cl.add_child(ui)
+	ui.size=Vector2(1440,810)
+	ui.mouse_filter=Control.MOUSE_FILTER_IGNORE
+	get_viewport().size_changed.connect(reflow)
+	reflow()
+	req=HTTPRequest.new()
+	req.timeout=15
+	add_child(req)
+	req.request_completed.connect(received)
+	add_child(loop)
+	add_child(engine)
+	add_child(road_noise)
+	add_child(tires_audio)
+	setup_audio()
+	for x in OS.get_cmdline_user_args():
+		if x.begins_with("url="):url=x.trim_prefix("url=")
+		if x.begins_with("token="):token=x.trim_prefix("token=")
+		if x.begins_with("--shots="):qa_dir=x.trim_prefix("--shots=")
+		if x.begins_with("--view="):qa_mode=x.trim_prefix("--view=")
+		if x=="--qa":qa=true
+		if x=="--arcade":arcade_preview=true
+		if x=="--exhibition"&&OS.get_name()!="iOS":exhibition=true
+		if x=="--showroom"&&OS.get_name()!="iOS":showroom=true
+		if x=="--en":lang=1
+	if OS.get_name()=="Windows"&&OS.get_executable_path().get_file().to_lower()=="nightlinerush-arcade.exe":arcade_preview=true
+	lang=int(ProjectSettings.get_setting("nightline/language",lang))
+	if OS.get_name()=="iOS" and !OS.get_locale_language().begins_with("zh"):lang=1
+	if FileAccess.file_exists("user://lang.txt"):lang=int(FileAccess.get_file_as_string("user://lang.txt"))%2
+	local=url.begins_with("http://127.0.0.1:")
+	native_enabled=OS.get_name()=="iOS"
+	if native_enabled:
+		native({"op":"config"})
+	if local:send({"op":"profile"},boot)
+	elif OS.get_name()=="Windows":launch_preview()
+	else:welcome()
+
+func launch_preview():
+	var base=OS.get_executable_path().get_base_dir().get_base_dir()
+	if OS.has_feature("editor"):base=ProjectSettings.globalize_path("res://").trim_suffix("/").get_base_dir()
+	var script=base.path_join("server/preview.mjs")
+	if !FileAccess.file_exists(script):welcome();return
+	var pid=str(OS.get_process_id())
+	var path=OS.get_environment("LOCALAPPDATA").path_join("NightlineRush").path_join(pid+".port")
+	if FileAccess.file_exists(path):DirAccess.remove_absolute(path)
+	token=Crypto.new().generate_random_bytes(32).hex_encode()
+	var args=[script,"--owner="+pid,"--secret="+token]
+	if qa:args.append("--qa")
+	if exhibition:args.append("--exhibition")
+	if showroom:args.append("--showroom")
+	if arcade_preview:args.append("--arcade")
+	var handle=OS.create_process("node.exe",args,false)
+	if handle<0:welcome();return
+	for i in 50:
+		await get_tree().create_timer(.1).timeout
+		if FileAccess.file_exists(path):
+			url=FileAccess.get_file_as_string(path).strip_edges()
+			if !url.begins_with("http://127.0.0.1:")||!url.get_slice(":",2).is_valid_int():continue
+			DirAccess.remove_absolute(path)
+			local=true
+			send({"op":"profile"},boot)
+			return
+	welcome()
+
+func reflow():
+	var size=get_viewport().get_visible_rect().size
+	ui.scale=Vector2.ONE*minf(size.x/1440,size.y/810)
+	ui.position=(size-ui.size*ui.scale)*.5
+
+func setup_audio():
+	var sample=AudioStreamWAV.new()
+	sample.mix_rate=22050
+	sample.format=AudioStreamWAV.FORMAT_16_BITS
+	sample.loop_mode=AudioStreamWAV.LOOP_FORWARD
+	sample.loop_end=22050
+	var bytes=PackedByteArray()
+	bytes.resize(44100)
+	var wind=PackedByteArray()
+	var rubber=PackedByteArray()
+	wind.resize(44100);rubber.resize(44100)
+	var noise=RandomNumberGenerator.new()
+	noise.seed=771
+	var band=0.
+	for i in 22050:
+		var t=TAU*i/22050.0
+		var r=noise.randf_range(-1.,1.)
+		band+=.18*(r-band)
+		var pulse=t*53+.037*sin(7*t)+.022*band
+		var v=.68*sin(pulse)+.56*sin(pulse*2)+.49*sin(pulse*3+.4)+.26*sin(pulse*5)+.19*sin(pulse*7)+.08*sin(pulse*11)+.12*sin(t*317)+band*.26
+		bytes.encode_s16(i*2,int(13000*tanh(v*1.41)))
+		wind.encode_s16(i*2,int(21600*band+2900*r+1450*sin(363*t)*sin(19*t)))
+		rubber.encode_s16(i*2,int((.38*sin(749*t+6*sin(t*13))+.22*sin(1041*t+14*sin(t*4))+.17*r+.55*band)*14100))
+	for x in [road_noise,tires_audio]:
+		var layer=sample.duplicate()
+		layer.data=wind if x==road_noise else rubber
+		x.stream=layer
+		x.volume_db=-60
+	sample.data=bytes
+	engine.stream=sample
+	engine.volume_db=-10
+	var bgm=AudioStreamWAV.new()
+	bgm.mix_rate=22050
+	bgm.format=AudioStreamWAV.FORMAT_16_BITS
+	bgm.loop_mode=AudioStreamWAV.LOOP_FORWARD
+	bgm.loop_end=22050*8
+	var track_bytes=PackedByteArray()
+	track_bytes.resize(22050*16)
+	for i in 22050*8:
+		var t=i/22050.0
+		var k=int(t*4)
+		var j=fmod(t,.25)
+		var bass=[55,55,44,49][int(t/2)]
+		var arp=[4,6,8,9,12,8,6,4][k%8]
+		var v=sin(TAU*bass*t)*.31+sin(TAU*bass*arp*j)*exp(-j*13)*.16
+		if k%2==0:v+=sin(TAU*(50+70*exp(-j*16))*j)*exp(-j*15)*.63
+		if k%4==2:v+=sin(543421*j+sin(j*3814)*6)*exp(-j*22)*.25
+		track_bytes.encode_s16(i*2,int(v*15800))
+	bgm.data=track_bytes
+	loop.stream=bgm
+	loop.volume_db=-18
+	loop.play()
+
+func style(bg,outline=Color.TRANSPARENT):
+	var s=StyleBoxFlat.new()
+	s.bg_color=bg
+	s.set_corner_radius_all(7)
+	s.set_border_width_all(1 if outline.a>0 else 0)
+	s.border_color=outline
+	return s
+func block(x,y,w,h,col,parent=ui):
+	var area=ColorRect.new()
+	parent.add_child(area)
+	area.position=Vector2(x,y)
+	area.size=Vector2(w,h)
+	area.color=col
+	area.mouse_filter=Control.MOUSE_FILTER_IGNORE
+	return area
+func shade(c1,c2):
+	var g=Gradient.new()
+	g.colors=PackedColorArray([c1,c1.lerp(c2,.16),c2])
+	g.offsets=PackedFloat32Array([0.0,0.33,1.0])
+	var t=GradientTexture2D.new()
+	t.gradient=g
+	var rect=TextureRect.new()
+	ui.add_child(rect)
+	rect.size=Vector2(1440,810)
+	rect.texture=t
+	rect.mouse_filter=Control.MOUSE_FILTER_IGNORE
+func txt(x,y,w,h,s,sz=24,c=WHITE,bold=false,align=0,parent=ui):
+	var a=Label.new()
+	parent.add_child(a)
+	a.add_theme_font_override("font",FAST if bold else UI)
+	a.add_theme_font_size_override("font_size",sz)
+	a.add_theme_color_override("font_color",c)
+	a.position=Vector2(x,y)
+	a.size=Vector2(w,h)
+	a.vertical_alignment=VERTICAL_ALIGNMENT_CENTER
+	a.horizontal_alignment=align
+	a.mouse_filter=Control.MOUSE_FILTER_IGNORE
+	a.clip_text=true
+	a.text=str(s)
+	return a
+func para(x,y,w,h,s,sz=24,c=WHITE):
+	var a=txt(x,y,w,h,s,sz,c)
+	a.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
+	a.add_theme_constant_override("line_spacing",6)
+	return a
+func btn(x,y,w,h,s,cb,fill=PANEL,sz=23,fg=WHITE):
+	var a=Button.new()
+	ui.add_child(a)
+	a.position=Vector2(x,y)
+	a.size=Vector2(w,h)
+	a.add_theme_font_override("font",UI)
+	a.add_theme_font_size_override("font_size",sz)
+	a.add_theme_color_override("font_color",INK if fill==LIME or fill==GOLD else fg)
+	for state in ["normal","pressed","hover","focus","disabled"]:
+		var color=fill
+		if state=="pressed":color=fill.darkened(.22)
+		if state=="hover":color=fill.lightened(.13)
+		a.add_theme_stylebox_override(state,StyleBoxEmpty.new() if state=="focus" else style(color,Color("677c9850")))
+		if fill==LIME or fill==GOLD:a.add_theme_color_override("font_"+state+"_color",INK)
+	a.text=s
+	a.clip_text=true
+	a.focus_mode=Control.FOCUS_NONE
+	if cb is Callable:a.pressed.connect(cb)
+	else:a.disabled=true
+	return a
+func toast(s):
+	msg_serial+=1
+	var v=msg_serial
+	var bar=block(295,632,850,56,Color("090f1af9"))
+	txt(0,0,850,56,s,21,GOLD,false,1,bar)
+	await get_tree().create_timer(3).timeout
+	if is_instance_valid(bar)&&v<=msg_serial:bar.queue_free()
+
+func clear(page):
+	pad=null
+	current=page
+	for n in ui.get_children():
+		ui.remove_child(n)
+		n.queue_free()
+	active_touches.clear()
+	buttons.clear()
+	if page!="race":
+		engine.stop();road_noise.stop();tires_audio.stop()
+		scene_view.material=null
+		backdrop.texture=PORT
+		backdrop.modulate=Color.WHITE
+		world.visible=page in ["home","garage","paint","arcade"]
+		if !world.visible:world.clear()
+		if page not in ["home","garage","paint","arcade","apex","details"]:shade(Color("070d19f9"),Color("0a1225d8"))
+
+func status(title,tab=0):
+	block(-1200,-500,4000,583,Color("080e1beb"))
+	txt(50,13,660,55,title,30)
+	txt(757,20,174,43,"CR  "+str(int(p.gold)),30,GOLD,true,2)
+	txt(950,20,193,43,tr2("材料  ","Parts  ")+str(int(p.metal)),21,HINT,false,2)
+	btn(1190,15,95,51,tr2("EN","繁中"),language,PANEL,20)
+	btn(1298,15,94,51,tr2("設定","Setup"),settings,PANEL,20)
+	if tab>=0:nav(tab)
+func nav(tab):
+	block(-1200,715,4000,590,Color("070d19fa"))
+	var a=[tr2("首頁","Home"),tr2("車庫","Garage"),tr2("賽事","Races"),tr2("收藏","Collection")]
+	var f=[home,garage,races,collection]
+	for i in 4:
+		var x=46+i*345
+		btn(x,722,314,75,a[i],f[i],Color("131e2f") if i==tab else Color("080e19"),25,LIME if i==tab else HINT)
+		if i==tab:block(x+73,715,168,4,LIME)
+func send(a,cb):
+	if busy:return
+	if url.is_empty():toast(tr2("尚未連接遊戲伺服器。","Server unavailable."));return
+	next_call=cb
+	busy=true
+	var err=req.request(url+"/api",["Content-Type: application/json","Authorization: Bearer "+token],HTTPClient.METHOD_POST,JSON.stringify(a))
+	if err!=OK:busy=false;toast("HTTP "+str(err))
+func received(_result,code,_headers,body):
+	busy=false
+	var obj=JSON.parse_string(body.get_string_from_utf8()) if !body.is_empty() else null
+	if code!=200||!(obj is Dictionary)||obj.has("error"):
+		var reason=str(obj.get("error","")) if obj is Dictionary else "offline"
+		var errors={"ads_unavailable":"廣告服務尚未開放。","pending":"正在等待驗證，請稍後再試。","funds":"金幣或材料不足","tickets":"抽券不足","rotation":"活動已更新，請重新整理","locked":"尚未達成解鎖條件","cooldown":"今日已達上限或仍在冷卻中","car":"請先選用指定車款並完成前一階段","invalid":"請檢查裝備和任務條件","expired":"比賽已過期","offline":"無法連線，請稍後重試"}
+		if reason=="unauthorized"&&!device_lab:
+			p={}
+			token=""
+		if p.is_empty():welcome()
+		elif current=="race":races()
+		elif current=="ad_loading":show_pool()
+		toast(tr2(errors.get(reason,"連線失敗，請重試"),"Request failed · "+reason));return
+	if obj.has("token"):token=obj.token
+	if obj.has("rows"):board=obj.rows
+	if obj.has("p"):ctx=obj;p=ctx.p
+	if next_call.is_valid():next_call.call()
+func act(a,cb):send(a,cb)
+func welcome():
+	clear("welcome")
+	txt(70,145,1000,136,"NIGHTLINE RUSH",104,LIME,true)
+	para(76,290,930,106,tr2("登入 Game Center 同步車庫與比賽紀錄。","Sign in with Game Center to sync your garage and progress."),27)
+	btn(76,466,468,82,tr2("登入 Game Center","Connect Game Center"),func():native({"op":"auth"}),LIME)
+	if native_enabled:
+		btn(76,600,355,61,tr2("隱私權政策","Privacy policy"),func():OS.shell_open(POLICY))
+		btn(570,466,380,82,tr2("離線試駕","Practice offline"),func():native({"op":"guest"}))
+		btn(1210,83,134,67,tr2("EN","繁中"),language)
+	if device_lab:btn(978,466,365,82,"Device Lab",func():native({"op":"pair"}),GOLD)
+	if !native_enabled:para(76,550,1080,100,tr2("電腦試玩請從 Play.cmd 啟動。","Use Play.cmd for the desktop preview."),24)
+func language():
+	lang=1-lang
+	var f=FileAccess.open("user://lang.txt",FileAccess.WRITE)
+	f.store_string(str(lang));f.close()
+	if p.is_empty():welcome()
+	else:home()
+func boot():
+	guest=false
+	print("NL_READY ",p.car," ",ctx.allowed.size())
+	if arcade_preview&&local:arcade_menu()
+	elif showroom&&local:garage()
+	elif exhibition&&local:apex()
+	elif device_lab:
+		pool=3
+		target_index=0
+		show_pool()
+	else:home()
+	if qa:
+		await get_tree().process_frame
+		qa_start()
+func change_demo(direction):
+	if busy:return
+	var i=posmod(p.cars.find(p.car)+direction,p.cars.size())
+	act({"op":"drive","id":p.cars[i]},arcade_menu)
+func next_course():
+	track=(track+1)%C.places.size()
+	arcade_menu()
+func quick_sprint():
+	if busy:return
+	in_sprint=true
+	room_code=""
+	m=missions.play0
+	start_race(false)
+func arcade_menu():
+	in_sprint=false
+	clear("arcade")
+	world.garage(C.cars[p.car],active_paint(p.car),true)
+	world.garage_angle=-.32
+	shade(Color("060a1600"),Color("060c1dfe"))
+	block(60,53,6,34,LIME)
+	txt(82,49,515,38,"NIGHTLINE   /   RUSH      +      ARCADE",29,WHITE,true)
+	txt(65,107,540,54,tr2("六車自由練習","Six-car sprint"),34)
+	txt(67,167,618,41,tr2("本機試駕   •   5 名 AI   •   離開後不存檔","LOCAL   /   5 AI   /   TEMPORARY GARAGE"),21,AQUA)
+	block(871,66,508,645,Color("081023ec"))
+	block(871,66,508,5,LIME)
+	txt(907,94,417,45,"SELECT    /    %02d    +    %02d"%[1+p.cars.find(p.car),p.cars.size()],25,LIME,true)
+	txt(905,150,450,57,("軒割  ·  " if p.car=="zero"&&lang==0 else "")+namecar(p.car),30)
+	txt(907,214,403,33,("GT   /   " if C.cars[p.car].tier>=4 else "STREET   /   ")+C.tiers[C.cars[p.car].tier]+"     +     PI  %d"%ctx.setup.pi,23,AQUA,true)
+	btn(907,270,208,59,tr2("‹   上一台","‹   Previous"),func():change_demo(-1))
+	btn(1130,270,207,59,tr2("下一台   ›","Next   ›"),func():change_demo(1))
+	btn(907,352,430,75,l(C.places[track])+"     /    TAB   ›",next_course,Color("18283c"),24)
+	txt(909,450,433,43,tr2("自動油門，按住方向鍵和空白鍵甩尾。","Auto throttle. Hold a turn + SPACE."),20,WHITE)
+	txt(909,493,435,41,tr2("出彎放開空白鍵，再按 Shift 噴氮氣。","Release SPACE, then boost with Shift."),20,HINT)
+	btn(907,561,430,90,tr2("開始試駕     ENTER","Drive     ENTER"),quick_sprint,LIME,27)
+	btn(61,661,253,70,tr2("前往主選單","Main menu"),home)
+	txt(65,604,732,42,tr2("A / D  轉向       S  煞車       空白鍵  甩尾       Shift  氮氣","A / D   TURN        S   BRAKE        SPACE   DRIFT        SHIFT   NITRO"),23)
+func active_paint(id):
+	var z=p.paint.get(id,{})
+	return z.get("sets",{}).get(str(int(z.get("active",0))),{})
+func home():
+	in_sprint=false
+	clear("home")
+	world.garage(C.cars[p.car],active_paint(p.car))
+	shade(Color("050a16ed"),Color("05091500"))
+	block(-1300,-300,4000,380,Color("060c18db"))
+	block(52,25,7,31,LIME)
+	txt(75,15,403,51,"NR    /    NIGHTLINE    RUSH",30,WHITE,true)
+	txt(489,15,410,51,("LOCAL   /   " if local else "GAME CENTER   /   ")+"LV. "+num(1+p.xp/500),24,HINT,true)
+	txt(847,15,276,51,"CR   "+str(int(p.gold)),29,GOLD,true,2)
+	btn(1155,15,97,50,tr2("EN","繁中"),language,PANEL,20)
+	btn(1266,15,120,50,tr2("設定","Settings"),settings,PANEL,20)
+	txt(63,133,580,39,"WORLD SERIES   /   S"+num(ctx.clock.season+1)+"     •     WEEK "+num(ctx.clock.w),26,LIME,true)
+	txt(55,157,612,147,"NIGHTLINE",128,WHITE,true)
+	txt(55,261,487,141,"RUSH",132,LIME,true)
+	block(62,433,4,62,CORAL)
+	txt(88,428,508,31,tr2("職業生涯","CAREER")+"   /   "+num(min(p.cursor,80))+"   /   80",20,HINT)
+	var next=story_now()
+	txt(86,459,545,53,l(C.places[next.ch]) if next else tr2("車隊總部","Team HQ"),32)
+	btn(62,547,336,88,tr2("繼續生涯       〉","Continue career   ›"),career,LIME,29)
+	if arcade_preview:btn(414,547,185,88,tr2("街機試駕","Arcade"),arcade_menu,PANEL,23)
+	else:btn(414,547,185,88,tr2("快速競速","Quick race"),func():details(missions.play0),PANEL,23)
+	if p.wallet[0]>0:btn(62,648,337,49,tr2("新手車庫   ·   剩餘 %d 抽","Rookie garage  ·  %d draws")%p.wallet[0],collection,Color("182031"),20,GOLD)
+	txt(918,599,445,61,namecar(p.car),36,WHITE,false,2)
+	txt(918,654,445,33,C.tiers[C.cars[p.car].tier]+"    /    PI   "+str(int(ctx.setup.pi)),26,LIME,true,2)
+	nav(0)
+
+func settings():
+	clear("settings")
+	status(tr2("設定與帳號","Settings"),-1)
+	txt(78,126,1140,60,tr2("本機試玩存檔" if local else "Game Center 存檔","Local preview" if local else "Game Center"),32,LIME)
+	para(78,192,1120,85,tr2("左手滑動控制球轉向，右手點煞車減速。轉向時按住煞車甩尾，出彎放開再按氮氣。\n鍵盤用 A、D 轉向，S 煞車，空白鍵甩尾，Shift 氮氣，E 使用道具。","Steer with the left thumb. Tap to brake or hold while turning to drift. Release and slide to nitro.\nKeyboard: A / D steer, S brake, Space drift, Shift nitro, E item."),23)
+	btn(78,324,350,68,tr2("音效與音樂","Audio")+("   ON" if audio_on else "   OFF"),func():audio_on=!audio_on;AudioServer.set_bus_mute(0,!audio_on);settings())
+	btn(450,324,350,68,tr2("收藏與結局","Journal"),journal)
+	btn(824,324,400,68,tr2("隱私權與廣告檢舉","Privacy / Report ad"),privacy)
+	btn(78,438,350,68,tr2("刪除玩家資料","Delete data"),func():confirm(tr2("確定永久刪除本遊戲的車庫與進度？","Permanently delete this game profile?"),func():send({"op":"delete"},func():get_tree().quit()),settings),PANEL,22,CORAL)
+	btn(78,598,302,70,tr2("回首頁","Home"),home,LIME)
+func privacy():
+	clear("privacy");status(tr2("玩家隱私","Your privacy"),-1)
+	para(70,136,1240,252,tr2("登入 Game Center 後，我們會儲存車庫、進度和獎勵紀錄。你可以在設定中刪除玩家資料。觀看廣告是自願的。Google AdMob 會使用裝置識別碼、概略位置、互動與診斷資料提供非個人化廣告。獎勵無法轉讓或兌現。","Game Center sign-in saves your garage, progress and rewards online. Delete them in Settings. Ads are optional. Google AdMob uses device identifiers, coarse location, interactions and diagnostics for non-personalized ads. Rewards cannot be transferred or redeemed for cash."))
+	btn(70,470,368,72,tr2("回報不當廣告","Report inappropriate ad"),func():native({"op":"report"}))
+	btn(467,470,368,72,tr2("調整隱私偏好","Privacy options"),func():native({"op":"privacy"}))
+	btn(856,470,370,72,tr2("完整隱私權政策","Privacy policy"),func():OS.shell_open(POLICY))
+	btn(70,593,290,70,tr2("返回","Back"),settings,LIME)
+func confirm(s,yes,no):
+	clear("confirm")
+	para(175,202,1090,228,s,32)
+	btn(176,480,500,85,tr2("取消","Cancel"),no)
+	btn(717,480,500,85,tr2("確認","Confirm"),yes,LIME)
+
+func journal():
+	clear("journal")
+	status(tr2("車手紀錄","Journal"),0)
+	txt(75,103,1280,51,tr2("信任度 %d     聯賽積分 %d     排位 %d     徽章 %d","Trust %d     Points %d     Rating %d     Badges %d")%[p.trust,p.points,p.rating,p.badges.size()],25,LIME)
+	for i in 12:
+		var x=74+(i%3)*433
+		var y=178+(i/3)*109
+		block(x,y,414,92,PANEL)
+		txt(x+15,y+12,375,67,num(i+1)+"   "+(l(C.endings[i]) if p.endings.has(float(i)) else "—"),23,GOLD if p.endings.has(float(i)) else HINT)
+	txt(75,622,1240,52,tr2("各路線結局條件  /  冠軍 180 分、隊友信任 15、獨立發展。","Endings  /  180 points, 15 trust or an independent career."),20,HINT)
+func story_now():
+	for item in C.missions:
+		if item.kind=="main"&&ctx.allowed.has(item.id):return item
+	return {}
+func career():
+	mode="main"
+	if p.cursor==21&&p.team<0:choice("team")
+	elif p.cursor==81:choice("end")
+	elif p.cursor>=82:apex()
+	else:details(story_now())
+func choice(kind):
+	clear("choice")
+	status(tr2("合約與決定","Contracts & choices"),2)
+	var options=[]
+	var caption=""
+	match kind:
+		"team":
+			options=C.teams
+			caption=tr2("赤弦重視甩尾，蒼穹考驗高速走線，逆光需要穩定完賽。選擇接下來四站的車隊。","Crimson focuses on drifting, Skyline on speed and Afterlight on clean lines. Choose your team for four rounds.")
+		"end":
+			options=C.endings.slice(maxi(0,int(p.team))*3,maxi(0,int(p.team))*3+3)
+			caption=tr2("冠軍需要 180 分，團隊結局需要 15 點信任，第三個選項隨時可選。\n目前積分 %d，信任度 %d。","Champion needs 180 points. Team needs 15 trust. The third path is always open.\nPoints %d     Trust %d")%[p.points,p.trust]
+		"decision":
+			options=[["把證據交給許岑","Give Cen the file"],["聽軒割說完","Hear Xuan out"]]
+			caption=l(missions.ex10.story)
+		"legacy":
+			options=C.endings.slice(9)
+			caption=tr2("「你贏了。報告和車鑰匙，都在這裡。接下來你要怎麼選？」","“You won. Here are the file and keys. What comes next?”")
+	para(84,138,1250,151,caption,28)
+	for i in options.size():
+		btn(85,322+i*107,1252,87,num(i+1)+"     /     "+l(options[i]),func():act({"op":kind,"id":i},journal if kind=="legacy" else (apex if kind in ["decision","end"] else career)),LIME if i==0 else PANEL,26)
+func apex():
+	if p.ex==10:choice("decision");return
+	if p.ex==13:choice("legacy");return
+	clear("apex")
+	backdrop.texture=ZERO
+	shade(Color("090a10e8"),Color("090a1000"))
+	txt(62,82,875,61,"BLACK APEX     /     000" + ("     —     EXHIBITION" if exhibition else ""),47,GOLD,true)
+	txt(60,154,860,118,tr2("零號邀請函","Invitation zero"),70)
+	para(67,288,645,185,l(missions.m80.story) if p.ex<=1 else l(missions["ex"+num(min(p.ex,12))].story),27)
+	btn(65,540,460,94,"EX-"+num(min(p.ex,12))+"    /    "+tr2("黑峰島","Black Apex"),func():mode="apex";details(missions["ex"+num(min(p.ex,12))]),GOLD,27)
+	btn(548,540,290,94,tr2("回溯車隊路線","Replay career"),func():confirm(tr2("保留收藏，從第三章重新選擇車隊？","Keep your collection and replay from chapter three?"),func():act({"op":"replay"},career),apex))
+	if p.wins.has("ex12"):btn(851,540,420,94,tr2("軒割盃與特別活動","Xuan Cup & events"),func():listing("special"))
+	nav(2)
+func races():
+	in_sprint=false
+	clear("races")
+	status(tr2("賽事中心","Race hub"),2)
+	var list=[
+	 ["01   CAREER",tr2("職業生涯","Career"),career],
+	 ["02   DUEL",tr2("山道雙人賽","1 v 1"),func():details(missions.play1)],
+	 ["03   GRID",tr2("六人排位","Ranked six"),func():details(missions.play2)],
+	 ["04   ARCADE",tr2("六人道具賽","Item race"),func():details(missions.play3)],
+	 ["05   STORIES",tr2("人物支線","Rivals"),func():listing("side")],
+	 ["06   TUNING",tr2("技術挑戰","Skills"),func():listing("tech")],
+	 ["07   SEASON",tr2("本週活動","This week"),func():listing("event")],
+	 ["08   MISSIONS",tr2("每日與每週","Tasks"),tasks],
+	 ["09   TRIAL",tr2("零號計時","Ghost trial"),func():details(missions.play4)],
+	 ["10   SPECIAL",tr2("特殊車任務","Mastery"),func():listing("car")],
+	 ["11   EXTRA","BLACK APEX" if p.cursor>=82||p.endings else "???",apex if p.endings else null],
+	 ["12   RECORDS",tr2("車手紀錄","Journal"),journal]]
+	for i in list.size():
+		var x=55+(i%4)*336
+		var y=125+int(i/4)*171
+		btn(x,y,318,150,"",list[i][2],Color("d5fa43") if i==0 else PANEL)
+		txt(x+24,y+15,280,44,list[i][0],24,INK if !i else HINT,true)
+		txt(x+24,y+64,281,55,list[i][1],30,INK if !i else WHITE)
+	txt(60,645,1310,46,tr2("公開配對最多等 25 秒，空位由 AI 補上。單人練習可在首頁直接開始。","Public races fill remaining slots with AI after 25s. Practice starts immediately from Home."),20,HINT)
+func listing(kind,offset=0):
+	clear("list")
+	mode=kind
+	status({"special":tr2("黑峰特別賽","Black Apex events"),"side":tr2("人物支線","Rivals"),"tech":tr2("技術挑戰","Skills"),"event":l(ctx.week.theme)+"     /     "+str(int(p.season.points))+" PT","car":tr2("特殊車任務","Mastery")}[kind],2)
+	var list=C.missions.filter(func(v):return v.kind==kind&&ctx.allowed.has(v.id))
+	if list.is_empty():para(90,218,1100,120,tr2("完成首場生涯賽或取得指定車款後，再回來看看。","Complete your first race or obtain the featured car to unlock missions."),30)
+	for i in mini(list.size()-offset,6):
+		var entry=list[offset+i]
+		var done=p.weekly.done.has(entry.id) if kind=="event" else p.wins.has(entry.id)
+		btn(60,110+i*80,1319,70,("✓    " if done else "      ")+l(entry.title)+"    /    "+goal(entry.goal),func():details(entry),PANEL,22,LIME if done else WHITE)
+	if offset>0:btn(60,611,202,65,tr2("上一頁","Previous"),func():listing(kind,offset-6))
+	if offset+6<list.size():btn(1177,611,202,65,tr2("下一頁","Next"),func():listing(kind,offset+6))
+	btn(576,611,290,65,tr2("返回賽事","All races"),races)
+	if kind=="special":btn(897,611,433,65,tr2("本季前 20 名","Season top 20"),func():send({"op":"board"},cup_board),GOLD)
+func cup_board():
+	clear("board");status(tr2("軒割盃","Xuan Cup")+"  /  S"+num(ctx.clock.season+1),2)
+	for i in mini(board.size(),20):
+		txt(77+(i/10)*662,106+i%10*49,616,44,num(i+1)+"      # "+str(board[i].id)+"       %0.3f s"%board[i].time,25,GOLD if i<3 else WHITE)
+	if !board:txt(81,180,900,51,tr2("本季還沒有完賽紀錄。","No finishes this season."))
+	btn(78,625,410,60,tr2("回特別賽","Events"),func():listing("special"))
+func goal(id):
+	return {"finish":tr2("完成比賽","Finish"),"win":tr2("獲勝","Win"),"drift":tr2("甩尾 100 公尺","Drift 100 m"),"clean":tr2("碰撞最多兩次","Max 2 hits"),"podium":tr2("前三名","Podium"),"boost":tr2("使用氮氣","Use nitro"),"choice":tr2("決定","Choose")}[id]
+func tasks():
+	clear("tasks")
+	status(tr2("每日與每週","Tasks"),2)
+	var d=p.daily
+	var w=p.weekly
+	var t=[d.n,d.drift,d.cars.size(),d.online,w.n,w.tracks.size(),w.top,w.tech]
+	var needs=[3,1500,2,1,15,5,5,1]
+	var words=tr2("完成比賽|甩尾公尺|使用不同車種|真人完賽|完成比賽|不同賽道|取得前三|技術挑戰","Finishes|Drift metres|Cars used|Human match|Finishes|Tracks|Podium|Skills").split("|")
+	var prizes=["CR 3000","+10 MAT","+1 PART","+1 CAR","+5 CAR","+5 PART","+30 MAT","BADGE"]
+	for i in 8:
+		var x=63+(i%2)*665
+		var y=112+i/2*141
+		var got=(d if i<4 else w).claims.has(float(i))
+		btn(x,y,646,122,"",func():act({"op":"claim","id":i},tasks))
+		txt(x+17,y+11,560,36,("DAILY" if i<4 else "WEEKLY")+"     /     "+prizes[i],22,HINT,true)
+		txt(x+17,y+57,598,42,words[i]+"   "+str(int(t[i]))+" / "+str(needs[i])+("     ✓" if got else ("    + " if t[i]>=needs[i] else "")),24,LIME if t[i]>=needs[i] else WHITE)
+func details(v):
+	if v.is_empty():races();return
+	clear("details")
+	m=v;mode=m.kind
+	if mode=="apex"||m.id=="m80":
+		backdrop.texture=ZERO;shade(Color("020309fd"),Color("0a0a1433"))
+	else:
+		if mode=="open":backdrop.texture=SKY
+		shade(Color("040919fa"),Color("0a15258a"))
+	status(l(m.title),2)
+	txt(64,115,960,61,l(C.places[track if mode=="open" else m.ch])+"   /   "+str(int(m.length))+" M",32,LIME)
+	para(65,197,846,135,l(m.story),25)
+	txt(65,339,900,54,tr2("目標   ","Objective   ")+goal(m.goal)+"     /     NPC PI "+str(int(m.pi)),24,GOLD)
+	var names=[]
+	for i in m.rivals:names.append(l(C.npc[i].name))
+	txt(65,410,1260,50,"AI     /     "+"     ·     ".join(names),21,HINT)
+	if mode=="car"&&m.stage==0:txt(65,482,831,43,tr2("完賽 %d / 3 次","Finishes %d / 3")%mini(3,p.wins.get(m.id,0)),23,AQUA)
+	if mode=="open":
+		btn(65,475,313,62,tr2("切換賽道","Next track"),func():track=(track+1)%8;details(m))
+		if m.id in ["play1","play2","play3"]:
+			btn(399,475,342,62,tr2("好友房號","Room")+"  "+(room_code if room_code else "—"),room_dialog)
+	elif mode!="car":txt(65,481,920,51,tr2("自動加速   /   方向鍵轉向   /   空白鍵甩尾   /   Shift 氮氣","Auto throttle   /   Arrows to steer   /   Space drift   /   Shift nitro"),21,HINT)
+	btn(64,568,405,92,tr2("駕駛愛車出賽","Race my car"),func():start_race(false),LIME,28)
+	if mode=="car"&&p.car!=m.car:btn(489,568,333,92,tr2("換上指定車","Select featured car"),func():act({"op":"drive","id":m.car},func():details(m)))
+	if mode not in ["car","open"]:btn(489,568,333,92,tr2("免費借車","Free loaner"),func():start_race(true))
+	btn(842,568,260,92,tr2("回賽事","Back"),races)
+func room_dialog():
+	clear("room")
+	status(tr2("輸入共同房號，留空可公開配對","Shared code, blank for public matchmaking"),2)
+	var edit=LineEdit.new()
+	edit.position=Vector2(308,247);edit.size=Vector2(813,90)
+	edit.max_length=8;edit.text=room_code
+	edit.add_theme_font_size_override("font_size",36);ui.add_child(edit)
+	btn(310,410,810,73,tr2("確定","Confirm"),func():room_code=edit.text.strip_edges().to_upper();details(m),LIME)
+
+func garage():
+	current_car=p.cars.find(p.car)
+	car_page()
+func car_page():
+	clear("garage")
+	var id=p.cars[current_car]
+	var car=C.cars[id]
+	world.garage(car,active_paint(id),true)
+	shade(Color("0a0e1810"),Color("090e1bde"))
+	status((tr2("試駕車庫","Showroom") if showroom else tr2("車庫","Garage"))+"     /     "+num(current_car+1)+"   ·   "+num(p.cars.size()),1)
+	block(855,110,528,560,Color("0a1121ef"))
+	txt(891,135,470,60,namecar(id),33)
+	txt(893,193,469,38,C.tiers[car.tier]+"     /     PI  "+str(int(ctx.setup.pi if p.car==id else car.pi))+"     /     "+car.source.to_upper(),25,LIME,true)
+	var labels=tr2("極速|加速|操控|抓地|漂移|氮氣","Top speed|Power|Handling|Grip|Drift|Nitro").split("|")
+	for i in 6:
+		var value=ctx.setup.stats[i] if p.car==id else car.stats[i]
+		var y=254+45*i
+		txt(890,y,134,42,labels[i],20,HINT)
+		block(1014,y+17,257,8,Color("313d54"))
+		block(1014,y+17,257*minf(1.0,value/125),8,AQUA)
+		txt(1279,y-3,72,42,"%0.1f"%value,21,WHITE,false,2)
+	btn(892,555,454,79,tr2("改裝配件","Tune parts") if id==p.car else tr2("設為出賽車輛","Select car"),tuning if id==p.car else func():act({"op":"drive","id":id},garage),LIME,26)
+	btn(57,572,146,76,"‹",func():current_car=posmod(current_car-1,p.cars.size());car_page(),PANEL,35)
+	btn(221,572,146,76,"›",func():current_car=(current_car+1)%p.cars.size();car_page(),PANEL,35)
+	btn(388,572,363,76,tr2("痛車貼紙","Livery studio"),paint_editor if p.car==id else null)
+	txt(61,652,688,44,tr2("展示模式，進度不存檔。左右拖曳旋轉車身。","Showroom. Progress is temporary. Drag to rotate.") if showroom else tr2("在車身上左右拖曳旋轉視角","Drag across the car to rotate"),19,HINT)
+func part_label(z):
+	return ("SS+" if z.t==5 else C.tiers[z.t])+"  "+l(C.slots[z.slot])+"  Lv."+str(int(z.level))
+func tuning():
+	clear("tuning")
+	status(tr2("改裝","Tuning")+"    /    "+namecar(p.car),1)
+	var arr=p.parts.filter(func(x):return x.slot==selected_slot)
+	for i in 9:
+		btn(57,104+64*i,251,57,l(C.slots[i]),func():selected_slot=i;part_index=0;lock=-1;tuning(),LIME if selected_slot==i else PANEL,21)
+	part_index=clampi(part_index,0,maxi(0,arr.size()-1))
+	var offset=part_index/6*6
+	for i in mini(arr.size()-offset,6):
+		var v=arr[i+offset]
+		var equipped=p.equip.get(str(selected_slot),-1)==v.id
+		btn(335,106+i*78,389,68,("✓  " if equipped else "")+part_label(v),func():part_index=offset+i;lock=-1;tuning(),Color("384563") if i+offset==part_index else PANEL,21,RANKS[v.t])
+	if arr.is_empty():
+		para(375,142,831,180,tr2("沒有這個部位的配件。可先領新手百抽，或完成技術挑戰。","No parts yet. Try rookie draws or complete skill challenges."))
+		btn(374,384,338,68,tr2("前往收藏","Collection"),collection,LIME);return
+	if offset>0:btn(335,590,174,69,"‹",func():part_index=offset-6;tuning())
+	if offset+6<arr.size():btn(549,590,174,69,"›",func():part_index=offset+6;tuning())
+	var z=arr[part_index]
+	var power=([8,7,8,7,8,7,7,6,8][selected_slot]-[6,5,4,2,0,-.5][z.t])*(.5+z.level*.05)
+	txt(779,111,606,61,part_label(z)+"    +%0.2f%%"%power,28,RANKS[z.t])
+	txt(780,178,590,44,tr2("點一下副屬性可鎖定一條","Tap a bonus to lock it")+"    /    "+z.src,20,HINT)
+	for i in z.mods.size():
+		var v=z.mods[i]
+		var labels=tr2("起步|出彎|濕地|轉向|制動|氮氣|甩尾","Launch|Exit|Rain|Steering|Braking|Nitro|Drift").split("|")
+		btn(779,238+i*60,597,53,labels[v[0]]+"    +%.1f%%"%(v[1]/10.0)+("     ◇" if lock==i else ""),func():lock=-1 if lock==i else i;tuning(),Color("344861") if lock==i else PANEL,20)
+	for i in 4:
+		var action=["equip","upgrade","roll","scrap"][i]
+		var word=[tr2("裝備","Equip"),tr2("升級","Upgrade")+"  "+str(int(z.level*250))+" CR",tr2("重洗   −8 材料","Reroll   −8"),tr2("拆解","Scrap")][i]
+		var go=func():act({"op":"tune","id":z.id,"mode":action,"lock":lock},tuning)
+		btn(779+(i%2)*304,446+(i/2)*83,293,69,word,go if i<3 else func():confirm(tr2("確定拆解這個配件？","Scrap this part?"),go,tuning),LIME if i==0 else PANEL,20)
+	txt(779,612,615,48,"PI  %d    /    RANKED  %d    /    +%.2f%%"%[ctx.setup.pi,ctx.rankSetup.pi,ctx.rankSetup.delta*100],24,AQUA,true)
+func paint_editor():
+	if p.decals.is_empty():toast(tr2("在痛車池取得貼紙後即可使用。","Collect a decal first."));return
+	editing={"op":"paint","position":0,"slot":0,"x":0.0,"angle":0,"decal":p.decals[0],"alpha":1.0,"scale":1.0,"mirror":false}
+	paint_page()
+func paint_page():
+	clear("paint")
+	world.garage(C.cars[p.car],editing,true)
+	world.garage_angle=[3.65,-.82,3.15,0.0][editing.position]
+	world.camera.position=Vector3(5.8,6.4 if editing.position!=1 else 2.3,5.9)
+	world.camera.look_at(Vector3(1.6,.02,-1.63))
+	status(tr2("痛車工坊","Livery studio"),1)
+	var fields=["decal","position","slot","scale","x","angle","alpha","mirror"]
+	var labels=tr2("貼紙|部位|存檔|大小|位移|旋轉|透明度|鏡像","Decal|Area|Save|Scale|Position|Angle|Opacity|Mirror").split("|")
+	for i in 8:
+		var field=fields[i]
+		var v=editing[field]
+		if i==0:v=l(C.decals[v].name)
+		if i==2:v=int(v)+1
+		if i==7:v=tr2("開","On") if v else tr2("關","Off")
+		if i==1:v=tr2("引擎蓋|車門|車頂|尾翼","Hood|Door|Roof|Wing").split("|")[v]
+		btn(875,108+62*i,510,54,labels[i]+"     "+str(v)+"     ›",func():
+			match i:
+				0:editing.decal=p.decals[(p.decals.find(editing.decal)+1)%p.decals.size()]
+				1:editing.position=(editing.position+1)%4
+				2:
+					editing.slot=(int(editing.slot)+1)%5
+					var preset=p.paint.get(p.car,{}).get("sets",{}).get(str(editing.slot),{})
+					if preset:editing.merge(preset,true)
+				3:editing.scale=.5 if editing.scale>=1.99 else editing.scale+.25
+				4:editing.x=-1.0 if editing.x>=1 else editing.x+.25
+				5:editing.angle=-180 if editing.angle>=180 else editing.angle+15
+				6:editing.alpha=.25 if editing.alpha>=1 else editing.alpha+.25
+				7:editing.mirror=!editing.mirror
+			paint_page()
+		,PANEL,21)
+	btn(875,615,510,68,tr2("儲存塗裝","Save livery"),func():act(editing,garage),LIME)
+func collection():
+	if p.wallet[0]<=0&&pool==0:pool=1
+	target_index=0
+	if native_enabled:send({"op":"profile"},show_pool)
+	else:show_pool()
+func show_pool():
+	target_index=0 if pool==3&&target_index>=ctx.week.fleet.size() else target_index
+	clear("pool")
+	status(tr2("收藏","Collection")+"    /    "+tr2("第 %d 週","Week %d")%ctx.clock.w+"   "+l(ctx.week.theme),3)
+	var names=tr2("新手百抽|一般車輛|一般配件|限定車種|特殊改裝|痛車貼紙","Rookie|Cars|Parts|Special cars|Special parts|Decals").split("|")
+	for i in 6:
+		btn(58,113+i*82,273,70,names[i],func():pool=i;target_index=0;show_pool(),LIME if i==pool else PANEL,23)
+	btn(58,617,273,61,tr2("補齊新手車","Rookie trials"),rookie,PANEL,21,GOLD)
+	block(361,113,1016,565,Color("101a2cf8"))
+	var names2=[tr2("新手專屬 SS","ROOKIE SS"),tr2("標準車庫","STANDARD"),tr2("性能工坊","PERFORMANCE")]
+	var ids=[[],[],[],ctx.week.fleet,ctx.week.parts.map(func(t):return t.id),ctx.week.stickers][pool]
+	var id=ids[target_index] if ids else ""
+	if pool==5:
+		var img=TextureRect.new()
+		var atlas=AtlasTexture.new()
+		atlas.atlas=load("res://art/livery.png")
+		var t=int(C.decals[id].theme)
+		atlas.region=Rect2(t%4*362,t/4*362,362,362)
+		img.texture=atlas;img.expand_mode=TextureRect.EXPAND_IGNORE_SIZE
+		img.size=Vector2(223,223);img.position=Vector2(1068,263)
+		img.modulate=Color.WHITE.lerp(Color(C.decals[id].color),.05*C.decals[id].shape)
+		ui.add_child(img)
+	var title=names2[pool] if pool<3 else (namecar(id) if pool==3 else (ctx.week.parts[target_index].name+"  "+l(C.slots[ctx.week.parts[target_index].slot]) if pool==4 else l(C.decals[id].name)))
+	txt(406,142,850,70,title,40,WHITE)
+	if pool>=3:
+		btn(1095,149,231,61,tr2("更換目標","Switch target"),func():target_index=(target_index+1)%ids.size();show_pool(),PANEL,21)
+		var has=p.cars.has(id)||p.decals.has(id)||p.parts.any(func(z):return z.model==id)
+		var end=Time.get_datetime_string_from_unix_time(int(ctx.clock.expiry/1000),true)
+		txt(407,222,951,39,("%d / %d    "%[target_index+1,ids.size()])+("✓  " if has else "")+(tr2("本週絕版  ","Final release  ") if pool==3&&C.cars[id].retired else "")+end+" UTC",19,GOLD)
+	else:txt(408,219,896,42,("NX-R      /      V12      /      AWD" if !pool else "C       B       A       S       SS"),26,HINT,true)
+	var odds=[tr2("SS 車 2%  ·  S 5%  ·  A 10%  ·  B 13%\n配件 SS 5%  ·  S 15%  ·  A 25%  ·  B 25%","SS car 2%   S 5%   A 10%   B 13%\nParts SS 5%   S 15%   A 25%   B 25%"),"SS 1.5%     S 6.5%     A 22%     B 40%     C 30%","SS 3%     S 12%     A 30%     B 35%     C 20%",tr2("指定車 12%    改色材料 88%","Car 12%    Pigment 88%"),tr2("指定配件 25%    調校材料 75%","Part 25%    Materials 75%"),tr2("指定貼紙 50%    改色材料 50%","Decal 50%    Pigment 50%")][pool]
+	para(406,263,913,87,odds,22,HINT)
+	var left=[30,60,30,8,4,2][pool]-p.pity[pool]
+	var note=tr2("再 %d 抽保底","Guaranteed in %d")%left if pool else tr2("前 30 抽至少一台 SS 車","SS car within first 30")
+	txt(406,367,899,48,note+"    /    "+tr2("持有 %d 張券","%d tickets")%p.wallet[mini(pool,3)],25,LIME)
+	for i in (3 if !pool else (2 if pool<3 else 1)):
+		var n=[1,10,int(p.wallet[0])][i]
+		if n<=0||n>p.wallet[mini(pool,3)]||(i==2&&n<=10):continue
+		btn(406+i*303,443,281,74,tr2("抽 %d 次","Draw %d")%n,func():act({"op":"draw","pool":pool,"count":n,"target":id,"week":ctx.clock.cycle},drawn),LIME if !i else PANEL)
+	if pool>=3:
+		var text=tr2("看廣告領 1 張券","Watch ad for 1 ticket")
+		if device_lab:text=tr2("示範廣告領測試券","Demo ad for test ticket")
+		if local:text=tr2("本機測試領 1 張券","Simulate 1 ticket")
+		btn(405,552,570,76,text+"    ·    %d / 5"%p.ads.n,ad_dialog if p.ads.n<5&&!ad_loading else null,Color("243348"),21,GOLD)
+		txt(990,565,355,47,tr2("券與保底跨週保留","Pity carries over"),18,HINT)
+	else:txt(406,550,882,68,tr2("重複車輛會轉換為 12 份材料。","Duplicate cars yield 12 materials."),21,HINT)
+func ad_dialog():
+	prior_tickets=p.wallet[3]
+	confirm(tr2("看完廣告並通過驗證後，可領 1 張限定券。是否抽卡由你決定。沒抽中指定獎勵時可獲得材料。每天最多領 5 張，每次需間隔 120 秒。","Earn one ticket after the ad. Random draws are separate. Misses give materials. Five daily, 120s apart.")+(tr2(" 本機版僅測試發券。"," Local simulation only.") if local else ""),func():
+		if local:act({"op":"previewAd"},show_pool)
+		else:
+			if ad_loading:show_pool();return
+			ad_loading=true
+			clear("ad_loading")
+			txt(85,290,1270,89,tr2("正在準備廣告…","Loading ad…"),35,WHITE,false,1)
+			btn(520,449,400,76,tr2("取消","Cancel"),show_pool)
+			native({"op":"prepareAd"})
+	,show_pool)
+func present_reward():
+	if current!="ad_loading":return
+	var intent=ctx.out.intent
+	show_pool()
+	native({"op":"ad","intent":intent})
+func refresh_ad():
+	if current!="pool":return
+	if p.wallet[3]>prior_tickets:
+		show_pool()
+		toast(tr2("限定券已入帳。","Ticket received."))
+		return
+	if ad_poll>=5:
+		toast(tr2("正在驗證廣告，稍後回收藏頁查看。","Reward pending. Check Collection again."))
+		return
+	ad_poll+=1
+	await get_tree().create_timer(1.5*ad_poll).timeout
+	if current=="pool"&&!busy:send({"op":"profile"},refresh_ad)
+func rookie():
+	clear("rookie")
+	status(tr2("新手專屬挑戰","Rookie challenges"),3)
+	para(86,140,1153,124,tr2("完成 100 抽後，通過 3 個不同技術挑戰可再領第二台，6 個可領第三台。","After all 100 draws, complete 3 different skill tests for a second car and 6 for the third."))
+	for i in 3:
+		var id="n"+str(i+1)
+		btn(85,282+107*i,1260,92,namecar(id)+("   ✓" if p.cars.has(id) else ""),func():act({"op":"rookie","id":id},rookie),PANEL,26,GOLD)
+	btn(85,619,384,62,tr2("前往技術挑戰","Skill events"),func():listing("tech"),LIME)
+func drawn():
+	clear("drawn")
+	status(tr2("收藏結果","Draw results")+"    /    "+str(ctx.out.size()),3)
+	var results=[]
+	for z in ctx.out:
+		var label=""
+		var tier=1
+		if z is Dictionary:label=part_label(z);tier=z.t
+		elif C.cars.has(z):label=namecar(z);tier=C.cars[z].tier
+		elif C.decals.has(z):label=l(C.decals[z].name);tier=4
+		else:label=tr2("材料","Materials")+" ×"+("5" if z=="metal" else "3")
+		results.append([tier,label])
+	results.sort_custom(func(x,y):return x[0]>y[0])
+	for i in mini(results.size(),12):
+		var x=69+(i%3)*439
+		var y=128+i/3*105
+		var card=block(x,y,421,90,PANEL)
+		block(0,0,5,90,RANKS[results[i][0]],card)
+		txt(20,8,384,73,results[i][1],23,RANKS[results[i][0]],false,0,card)
+		card.modulate.a=0
+		create_tween().tween_property(card,"modulate:a",1,.13).set_delay(.035*i)
+	txt(71,553,1160,43,tr2("依稀有度列出前 12 項，所有物品均已入庫。","Top 12 by rarity. All items are in your garage."),19,HINT)
+	btn(70,613,615,70,tr2("返回卡池","Back to draws"),show_pool)
+	btn(725,613,632,70,tr2("查看車庫","Garage"),garage,LIME)
+
+func start_race(loan):
+	if guest:
+		clear("wait");native({"op":"trial"});return
+	use_loan=loan
+	reconnect=0;seq=0
+	act({"op":"start","id":m.id,"loan":loan,"track":track,"code":room_code,"motion":3},connect_race)
+func connect_race():
+	clear("wait")
+	txt(73,135,1170,94,l(m.title),45,LIME)
+	waiting=txt(76,268,1240,83,tr2("正在連接賽道…","Joining the grid…"),30)
+	btn(76,520,355,73,tr2("取消配對","Cancel"),stop_race)
+	if native_enabled&&ctx.out.get("transport","") in ["solo","gamekit"]:
+		native({"op":"race","run":ctx.out,"code":room_code});return
+	socket=WebSocketPeer.new()
+	socket.inbound_buffer_size=1048576
+	socket.max_queued_packets=256
+	var addr=url.replace("http","ws")+"/race"
+	if ctx.out.has("room"):addr+="?room="+ctx.out.room+"&access="+ctx.out.access
+	var err=socket.connect_to_url(addr)
+	if err!=OK:stop_race();return
+	packet={}
+func stop_race():
+	if socket:socket.close();socket=null
+	if native_enabled:native({"op":"stop"})
+	if guest:
+		guest=false;p={};welcome();return
+	packet={};mask=0
+	if in_sprint:arcade_menu()
+	else:races()
+func handle_packet(data):
+	if qa&&data.type!="state":print("PACKET ",data.type)
+	match data.type:
+		"wait":
+			if is_instance_valid(waiting):waiting.text=tr2("已配對 %d 名真人，%d 秒後由 AI 補位。","%d players. AI fills the grid in %ds.")%[data.players,data.seconds]
+		"start":
+			packet=data
+			player=int(data.you);snap=data.initial;elapsed=0;last_mask=-1;packet_age=0.
+			pos=snap.cars.duplicate(true)
+			countdown=data.delay/1000.0
+			clear("race")
+			world.visible=true
+			backdrop.texture=SKY
+			world.race(data)
+			mask=0
+			engine.play()
+			if world.ride:
+				scene_view.material=screen_fx
+				road_noise.play()
+				tires_audio.play()
+			build_hud()
+			print("NL_RACE ",data.grid.size()," ",m.id)
+		"state":
+			if current=="race"&&int(data.tick)>int(snap.tick):snap=data;packet_age=0.
+		"result":
+			if socket:socket.close();socket=null
+			ctx=data.payload;p=ctx.p
+			results()
+		"replay":
+			if guest:stop_race();return
+			send({"op":"finish","key":ctx.out.key,"inputs":data.inputs,"proofs":data.get("proofs",[])},results)
+		"error":
+			stop_race()
+			toast(tr2("連線中斷，本場未結算。","No result. Connection interrupted."))
+func build_hud():
+	meta={}
+	var desktop=OS.get_name()=="Windows"&&qa_mode!="mobile"
+	if world.ride:
+		meta.gauge=preload("res://telemetry.gd").new()
+		meta.gauge.mobile=!desktop
+		meta.gauge.english=lang==1
+		ui.add_child(meta.gauge)
+	block(40,36,210,107,Color("081123de"))
+	block(40,36,5,107,LIME)
+	meta.place=txt(61,40,200,77,"1 / 6",53,WHITE,true)
+	txt(62,107,203,36,("%d LIVE   %d AI"%[packet.players,packet.grid.size()-packet.players]),20,AQUA,true)
+	if m.id in ["play1","play2","play3"]:txt(54,159,366,45,tr2("正式排位","RANKED") if packet.ranked else tr2("休閒賽，不計排位","CASUAL   /   UNRANKED"),20,GOLD)
+	block(472,38,496,57,Color("081123be"))
+	meta.time=txt(503,39,428,52,"",30,WHITE,true,1)
+	block(468,102,504,8,Color("1e2d41"))
+	meta.bar=block(468,102,8,8,LIME)
+	if m.goal!="finish":txt(46,201,405,43,goal(m.goal),21,WHITE)
+	meta.speed=txt(1125,23,165,89,"",76,WHITE,true,2)
+	if !world.ride:txt(1113,104,181,35,"KM / H",23,WHITE,true,2)
+	btn(1320,42,70,70,"×",stop_race,Color("10182eca"),32)
+	meta.count=txt(475,188,490,154,"",118,LIME,true,1)
+	meta.cue=txt(424,345,592,76,"",30,GOLD,false,1)
+	if !world.ride:
+		meta.nitro=block(565,737,302,9,AQUA)
+		txt(527,680,386,51,"N I T R O",24,WHITE,true,1)
+	var touch=[[58,608,136,127,"‹",1],[212,608,136,127,"›",2],[970,610,127,125,tr2("煞車","Brake"),4],[1113,610,127,125,tr2("甩尾","Drift"),8],[1256,610,127,125,"N₂O",16]]
+	if world.ride&&desktop:touch=[]
+	if !desktop&&packet.cfg.get("arcade",0)==3:
+		pad=preload("res://touch_drive.gd").new()
+		pad.english=lang==1
+		pad.pickup=packet.cfg.items
+		ui.add_child(pad)
+		var wide=clampf(ui.position.x/ui.scale.x*.49,0.,79.)
+		var tall=clampf(ui.position.y/ui.scale.y*.43,0.,60.)
+		pad.stick+=Vector2(-wide,tall)
+		pad.brake+=Vector2(wide,tall)
+		pad.nitro+=Vector2(wide,tall)
+		pad.item+=Vector2(wide,tall)
+		return
+	if packet.cfg.items:touch.append([1120,489,263,91,tr2("道具","Item"),32])
+	for v in touch:
+		var key=btn(v[0],v[1],v[2],v[3],v[4],func():pass,Color("0d1428b3"),55 if v[5]<4 else 26,AQUA if v[5]==16 else WHITE)
+		key.mouse_filter=Control.MOUSE_FILTER_IGNORE
+		buttons[v[5]]=key
+
+func controls(dt):
+	if pad:
+		var k=pos[player]
+		return pad.sample(dt,k[2],k[5],int(k[6]),countdown)
+	var value=0
+	for pair in [[1,KEY_LEFT,KEY_A],[2,KEY_RIGHT,KEY_D],[4,KEY_DOWN,KEY_S],[8,KEY_SPACE,KEY_Z],[16,KEY_SHIFT,KEY_X],[32,KEY_E,KEY_C]]:
+		if Input.is_key_pressed(pair[1])||Input.is_key_pressed(pair[2]):value|=pair[0]
+	for i in buttons:
+		for point in active_touches.values():
+			if buttons[i].get_rect().has_point(point):value|=i
+		buttons[i].modulate=Color("bbff50") if (value&i) else Color.WHITE
+	return value
+
+func _input(e):
+	if e is InputEventKey&&e.pressed&&!e.echo:
+		if e.keycode==KEY_ESCAPE:
+			if current in ["race","wait"]:stop_race()
+			elif !p.is_empty():home()
+		if current=="arcade":
+			if e.keycode==KEY_ENTER:quick_sprint()
+			elif e.keycode in [KEY_LEFT,KEY_A]:change_demo(-1)
+			elif e.keycode in [KEY_RIGHT,KEY_D]:change_demo(1)
+			elif e.keycode==KEY_TAB:next_course()
+		elif current=="results"&&in_sprint&&e.keycode==KEY_ENTER:quick_sprint()
+		elif current=="home"&&e.keycode==KEY_ENTER:career()
+		elif current=="details"&&e.keycode==KEY_ENTER:start_race(false)
+	if current in ["home","garage","paint","arcade"]:
+		if e is InputEventMouseMotion&&e.button_mask==MOUSE_BUTTON_MASK_LEFT:world.garage_angle+=e.relative.x*.006
+		if e is InputEventScreenDrag:world.garage_angle+=e.relative.x*.006
+	if current!="race":return
+	if pad:
+		if e is InputEventScreenTouch:pad.contact(e.index,(e.position-ui.position)/ui.scale,e.pressed&&!e.canceled)
+		elif e is InputEventScreenDrag:pad.contact(e.index,(e.position-ui.position)/ui.scale,true,true)
+		return
+	if e is InputEventScreenTouch||e is InputEventScreenDrag:
+		if e is InputEventScreenTouch&&!e.pressed:active_touches.erase(e.index)
+		else:active_touches[e.index]=(e.position-ui.position)/ui.scale
+	if e is InputEventMouseButton&&e.button_index==MOUSE_BUTTON_LEFT:
+		if e.pressed:active_touches[-1]=(e.position-ui.position)/ui.scale
+		else:active_touches.erase(-1)
+	if e is InputEventMouseMotion&&active_touches.has(-1):active_touches[-1]=(e.position-ui.position)/ui.scale
+
+func _process(dt):
+	if replaying:return
+	if native_enabled:native_events()
+	if socket:
+		socket.poll()
+		var state=socket.get_ready_state()
+		if state==WebSocketPeer.STATE_OPEN:
+			if !packet.has("sent"):
+				socket.send_text(JSON.stringify({"type":"join","key":ctx.out.key,"token":token,"code":room_code}))
+				packet.sent=true
+			while socket&&socket.get_available_packet_count():
+				var body=JSON.parse_string(socket.get_packet().get_string_from_utf8())
+				if body is Dictionary:
+					handle_packet(body)
+					if body.type=="start":packet.sent=true
+		elif state==WebSocketPeer.STATE_CLOSED:
+			socket=null
+			if current in ["race","wait"]&&reconnect<2:
+				reconnect+=1;connect_race()
+			else:stop_race();toast(tr2("連線中斷","Disconnected"))
+	if current!="race"||!snap.has("cars"):return
+	countdown-=dt
+	elapsed+=dt
+	packet_age+=dt
+	if sim_shots&&pad:
+		var seconds=snap.tick*.05
+		pad.contact(30,pad.stick+Vector2(-78 if seconds<.46 else (68 if seconds>3.4 else 0),0),seconds<.46||seconds>3.4&&seconds<5.55)
+		pad.contact(31,pad.brake,seconds>3.45&&seconds<5.55)
+		pad.contact(32,pad.nitro,seconds>.6&&seconds<2.6||seconds>6.)
+	mask=controls(dt)
+	if sim_shots&&pad:sim_capture()
+	if elapsed>=.1||mask!=last_mask&&elapsed>=.042:
+		last_mask=mask
+		seq+=1
+		var data={"type":"key","seq":seq,"mask":mask}
+		if socket&&socket.get_ready_state()==WebSocketPeer.STATE_OPEN:socket.send_text(JSON.stringify(data))
+		elif native_enabled:native({"op":"input","mask":mask})
+		elapsed=0
+	for i in pos.size():
+		var row=snap.cars[i]
+		var lead=0. if row[13]>0. else minf(.064,packet_age)
+		var predicted=row[0]+row[2]*lead
+		var gain=1.-exp(-dt*35.)
+		var forward=pos[i][0]+pos[i][2]*minf(dt,.09)
+		pos[i][0]=maxf(pos[i][0],lerpf(forward,predicted,gain)) if packet_age<.08 else maxf(pos[i][0],predicted)
+		pos[i][1]=lerpf(pos[i][1],row[1]+row[3]*lead,gain)
+		for j in range(2,row.size()):
+			if j in [2,3,4,14,15,16,17,18,23,24]:pos[i][j]=lerpf(pos[i][j],row[j],gain)
+			else:pos[i][j]=row[j]
+	render_race(dt)
+func render_race(dt):
+	world.drive(pos,player,dt,mask)
+	var car=pos[player]
+	if !world.ride:engine.pitch_scale=(.75+car[2]*.044+fmod(car[2],17.0)*.029)*(.83 if p.badges.has("v"+p.car+"0")||p.badges.has("engine")&&p.car=="zero" else 1.0)
+	meta.speed.text=str(int(car[2]*3.6))
+	meta.place.text="%d  /  %d"%[snap.order.find(float(player))+1,pos.size()]
+	meta.time.text="%05.2f S     /     %d M"%[snap.tick*.05,maxi(0,int(packet.cfg.length-car[0]))]
+	meta.bar.size.x=clampf(car[0]/packet.cfg.length*504,1,504)
+	if world.ride:
+		meta.gauge.display(car,mask,dt,world.ride,countdown)
+		var power=world.ride.dash
+		screen_fx.set_shader_parameter("speed",clampf((car[2]-17.)/51.,0.,1.))
+		screen_fx.set_shader_parameter("boost",power)
+		screen_fx.set_shader_parameter("bend",world.ride.swing)
+		screen_fx.set_shader_parameter("damage",absf(car[17]))
+		engine.pitch_scale=(.44+car[18]*2.48)*(1. if packet.grid[player].id=="c01" else .88)
+		engine.volume_db=-11.+car[18]*4.-(5. if car[20]>0 else 0.)
+		road_noise.pitch_scale=.6+car[2]*.014+power*.34
+		road_noise.volume_db=linear_to_db(.006+minf(1,car[2]/85.)*.45+power*.29+absf(car[17])*.21)
+		tires_audio.pitch_scale=.92+.14*car[23]+.09*car[15]
+		tires_audio.volume_db=linear_to_db(.001+car[23]*.29+(.16 if mask&4&&car[2]>10 else 0.)+absf(car[17])*.24)
+	else:meta.nitro.size.x=car[5]*3.02
+	meta.count.text=str(int(ceil(countdown))) if countdown>0 else ("GO" if countdown>-.8 else "")
+	if !world.ride:
+		var turn=(world.dir(car[0]+47).x-world.dir(car[0]).x)*10
+		meta.cue.text=("‹‹" if turn<0 else "››") if absf(turn)>2.2 else ""
+		if car[4]!=0:meta.cue.text="DRIFT   %d M"%car[10]
+	if packet.cfg.items&&!pad:buttons[32].text=tr2("等待道具|衝刺|護盾|干擾|充能|抓地","Item|Sprint|Shield|Slow|Nitro|Grip").split("|")[int(car[6])]
+func results():
+	clear("results")
+	var z=ctx.out
+	print("NL_RESULT ",z.time," place ",z.place," ok ",z.ok)
+	status(l(m.title),2)
+	txt(73,130,700,191,"P"+str(int(z.place)),157,LIME if z.ok else CORAL,true)
+	txt(78,344,1067,82,tr2("挑戰成功","Finished") if z.ok else tr2("未達成目標","Objective missed"),44)
+	txt(80,449,1110,58,"%.3f S      /      DRIFT %d M      /      HITS  %d      /      + %d CR"%[z.time,z.drift,z.hits,z.gold],33,GOLD,true)
+	var go=career if m.kind=="main" else (apex if m.kind=="apex" else races)
+	if in_sprint:go=quick_sprint
+	btn(79,565,466,86,tr2("再跑一場   ENTER","Race again   ENTER") if in_sprint else (tr2("繼續","Continue") if z.ok else tr2("再試一次","Retry")),go if z.ok||in_sprint else func():details(m),LIME,26)
+	btn(568,565,353,86,tr2("賽事中心","Races"),races)
+	if in_sprint:
+		btn(950,565,375,86,tr2("換車或換賽道","Change car / track"),arcade_menu)
+	if qa&&qa_mode=="finish":
+		loop.stop()
+		await get_tree().create_timer(.2).timeout
+		get_tree().quit(0 if z.ok else 1)
+func native(a):
+	if native_enabled&&a.op=="report":
+		send({"op":"report"},func():toast(tr2("已收到廣告回報。","Report received.")))
+		return
+	if !native_enabled:toast(tr2("本機試玩未連上廣告服務。","No ad service in preview."));return
+	var file=FileAccess.open("user://nightline_req.tmp",FileAccess.WRITE)
+	file.store_string(JSON.stringify(a));file.close()
+	DirAccess.rename_absolute("user://nightline_req.tmp","user://nightline_req.json")
+func native_events():
+	if !FileAccess.file_exists("user://nightline_out.json"):return
+	var msg=JSON.parse_string(FileAccess.get_file_as_string("user://nightline_out.json"))
+	DirAccess.remove_absolute("user://nightline_out.json")
+	if !(msg is Dictionary):return
+	match msg.get("type",""):
+		"config":
+			url=msg.url
+			device_lab=msg.get("lab",false)
+			if current=="welcome":welcome()
+		"labcode":
+			if device_lab:send({"op":"redeemTrial","pass":msg.value},func():send({"op":"profile"},boot))
+		"practice":
+			guest=true;ctx=msg.payload;p=ctx.p;m=missions.play0
+			sim_shots=msg.get("capture",false)
+			handle_packet(msg.start)
+		"guest":
+			guest=true;ctx=msg.payload;p=ctx.p;m=missions.play0;start_race(false)
+		"identity":
+			url=msg.endpoint
+			send(msg,boot)
+		"adReady":
+			ad_loading=false
+			if current=="ad_loading":act({"op":"adIntent"},present_reward)
+			elif current=="pool":show_pool()
+		"adUnavailable":
+			ad_loading=false
+			if current in ["ad_loading","pool"]:show_pool()
+			if current=="pool":toast(tr2("暫時沒有可播放的廣告，請稍後再試。","No ad available. Please try again later."))
+		"reward":
+			if device_lab:send({"op":"demoReward","intent":msg.intent},show_pool)
+			else:
+				ad_poll=0
+				refresh_ad()
+		"gameCenterUnavailable":toast(tr2("請先到 iOS 設定登入 Game Center，再試一次。","Sign in to Game Center in Settings, then try again."))
+		"message":toast(msg.message)
+		_:handle_packet(msg)
+func capture(path):
+	if qa_dir.is_empty():return
+	await RenderingServer.frame_post_draw
+	get_viewport().get_texture().get_image().save_png(qa_dir+"/"+path+".png")
+func qa_start():
+	if !local:return
+	if qa_mode=="movie":
+		await run_movie()
+		return
+	await capture("xuan-invite" if exhibition else "home")
+	if qa_mode=="mobile":
+		sim_shots=true
+		quick_sprint()
+		for n in 300:
+			await get_tree().create_timer(.07).timeout
+			if shot_index>=5&&!capture_pending:break
+		print("MOBILE QA ",shot_index," ",current)
+		if current=="race":stop_race()
+		loop.stop()
+		await get_tree().create_timer(.2).timeout
+		get_tree().quit(0 if shot_index>=5 else 7)
+	elif qa_mode=="sprint"&&arcade_preview:
+		change_demo(2)
+		while busy:await get_tree().process_frame
+		if p.car!="zero":get_tree().quit(2);return
+		await capture("emperor")
+		next_course()
+		quick_sprint()
+		await get_tree().create_timer(6.4).timeout
+		if current!="race"||!world.ride||snap.tick<20||pos[0][2]<=1.||packet.grid[0].id!="zero"||packet.cfg.track!=1:
+			get_tree().quit(1);return
+		await capture("sprint")
+		print("NL_ARCADE ",packet.grid[0].id," ",packet.cfg.track," ",snap.tick," ",pos[0][2])
+		stop_race()
+		loop.stop()
+		await get_tree().create_timer(.4).timeout
+		get_tree().quit(0 if current=="arcade" else 3)
+	elif qa_mode=="styling":
+		for id in ["c01","n1","zero"]:
+			if !p.cars.has(id):p.cars.append(id)
+			p.car=id
+			ctx.setup.pi=C.cars[id].pi
+			ctx.setup.stats=C.cars[id].stats
+			garage()
+			for pose in [["side",-.001],["front",-1.754],["rear",.768]]:
+				world.garage_angle=pose[1]
+				await get_tree().process_frame
+				await capture(id+"-"+pose[0])
+		loop.stop()
+		await get_tree().create_timer(.4).timeout
+		get_tree().quit()
+	elif qa_mode=="menu":
+		await get_tree().create_timer(.12).timeout
+		collection();await capture("collection")
+		act({"op":"draw","pool":0,"count":100,"target":"","week":0},qa_more)
+	elif qa_mode in ["race","finish","multi","xuan"]:
+		details(missions["play1" if qa_mode=="multi" else ("ex12" if qa_mode=="xuan" else "m01")])
+		start_race(qa_mode=="xuan")
+		await get_tree().create_timer(7).timeout
+		if current!="race":get_tree().quit(1);return
+		await capture("xuan" if qa_mode=="xuan" else "race")
+		if qa_mode!="finish":
+			engine.stop();loop.stop()
+			await get_tree().create_timer(.2).timeout
+			get_tree().quit()
+		else:
+			await get_tree().create_timer(65).timeout
+			print("QA_TIMEOUT ",current)
+			get_tree().quit(2)
+	else:get_tree().quit()
+func qa_more():
+	drawn();await capture("drawn")
+	garage();await capture("garage")
+	if local&&qa:
+		p.decals.append("d01");paint_editor();await capture("livery")
+	tuning();await capture("parts")
+	races();await capture("races")
+	for k in ["side","tech","event","car","special"]:listing(k)
+	rookie();tasks();journal();settings();privacy()
+	for k in ["end","decision","team","legacy"]:choice(k)
+	for item in C.missions:details(item)
+	await get_tree().process_frame
+	apex();await capture("apex")
+	loop.stop()
+	await get_tree().create_timer(.2).timeout
+	print("NL_MENUS ", C.missions.size()," / ",p.draws)
+	get_tree().quit()
+
+
+# Replay true, unmodified server packets at the movie writer's fixed frame rate.
+func run_movie():
+	replaying=true
+	var film=JSON.parse_string(FileAccess.get_file_as_string(qa_dir+"/run.json"))
+	m=missions[film.id]
+	handle_packet(film.packet)
+	var frames=film.frames
+	var fps=30
+	var limit=ceili((frames.size()-1)*fps/20.)
+	var step=1
+	for option in OS.get_cmdline_user_args():
+		if option.begins_with("--frames="):limit=mini(limit,int(option.trim_prefix("--frames=")))
+		if option=="--sample":step=15
+	print("FILM_START ",Engine.get_frames_drawn()," ",limit)
+	for i in range(0,limit,step):
+		var t=i*20./fps
+		var n=floori(t)
+		snap=frames[n];mask=int(snap.mask)
+		countdown=-float(i)/fps
+		pos=snap.cars.duplicate(true)
+		for j in pos.size():
+			for col in [0,1,2,3,4,5,10,14,15,16,17,18,22,23,24]:
+				pos[j][col]=lerpf(pos[j][col],frames[n+1].cars[j][col],t-n)
+		render_race(1./fps if step==1 else .1)
+		if step!=1:
+			await RenderingServer.frame_post_draw
+			get_viewport().get_texture().get_image().save_png(qa_dir+"/sample-%04d.png"%i)
+		if i%90==0:print("FILM ",i,"  ",pos[player][0]," m")
+		await get_tree().process_frame
+	print("FILM_END ",Engine.get_frames_drawn())
+	engine.stop();road_noise.stop();tires_audio.stop();loop.stop()
+	get_tree().quit()
+
+
+func sim_capture():
+	# Enabled only by a simulator-only native launch flag. These are the real touch HUD and race.
+	var marks=[20,49,82,95,133]
+	if capture_pending||shot_index>=marks.size()||snap.tick<marks[shot_index]:return
+	capture_pending=true
+	var n=shot_index
+	shot_index+=1
+	await RenderingServer.frame_post_draw
+	var img=get_viewport().get_texture().get_image()
+	img.convert(Image.FORMAT_RGB8)
+	img.save_png((qa_dir+"/" if qa&&!qa_dir.is_empty() else "user://")+"race-%d.png"%n)
+	capture_pending=false
+

@@ -1,0 +1,40 @@
+{
+  "name": "nightline-community",
+  "main": "server/worker.mjs",
+  "compatibility_date": "2026-09-01",
+  "compatibility_flags": [
+    "nodejs_compat"
+  ],
+  "workers_dev": true,
+  "vars": {
+    "BUNDLE_ID": "org.example.nightlinerush",
+    "FIRST_MONDAY": "2026-12-14T00:00:00.000Z",
+    "RANKED_BUDGET": "0",
+    "SSV_VERIFIED": "false",
+    "AD_UNIT": "",
+    "AD_REWARD": "ticket"
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "nightline-rush",
+      "database_id": "00000000-0000-0000-0000-000000000000"
+    }
+  ],
+  "durable_objects": {
+    "bindings": [
+      {
+        "name": "GRID",
+        "class_name": "RaceGrid"
+      }
+    ]
+  },
+  "migrations": [
+    {
+      "tag": "v1",
+      "new_sqlite_classes": [
+        "RaceGrid"
+      ]
+    }
+  ]
+}

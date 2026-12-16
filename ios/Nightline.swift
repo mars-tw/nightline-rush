@@ -1,0 +1,334 @@
+import Foundation
+import UIKit
+import GameKit
+import JavaScriptCore
+import GoogleMobileAds
+import UserMessagingPlatform
+
+@_cdecl("nightline_init")
+public func nightline_init() {
+    DispatchQueue.main.async { Nightline.shared.install() }
+}
+
+// The two files live in this app's private Documents directory (Godot user://).
+// Write atomically and never overwrite an event that hasn't been consumed.
+private typealias Packet = [String: Any]
+private final class Nightline: NSObject, GKMatchDelegate {
+    static let shared = Nightline()
+    let files = FileManager.default
+    let folder = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)[0]
+    let js = JSContext()!
+    var pending: [Packet] = []
+    var game: GKMatch?
+    var requests: [String: Packet] = [:]
+    var participants: [String] = []
+    var host = ""
+    var run = Packet()
+    var timer: Timer?
+    var connectionTimeout: DispatchWorkItem?
+    var masks: [String: Int] = [:]
+    var started = false
+    var pairIndex = 0
+    var captureSprint = false
+    var currentAd: RewardedAd?
+    var consentReady = false
+    var loadingAd = false
+    var localID: String { game == nil ? "local" : GKLocalPlayer.local.gamePlayerID }
+    var lab: Bool { Bundle.main.object(forInfoDictionaryKey:"NightlineDeviceLab") as? Bool == true }
+    func pairLab() {
+        guard lab else {return}
+        // The device-lab package has short-lived, isolated empty save slots.
+        // The distribution IPA has no invitations and no access to this mode.
+        if let trials=Bundle.main.object(forInfoDictionaryKey:"NightlineLabPasses") as? [String],
+           !trials.isEmpty {
+            let offset=UIDevice.current.userInterfaceIdiom == .pad ? 2 : 0
+            let index=min(offset+pairIndex,trials.count-1)
+            pairIndex=(pairIndex+1)%2
+            emit(["type":"labcode","value":trials[index]])
+            return
+        }
+        let dialog = UIAlertController(title:"Nightline Device Lab",message:"Single-use pairing code",preferredStyle:.alert)
+        dialog.addTextField { field in
+            field.isSecureTextEntry=true
+            field.autocapitalizationType = .none
+            field.autocorrectionType = .no
+            field.accessibilityIdentifier = "labPass"
+        }
+        dialog.addAction(UIAlertAction(title:"Cancel",style:.cancel))
+        dialog.addAction(UIAlertAction(title:"Join",style:.default){ [weak self,weak dialog] _ in
+            guard let p=dialog?.textFields?.first?.text,p.count==48 else {return}
+            self?.emit(["type":"labcode","value":p])
+        })
+        presenter?.present(dialog,animated:true)
+    }
+    var endpoint: String { Bundle.main.object(forInfoDictionaryKey: "NightlineEndpoint") as? String ?? "" }
+    var presenter: UIViewController? {
+        UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }
+          .flatMap { $0.windows }.first { $0.isKeyWindow }?.rootViewController
+    }
+    func install() {
+        js.evaluateScript(String(decoding: Data(base64Encoded: compiledSimulation)!, as: UTF8.self))
+        try? files.removeItem(at: folder.appendingPathComponent("nightline_out.json"))
+        Timer.scheduledTimer(withTimeInterval: 1.0 / 60, repeats: true) { [weak self] _ in self?.poll() }
+        if !endpoint.isEmpty {
+            MobileAds.shared.requestConfiguration.maxAdContentRating = GADMaxAdContentRating.general
+            ConsentInformation.shared.requestConsentInfoUpdate(with: RequestParameters()) { [weak self] error in
+                DispatchQueue.main.async { self?.consentReady = error == nil || ConsentInformation.shared.canRequestAds }
+            }
+        }
+    }
+    func emit(_ p: Packet) {
+        if p["type"] as? String == "state" && pending.last?["type"] as? String == "state" { pending.removeLast() }
+        pending.append(p)
+    }
+    func message(_ s: String) { emit(["type":"message","message":s]) }
+    func poll() {
+        let output = folder.appendingPathComponent("nightline_out.json")
+        if !pending.isEmpty && !files.fileExists(atPath: output.path),
+           let d = try? JSONSerialization.data(withJSONObject:pending[0]) {
+            do { try d.write(to:output, options:.atomic); pending.removeFirst() } catch { return }
+        }
+        let file = folder.appendingPathComponent("nightline_req.json")
+        guard files.fileExists(atPath:file.path), let d = try? Data(contentsOf:file),
+              let a = try? JSONSerialization.jsonObject(with:d) as? Packet else { return }
+        try? files.removeItem(at:file)
+        switch a["op"] as? String {
+        case "config":
+            emit(["type":"config","url":endpoint,"lab":lab])
+            #if targetEnvironment(simulator)
+            if ProcessInfo.processInfo.arguments.contains("--capture-sprint") {
+                captureSprint = true
+                beginPractice()
+            }
+            #endif
+        case "pair": pairLab()
+        case "auth": login()
+        case "guest": beginPractice()
+        case "trial":
+            stop()
+            run = ["mid":"play0","track":0,"spec":invoke("car",[])]
+            beginSolo()
+        case "prepareAd": prepareAd()
+        case "ad": if let proof = a["intent"] as? String { showAd(proof) }
+        case "privacy":
+            Task { @MainActor in
+                do { try await ConsentForm.presentPrivacyOptionsForm(from:self.presenter) }
+                catch { self.message("Privacy options unavailable.") }
+            }
+        case "race":
+            stop()
+            guard let r = a["run"] as? Packet else {return}
+            run = r
+            if r["transport"] as? String == "gamekit" { find(a["code"] as? String ?? "") }
+            else { beginSolo() }
+        case "input":
+            guard started else {return}
+            let v = a["mask"] as? Int ?? 0
+            if game != nil && host != localID { transmit(["op":"keys","v":v],reliable:false) }
+            else { masks[localID] = v }
+        case "stop": stop()
+        default: break
+        }
+    }
+    func login() {
+        guard endpoint.hasPrefix("https://") else {message("Server not configured. Offline practice is available.");return}
+        let me = GKLocalPlayer.local
+        if me.isAuthenticated { identity();return }
+        me.authenticateHandler = { [weak self] vc,error in
+            if let vc = vc {self?.presenter?.present(vc,animated:true);return}
+            if me.isAuthenticated {self?.identity()}
+            else {self?.emit(["type":"gameCenterUnavailable"])}
+        }
+    }
+    func identity() {
+        let player = GKLocalPlayer.local
+        player.fetchItems(forIdentityVerificationSignature: { [weak self] url,signature,salt,ts,error in
+            DispatchQueue.main.async {
+                guard let self = self, let url = url, let sig = signature, let salt = salt else {
+                    self?.emit(["type":"gameCenterUnavailable"]);return
+                }
+                self.emit(["op":"identity","type":"identity","id":player.teamPlayerID,"url":url.absoluteString,
+                           "endpoint":self.endpoint,"ts":String(ts),"proof":sig.base64EncodedString(),"salt":salt.base64EncodedString()])
+            }
+        })
+    }
+    func prepareAd() {
+        guard !loadingAd else {return}
+        currentAd = nil
+        loadingAd = true
+        Task { @MainActor in
+            defer { loadingAd = false }
+            guard let configuredUnit = Bundle.main.object(forInfoDictionaryKey:"NightlineAdUnit") as? String,
+                  !configuredUnit.isEmpty else { emit(["type":"adUnavailable"]);return }
+            let unit = lab ? "ca-app-pub-3940256099942544/1712485313" : configuredUnit
+            do {
+                if !lab {
+                    guard consentReady else {emit(["type":"adUnavailable"]);return}
+                    try await ConsentForm.loadAndPresentIfRequired(from:presenter)
+                    guard ConsentInformation.shared.canRequestAds else {emit(["type":"adUnavailable"]);return}
+                    _ = await MobileAds.shared.start()
+                }
+                let request = Request()
+                let extras = Extras()
+                extras.additionalParameters = ["npa":"1"]
+                request.register(extras)
+                currentAd = try await RewardedAd.load(with:unit,request:request)
+                emit(["type":"adReady"])
+            } catch { emit(["type":"adUnavailable"]) }
+        }
+    }
+    func showAd(_ intent: String) {
+        guard let ad = currentAd, let vc = presenter, vc.presentedViewController == nil else {
+            emit(["type":"adUnavailable"]);return
+        }
+        let options = ServerSideVerificationOptions()
+        options.customRewardText = intent
+        ad.serverSideVerificationOptions = options
+        ad.present(from:vc) { [weak self] in
+            DispatchQueue.main.asyncAfter(deadline:.now()+2) { self?.emit(["type":"reward","intent":intent]) }
+        }
+    }
+    func invoke(_ name:String,_ args:[Any])->Packet {
+        guard let result = js.objectForKeyedSubscript("NL")?.invokeMethod(name,withArguments:args),
+              let text = js.objectForKeyedSubscript("JSON")?.invokeMethod("stringify",withArguments:[result])?.toString(),
+              let data=text.data(using:.utf8),
+              let packet=try? JSONSerialization.jsonObject(with:data) as? Packet else {
+            NSLog("NL invalid simulation output: %@",name)
+            return [:]
+        }
+        return packet
+    }
+    func stop(){
+        connectionTimeout?.cancel();connectionTimeout=nil
+        timer?.invalidate();timer=nil
+        GKMatchmaker.shared().cancel()
+        game?.delegate=nil;game?.disconnect();game=nil
+        started=false;participants=[];requests=[:];masks=[:];host="";pending=[]
+    }
+    func beginPractice() {
+        stop()
+        let payload=invoke("guest",[])
+        let car=invoke("car",[])
+        guard payload["p"] != nil, car["id"] != nil else { message("Practice unavailable."); return }
+        run = ["mid":"play0","track":0,"spec":car]
+        host="local"
+        participants=[host]
+        requests[host]=run
+        startSimulation(practice:payload)
+    }
+    func beginSolo() {
+        participants=[localID]
+        host=localID
+        requests[host]=run
+        startSimulation()
+    }
+    func find(_ code:String) {
+        let request=GKMatchRequest()
+        request.minPlayers=2
+        request.maxPlayers=run["mid"] as? String=="play1" ? 2 : 6
+        let physics = (run["spec"] as? Packet)?["motion"] as? Int
+        let prefix = physics.map { "v" + String($0) + "-" } ?? ""
+        let group=prefix+(run["mid"] as? String ?? "")+"-"+String(run["track"] as? Int ?? 0)+"-"+code
+        request.playerGroup=group.utf8.reduce(17) { ($0 &* 31 &+ Int($1)) & 0x7fffffff }
+        emit(["type":"wait","players":1,"seconds":25])
+        let timeout=DispatchWorkItem { [weak self] in
+            guard let self=self,!self.started else {return}
+            if self.game==nil {GKMatchmaker.shared().cancel();self.beginSolo()}
+            else {self.tryStart(force:true)}
+        }
+        connectionTimeout=timeout
+        DispatchQueue.main.asyncAfter(deadline:.now()+25,execute:timeout)
+        GKMatchmaker.shared().findMatch(for:request) { [weak self] match,_ in
+            DispatchQueue.main.async {
+                guard let self=self,!self.started,self.connectionTimeout != nil, let match=match else {return}
+                self.game=match
+                match.delegate=self
+                self.requests[self.localID]=self.run
+                self.sayHello()
+                self.tryStart(force:false)
+            }
+        }
+    }
+    func sayHello() {
+        transmit(["op":"hi","spec":run["spec"] ?? [:],"peer":run["peer"] ?? ""],reliable:true)
+    }
+    func transmit(_ p:Packet,reliable:Bool) {
+        guard let game=game,let d=try? JSONSerialization.data(withJSONObject:p) else {return}
+        try? game.sendData(toAllPlayers:d,with:reliable ? .reliable : .unreliable)
+    }
+    func tryStart(force:Bool){
+        guard let g=game,!started else {return}
+        participants=([localID]+g.players.map{$0.gamePlayerID}).sorted()
+        guard participants.allSatisfy({requests[$0] != nil}) && participants.count>=2 else {
+            if force {stop();beginSolo()};return
+        }
+        host=participants[0]
+        if host==localID && (force || g.expectedPlayerCount==0) {
+            GKMatchmaker.shared().finishMatchmaking(for:g)
+            startSimulation()
+        }
+    }
+    func startSimulation(practice:Packet? = nil){
+        started=true
+        let grid=participants.compactMap {requests[$0]}
+        var begin=invoke("start",[["mid":run["mid"]!,"track":run["track"]!,"grid":grid]])
+        begin["peers"]=participants
+        begin["proofs"]=grid.compactMap{$0["peer"] as? String}
+        transmit(begin,reliable:true)
+        begin["you"]=0
+        guard begin["initial"] != nil, JSONSerialization.isValidJSONObject(begin) else {
+            started=false
+            emit(["type":"error","message":"simulation"])
+            return
+        }
+        if let profile=practice {
+            emit(["type":"practice","payload":profile,"start":begin,"capture":captureSprint])
+        } else {emit(begin)}
+        let proofs=begin["proofs"] as? [String] ?? []
+        let time=Date().addingTimeInterval(3)
+        timer=Timer.scheduledTimer(withTimeInterval:0.05,repeats:true){ [weak self] timer in
+            guard let self=self,Date()>=time else {return}
+            let inputs = self.participants.map { self.masks[$0] ?? 0 }
+            let step=self.invoke("advance",[inputs])
+            guard let frame=step["state"] as? Packet else {return}
+            self.transmit(frame,reliable:false)
+            if self.masks["finished"]==nil {self.emit(frame)}
+            for i in step["finished"] as? [Int] ?? [] {
+                let payload:Packet=["type":"replay","index":i,"proofs":proofs,"inputs":step["inputs"] ?? []]
+                if i==0 {self.masks["finished"]=1;self.emit(payload)}
+                else {self.transmit(payload,reliable:true)}
+            }
+            if step["end"] as? Bool==true {timer.invalidate()}
+        }
+    }
+    func match(_ match:GKMatch,player: GKPlayer,didChange state:GKPlayerConnectionState){
+        DispatchQueue.main.async {
+            guard self.game === match else {return}
+            if state == .connected {self.sayHello();self.tryStart(force:false)}
+            if state == .disconnected && self.started && player.gamePlayerID==self.host {
+                self.stop();self.emit(["type":"error"])
+            }
+        }
+    }
+    func match(_ match:GKMatch,didReceive data:Data,fromRemotePlayer player:GKPlayer) {
+        guard let packet=try? JSONSerialization.jsonObject(with:data) as? Packet else {return}
+        DispatchQueue.main.async {
+            guard self.game === match else {return}
+            let uid=player.gamePlayerID
+            if packet["op"] as? String=="hi" && !self.started {
+                if self.requests[uid]==nil {self.sayHello()}
+                self.requests[uid]=packet;self.tryStart(force:false);return
+            }
+            if packet["op"] as? String=="keys" {
+                self.masks[uid]=(packet["v"] as? Int ?? 0)&255;return
+            }
+            guard uid==self.host,let kind=packet["type"] as? String else {return}
+            if kind=="start", !self.started, let ids=packet["peers"] as? [String], ids==self.participants, let i=ids.firstIndex(of:self.localID){
+                self.started=true;self.participants=ids
+                var start=packet;start["you"]=i;self.emit(start)
+            } else if kind=="state" && self.started {self.emit(packet)}
+            else if kind=="replay" && self.started && packet["index"] as? Int==self.participants.firstIndex(of:self.localID){self.started=false;self.emit(packet)}
+        }
+    }
+}
+

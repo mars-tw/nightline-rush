@@ -1,0 +1,51 @@
+shader_type spatial;
+render_mode unshaded,cull_disabled;
+uniform sampler2D grit : repeat_enable, filter_linear_mipmap;
+uniform vec2 driver;
+uniform vec3 accent : source_color = vec3(.2,.93,1.);
+uniform float wet=0.;
+uniform float subway=0.;
+uniform float brake=0.;
+uniform float gas=0.;
+varying float fog;
+void vertex(){fog=smoothstep(84.,380.,- (MODELVIEW_MATRIX*vec4(VERTEX,1.)).z);}
+float lineAt(float x,float pos,float radius,float blur){return 1.-smoothstep(radius,radius+blur,abs(x-pos));}
+void fragment(){
+ float x=UV.x,d=UV.y,w=abs(x);
+ vec2 st=vec2(x,d);
+ float freq=texture(grit,st*vec2(.076,.041)).r;
+ float grain=texture(grit,st*vec2(.63,.36)).g;
+ float scratches=texture(grit,st*vec2(.61,.008)).b;
+ float patches=texture(grit,st*vec2(.19,.063)).r;
+ float tunnel=smoothstep(54.,63.,mod(d+subway,820.))*(1.-smoothstep(224.,237.,mod(d+subway,820.)));
+ float aa=clamp(fwidth(x)*.85,.006,.15);
+ vec3 tar=mix(vec3(.018,.024,.042),vec3(.066,.086,.121),.21+freq*.51);
+ tar*=.56+.43*grain+.39*scratches;
+ tar*=1.-.44*lineAt(mod(w,4.),1.18,.21,.32);
+ tar*=1.-.34*lineAt(w,4.85,.08,.17);
+ tar*=1.-.49*lineAt(mod(d+freq*.22,21.),.3,.027,.036);
+ tar*=1.-.55*lineAt(w,5.96,.019+aa*.3,aa);
+ tar*=1.-tunnel*.67;
+ float from=mod(d+8.,20.)-10.;
+ float lamp=exp(-abs(from)*.55);
+ vec3 city=mix(vec3(.11,.21,.38),vec3(.19,.15,.08),step(0.,x));
+ float sheen=(.25+freq*grain*1.2+scratches*.85+patches*.34)*(.57+wet*.71);
+ tar+=sheen*city*lineAt(w,4.35+patches*.8,.06,2.2)*(.3+lamp*.85);
+ tar+=sheen*accent*(.038+.12*tunnel)*pow(w/7.4,3.);
+ tar+=tunnel*sheen*vec3(.093,.11,.17)*exp(-abs(mod(d+3.,8.)-4.)*.61);
+ // Broken painted lanes and solid lines are in track coordinates, never screen space.
+ float stripe=max(lineAt(w,6.4,.08,aa),lineAt(w,2.26,.069,aa)*(1.-smoothstep(3.75,3.96,mod(d,10.))));
+ tar=mix(tar,vec3(.67,.77,.83)*(.28+.62*grain+.20*lamp),stripe);
+ tar=mix(tar,vec3(.065,.13,.17),step(6.59,w));
+ tar=mix(tar,mix(vec3(.82,.054,.022),vec3(.69,.77,.77),step(1.96,mod(d,4.)))*(.5+.42*grain),step(6.77,w));
+ tar=mix(tar,accent,step(7.24,w));
+ vec2 dl=st-driver;
+ float forward=smoothstep(-.5,2.,dl.y)*exp(-max(0.,dl.y-7.)*.064);
+ float headlamps=1.-smoothstep(1.,2.55+max(0.,dl.y)*.45,abs(dl.x));
+ tar+=vec3(.17,.23,.26)*forward*headlamps*sheen;
+ float behind=exp(-abs(dl.y+2.52)*.95);
+ float lamps=exp(-abs(abs(dl.x)-.7)*2.85);
+ tar+=behind*lamps*(vec3(.42,.008,.001)*(.56+brake*1.55)+gas*vec3(.045,.56,1.8))*sheen;
+ tar*=1.-.47*(1.-smoothstep(1.1,2.2,abs(dl.x)))*(1.-smoothstep(2.,3.,abs(dl.y)));
+ ALBEDO=mix(tar,vec3(.08,.125,.225),fog*.78);
+}

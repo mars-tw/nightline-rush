@@ -1,0 +1,15 @@
+.godot/
+node_modules/
+.wrangler/
+*.local
+.dev.vars*
+.env*
+*.p8
+*.p12
+*.mobileprovision
+*.sqlite*
+release/*
+!.gitkeep
+.cache/
+*.log
+.DS_Store

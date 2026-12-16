@@ -1,0 +1,49 @@
+name: Nightline iOS validation
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: macos-26
+    timeout-minutes: 40
+    env:
+      WRANGLER_SEND_METRICS: 'false'
+      GODOT: 4.7.2-stable
+      NIGHTLINE_API: ${{ vars.NIGHTLINE_API }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: |
+          npm ci
+          node tools/catalog.mjs
+          git diff --exit-code -- app/data/catalog.json
+          npm test
+          npm run check:worker
+      - name: Install Godot from the official release
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          for file in "Godot_v${GODOT}_macos.universal.zip" "Godot_v${GODOT}_export_templates.tpz" SHA512-SUMS.txt; do
+            curl -fLsS --retry 2 -O "https://github.com/godotengine/godot/releases/download/${GODOT}/$file"
+          done
+          grep -E 'macos.universal.zip$|export_templates.tpz$' SHA512-SUMS.txt > subset.txt
+          test "$(wc -l < subset.txt)" -eq 2
+          shasum -a 512 --check subset.txt
+          unzip -q "Godot_v${GODOT}_macos.universal.zip"
+          dest="$HOME/Library/Application Support/Godot/export_templates/4.7.2.stable"
+          mkdir -p "$dest"
+          unzip -qj "Godot_v${GODOT}_export_templates.tpz" templates/ios.zip templates/version.txt -d "$dest"
+      - name: Export and build unsigned device target
+        run: |
+          set -euo pipefail
+          engine="$RUNNER_TEMP/Godot.app/Contents/MacOS/Godot"
+          mkdir -p release/ios
+          "$engine" --headless --path app --editor --import
+          "$engine" --headless --path app --export-release iOS ../release/ios/NightlineRush.xcodeproj
+          node tools/native.mjs
+          node tools/verify-export.mjs
+          cd release/ios
+          xcodebuild -project NightlineRush.xcodeproj -scheme NightlineRush -configuration Release -destination 'generic/platform=iOS' -derivedDataPath "$RUNNER_TEMP/nl-derived" CODE_SIGNING_ALLOWED=NO build

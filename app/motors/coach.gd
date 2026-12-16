@@ -1,0 +1,87 @@
+extends RefCounted
+const STREET=preload("res://motors/street.glb")
+const RUN_STREET=preload("res://motors/street_run.glb")
+const RUN_GT=preload("res://motors/gt_run.glb")
+const GT=preload("res://motors/gt.glb")
+const EMPEROR=preload("res://motors/apex.glb")
+const PAINT=preload("res://motors/lacquer.gdshader")
+const FONT=preload("res://art/Speed.ttf")
+const CREST=preload("res://art/garage.png")
+const SKY=preload("res://art/harbor.png")
+const ALLOY={
+	"black":["03050a",.05,.1],"tire":["101115",.09,.05],"disc":["424b55",.46,.77],
+	"carbon":["171b26",.46,.68],"trim":["0e121b",.24,.14],"glass":["091525",.83,.4],
+	"brushed":["77828c",.63,.88],"mirror":["ccd7e4",.97,.90],"line":["dedddb",.61,.21],
+	"brake":["921314",.36,.48],"led":["ff1426",.28,.12,2.2],"day":["d4f8ff",.38,.3,1.8],
+	"signal":["ff7e09",.19,.15,.94],"tow":["fe190d",.44,.3]
+}
+static func coat(key:String,c:Dictionary,studio:bool):
+	var model=int(c.model)
+	var boss=c.id=="zero"
+	var gt=int(c.tier)>=4||c.source=="rival"
+	var vals=ALLOY.get(key,["344155",.64,.7])
+	if key=="paint":
+		vals=["171922" if boss else ("ff411a" if c.id=="c01" else c.color),.92,.36]
+	elif key=="accent":
+		vals=["efb447" if boss else (["f1efe3","94f5ef","fa2944","ffbf34","f6fa63","161d27"][model%6] if gt else "202331"),.65,.75]
+	elif key=="rim":vals=["d39848" if boss else ["9c734b","c3cfdd","555d68","ad8465"][model%4],.71,.84]
+	var out=ShaderMaterial.new()
+	out.shader=PAINT
+	out.set_shader_parameter("pigment",Color(vals[0]))
+	out.set_shader_parameter("studio",CREST if studio else SKY)
+	out.set_shader_parameter("gloss",vals[1])
+	out.set_shader_parameter("metal",vals[2])
+	out.set_shader_parameter("lamp",vals[3] if vals.size()>3 else 0.0)
+	out.set_shader_parameter("weave",1.0 if key=="carbon" else 0.0)
+	out.set_shader_parameter("glazing",1.0 if key=="glass" else 0.0)
+	out.set_shader_parameter("race",0.0 if studio else 1.0)
+	return out
+
+static func mark(root,caption,xyz,angles,sz,col):
+	var n=Label3D.new()
+	n.font=FONT
+	n.text=caption
+	n.font_size=86
+	n.outline_size=0
+	n.pixel_size=sz
+	n.modulate=col
+	n.position=xyz
+	n.rotation=angles
+	n.double_sided=false
+	n.no_depth_test=false
+	n.render_priority=4
+	root.add_child(n)
+
+static func assemble(c:Dictionary,high:bool,studio:bool,tires:Array):
+	var special=c.id=="zero"
+	var gt=int(c.tier)>=4||c.source=="rival"
+	var src=EMPEROR if special else (GT if gt else STREET)
+	if !high&&!studio&&!special:src=RUN_GT if gt else RUN_STREET
+	var root=src.instantiate()
+	var dict={}
+	for node in root.find_children("*","MeshInstance3D",true,false):
+		for i in node.mesh.get_surface_count():
+			var key=node.mesh.surface_get_material(i).resource_name
+			if !dict.has(key):dict[key]=coat(key,c,studio)
+			node.set_surface_override_material(i,dict[key])
+	root.set_meta("coats",dict.values())
+	for nm in ["FrontL","FrontR","RearL","RearR"]:
+		tires.append(root.find_child(nm,true,false))
+	var m=int(c.model)
+	var code="000" if special else str(m+1).pad_zeros(2)
+	if high||gt:
+		mark(root,"0 0 0" if special else "N R   "+code,Vector3(0,.425,2.396 if gt else 2.346),Vector3.ZERO,.00156,Color("f1c16b") if special else Color("e5f1ff"))
+		mark(root,"E M P E R O R" if special else ("N I G H T L I N E" if gt else "K E S T R E L" if c.id=="c01" else "N I G H T L I N E"),Vector3(0, .502 if gt else .612,2.402 if gt else 2.326),Vector3.ZERO,.00065,Color("d7e2ef"))
+		if gt:
+			for side in [-1,1]:
+				mark(root,code,Vector3(side*.967,.546,-.247),Vector3(0,side*PI/2,0),.00465,Color("ffcf6e") if special else Color.WHITE)
+				mark(root,"BLACK   APEX" if special else "NR   WORKS",Vector3(side*.972,.339,-.24),Vector3(0,side*PI/2,0),.00111,Color.WHITE)
+			mark(root,"BLACK   APEX" if special else "NIGHTLINE    GT",Vector3(0,1.251,2.039),Vector3(-PI/2-.14,0,0),.00236,Color("ffdf97") if special else Color.WHITE)
+			for side in [-1,1]:
+				mark(root,"P R O",Vector3(side*.994,.633,.27),Vector3(0,side*PI/2,0),.00106,Color("ffce69"))
+				mark(root,"A V I A      /      A E R O",Vector3(side*.98,.265,.084),Vector3(0,side*PI/2,0),.00103,Color("eeefff"))
+		else:
+			for side in [-1,1]:
+				mark(root,"N R    /    T U N E D",Vector3(side*.943,.256,-.508),Vector3(0,side*PI/2,0),.00122,Color("e9eef9"))
+	root.scale=Vector3(1.0+((m%3)-1)*.012,1.0+((m%5)-2)*.009,1.+((m%4)-1.5)*.013)
+	return root

@@ -1,0 +1,117 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import {Miniflare,convertV4MiniflareOptions} from 'miniflare'
+import {buildSync} from 'esbuild'
+import {readFileSync} from 'node:fs'
+import {sign} from '../server/identity.mjs'
+import {profile} from '../server/domain.mjs'
+test('Worker + D1 local integration: auth, CAS inventory, duplicate protection, no fake ad or race, deletion', async()=>{
+ const script=buildSync({entryPoints:['server/worker.mjs'],bundle:true,platform:'neutral',external:['node:crypto'],format:'esm',write:false}).outputFiles[0].text
+ const key=crypto.randomUUID()
+ const env=new Miniflare(convertV4MiniflareOptions({modules:true,script,compatibilityDate:'2026-09-01',compatibilityFlags:['nodejs_compat'],
+   d1Databases:['DB'],durableObjects:{GRID:{className:'RaceGrid',useSQLite:true}},
+   bindings:{SIGNING_KEY:key,BUNDLE_ID:'org.example.nightlinerush',FIRST_MONDAY:'2026-12-14T00:00:00.000Z',RANKED_BUDGET:'0',AD_UNIT:'',AD_REWARD:'ticket'}}))
+ try{
+  const db=await env.getD1Database('DB')
+  await db.exec(readFileSync('server/schema.sql','utf8').replaceAll('\n',' ').split(';').filter(x=>x.trim()).join(';\n')+';')
+  const uid=crypto.randomUUID(),token=sign(key,{use:'session',uid,exp:Date.now()+60000})
+  await db.prepare('INSERT INTO profiles (id,rev,content) VALUES (?,1,?)').bind(uid,JSON.stringify(profile())).run()
+  async function send(a,t=token){
+   const res=await env.dispatchFetch('http://localhost/api',{method:'POST',headers:{authorization:'Bearer '+t},body:JSON.stringify(a)})
+   return res.json()
+  }
+  assert.equal((await send({op:'profile'},'bad')).error,'unauthorized')
+  assert.equal((await send({op:'profile'})).p.wallet[0],100)
+  const double=await Promise.all([send({op:'draw',pool:0,count:100}),send({op:'draw',pool:0,count:100})])
+  assert.equal(double.filter(x=>x.p?.wallet[0]===0).length,1)
+  assert.equal((await send({op:'profile'})).p.draws,100)
+  assert((await send({op:'previewAd'})).error)
+  assert.equal((await send({op:'adIntent'})).error,'ads_unavailable')
+  assert.equal((await send({op:'board'})).rows.length,0)
+  const run=await send({op:'start',id:'play2',track:1})
+  assert.equal(run.out?.transport,'gamekit')
+  assert((await send({op:'finish',key:run.out.key,place:1,inputs:[[0,1]],proofs:[run.out.peer]})).error)
+  assert((await send({op:'profile'})).p.rating===1000)
+  await send({op:'delete'})
+  assert.equal((await send({op:'profile'})).error,'unauthorized')
+ }finally{await env.dispose()}
+})
+
+test('Local isolated SSV: signature, ticket credit exactly once, spend and cooldown',async()=>{
+ const {generateKeyPairSync,sign:signTest}=await import('node:crypto')
+ const {privateKey,publicKey}=generateKeyPairSync('ec',{namedCurve:'P-256'})
+ const pub=publicKey.export({type:'spki',format:'der'}).toString('base64')
+ const script=buildSync({entryPoints:['server/worker.mjs'],bundle:true,platform:'neutral',external:['node:crypto'],format:'esm',write:false}).outputFiles[0].text
+ const key=crypto.randomUUID(),uid='local-ssv-test'
+ const env=new Miniflare(convertV4MiniflareOptions({modules:true,script,compatibilityDate:'2026-09-01',compatibilityFlags:['nodejs_compat'],
+   d1Databases:['DB'],durableObjects:{GRID:{className:'RaceGrid',useSQLite:true}},
+   outboundService:async req=>{assert.equal(req.url,'https://www.gstatic.com/admob/reward/verifier-keys.json');return Response.json({keys:[{keyId:42,base64:pub}]})},
+   bindings:{SIGNING_KEY:key,BUNDLE_ID:'org.example.nightlinerush',FIRST_MONDAY:'2026-12-14T00:00:00.000Z',RANKED_BUDGET:'0',SSV_VERIFIED:'true',AD_UNIT:'local/0001',AD_REWARD:'ticket'}}))
+ try{
+  const db=await env.getD1Database('DB')
+  await db.exec(readFileSync('server/schema.sql','utf8').replaceAll('\n',' ').split(';').filter(x=>x.trim()).join(';\n')+';')
+  const token=sign(key,{use:'session',uid,exp:Date.now()+60000})
+  await db.prepare('INSERT INTO profiles (id,rev,content) VALUES (?,1,?)').bind(uid,JSON.stringify(profile())).run()
+  async function send(a){
+   return (await env.dispatchFetch('http://localhost/api',{method:'POST',headers:{authorization:'Bearer '+token},body:JSON.stringify(a)})).json()
+  }
+  const pending=await send({op:'adIntent'})
+  const query='ad_network=1&ad_unit=0001&custom_data='+pending.out.intent+'&reward_amount=1&reward_item=ticket&timestamp='+Date.now()*1000+'&transaction_id=local-example'
+  const signature=signTest('sha256',Buffer.from(query),privateKey).toString('base64url')
+  const url='http://localhost/ssv?'+query+'&signature='+signature+'&key_id=42'
+  assert.equal((await env.dispatchFetch(url.replace('ad_network=1','ad_network=2'))).status,400)
+  assert.equal((await send({op:'profile'})).p.wallet[3],0)
+  assert.equal((await env.dispatchFetch(url)).status,200)
+  assert.equal((await env.dispatchFetch(url)).status,200)
+  const received=await send({op:'profile'})
+  assert.equal(received.p.wallet[3],1)
+  const spent=await send({op:'draw',pool:3,count:1,target:received.week.fleet[0],week:received.clock.cycle})
+  assert.equal(spent.p.wallet[3],0)
+  assert.equal((await send({op:'adIntent'})).error,'cooldown')
+  assert.equal((await db.prepare('SELECT count(*) as n FROM ad_receipts').first()).n,1)
+ }finally{await env.dispose()}
+})
+
+
+test('Game Center transport with budget zero: six signed peers replay a race, no rank points, test slots closed',async()=>{
+ const script=buildSync({entryPoints:['server/worker.mjs'],bundle:true,platform:'neutral',external:['node:crypto'],format:'esm',write:false}).outputFiles[0].text
+ const key=crypto.randomUUID()
+ const env=new Miniflare(convertV4MiniflareOptions({modules:true,script,compatibilityDate:'2026-09-01',compatibilityFlags:['nodejs_compat'],
+   d1Databases:['DB'],durableObjects:{GRID:{className:'RaceGrid',useSQLite:true}},
+   bindings:{SIGNING_KEY:key,BUNDLE_ID:'org.example.nightlinerush',FIRST_MONDAY:'2026-12-14T00:00:00.000Z',RANKED_BUDGET:'0',SSV_VERIFIED:'true',AD_UNIT:'local/0001',AD_REWARD:'ticket'}}))
+ const sim=await import('../ios/engine.mjs')
+ try{
+  const db=await env.getD1Database('DB')
+  await db.exec(readFileSync('server/schema.sql','utf8').replaceAll('\n',' ').split(';').filter(x=>x.trim()).join(';\n')+';')
+  const peers=[]
+  for(let i=0;i<6;i++){
+   const uid='gctest'+i
+   await db.prepare('INSERT INTO profiles(id,rev,content) VALUES (?,1,?)').bind(uid,JSON.stringify(profile())).run()
+   const token=sign(key,{use:'session',uid,exp:Date.now()+90000})
+   const send=async body=>(await env.dispatchFetch('http://localhost/api',{method:'POST',headers:{authorization:'Bearer '+token},body:JSON.stringify(body)})).json()
+   const x=await send({op:'start',id:'play2',track:1})
+   assert.equal(x.out.transport,'gamekit')
+   assert((await send({op:'demoReward',intent:'test'})).error)
+   peers.push({uid,send,run:x.out})
+  }
+  const start=sim.start({mid:'play2',track:1,grid:peers.map(p=>p.run)})
+  assert.equal(start.grid.length,6)
+  let s
+  for(let i=0;i<6000&&!s?.end;i++)s=sim.advance([0,2,4,8,16,32])
+  assert(s.end)
+  const proofs=peers.map(p=>p.run.peer)
+  const places=[]
+  for(const p of peers){
+   const a={op:'finish',key:p.run.key,inputs:s.inputs,proofs}
+   assert((await p.send(a)).error,'cannot claim results faster than real time')
+   await db.prepare("UPDATE profiles SET content=json_set(content,'$.run.ts',?) WHERE id=?").bind(Date.now()-s.state.tick*50,p.uid).run()
+   const z=await p.send(a)
+   assert.equal(z.p.rating,1000)
+   assert.equal(z.p.daily.online,1)
+   places.push(z.out.place)
+   assert((await p.send(a)).error)
+  }
+  assert.deepEqual(places.sort(),[1,2,3,4,5,6])
+  assert.equal((await db.prepare('SELECT count(*) AS n FROM room_budget').first()).n,0)
+ }finally{await env.dispose()}
+})

@@ -1,0 +1,38 @@
+param([ValidateSet("Windows","iOS","Both","Arcade")][string]$Target="Both",[string]$Engine=$env:GODOT,[switch]$Store,[ValidatePattern('^ios(-[0-9]+)?$')][string]$IosOutput='ios')
+$ErrorActionPreference='Stop'
+$root=Split-Path -Parent $PSScriptRoot
+Set-Location -LiteralPath $root
+if(!$Engine){$Engine='godot'}
+function Invoke-NightlineEngine {
+  & $Engine --headless --path app @args
+  if($LASTEXITCODE -ne 0){throw "Godot failed: $LASTEXITCODE"}
+}
+node tools/catalog.mjs
+if($LASTEXITCODE -ne 0){throw 'Invalid catalog'}
+node tools/check-skins.mjs
+if($LASTEXITCODE -ne 0){throw 'Missing skin source or license'}
+New-Item -ItemType Directory -Force -Path release | Out-Null
+Invoke-NightlineEngine --editor --import
+if($Target -ne 'iOS'){
+  $preset=(Resolve-Path 'app/export_presets.cfg').Path
+  $template=Join-Path $env:APPDATA 'Godot\export_templates\4.7.2.stable\windows_release_x86_64.exe'
+  $before=[IO.File]::ReadAllBytes($preset)
+  try {
+    if(Test-Path -LiteralPath $template){
+      $config=[Text.Encoding]::UTF8.GetString($before).Replace('[preset.0.options]',"[preset.0.options]`ncustom_template/release=`"$($template.Replace('\','/'))`"")
+      [IO.File]::WriteAllText($preset,$config,[Text.UTF8Encoding]::new($false))
+    }
+    if($Target -eq 'Arcade'){
+      Invoke-NightlineEngine --export-release Windows ../release/NightlineRush-Arcade.exe
+    }else{
+      Invoke-NightlineEngine --export-release Windows ../release/NightlineRush.exe
+    }
+  }finally{[IO.File]::WriteAllBytes($preset,$before)}
+}
+if($Target -in 'iOS','Both'){
+  New-Item -ItemType Directory -Force -Path "release/$IosOutput" | Out-Null
+  Invoke-NightlineEngine --export-release iOS "../release/$IosOutput/NightlineRush.xcodeproj"
+  if($Store){node tools/native.mjs "release/$IosOutput" --store}else{node tools/native.mjs "release/$IosOutput"}
+  if($LASTEXITCODE -ne 0){throw 'Native integration failed'}
+}
+

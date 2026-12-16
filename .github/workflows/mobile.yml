@@ -12,9 +12,10 @@ jobs:
       matrix:
         device: [phone, tablet]
     name: Test touches on ${{ matrix.device }}
-    runs-on: macos-26
+    runs-on: macos-15-intel
     timeout-minutes: 28
     env:
+      DEVELOPER_DIR: /Applications/Xcode_26.3.app/Contents/Developer
       KIND: ${{ matrix.device }}
       GODOT: 4.7.2-stable
       NIGHTLINE_API: https://example.invalid
@@ -28,13 +29,36 @@ jobs:
       - name: Verify source and tools
         run: |
           set -euo pipefail
+          if ! test -d "$DEVELOPER_DIR"; then unset DEVELOPER_DIR; echo "DEVELOPER_DIR=$(xcode-select -p)" >> "$GITHUB_ENV"; fi
           node tools/check-skins.mjs --tracked
           npm ci --no-audit --no-fund
+          node_modules/.bin/esbuild ios/engine.mjs --bundle --format=iife --global-name=NL --target=safari16 --minify --outfile="$RUNNER_TEMP/engine.js"
           cd "$RUNNER_TEMP"
+          cat > probe.swift <<'SWIFT'
+          import Foundation
+          import JavaScriptCore
+          let js = JSContext()!
+          js.exceptionHandler = { _,error in print("JS exception",error?.toString() ?? "unknown") }
+          js.evaluateScript(try String(contentsOfFile: "engine.js",encoding:.utf8))
+          typealias Packet = [String:Any]
+          func read(_ method:String,_ args:[Any]) throws ->Packet{
+              let result = js.objectForKeyedSubscript("NL")!.invokeMethod(method,withArguments:args)!
+              let text = js.objectForKeyedSubscript("JSON")!.invokeMethod("stringify",withArguments:[result])!.toString()!
+              return try JSONSerialization.jsonObject(with:Data(text.utf8)) as! Packet
+          }
+          let profile=try read("guest",[])
+          let car=try read("car",[])
+          let grid=try read("start",[["mid":"play0","track":0,"grid":[["spec":car]]]])
+          precondition(profile["p"] != nil && grid["initial"] != nil)
+          for _ in 0..<180 {let frame=try read("advance",[[74]]);precondition(frame["state"] != nil)}
+          print("JavaScriptCore offline grid and 180 updates OK")
+          SWIFT
+          swift probe.swift
           for file in "Godot_v${GODOT}_macos.universal.zip" "Godot_v${GODOT}_export_templates.tpz" SHA512-SUMS.txt; do
             curl -fLsS --retry 2 -O "https://github.com/godotengine/godot/releases/download/${GODOT}/$file"
           done
-          grep -E '(_macos.universal.zip|_export_templates.tpz)$' SHA512-SUMS.txt | shasum -a 512 -c -
+          grep -F "Godot_v${GODOT}_macos.universal.zip" SHA512-SUMS.txt | shasum -a 512 -c -
+          grep -F "Godot_v${GODOT}_export_templates.tpz" SHA512-SUMS.txt | shasum -a 512 -c -
           unzip -q "Godot_v${GODOT}_macos.universal.zip"
           dest="$HOME/Library/Application Support/Godot/export_templates/4.7.2.stable"
           mkdir -p "$dest"
@@ -50,7 +74,7 @@ jobs:
           node tools/verify-export.mjs
           cd release/ios
           xcodebuild -version
-          xcodebuild -project NightlineRush.xcodeproj -scheme NightlineRush -configuration Release -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath "$RUNNER_TEMP/DD" CODE_SIGNING_ALLOWED=NO ARCHS=arm64 ONLY_ACTIVE_ARCH=NO build > "$RUNNER_TEMP/xcode.log" 2>&1 || {
+          xcodebuild -project NightlineRush.xcodeproj -scheme NightlineRush -configuration Release -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath "$RUNNER_TEMP/DD" CODE_SIGNING_ALLOWED=NO ARCHS=x86_64 EXCLUDED_ARCHS=arm64 ONLY_ACTIVE_ARCH=NO build > "$RUNNER_TEMP/xcode.log" 2>&1 || {
             grep -iE 'error:|failed|cannot|missing' "$RUNNER_TEMP/xcode.log" | cut -c1-260 | tail -24
             exit 1
           }

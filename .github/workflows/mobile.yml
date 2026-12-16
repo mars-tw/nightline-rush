@@ -1,0 +1,143 @@
+name: Mobile playability
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  drive:
+    strategy:
+      fail-fast: false
+      matrix:
+        device: [phone, tablet]
+    name: Test touches on ${{ matrix.device }}
+    runs-on: macos-15-intel
+    timeout-minutes: 44
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_26.3.app/Contents/Developer
+      KIND: ${{ matrix.device }}
+      GODOT: 4.7.2-stable
+      NIGHTLINE_API: https://example.invalid
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Verify source and tools
+        run: |
+          set -euo pipefail
+          if ! test -d "$DEVELOPER_DIR"; then unset DEVELOPER_DIR; echo "DEVELOPER_DIR=$(xcode-select -p)" >> "$GITHUB_ENV"; fi
+          node tools/check-skins.mjs --tracked
+          npm ci --no-audit --no-fund
+          node_modules/.bin/esbuild ios/engine.mjs --bundle --format=iife --global-name=NL --target=safari16 --minify --outfile="$RUNNER_TEMP/engine.js"
+          cd "$RUNNER_TEMP"
+          cat > probe.swift <<'SWIFT'
+          import Foundation
+          import JavaScriptCore
+          let js = JSContext()!
+          js.exceptionHandler = { _,error in print("JS exception",error?.toString() ?? "unknown") }
+          js.evaluateScript(try String(contentsOfFile: "engine.js",encoding:.utf8))
+          typealias Packet = [String:Any]
+          func read(_ method:String,_ args:[Any]) throws ->Packet{
+              let result = js.objectForKeyedSubscript("NL")!.invokeMethod(method,withArguments:args)!
+              let text = js.objectForKeyedSubscript("JSON")!.invokeMethod("stringify",withArguments:[result])!.toString()!
+              return try JSONSerialization.jsonObject(with:Data(text.utf8)) as! Packet
+          }
+          let profile=try read("guest",[])
+          let car=try read("car",[])
+          let grid=try read("start",[["mid":"play0","track":0,"grid":[["spec":car]]]])
+          precondition(profile["p"] != nil && grid["initial"] != nil)
+          for _ in 0..<180 {let frame=try read("advance",[[74]]);precondition(frame["state"] != nil)}
+          print("JavaScriptCore offline grid and 180 updates OK")
+          SWIFT
+          swift probe.swift
+          for file in "Godot_v${GODOT}_macos.universal.zip" "Godot_v${GODOT}_export_templates.tpz" SHA512-SUMS.txt; do
+            curl -fLsS --retry 2 -O "https://github.com/godotengine/godot/releases/download/${GODOT}/$file"
+          done
+          grep -F "Godot_v${GODOT}_macos.universal.zip" SHA512-SUMS.txt | shasum -a 512 -c -
+          grep -F "Godot_v${GODOT}_export_templates.tpz" SHA512-SUMS.txt | shasum -a 512 -c -
+          unzip -q "Godot_v${GODOT}_macos.universal.zip"
+          dest="$HOME/Library/Application Support/Godot/export_templates/4.7.2.stable"
+          mkdir -p "$dest"
+          unzip -qj "Godot_v${GODOT}_export_templates.tpz" templates/ios.zip templates/version.txt -d "$dest"
+      - name: Build unsigned iOS simulator app
+        run: |
+          set -euo pipefail
+          engine="$RUNNER_TEMP/Godot.app/Contents/MacOS/Godot"
+          mkdir -p release/ios
+          "$engine" --headless --path app --editor --import > "$RUNNER_TEMP/import.log"
+          "$engine" --headless --path app --export-release iOS ../release/ios/NightlineRush.xcodeproj
+          node tools/native.mjs release/ios --testflight
+          node tools/verify-export.mjs release/ios --testflight
+          cd release/ios
+          xcodebuild -version
+          xcodebuild -project NightlineRush.xcodeproj -scheme NightlineRush -configuration Release -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath "$RUNNER_TEMP/DD" CODE_SIGNING_ALLOWED=NO ARCHS=x86_64 EXCLUDED_ARCHS=arm64 ONLY_ACTIVE_ARCH=NO build > "$RUNNER_TEMP/xcode.log" 2>&1 || {
+            grep -iE 'error:|failed|cannot|missing' "$RUNNER_TEMP/xcode.log" | cut -c1-260 | tail -24
+            exit 1
+          }
+      - name: Exercise practice and steering on a fresh simulator
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/screen"
+          app="$RUNNER_TEMP/DD/Build/Products/Release-iphonesimulator/NightlineRush.app"
+          xcrun simctl list --json > "$RUNNER_TEMP/devices.json"
+          python3 - <<'PY'
+          import json,os,pathlib
+          p=pathlib.Path(os.environ["RUNNER_TEMP"])
+          inv=json.loads((p/"devices.json").read_text())
+          rt=max((x for x in inv["runtimes"] if x["isAvailable"] and "SimRuntime.iOS" in x["identifier"]),key=lambda x:tuple(map(int,x["version"].split("."))))
+          name="iPhone 16 Pro Max" if os.environ["KIND"]=="phone" else "iPad Pro 13-inch (M4)"
+          device=next(d for d in inv["devicetypes"] if d["name"]==name)
+          (p/"runtime").write_text(rt["identifier"])
+          (p/"chosen").write_text(device["identifier"])
+          print(rt["version"],name)
+          PY
+          id=$(xcrun simctl create Nightline-Drive "$(<"$RUNNER_TEMP/chosen")" "$(<"$RUNNER_TEMP/runtime")")
+          xcrun simctl boot "$id"
+          xcrun simctl bootstatus "$id" -b | tail -5
+          xcrun simctl install "$id" "$app"
+          cd "$RUNNER_TEMP"
+          bundle=org.example.nightlinerush
+          data=$(xcrun simctl get_app_container "$id" "$bundle" data)
+          sleep 12
+          xcrun simctl launch --stdout="$PWD/out.log" --stderr="$PWD/err.log" "$id" "$bundle" --rendering-method gl_compatibility --rendering-driver opengl3 -- --capture-sprint
+          for n in {1..320}; do
+            if [[ -f "$data/Documents/race-4.png" ]]; then break; fi
+            if (( n % 30 == 0 )); then
+              echo "Progress $n"
+              ls "$data/Documents"
+              for file in "$data"/Documents/nightline*.json; do
+                if test -f "$file"; then
+                  python3 -c "import sys,json; d=json.load(open(sys.argv[1]));print('event',d.get('op'),d.get('type'))" "$file"
+                fi
+              done
+              cat "$data/Documents/stage.txt" || true
+              echo
+              if ! xcrun simctl spawn "$id" launchctl list | grep -F "$bundle"; then
+                echo "App is no longer active"
+                find "$HOME/Library/Logs/DiagnosticReports" -name 'NightlineRush*.ips' -exec grep -iE 'exception|termination|signal|watchdog' {} + | cut -c1-240 | head -10 || true
+                break
+              fi
+              xcrun simctl io "$id" screenshot "screen/probe-$n.png"
+            fi
+            sleep 1
+          done
+          sleep 1
+          ls -l "$data/Documents"
+          grep -ihE 'ERROR|invalid simulation|Godot Engine|NL_RACE' out.log err.log | cut -c1-180 | tail -20 || true
+          tail -n 20 out.log | cut -c1-160 || true
+          tail -n 20 err.log | cut -c1-160 || true
+          cat "$data/Documents/stage.txt" || true
+          echo
+          find "$data" -name 'race-*.png' -exec cp {} screen/ \;
+          ls -l screen/
+          test -s screen/race-0.png
+          test -s screen/race-4.png
+          ! cmp -s screen/race-0.png screen/race-4.png
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: touch-${{ matrix.device }}
+          path: ${{ runner.temp }}/screen/*.png
+          retention-days: 1

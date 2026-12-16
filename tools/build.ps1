@@ -1,5 +1,6 @@
-param([ValidateSet("Windows","iOS","Both","Arcade")][string]$Target="Both",[string]$Engine=$env:GODOT,[switch]$Store,[ValidatePattern('^ios(-[0-9]+)?$')][string]$IosOutput='ios')
+param([ValidateSet("Windows","iOS","Both","Arcade")][string]$Target="Both",[string]$Engine=$env:GODOT,[switch]$Store,[switch]$TestFlight,[ValidatePattern('^ios(-[0-9]+)?$')][string]$IosOutput='ios')
 $ErrorActionPreference='Stop'
+if($TestFlight -and $Store){throw 'Choose either Store or TestFlight'}
 $root=Split-Path -Parent $PSScriptRoot
 Set-Location -LiteralPath $root
 if(!$Engine){$Engine='godot'}
@@ -32,7 +33,7 @@ if($Target -ne 'iOS'){
 if($Target -in 'iOS','Both'){
   New-Item -ItemType Directory -Force -Path "release/$IosOutput" | Out-Null
   Invoke-NightlineEngine --export-release iOS "../release/$IosOutput/NightlineRush.xcodeproj"
-  if($Store){node tools/native.mjs "release/$IosOutput" --store}else{node tools/native.mjs "release/$IosOutput"}
+  if($TestFlight){node tools/native.mjs "release/$IosOutput" --testflight}elseif($Store){node tools/native.mjs "release/$IosOutput" --store}else{node tools/native.mjs "release/$IosOutput"}
   if($LASTEXITCODE -ne 0){throw 'Native integration failed'}
 }
 

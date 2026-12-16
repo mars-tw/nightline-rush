@@ -1,13 +1,9 @@
 extends RefCounted
-const STREET=preload("res://motors/street.glb")
-const RUN_STREET=preload("res://motors/street_run.glb")
-const RUN_GT=preload("res://motors/gt_run.glb")
-const GT=preload("res://motors/gt.glb")
-const EMPEROR=preload("res://motors/apex.glb")
+const LOW={"gt":"gt_run","street":"street_run"}
 const PAINT=preload("res://motors/lacquer.gdshader")
 const FONT=preload("res://art/Speed.ttf")
-const CREST=preload("res://art/garage.png")
-const SKY=preload("res://art/harbor.png")
+
+static var compat_shader:Shader
 const ALLOY={
 	"black":["03050a",.05,.1],"tire":["101115",.09,.05],"disc":["424b55",.46,.77],
 	"carbon":["171b26",.46,.68],"trim":["0e121b",.24,.14],"glass":["091525",.83,.4],
@@ -26,9 +22,24 @@ static func coat(key:String,c:Dictionary,studio:bool):
 		vals=["efb447" if boss else (["f1efe3","94f5ef","fa2944","ffbf34","f6fa63","161d27"][model%6] if gt else "202331"),.65,.75]
 	elif key=="rim":vals=["d39848" if boss else ["9c734b","c3cfdd","555d68","ad8465"][model%4],.71,.84]
 	var out=ShaderMaterial.new()
+	if RenderingServer.get_current_rendering_method()=="gl_compatibility":
+		if !compat_shader:
+			compat_shader=Shader.new()
+			compat_shader.code="""shader_type spatial;
+			render_mode unshaded,cull_disabled;
+			uniform vec3 pigment : source_color;
+			uniform float lamp;
+			void fragment(){
+				float rim=1.-abs(dot(normalize(NORMAL),normalize(VIEW)));
+				ALBEDO=pigment*(.42+.42*max(NORMAL.y,0.)+lamp)+vec3(.19,.27,.43)*rim*rim;
+			}"""
+		out.shader=compat_shader
+		out.set_shader_parameter("pigment",Color(vals[0]))
+		out.set_shader_parameter("lamp",vals[3] if vals.size()>3 else 0.)
+		return out
 	out.shader=PAINT
 	out.set_shader_parameter("pigment",Color(vals[0]))
-	out.set_shader_parameter("studio",CREST if studio else SKY)
+	out.set_shader_parameter("studio",load("res://art/garage.png" if studio else "res://art/harbor.png"))
 	out.set_shader_parameter("gloss",vals[1])
 	out.set_shader_parameter("metal",vals[2])
 	out.set_shader_parameter("lamp",vals[3] if vals.size()>3 else 0.0)
@@ -55,9 +66,11 @@ static func mark(root,caption,xyz,angles,sz,col):
 static func assemble(c:Dictionary,high:bool,studio:bool,tires:Array):
 	var special=c.id=="zero"
 	var gt=int(c.tier)>=4||c.source=="rival"
-	var src=EMPEROR if special else (GT if gt else STREET)
-	if !high&&!studio&&!special:src=RUN_GT if gt else RUN_STREET
+	var model="apex" if special else ("gt" if gt else "street")
+	if !special&&!studio&&(!high||RenderingServer.get_current_rendering_method()=="gl_compatibility"):model=LOW[model]
+	var src=load("res://motors/"+model+".glb")
 	var root=src.instantiate()
+	root.set_meta("base_scene",src)
 	var dict={}
 	for node in root.find_children("*","MeshInstance3D",true,false):
 		for i in node.mesh.get_surface_count():

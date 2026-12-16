@@ -29,3 +29,20 @@ node server/preview.mjs --source --arcade
 專案自有車體、原創圖像、貼紙、造型與塗裝資料採 [CC BY-SA 4.0](LICENSES/CC-BY-SA-4.0.txt)。署名 Nightline Rush / mars-tw，保留原作者資訊並標示修改。以權利人有權授權的部分為限。字型、引擎及其他第三方依各自授權，詳見 [來源說明](CREDITS.md)。名稱和商標不代表官方背書。
 
 **官方收錄新造型須附可編輯原檔。** 請閱讀[投稿規則](CONTRIBUTING.md)和[造型清單](skins/manifest.json)。如有程式碼與素材混合，生成邏輯適用 AGPL，造型內容和生成的美術素材適用 CC BY-SA。
+
+## TestFlight 試駕和廣告驗證
+
+內測入口使用獨立的 Google 示範廣告。看完廣告取得一張測試券，使用測試券抽車後，可直接試駕抽中的車。車庫只存在於本次遊戲程序，不傳送到正式帳號。正式商店建置與測試建置分開，請勿將測試設定用於商店發行。
+
+在 Windows 使用 PowerShell 執行以下測試。測試會啟動 Godot 畫面，請使用空的測試目錄。原生訊息由測試資料替代，實機播放須另驗。
+
+```powershell
+pwsh -File tools/build.ps1 -Target iOS -IosOutput ios-7 -TestFlight
+node tools/verify-export.mjs release/ios-7 --testflight
+$qa = (New-Item -ItemType Directory -Force .cache/boot).FullName
+node tests/native-fixture.mjs release/ios-7/NightlineRush/dummy.swift "$qa/frames7.json"
+godot --path app --audio-driver Dummy --script "$PWD/tests/launch_harness.gd" -- --view=mobile --capture-sprint "$qa"
+godot --headless --path app --script ../tests/stream.gd -- "$qa/sections.json"
+```
+
+模擬器用的 Mobile playability 工作流程只接受手動執行，檢查乾淨安裝後能否載入試駕、送出控制指令並取得不同時間的比賽畫面。該工作流程不需要簽章金鑰。

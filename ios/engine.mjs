@@ -1,6 +1,6 @@
 import {makeRace,step,decode,frame} from '../server/race.mjs'
-import {C,byId} from '../server/domain.mjs'
-import {transact} from '../server/service.mjs'
+import {C,byId,profile,rotation,draw,setup} from '../server/domain.mjs'
+import {transact,current} from '../server/service.mjs'
 let race,keys,history,done
 // Only the bundled script is executed. No downloaded JavaScript.
 export function start(event){
@@ -30,4 +30,25 @@ export function guest(){
  payload.allowed=['play0']
  return payload
 }
-export function car(){return {id:'c01',motion:3,stats:C.cars.c01.stats,pi:231}}
+// The TestFlight wallet lives in this JS context only. Never post test credit to a server.
+let demo
+export function betaGarage(result=''){
+ if(!demo)demo=profile()
+ const c=current(Date.now())
+ return {type:'betaGarage',tickets:demo.wallet[3],pity:demo.pity[3],cars:demo.cars,targets:rotation(c).fleet,result}
+}
+export function betaCredit(){
+ betaGarage()
+ demo.wallet[3]++
+ return betaGarage('ticket')
+}
+export function betaDraw(target){
+ const view=betaGarage()
+ if(view.tickets<=0||!view.targets.includes(target))return view
+ const c=current(Date.now())
+ return betaGarage(draw(demo,{pool:3,count:1,target,week:c.cycle},c,Math.random)[0])
+}
+export function car(id='c01'){
+ if(demo?.cars.includes(id)&&id!=='c01')return {...setup({...demo,car:id}),motion:3}
+ return {id:'c01',motion:3,stats:C.cars.c01.stats,pi:231}
+}

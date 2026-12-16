@@ -529,7 +529,7 @@ func beta_view():
 	para(78,139,1263,88,tr2("看完 Google 示範廣告可領 1 張測試券。測試券與抽到的車僅限本次試玩，關閉遊戲就會清除。","Complete a Google demo ad to earn one test ticket. Test tickets and cars reset when the app closes."),23,HINT)
 	block(76,244,1289,214,PANEL)
 	txt(108,263,880,61,namecar(id),35,WHITE)
-	txt(108,328,1030,47,tr2("指定車 12%   ·   材料 88%   ·   再 %d 抽保底","Target 12%   /   Materials 88%   /   Guaranteed within %d draws")%(8-beta_pity),22,GOLD)
+	txt(108,328,1030,47,tr2("指定車 12%%   ·   材料 88%%   ·   再 %d 抽保底","Target 12%%   /   Materials 88%%   /   Guaranteed within %d draws")%(8-beta_pity),22,GOLD)
 	txt(108,386,1080,48,tr2("測試券 %d 張","Test tickets  %d")%beta_tickets,25,AQUA)
 	btn(1070,278,251,76,tr2("切換車款","Next target"),func():beta_target+=1;beta_view())
 	txt(78,471,1260,56,beta_message,23,WHITE)

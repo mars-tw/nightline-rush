@@ -1,8 +1,6 @@
 name: Mobile playability
 on:
   workflow_dispatch:
-  push:
-    branches: [fix/ios-launch-7]
 permissions:
   contents: read
 jobs:

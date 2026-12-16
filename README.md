@@ -19,7 +19,7 @@ node server/preview.mjs --source --arcade
 
 - [Godot 用戶端](app/) 包含場景、控制球、多點觸控、追車鏡頭和賽道。[伺服器](server/) 與 [iOS 端](ios/) 共用固定時間步長的比賽模擬。
 - 執行 `npm test` 驗證比賽、發券與存檔。執行 `godot --headless --path app --script ../tests/touch.gd` 驗證觸控，再執行 `npm run skins` 核對造型來源。
-- Windows 可用 `pwsh -File tools/build.ps1 -Target Arcade` 建置。iOS 匯出使用 `-Target iOS`，在 macOS 用 Xcode 開啟匯出的專案。以自己的 Bundle ID、Apple Team、Game Center 和描述檔簽章。
+- Windows 可用 `pwsh -File tools/build.ps1 -Target Arcade` 建置。iOS 匯出使用 `-Target iOS`，在 macOS 用 Xcode 開啟匯出的專案。公開版的 Apple Team ID 為 0000000000，僅供未簽章匯出。以自己的 Bundle ID、Apple Team、Game Center 和描述檔簽章。
 - 本倉庫使用範例服務位址、Google 測試廣告單元及空白的 D1 設定。部署自己的後端前，請先更新 `wrangler.jsonc`、建立 D1、套用 `server/schema.sql` 並以 Wrangler 私密設定提供至少 32 字元的隨機 SIGNING_KEY。使用自己的廣告單元和回呼，確認驗證成功後才啟用 SSV_VERIFIED。請替換支援頁、隱私權、授權賣方和聯絡資料。範例設定關閉付費排位。正式帳號、憑證、簽章和玩家資料不在此處。
 
 ## 開源授權與造型投稿

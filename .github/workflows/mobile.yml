@@ -12,7 +12,7 @@ jobs:
       matrix:
         device: [phone, tablet]
     name: Test touches on ${{ matrix.device }}
-    runs-on: macos-15
+    runs-on: macos-15-intel
     timeout-minutes: 28
     env:
       DEVELOPER_DIR: /Applications/Xcode_26.3.app/Contents/Developer
@@ -74,7 +74,7 @@ jobs:
           node tools/verify-export.mjs
           cd release/ios
           xcodebuild -version
-          xcodebuild -project NightlineRush.xcodeproj -scheme NightlineRush -configuration Release -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath "$RUNNER_TEMP/DD" CODE_SIGNING_ALLOWED=NO ARCHS=arm64 ONLY_ACTIVE_ARCH=NO build > "$RUNNER_TEMP/xcode.log" 2>&1 || {
+          xcodebuild -project NightlineRush.xcodeproj -scheme NightlineRush -configuration Release -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath "$RUNNER_TEMP/DD" CODE_SIGNING_ALLOWED=NO ARCHS=x86_64 EXCLUDED_ARCHS=arm64 ONLY_ACTIVE_ARCH=NO build > "$RUNNER_TEMP/xcode.log" 2>&1 || {
             grep -iE 'error:|failed|cannot|missing' "$RUNNER_TEMP/xcode.log" | cut -c1-260 | tail -24
             exit 1
           }
@@ -102,8 +102,9 @@ jobs:
           cd "$RUNNER_TEMP"
           bundle=org.example.nightlinerush
           data=$(xcrun simctl get_app_container "$id" "$bundle" data)
+          sleep 12
           xcrun simctl launch --stdout="$PWD/out.log" --stderr="$PWD/err.log" "$id" "$bundle" --rendering-method gl_compatibility --rendering-driver opengl3 -- --capture-sprint
-          for n in {1..120}; do
+          for n in {1..160}; do
             if [[ -f "$data/Documents/race-4.png" ]]; then break; fi
             if (( n % 15 == 0 )); then
               echo "Progress $n"
@@ -119,6 +120,7 @@ jobs:
             sleep 1
           done
           sleep 1
+          ls -l "$data/Documents"
           grep -ihE 'ERROR|invalid simulation|Godot Engine|NL_RACE' out.log err.log | cut -c1-180 | tail -20 || true
           cat "$data/Documents/sim-events.log" | tail -36 || true
           find "$data" -name 'race-*.png' -exec cp {} screen/ \;

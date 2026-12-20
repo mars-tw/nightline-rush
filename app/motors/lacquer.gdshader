@@ -6,6 +6,7 @@ uniform vec3 horizon=vec3(.55,.5,3.8);
 uniform vec3 air:source_color=vec3(.34,.46,.61);
 uniform float gloss=.86;
 uniform float metal=.5;
+uniform float enamel=0.;
 uniform float lamp=0.;
 uniform float glazing=0.;
 uniform float weave=0.;
@@ -68,6 +69,23 @@ void fragment(){
  finish+=vec3(.11,.155,.205)*clear*skyward*(.4+.6*metal)*(.11+.76*shoulder);
  finish*=mix(.64,1.,smoothstep(.10,.68,p.y)+.24*top);
  if(glazing>.0)finish=mix(vec3(.004,.008,.015),reflection,.19+.46*fresnel);
+ if(enamel>.5){
+  // Separate tinted basecoat and dielectric topcoat. Wheel arches catch sky,
+  // while the lower door skin picks up the roadway under the horizon.
+  float edge=pow(1.-ndv,5.);
+  float film=.042+.958*edge;
+  float sky=smoothstep(-.025,.16,r.y);
+  float lip=exp(-abs(r.y-.08+.055*r.z)*38.);
+  float side=pow(max(dot(r,normalize(vec3(-.76,.37,.50))),0.),65.);
+  vec3 layer=color*(.66+.31*smoothstep(-.5,.75,n.y))*(.62+.58*key+.34*warm);
+  vec3 metallic=mix(layer,base,.52)*mix(.40,1.,canopy)*shade;
+  metallic+=sqrt(color)*(.065*flake+.034*lip)*shoulder;
+  vec3 scenery=env*mix(.43,1.45,sky)*canopy;
+  vec3 sun=vec3(1.,.78,.49)*side*canopy;
+  vec3 coat=scenery*(.35+.58*film)+stripe*(.34+.41*film)+sun*(.47+film);
+  coat+=vec3(.51,.73,1.)*(.22*lip+.31*edge)*canopy;
+  finish=metallic*(1.-film*.67)+coat*mix(.41,1.,shoulder);
+ }
  if(lamp>0.)finish+=pigment*lamp;
  float mist=race*(1.-exp(-max(depth-12.,0.)*.0048));
  ALBEDO=mix(finish,air,mist*.91);

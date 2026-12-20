@@ -7,8 +7,8 @@
       "author": "Nightline Rush / mars-tw",
       "source": "tools/coachwork.py",
       "rebuild": "blender --background --factory-startup --python tools/coachwork.py",
-      "sha256": "177fe0d300f3afce2eb5e6afbf1ca56e05d59292d2510cd96435627b19ac33df",
-      "sourceSha256": "7002d3ad11699203f2e9366f773594aa70dcf3d8a18a4c763beae64c304a58c9"
+      "sha256": "a40c13e69af545d15847be0ea2730dec11ea40edc5bd226d608db501dc4cddf8",
+      "sourceSha256": "ec2e81d5afba39ea3a8091d80041750454d33fced6a0d612b9b8460878680dbc"
     },
     {
       "path": "app/motors/gt.glb",
@@ -16,8 +16,8 @@
       "author": "Nightline Rush / mars-tw",
       "source": "tools/coachwork.py",
       "rebuild": "blender --background --factory-startup --python tools/coachwork.py",
-      "sha256": "9192d54d4e73969a1af1d8a285363ab32d601bf27107160c78ea6580a3e29ec7",
-      "sourceSha256": "7002d3ad11699203f2e9366f773594aa70dcf3d8a18a4c763beae64c304a58c9"
+      "sha256": "6bc0119c4493ebde9e23eeae1967f29733b6b557abdd1df8c9cbc8ed99a631c1",
+      "sourceSha256": "ec2e81d5afba39ea3a8091d80041750454d33fced6a0d612b9b8460878680dbc"
     },
     {
       "path": "app/motors/apex.glb",
@@ -25,8 +25,8 @@
       "author": "Nightline Rush / mars-tw",
       "source": "tools/coachwork.py",
       "rebuild": "blender --background --factory-startup --python tools/coachwork.py",
-      "sha256": "472d0525019b6e94a62f7654356da2ac75917283d190a5c2760e129be0ecf08c",
-      "sourceSha256": "7002d3ad11699203f2e9366f773594aa70dcf3d8a18a4c763beae64c304a58c9"
+      "sha256": "db3c2d766c144d02c553a58a0ce5411e21ec8dc82cebe75e199df4d3cbdd5bec",
+      "sourceSha256": "ec2e81d5afba39ea3a8091d80041750454d33fced6a0d612b9b8460878680dbc"
     },
     {
       "path": "app/motors/street_run.glb",
@@ -34,8 +34,8 @@
       "author": "Nightline Rush / mars-tw",
       "source": "tools/coachwork.py",
       "rebuild": "blender --background --factory-startup --python tools/coachwork.py",
-      "sha256": "adc3f02346c7176ac0ac497f931ad7ab4c5c7b9d1cab109b6f5225d6ff34887c",
-      "sourceSha256": "7002d3ad11699203f2e9366f773594aa70dcf3d8a18a4c763beae64c304a58c9"
+      "sha256": "06124af60650193d75b6b60e8248a88cae527a8e3b4d52e7fc7750e0aa6d6686",
+      "sourceSha256": "ec2e81d5afba39ea3a8091d80041750454d33fced6a0d612b9b8460878680dbc"
     },
     {
       "path": "app/motors/gt_run.glb",
@@ -43,8 +43,8 @@
       "author": "Nightline Rush / mars-tw",
       "source": "tools/coachwork.py",
       "rebuild": "blender --background --factory-startup --python tools/coachwork.py",
-      "sha256": "30be1b792f027b418820ed7ed19d6aaef90d22ebc7d78cae46d12327ec7ab74a",
-      "sourceSha256": "7002d3ad11699203f2e9366f773594aa70dcf3d8a18a4c763beae64c304a58c9"
+      "sha256": "a777134605db4983885bc668a1dc571c69170d252ba47a1d4107f6e73a5ab983",
+      "sourceSha256": "ec2e81d5afba39ea3a8091d80041750454d33fced6a0d612b9b8460878680dbc"
     },
     {
       "path": "app/art/garage.png",
@@ -102,8 +102,8 @@
       "author": "Nightline Rush / mars-tw",
       "source": "tools/coachwork.py",
       "rebuild": "blender --background --factory-startup --python tools/coachwork.py",
-      "sha256": "6a12d09b2bf0d59d0420559cd7b98bd565169bed8f426f2277bd5f2b5a7ffe41",
-      "sourceSha256": "7002d3ad11699203f2e9366f773594aa70dcf3d8a18a4c763beae64c304a58c9"
+      "sha256": "bb2490de54fa9bb0758c2176c00425f46d123a40ec74203bf3064145bb96894a",
+      "sourceSha256": "ec2e81d5afba39ea3a8091d80041750454d33fced6a0d612b9b8460878680dbc"
     },
     {
       "path": "app/motors/r01_run.glb",
@@ -111,8 +111,8 @@
       "author": "Nightline Rush / mars-tw",
       "source": "tools/coachwork.py",
       "rebuild": "blender --background --factory-startup --python tools/coachwork.py",
-      "sha256": "007ea514cb76ada9392396ba3c453a115bd187fbf94f78b38e3b07543acbba20",
-      "sourceSha256": "7002d3ad11699203f2e9366f773594aa70dcf3d8a18a4c763beae64c304a58c9"
+      "sha256": "1ea4aeb1cb8cf3a6b1025f38c9b97205d92a1e0100466b8ead0f39626a0eb5b2",
+      "sourceSha256": "ec2e81d5afba39ea3a8091d80041750454d33fced6a0d612b9b8460878680dbc"
     },
     {
       "path": "app/motors/r02.glb",
@@ -120,8 +120,8 @@
       "author": "Nightline Rush / mars-tw",
       "source": "tools/coachwork.py",
       "rebuild": "blender --background --factory-startup --python tools/coachwork.py",
-      "sha256": "d62bc8dff90d579c05cedb82a32f0019395d0ceff4f5f4a27825ab482ce87f99",
-      "sourceSha256": "7002d3ad11699203f2e9366f773594aa70dcf3d8a18a4c763beae64c304a58c9"
+      "sha256": "c7c49188e49b1871866a0bbdb4073e69e409610c11728b377fed202bf9a0fee7",
+      "sourceSha256": "ec2e81d5afba39ea3a8091d80041750454d33fced6a0d612b9b8460878680dbc"
     },
     {
       "path": "app/motors/r02_run.glb",
@@ -129,8 +129,8 @@
       "author": "Nightline Rush / mars-tw",
       "source": "tools/coachwork.py",
       "rebuild": "blender --background --factory-startup --python tools/coachwork.py",
-      "sha256": "f231c549b4cb85048a5009436fdac83d4e025a1fb44f3435569ef78f14bc973d",
-      "sourceSha256": "7002d3ad11699203f2e9366f773594aa70dcf3d8a18a4c763beae64c304a58c9"
+      "sha256": "87dddf8941324e6a0d9d373e70a894787d9549dbcb9cafcd7693fa5dc43a5984",
+      "sourceSha256": "ec2e81d5afba39ea3a8091d80041750454d33fced6a0d612b9b8460878680dbc"
     },
     {
       "path": "app/motors/r03.glb",
@@ -138,8 +138,8 @@
       "author": "Nightline Rush / mars-tw",
       "source": "tools/coachwork.py",
       "rebuild": "blender --background --factory-startup --python tools/coachwork.py",
-      "sha256": "c4387977f6478990fe15a610dc184f01c30a6e74f8375f377d94c18aa281e127",
-      "sourceSha256": "7002d3ad11699203f2e9366f773594aa70dcf3d8a18a4c763beae64c304a58c9"
+      "sha256": "c2dbb25173f49bbfa8e8b4f0bb5c595ca6c3fe2b7b6c723c1f2bc5b0e4f1716f",
+      "sourceSha256": "ec2e81d5afba39ea3a8091d80041750454d33fced6a0d612b9b8460878680dbc"
     },
     {
       "path": "app/motors/r03_run.glb",
@@ -147,8 +147,8 @@
       "author": "Nightline Rush / mars-tw",
       "source": "tools/coachwork.py",
       "rebuild": "blender --background --factory-startup --python tools/coachwork.py",
-      "sha256": "48126e15cf8bde6360605a46e076a2845d2f5bd1d37fabf00ec408ef383e5a2e",
-      "sourceSha256": "7002d3ad11699203f2e9366f773594aa70dcf3d8a18a4c763beae64c304a58c9"
+      "sha256": "25987ba8649eda00095725347e28db38a5a563c4a563040fc8f6eb15c1288734",
+      "sourceSha256": "ec2e81d5afba39ea3a8091d80041750454d33fced6a0d612b9b8460878680dbc"
     },
     {
       "path": "app/art/terrain/ridge.png",

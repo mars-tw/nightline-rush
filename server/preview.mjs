@@ -82,7 +82,7 @@ if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url)){
  const args=process.argv.slice(2),dir=fileURLToPath(new URL('..',import.meta.url))
  const exhibition=args.includes('--arcade')?(args.includes('--tour')?'tour-demo':'arcade'):args.includes('--showroom')?'showroom':args.includes('--exhibition')
  const preview=createPreview(args.includes('--qa')||exhibition?':memory:':join(home,args.includes('--tour')?'tour.sqlite':'preview.sqlite'),Date.now,exhibition)
- const binary=join(dir,'release',args.includes('--night')?'NightlineRush-Night.exe':args.includes('--tour')?'NightlineRush-Tour.exe':args.includes('--arcade')?'NightlineRush-Arcade.exe':'NightlineRush.exe')
+ const binary=join(dir,'release',args.includes('--pro')?'NightlineRush-Pro.exe':args.includes('--night')?'NightlineRush-Night.exe':args.includes('--tour')?'NightlineRush-Tour.exe':args.includes('--arcade')?'NightlineRush-Arcade.exe':'NightlineRush.exe')
  const movie=args.includes('--qa')&&args.includes('--view=movie')&&!args.includes('--sample')
  const filmPath=args.find(x=>x.startsWith('--shots='))?.slice(8)
  const engine=process.env.GODOT||'godot'

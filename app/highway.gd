@@ -318,3 +318,27 @@ func update(car: Array,inputs:int):
 	mat.set_shader_parameter("gas",car[16])
 	mat.set_shader_parameter("brake",1. if inputs&4 else 0.)
 
+
+# Sample the same diagonal as the indexed road ribbon, including changing camber.
+func asphalt_y(point:Vector3,d:float)->float:
+	var i=at(d)
+	var f=Vector2(point.x,point.z)
+	for delta in [0,-1,1,-2,2]:
+		var j=i+delta
+		if j<0||j+1>=positions.size():continue
+		var a=positions[j]-rights[j]*7.48
+		var c=positions[j+1]+rights[j+1]*7.48
+		var u=f-Vector2(a.x,a.z)
+		var v=Vector2(c.x-a.x,c.z-a.z)
+		var b=positions[j+1]-rights[j+1]*7.48 if v.cross(u)<0. else positions[j]+rights[j]*7.48
+		var w=Vector2(b.x-a.x,b.z-a.z)
+		var det=v.cross(w)
+		var along=u.cross(w)/det
+		var side=v.cross(u)/det
+		if minf(along,minf(side,1.-along-side))>=-.0001:
+			return a.y+(c.y-a.y)*along+(b.y-a.y)*side
+	# Beyond the painted shoulder, extend the verge plane.
+	var lateral=right(d)
+	var up=lateral.cross(center(d+1.)-center(d-1.)).normalized()
+	return point.y-(point-center(d)).dot(up)/up.y
+

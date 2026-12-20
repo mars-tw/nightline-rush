@@ -144,8 +144,9 @@ func build_car(c:Dictionary,high=false,paint={}):
 			finish.set_shader_parameter("studio",course.vista.panorama)
 			finish.set_shader_parameter("horizon",course.vista.params)
 			finish.set_shader_parameter("air",course.vista.mist)
-	shadow(root,3.38,6.15,.018,.89)
-	if high:shadow(root,2.72,5.64,.03,.87)
+	if is_garage||!ride:
+		shadow(root,3.38,6.15,.018,.89)
+		if high:shadow(root,2.72,5.64,.03,.87)
 	if !paint.is_empty():
 		var v=library.decals.get(paint.decal,{})
 		if v:
@@ -172,6 +173,17 @@ func build_car(c:Dictionary,high=false,paint={}):
 			for i in 2+int(v.shape):
 				var blade=box(badge,Vector3((i-1)*.082,.006,.24),Vector3(.052,.012,.26+.099*sin(i+v.theme)),col,true)
 				blade.rotation.y=-.35
+	if !is_garage&&ride:
+		var shell=Node3D.new()
+		shell.name="Suspension"
+		for node in root.get_children():
+			if node in tires:
+				node.set_meta("rest",node.position)
+				continue
+			root.remove_child(node)
+			shell.add_child(node)
+		root.add_child(shell)
+		root.set_meta("dimensions",root.scale)
 	return root
 
 func garage(c,paint={},zoom=false):

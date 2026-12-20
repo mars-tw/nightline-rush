@@ -1,6 +1,6 @@
 import {makeRace,step,decode,frame} from '../server/race.mjs'
 import {C,byId,profile,rotation,draw,setup} from '../server/domain.mjs'
-import {transact,current} from '../server/service.mjs'
+import {transact,current,perform,response} from '../server/service.mjs'
 let race,keys,history,done
 // Only the bundled script is executed. No downloaded JavaScript.
 export function start(event){
@@ -51,4 +51,25 @@ export function betaDraw(target){
 export function car(id='c01'){
  if(demo?.cars.includes(id)&&id!=='c01')return {...setup({...demo,car:id}),motion:3}
  return {id:'c01',motion:3,stats:C.cars.c01.stats,pi:231}
+}
+
+// A permanent device career is kept completely separate from Game Center and demo ads.
+// The Swift bridge supplies the request key; no browser crypto polyfill runs in JavaScriptCore.
+export function deviceAction(snapshot,a,key,now){
+ try{
+  if(!a||typeof a.op!=='string')throw Error('invalid')
+  if(a.op==='delete')return {data:'',payload:{deleted:true}}
+  if(['identity','board','previewAd','adIntent','demoReward','report'].includes(a.op))throw Error('online')
+  if(a.op==='start'&&['play1','play2'].includes(a.id))throw Error('online')
+  const p=snapshot?JSON.parse(snapshot):profile()
+  if(!p||![1,2].includes(p.version)||!p.cars?.includes(p.car)||!C.cars[p.car])throw Error('save')
+  p.offline=true
+  const c=current(now)
+  const out=perform(p,a,c,now,false,{newKey:()=>key,rand:Math.random})
+  if(a.op==='start')out.transport='solo'
+  return {data:JSON.stringify(p),payload:response(p,c,now,out)}
+ }catch(err){
+  const code=['locked','funds','tickets','rotation','expired','online','car','invalid'].includes(err.message)?err.message:'save'
+  return {error:code}
+ }
 }

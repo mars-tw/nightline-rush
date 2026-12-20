@@ -13,7 +13,7 @@ export function drive(m,{spec=setup(profile(),false,Math.min(1000,m.pi+50)),lane
    const r=curvature(s.cfg,k.d+k.v*.13)
    const flow=Math.max(-9.6,Math.min(9.6,r*k.v*k.v*.23/grip))
    const slide=Math.abs(r)>.0032&&k.v>21
-   const target=film&&k.d>79?Math.max(-3.6,Math.min(3.6,curvature(s.cfg,k.d+23)*283)):lane
+   const target=m.goal==='gate'&&k.d>80?(m.challenge.marks[k.checkpoint]?.[1]??0):film&&k.d>79?Math.max(-3.6,Math.min(3.6,curvature(s.cfg,k.d+23)*283)):lane
    const err=(target-k.x)*.35-k.side*.057+flow/(14*(1-.23*Math.abs(k.slip)))
    const turn=Math.abs(err)>.29?Math.sign(err):0
    const boost=(k.d>(film?12:-7)&&k.d<64||k.d>218&&Math.abs(r)<.003&&k.exit<4)&&k.n>4

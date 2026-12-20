@@ -8,7 +8,7 @@
       "source": "tools/coachwork.py",
       "rebuild": "blender --background --factory-startup --python tools/coachwork.py",
       "sha256": "51f65836729168ec060e3712d25477386ee35b5a0bc1aa092d500fce912cb744",
-      "sourceSha256": "b688bbac96ea0c4666f5cdb4bb405a5a7feacdaec2e222849b8e1b98b5b735c2"
+      "sourceSha256": "4c94b45c09090a62f62f18ce88df23735fec95982185c61354d991f7efd4e177"
     },
     {
       "path": "app/motors/gt.glb",
@@ -17,7 +17,7 @@
       "source": "tools/coachwork.py",
       "rebuild": "blender --background --factory-startup --python tools/coachwork.py",
       "sha256": "e0186432aeaba2fc9f6b03dc99f5daeea24e4edde6090c908b3cb6b0feefadbc",
-      "sourceSha256": "b688bbac96ea0c4666f5cdb4bb405a5a7feacdaec2e222849b8e1b98b5b735c2"
+      "sourceSha256": "4c94b45c09090a62f62f18ce88df23735fec95982185c61354d991f7efd4e177"
     },
     {
       "path": "app/motors/apex.glb",
@@ -26,7 +26,7 @@
       "source": "tools/coachwork.py",
       "rebuild": "blender --background --factory-startup --python tools/coachwork.py",
       "sha256": "ed367ee03c123c2b658d9daebf80122be5265a8129402bbe5015af7225e16614",
-      "sourceSha256": "b688bbac96ea0c4666f5cdb4bb405a5a7feacdaec2e222849b8e1b98b5b735c2"
+      "sourceSha256": "4c94b45c09090a62f62f18ce88df23735fec95982185c61354d991f7efd4e177"
     },
     {
       "path": "app/motors/street_run.glb",
@@ -35,7 +35,7 @@
       "source": "tools/coachwork.py",
       "rebuild": "blender --background --factory-startup --python tools/coachwork.py",
       "sha256": "3a5c8da6ddd6f8457bbbea921b178fb07b2de10d260fc8c7c6ae246db2b29490",
-      "sourceSha256": "b688bbac96ea0c4666f5cdb4bb405a5a7feacdaec2e222849b8e1b98b5b735c2"
+      "sourceSha256": "4c94b45c09090a62f62f18ce88df23735fec95982185c61354d991f7efd4e177"
     },
     {
       "path": "app/motors/gt_run.glb",
@@ -44,7 +44,7 @@
       "source": "tools/coachwork.py",
       "rebuild": "blender --background --factory-startup --python tools/coachwork.py",
       "sha256": "9ef47410fff7481ed28a1bc9c2162a31c64b592f5ab2ec90c7ea9354d63da96a",
-      "sourceSha256": "b688bbac96ea0c4666f5cdb4bb405a5a7feacdaec2e222849b8e1b98b5b735c2"
+      "sourceSha256": "4c94b45c09090a62f62f18ce88df23735fec95982185c61354d991f7efd4e177"
     },
     {
       "path": "app/art/garage.png",
@@ -95,6 +95,60 @@
       "rebuild": "Original generated raster, no additional layers. Edit the PNG directly. Reimport with Godot 4.7.2.",
       "sha256": "f2a4c8f11d40fe2e14ea39b2238fd0eacd26981abeccf024ea3744718e547e47",
       "sourceSha256": "f2a4c8f11d40fe2e14ea39b2238fd0eacd26981abeccf024ea3744718e547e47"
+    },
+    {
+      "path": "app/motors/r01.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/coachwork.py",
+      "rebuild": "blender --background --factory-startup --python tools/coachwork.py",
+      "sha256": "bffec0d49aee628b24fb4a952267e6deddd0ec5a171f1bda0cffda91c3c78775",
+      "sourceSha256": "4c94b45c09090a62f62f18ce88df23735fec95982185c61354d991f7efd4e177"
+    },
+    {
+      "path": "app/motors/r01_run.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/coachwork.py",
+      "rebuild": "blender --background --factory-startup --python tools/coachwork.py",
+      "sha256": "35dd59bed8be09eaa44c200e3cde10da1d2275c74b1c0e64d7f033fc89f0e496",
+      "sourceSha256": "4c94b45c09090a62f62f18ce88df23735fec95982185c61354d991f7efd4e177"
+    },
+    {
+      "path": "app/motors/r02.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/coachwork.py",
+      "rebuild": "blender --background --factory-startup --python tools/coachwork.py",
+      "sha256": "5ecc77f2132fc0815ea0bfe8eef1b24c8498eb13c552a818843c1b3a8c22f449",
+      "sourceSha256": "4c94b45c09090a62f62f18ce88df23735fec95982185c61354d991f7efd4e177"
+    },
+    {
+      "path": "app/motors/r02_run.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/coachwork.py",
+      "rebuild": "blender --background --factory-startup --python tools/coachwork.py",
+      "sha256": "b8e072269764b66a1edbd5675911534c1b3e6d9cab0ee7f763095601deb240e1",
+      "sourceSha256": "4c94b45c09090a62f62f18ce88df23735fec95982185c61354d991f7efd4e177"
+    },
+    {
+      "path": "app/motors/r03.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/coachwork.py",
+      "rebuild": "blender --background --factory-startup --python tools/coachwork.py",
+      "sha256": "f05e4baeb73a0172489a2d59f7218e73dc98a9ffc5e38c0344bd023232420794",
+      "sourceSha256": "4c94b45c09090a62f62f18ce88df23735fec95982185c61354d991f7efd4e177"
+    },
+    {
+      "path": "app/motors/r03_run.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/coachwork.py",
+      "rebuild": "blender --background --factory-startup --python tools/coachwork.py",
+      "sha256": "14659f4cfa43de9fec71c4662494660767d375e3c572a62c8e5553cd1cd12c0e",
+      "sourceSha256": "4c94b45c09090a62f62f18ce88df23735fec95982185c61354d991f7efd4e177"
     }
   ],
   "styles": {
@@ -102,7 +156,7 @@
     "author": "Nightline Rush / mars-tw",
     "source": "tools/catalog.mjs",
     "rebuild": "node tools/catalog.mjs",
-    "sourceSha256": "da1badfcdef994d440ddcac0183d888e12c378c491fce10618e1c5c7e71bad7a",
+    "sourceSha256": "569a7d1b73a2520d556b529e65c3083f242aebffa83b41dd521fa0ff97e5d7c9",
     "cars": {
       "c01": "a3feb436f45eb21c300ba2cd6eeb668364e73727be6855affa2f93977f811659",
       "c02": "dcacf5649ba990d3478e1f6518c28f291e0866dcb7afdbf0fa1a2e1a1b3116ca",
@@ -168,7 +222,10 @@
       "w24": "388923d9a1e48fa014495579069739aade19ad62ea049a90d838d991d584c2c7",
       "season0": "c8791d3bee404aeb341267fd873520111f1afd11eacc1137cb0d3a7ad5b2252c",
       "season1": "7824459c50486610081262aa9c731365c61db99d6bf288e5d67e6cbc0d0cb7a1",
-      "season2": "8dafd3f493753c345b781a64712f6c68f14d397aba744c7defd8bdbaefccdec1"
+      "season2": "8dafd3f493753c345b781a64712f6c68f14d397aba744c7defd8bdbaefccdec1",
+      "r01": "97aee8a7df71bff9bccf37a297dbfb031348cd8d6090b2904ea5cb0f81e310a0",
+      "r02": "699ea56f302aae56c930aef9447e49ad3991fb5185ba0b03b06d689096efe45d",
+      "r03": "0db5cc3f3bb1d0ea85e92bd65c65f8961ef6d230d131767487af2928ed79b514"
     },
     "decals": {
       "d01": "e470ac13921ce95ce540ee991ff221445126e831b7ff5836b6cc7a516ab8e84d",

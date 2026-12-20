@@ -17,7 +17,7 @@ export function clock(now,epoch){
  return {d,cycle,w:cycle%12+1,expiry:epoch+(cycle+1)*7*day,season:Math.floor(cycle/4),month:new Date(now).toISOString().slice(0,7),anniversary:cycle%52===0}
 }
 export function profile(){
- return {version:1,car:'c01',cars:['c01'],gold:5000,metal:20,xp:0,rating:1000,
+ return {version:2,tour:{},car:'c01',cars:['c01'],gold:5000,metal:20,xp:0,rating:1000,
   wallet:[100,3,5,0],pity:[0,0,0,0,0,0],draws:0,parts:[],serial:0,equip:{},paint:{},decals:[],ink:0,
   wins:{},bests:{},trust:0,points:0,team:-1,cursor:1,ex:1,choice:0,endings:[],badges:[],
   ads:{d:-1,n:0,last:0},daily:{},weekly:{},season:{},grants:[],run:null}
@@ -36,6 +36,7 @@ export function rotation(ctx){
  return {...a,fleet:a.fleet.filter(x=>!C.cars[x].retired)}
 }
 export function refresh(p,c){
+ p.tour??={};p.version=2
  if(p.ads.d!==c.d)p.ads={d:c.d,n:0,last:p.ads.last}
  if(p.daily.d!==c.d)p.daily={d:c.d,n:0,drift:0,cars:[],online:0,claims:[]}
  if(p.weekly.id!==c.cycle)p.weekly={id:c.cycle,n:0,tracks:[],top:0,tech:0,claims:[],done:[]}
@@ -76,6 +77,7 @@ export function unlocked(p,m,c){
  case 'special':return p.wins.ex12>0&&(m.stage!==4||c.anniversary)
  case 'event':return m.week===c.w
  case 'apex':return p.endings.some(x=>x<9)&&p.ex>=m.stage+1
+ case 'tour':return m.requires.every(id=>p.wins[id]>0)
  case 'open':return true
  }
 }
@@ -121,18 +123,43 @@ export function draw(p,a,c,r=rand){
  return results
 }
 export function passed(m,res){
+ if(m.challenge)return Number.isFinite(res.score)&&res.score>=m.challenge.target&&(!m.challenge.place||res.place<=m.challenge.place)
  return {finish:true,podium:res.place<=3,win:res.place===1,drift:res.drift>=100,clean:res.hits<=2,boost:res.boost>=1}[m.goal]===true
 }
 const uniq=(l,x)=>{if(!l.includes(x))l.push(x)}
 export function finish(p,m,res,c,players=1,ranked=false,r=rand){
  guard(res.time>0&&res.place>=1&&res.place<=6)
  const {id,kind:k,stage:j}=m, first=!p.wins[id],ok=passed(m,res)
+ let bonus=0,unlock='',earned=0,starGain=0,record=false
+ if(k==='tour'){
+  guard(unlocked(p,m,c)&&res.track===m.ch&&Number.isInteger(res.score)&&res.score>=0,'locked')
+  p.tour??={}
+  const saved=p.tour[id]??={stars:0,score:0,tries:0,fastest:0}
+  saved.tries++
+  saved.score=Math.max(saved.score,res.score)
+  if(ok){
+   record=!saved.fastest||res.time<saved.fastest
+   if(record)saved.fastest=res.time
+   const clean=res.hits<=2
+   const expert=m.goal==='zone'?res.score>=Math.ceil(m.challenge.target*1.4):res.score>=Math.min(m.challenge.marks.length,m.challenge.target+1)
+   earned=1+Number(clean)+Number(expert)
+   starGain=Math.max(0,earned-saved.stars)
+   saved.stars=Math.max(saved.stars,earned)
+   bonus=first?m.bonus:0
+   p.metal+=starGain*3
+   if(first){
+    if(m.prize){grant(p,m.prize);unlock=m.prize;badge(p,'tape-'+m.district)}
+    else part(p,Math.min(4,m.district+2),m.slot,'tour',r,id)
+   }
+  }
+ }
  const factor=k!=='open'?1:players===1?.4:m.id==='play1'?1:.4+.1*players
- const gold=Math.round((800+(6-res.place)*120)*factor)
+ const gold=bonus+Math.round((800+(6-res.place)*120)*factor)
  p.gold+=gold;p.xp+=Math.round(100*factor);p.metal+=Math.ceil(4*factor)
  const d=p.daily,w=p.weekly
  d.n++;d.drift+=Math.floor(res.drift);uniq(d.cars,res.car||p.car);w.n++;uniq(w.tracks,res.track??m.ch)
  if(res.place<=3)w.top++
+ if(p.offline&&res.hits<=2)d.clean=(d.clean||0)+1
  if(players>=2){d.online++;if(ranked)p.rating=Math.max(0,p.rating+Math.round(24*((players+1)/2-res.humanPlace)/(players-1)))}
  p.bests[id]=Math.min(p.bests[id]||1e6,res.time)
  if(ok){
@@ -171,7 +198,7 @@ export function finish(p,m,res,c,players=1,ranked=false,r=rand){
    }
   }
  }
- return {gold,ok,first:ok&&first,...res}
+ return {gold,ok,first:ok&&first,...res,...(k==='tour'?{bonus,unlock,earned,starGain,record,fastest:p.tour[id].fastest}:{})}
 }
 export function apply(p,a,c,now,r=rand){
  const item=p.parts.find(x=>x.id===a.id)
@@ -208,7 +235,7 @@ export function apply(p,a,c,now,r=rand){
   guard(p.draws===100&&['n1','n2','n3'].includes(a.id)&&!owned(p,a.id)&&Object.keys(p.wins).filter(x=>x.startsWith('t')).length>=3*p.cars.filter(x=>x[0]==='n').length,'locked');grant(p,a.id);break}
  case 'claim':{
   const {daily:d,weekly:w}=p, i=a.id,arr=i<4?d:w
-  guard([d.n>=3,d.drift>=1500,d.cars.length>=2,d.online>=1,w.n>=15,w.tracks.length>=5,w.top>=5,w.tech>=1][i]&&!arr.claims.includes(i),'locked')
+  guard([d.n>=3,d.drift>=1500,d.cars.length>=2,p.offline?d.clean>=1:d.online>=1,w.n>=15,w.tracks.length>=5,w.top>=5,w.tech>=1][i]&&!arr.claims.includes(i),'locked')
   arr.claims.push(i)
   if(!i)p.gold+=3000
   if(i===1||i===6)p.metal+=i===1?10:30

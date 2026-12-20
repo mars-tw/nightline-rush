@@ -102,16 +102,16 @@ def init():
   m=bpy.data.materials.new(name)
   m.diffuse_color=[(int(col[i:i+2],16)/255)**2.2 for i in (0,2,4)]+[1.]
   mats[name]=m
-def body(gt,boss):
+def body(gt,boss,edition=""):
  global wheelbase,tireR,hw
  init();addmesh('Coachwork')
  tireR=.367 if gt else .347
- hw=1.034 if gt else .963
+ hw={"r01":.984,"r02":1.008,"r03":1.066}.get(edition,1.034 if gt else .963)
  wheelbase=[-1.345 if gt else -1.32,1.39 if gt else 1.31]
  nose=-2.36 if gt else -2.29
  tail=2.30 if gt else 2.25
  length=tail-nose
- roof=1.135 if boss else 1.175 if gt else 1.287
+ roof={"r01":1.225,"r02":1.382,"r03":1.145}.get(edition,1.135 if boss else 1.175 if gt else 1.287)
  wid=[(nose,.792),(nose+.16,.922),(nose+.41,.982),(-1.36,1),(-.78,.939),(-.18,.896 if gt else .951),(.47,.926 if gt else .948),(.91,.975),(1.39,1.02),(1.86,1.001),(tail-.08,.936),(tail,.832)]
  deck=[(nose,.45 if gt else .52),(nose+.14,.531 if gt else .605),(-1.62,.602 if gt else .697),(-1.0,.67 if gt else .772),(-.3,.75 if gt else .795),(.4,.768 if gt else .82),(1.22,.798 if gt else .878),(1.85,.765 if gt else .872),(tail-.10,.749 if gt else .861),(tail,.664 if gt else .799)]
  def W(z):return hw*interp(wid,z)
@@ -185,6 +185,9 @@ def body(gt,boss):
  zr=1.43 if gt else 1.57
  crest=-.395 if gt else -.19
  back=.242 if gt else .645
+ if edition=="r01":zf,crest,back,zr=-1.03,-.295,.445,1.695
+ if edition=="r02":zf,crest,back,zr=-.85,-.245,1.022,1.751
+ if edition=="r03":zf,crest,back,zr=-1.214,-.468,.28,1.50
  sidebase=.74 if gt else .803
  def cabin(z,s):
   v=interp([(zf,0),(zf+.11,.16),(crest-.09,.95),(crest+.07,1),((crest+back)*.5,1.017),(back,1),(back+.18,.91),(zr-.18,.17),(zr,0)],z)
@@ -275,7 +278,17 @@ def body(gt,boss):
  block((0,.423,tail+.051),(.485,.185,.047),'trim',.018)
  block((0,.425,tail+.078),(.44,.147,.018),'carbon',.008)
  for s in [-1,1]:
-  if not gt:
+  if edition=="r01":
+   for j in range(2):
+    strip([(s*.036,.608+j*.043,tail+.073),(s*.633,.61+j*.043,tail+.075),(s*.836,.66+j*.045,tail+.044)],.014,'led',8)
+   for j in range(5):
+    block((s*(.38+j*.081),.535,tail+.066),(.047,.024,.018),'signal',.004)
+  elif edition=="r02":
+   for j in range(3):
+    x=s*(.496+j*.132)
+    block((x,.620,tail+.078),(.117,.207,.041),'brake',.017)
+    strip([(x,.518,tail+.105),(x,.69,tail+.105),(x+s*.046,.711,tail+.098)],.016,'led',8)
+  elif not gt:
    # A pair of recessed circular tail lamps per side.
    for j in range(2):
     r=.094 if not j else .108
@@ -320,6 +333,14 @@ def body(gt,boss):
  for s in [-1,1]:
   # Wrapped end cap for the brake lighting.
   strip([(s*.84,.619,tail+.012),(s*(W(tail-.11)+.002),.63,tail-.11),(s*W(tail-.33),.676,tail-.33)],.016 if gt else .012,'led')
+ if edition=="r03":
+  # Twin vertical aero fences and paired exhaust surrounds.
+  for s in [-1,1]:
+   fin=[(.54,1.13),(1.42,1.01),(1.85,1.21),(1.94,1.22),(1.85,.789),(.72,.791)]
+   surface([[(s*x,y,z) for z,y in fin]for x in [.332,.352]],'carbon',True,True)
+   strip([(s*.347,1.138,.542),(s*.347,1.022,1.425),(s*.347,1.22,1.85)],.012,'accent')
+   for k in range(3):
+    block((s*.82,.181+.05*k,2.16),(.294,.027,.38),'carbon',.007,-.15)
  if gt:
   if boss:
    # Dorsal stabiliser and roof inlet only on the X-00.
@@ -343,6 +364,28 @@ def body(gt,boss):
   for z,h,l in [(1.84,1.175,.32),(2.145,1.216,.104)]:
    surface([[(u,h+.039*abs(u)**3+v+.069*t*t,z+t*l) for t,v in [(0,0),(.05,.015),(.43,.026),(1,.012),(1,-.009),(.41,-.022),(.07,-.011)]]for u in [-1.059+i*2.118/30 for i in range(31)]],'carbon',True,True)
   strip([(u,1.295+.039*abs(u)**3,2.248)for u in [-1.06+i*.106 for i in range(21)]],.008,'accent')
+ elif edition=="r01":
+  surface([[(u,.86+.042*u*u+dy,z) for z,dy in [(1.885,.001),(2.12,.031),(2.247,.095),(2.264,.114),(2.307,.095),(2.24,-.018),(2.015,-.027)]] for u in [-.886+j*.0443 for j in range(41)]],'paint',True,True)
+  strip([(u,.977+.042*u*u,2.28) for u in [-.88+j*.088 for j in range(21)]],.012,'carbon')
+  for side in [-1,1]:
+   for j in range(5):
+    z=.64+j*.175
+    strip([(side*.61,roofpt(z,.7)[1]+.012,z),(side*.043,roofpt(z,0)[1]+.009,z)],.016,'trim')
+ elif edition=="r02":
+  # Raised all-weather hatch with roof scoop, bridge spoiler and auxiliary lamps.
+  ell((0,roof+.043,.31),(.251,.08,.285),'accent',24)
+  block((0,roof+.051,.07),(.361,.051,.065),'black')
+  for s in [-1,1]:
+   block((s*.744,1.033,1.916),(.052,.466,.31),'paint',.021,-.195)
+   for j in range(2):
+    x=s*(.158+.235*j)
+    lathe((x,.52,nose-.08),[(-.06,.109),(.06,.112),(.08,.092)],'trim',n=26)
+    lathe((x,.52,nose-.08),[(-.065,.089),(-.07,.005)],'day',n=22)
+   for z in [-.884,1.79]:
+    block((s*.89,.204,z),(.238,.288,.032),'accent',.005)
+  block((0,1.283,1.955),(1.672,.066,.32),'carbon',.018,-.09)
+  block((0,1.296,2.114),(1.68,.045,.023),'accent',.006)
+  block((0,1.26,2.099),(.45,.025,.029),'led')
  else:
   # Low-profile curved deck spoiler with integral feet.
   for x in [-.809,.809]:
@@ -387,7 +430,7 @@ def body(gt,boss):
     a=i*2*pi/5
     lathe((s*(offset+.151),tireR+.059*cos(a),ax+.059*sin(a)),[(0,.011),(.008*s,.011),(.012*s,.003)],'mirror','x',6)
    done()
- bpy.ops.export_scene.gltf(filepath=str(OUT/('apex.glb' if boss else 'gt.glb' if gt else 'street.glb')),export_format='GLB',export_yup=True,export_animations=False,export_cameras=False,export_lights=False,export_materials='EXPORT',export_texcoords=False,export_normals=True,export_tangents=False)
+ bpy.ops.export_scene.gltf(filepath=str(OUT/(edition+'.glb' if edition else 'apex.glb' if boss else 'gt.glb' if gt else 'street.glb')),export_format='GLB',export_yup=True,export_animations=False,export_cameras=False,export_lights=False,export_materials='EXPORT',export_texcoords=False,export_normals=True,export_tangents=False)
  # Reduced track models use the same wheel pivots and silhouettes.
  if not boss:
   for ob in [n for n in bpy.context.scene.objects if n.type=='MESH']:
@@ -399,6 +442,8 @@ def body(gt,boss):
    groups=({'accent':'accent','line':'accent','led':'led','day':'day','glass':'glass','paint':'paint','mirror':'brushed','signal':'led','brake':'led','brushed':'brushed'} if ob.name=='Coachwork' else {'rim':'rim','mirror':'rim','brake':'brake','tire':'tire'})
    for j,ma in enumerate(list(ob.data.materials)):
     ob.data.materials[j]=mats[groups.get(ma.name,'carbon')]
-  bpy.ops.export_scene.gltf(filepath=str(OUT/('gt_run.glb' if gt else 'street_run.glb')),export_format='GLB',export_yup=True,export_animations=False,export_cameras=False,export_lights=False,export_materials='EXPORT',export_texcoords=False,export_normals=True,export_tangents=False)
-for gt,boss in [(False,False),(True,False),(True,True)]:body(gt,boss)
+  bpy.ops.export_scene.gltf(filepath=str(OUT/(edition+'_run.glb' if edition else 'gt_run.glb' if gt else 'street_run.glb')),export_format='GLB',export_yup=True,export_animations=False,export_cameras=False,export_lights=False,export_materials='EXPORT',export_texcoords=False,export_normals=True,export_tangents=False)
+if os.environ.get("NIGHTLINE_TOUR_ONLY")!="1":
+ for gt,boss in [(False,False),(True,False),(True,True)]:body(gt,boss)
+for edition in ["r01","r02","r03"]:body(edition=="r03",False,edition)
 

@@ -21,6 +21,9 @@ static func coat(key:String,c:Dictionary,studio:bool):
 	elif key=="accent":
 		vals=["efb447" if boss else (["f1efe3","94f5ef","fa2944","ffbf34","f6fa63","161d27"][model%6] if gt else "202331"),.65,.75]
 	elif key=="rim":vals=["d39848" if boss else ["9c734b","c3cfdd","555d68","ad8465"][model%4],.71,.84]
+	if c.source=="tour":
+		if key=="accent":vals=[{"r01":"15304d","r02":"3672ce","r03":"ffe975"}[c.id],.73,.62]
+		if key=="rim":vals=[{"r01":"c8eaff","r02":"e3aa42","r03":"363c56"}[c.id],.89,.81]
 	var out=ShaderMaterial.new()
 	if RenderingServer.get_current_rendering_method()=="gl_compatibility":
 		if !compat_shader:
@@ -67,7 +70,8 @@ static func assemble(c:Dictionary,high:bool,studio:bool,tires:Array):
 	var special=c.id=="zero"
 	var gt=int(c.tier)>=4||c.source=="rival"
 	var model="apex" if special else ("gt" if gt else "street")
-	if !special&&!studio&&(!high||RenderingServer.get_current_rendering_method()=="gl_compatibility"):model=LOW[model]
+	if c.source=="tour":model=c.id
+	if !special&&!studio&&(!high||RenderingServer.get_current_rendering_method()=="gl_compatibility"):model=LOW.get(model,model+"_run")
 	var src=load("res://motors/"+model+".glb")
 	var root=src.instantiate()
 	root.set_meta("base_scene",src)
@@ -82,8 +86,9 @@ static func assemble(c:Dictionary,high:bool,studio:bool,tires:Array):
 		tires.append(root.find_child(nm,true,false))
 	var m=int(c.model)
 	var code="000" if special else str(m+1).pad_zeros(2)
+	if c.source=="tour":code={"r01":"31","r02":"42","r03":"07"}[c.id]
 	if high||gt:
-		mark(root,"0 0 0" if special else "N R   "+code,Vector3(0,.425,2.396 if gt else 2.346),Vector3.ZERO,.00156,Color("f1c16b") if special else Color("e5f1ff"))
+		mark(root,"0 0 0" if special else ("TW    "+code if c.source=="tour" else "N R   "+code),Vector3(0,.425,2.396 if gt else 2.346),Vector3.ZERO,.00156,Color("f1c16b") if special else Color("e5f1ff"))
 		mark(root,"E M P E R O R" if special else ("N I G H T L I N E" if gt else "K E S T R E L" if c.id=="c01" else "N I G H T L I N E"),Vector3(0, .502 if gt else .612,2.402 if gt else 2.326),Vector3.ZERO,.00065,Color("d7e2ef"))
 		if gt:
 			for side in [-1,1]:

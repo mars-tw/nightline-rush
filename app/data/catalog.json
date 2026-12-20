@@ -49,6 +49,18 @@
   [
    "黑峰島",
    "Black Apex"
+  ],
+  [
+   "蘇花海崖",
+   "Suhua Cliffs"
+  ],
+  [
+   "合歡雪嶺",
+   "Hehuan Pass"
+  ],
+  [
+   "高雄南港區",
+   "Kaohsiung Docks"
   ]
  ],
  "slots": [
@@ -1248,6 +1260,57 @@
     89,
     95,
     79
+   ]
+  },
+  "r01": {
+   "id": "r01",
+   "name": "Tidebreak RS",
+   "tier": 2,
+   "model": 30,
+   "source": "tour",
+   "pi": 482,
+   "color": "20d8c6",
+   "stats": [
+    84,
+    91,
+    90,
+    88,
+    79,
+    85
+   ]
+  },
+  "r02": {
+   "id": "r02",
+   "name": "Snowfinch 4R",
+   "tier": 3,
+   "model": 31,
+   "source": "tour",
+   "pi": 658,
+   "color": "e3e9fc",
+   "stats": [
+    83,
+    83,
+    95,
+    102,
+    101,
+    78
+   ]
+  },
+  "r03": {
+   "id": "r03",
+   "name": "Dockside GT-7",
+   "tier": 4,
+   "model": 32,
+   "source": "tour",
+   "pi": 862,
+   "color": "ff6528",
+   "stats": [
+    101,
+    91,
+    82,
+    87,
+    85,
+    101
    ]
   }
  },
@@ -13951,6 +14014,883 @@
    "rain": false,
    "length": 4350,
    "team": -1
+  },
+  {
+   "id": "tour11",
+   "kind": "tour",
+   "ch": 9,
+   "stage": 0,
+   "title": [
+    "海岸校準",
+    "Calibration"
+   ],
+   "story": [
+    "許岑在兩個車道上架了感應器。讓車身中心穿過發光的門，替她找回第一個時間戳。",
+    "Cross the lit lane with the center of your car to recover the first timestamp."
+   ],
+   "goal": "gate",
+   "challenge": {
+    "goal": "gate",
+    "target": 2,
+    "marks": [
+     [
+      245,
+      -3.25
+     ],
+     [
+      485,
+      3.25
+     ],
+     [
+      680,
+      0
+     ],
+     [
+      916,
+      -3.25
+     ],
+     [
+      1135,
+      3.25
+     ]
+    ],
+    "speed": 0,
+    "place": 0,
+    "radius": 2.7
+   },
+   "requires": [],
+   "rivals": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "team": -1,
+   "seed": 3702,
+   "skill": 41,
+   "pi": 260,
+   "miss": 14,
+   "rain": false,
+   "length": 1220,
+   "district": 0,
+   "prize": "",
+   "bonus": 1200,
+   "slot": 0
+  },
+  {
+   "id": "tour12",
+   "kind": "tour",
+   "ch": 9,
+   "stage": 1,
+   "title": [
+    "林曜的備份",
+    "Yao’s copy"
+   ],
+   "story": [
+    "林曜說錄音開始得太晚。從外線接近海崖，循著門柱的方位重走他的路線。",
+    "Yao thinks the tape starts late. Follow his line through the coastal gates."
+   ],
+   "goal": "gate",
+   "challenge": {
+    "goal": "gate",
+    "target": 4,
+    "marks": [
+     [
+      245,
+      -3.25
+     ],
+     [
+      485,
+      3.25
+     ],
+     [
+      680,
+      0
+     ],
+     [
+      916,
+      -3.25
+     ],
+     [
+      1135,
+      3.25
+     ],
+     [
+      1400,
+      -3.25
+     ]
+    ],
+    "speed": 0,
+    "place": 0,
+    "radius": 2.7
+   },
+   "requires": [
+    "tour11"
+   ],
+   "rivals": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "team": -1,
+   "seed": 3702,
+   "skill": 43,
+   "pi": 280,
+   "miss": 14,
+   "rain": false,
+   "length": 1510,
+   "district": 0,
+   "prize": "",
+   "bonus": 2000,
+   "slot": 1
+  },
+  {
+   "id": "tour13",
+   "kind": "tour",
+   "ch": 9,
+   "stage": 2,
+   "title": [
+    "潮汐表",
+    "Tide table"
+   ],
+   "story": [
+    "維修站的相機靠車速觸發。把氮氣留到測速線前，拍下海面倒影裡的號碼。",
+    "Save nitro for the speed traps and photograph the numbers reflected in the sea."
+   ],
+   "goal": "speed",
+   "challenge": {
+    "goal": "speed",
+    "target": 3,
+    "marks": [
+     [
+      245,
+      0
+     ],
+     [
+      485,
+      0
+     ],
+     [
+      680,
+      0
+     ],
+     [
+      916,
+      0
+     ],
+     [
+      1135,
+      0
+     ],
+     [
+      1400,
+      0
+     ]
+    ],
+    "speed": 175,
+    "place": 0,
+    "radius": 2.7
+   },
+   "requires": [
+    "tour11"
+   ],
+   "rivals": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "team": -1,
+   "seed": 3702,
+   "skill": 45,
+   "pi": 300,
+   "miss": 14,
+   "rain": false,
+   "length": 1530,
+   "district": 0,
+   "prize": "",
+   "bonus": 2000,
+   "slot": 2
+  },
+  {
+   "id": "tour14",
+   "kind": "tour",
+   "ch": 9,
+   "stage": 3,
+   "title": [
+    "末班渡輪",
+    "Last ferry"
+   ],
+   "story": [
+    "林曜帶著另外四位車手出發了。在渡輪離港前跟上他，別漏掉太多道門。",
+    "Keep up with Yao and four other drivers before the ferry departs. Do not skip the gates."
+   ],
+   "goal": "gate",
+   "challenge": {
+    "goal": "gate",
+    "target": 5,
+    "marks": [
+     [
+      245,
+      -3.25
+     ],
+     [
+      485,
+      3.25
+     ],
+     [
+      680,
+      0
+     ],
+     [
+      916,
+      -3.25
+     ],
+     [
+      1135,
+      3.25
+     ],
+     [
+      1400,
+      -3.25
+     ],
+     [
+      1610,
+      0
+     ],
+     [
+      1850,
+      3.25
+     ]
+    ],
+    "speed": 0,
+    "place": 3,
+    "radius": 2.7
+   },
+   "requires": [
+    "tour12",
+    "tour13"
+   ],
+   "rivals": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "team": -1,
+   "seed": 3702,
+   "skill": 47,
+   "pi": 320,
+   "miss": 14,
+   "rain": false,
+   "length": 1940,
+   "district": 0,
+   "prize": "r01",
+   "bonus": 3500,
+   "slot": 0
+  },
+  {
+   "id": "tour21",
+   "kind": "tour",
+   "ch": 10,
+   "stage": 0,
+   "title": [
+    "第一道雪痕",
+    "First tracks"
+   ],
+   "story": [
+    "在紫色路段內帶方向踩煞車。聽到輪胎尖叫後，放鬆轉向，讓車尾順著彎道滑出去。",
+    "Steer and hold the brake inside the violet zones. Ease off the stick as the rear slides."
+   ],
+   "goal": "zone",
+   "challenge": {
+    "goal": "zone",
+    "target": 120,
+    "marks": [
+     [
+      78,
+      200
+     ],
+     [
+      240,
+      381
+     ],
+     [
+      428,
+      534
+     ],
+     [
+      584,
+      682
+     ],
+     [
+      731,
+      883
+     ],
+     [
+      930,
+      1057
+     ],
+     [
+      1095,
+      1171
+     ]
+    ],
+    "speed": 0,
+    "place": 0,
+    "radius": 2.7
+   },
+   "requires": [
+    "tour14"
+   ],
+   "rivals": [
+    3,
+    2,
+    4,
+    5,
+    6
+   ],
+   "team": -1,
+   "seed": 7408,
+   "skill": 57,
+   "pi": 390,
+   "miss": 11,
+   "rain": true,
+   "length": 1290,
+   "district": 1,
+   "prize": "",
+   "bonus": 1200,
+   "slot": 3
+  },
+  {
+   "id": "tour22",
+   "kind": "tour",
+   "ch": 10,
+   "stage": 1,
+   "title": [
+    "回音谷",
+    "Echo run"
+   ],
+   "story": [
+    "星野凜在兩處彎心留下記號。只計算紫色區段內的有效甩尾距離。",
+    "Rin marked the apexes. Only controlled drifting inside violet zones counts."
+   ],
+   "goal": "zone",
+   "challenge": {
+    "goal": "zone",
+    "target": 280,
+    "marks": [
+     [
+      78,
+      200
+     ],
+     [
+      240,
+      381
+     ],
+     [
+      428,
+      534
+     ],
+     [
+      584,
+      682
+     ],
+     [
+      731,
+      883
+     ],
+     [
+      930,
+      1057
+     ],
+     [
+      1095,
+      1171
+     ],
+     [
+      1212,
+      1327
+     ]
+    ],
+    "speed": 0,
+    "place": 0,
+    "radius": 2.7
+   },
+   "requires": [
+    "tour21"
+   ],
+   "rivals": [
+    3,
+    2,
+    4,
+    5,
+    6
+   ],
+   "team": -1,
+   "seed": 7408,
+   "skill": 59,
+   "pi": 410,
+   "miss": 11,
+   "rain": true,
+   "length": 1600,
+   "district": 1,
+   "prize": "",
+   "bonus": 2000,
+   "slot": 4
+  },
+  {
+   "id": "tour23",
+   "kind": "tour",
+   "ch": 10,
+   "stage": 2,
+   "title": [
+    "失焦的鏡頭",
+    "Out of focus"
+   ],
+   "story": [
+    "雪水遮住了攝影機。穿過亮起的感應門，替許岑同步另一台車的畫面。",
+    "Meltwater blinded the camera. Cross the lit gates to sync the second car’s footage."
+   ],
+   "goal": "gate",
+   "challenge": {
+    "goal": "gate",
+    "target": 4,
+    "marks": [
+     [
+      236,
+      0
+     ],
+     [
+      473,
+      -3.25
+     ],
+     [
+      704,
+      3.25
+     ],
+     [
+      928,
+      0
+     ],
+     [
+      1166,
+      -3.25
+     ],
+     [
+      1388,
+      3.25
+     ],
+     [
+      1644,
+      0
+     ]
+    ],
+    "speed": 0,
+    "place": 0,
+    "radius": 2.7
+   },
+   "requires": [
+    "tour21"
+   ],
+   "rivals": [
+    3,
+    2,
+    4,
+    5,
+    6
+   ],
+   "team": -1,
+   "seed": 7408,
+   "skill": 61,
+   "pi": 430,
+   "miss": 11,
+   "rain": true,
+   "length": 1700,
+   "district": 1,
+   "prize": "",
+   "bonus": 2000,
+   "slot": 5
+  },
+  {
+   "id": "tour24",
+   "kind": "tour",
+   "ch": 10,
+   "stage": 3,
+   "title": [
+    "雙車交會",
+    "Two cars"
+   ],
+   "story": [
+    "和星野凜一起入彎，重現錄音裡重疊的輪胎聲。出彎再用氮氣守住名次。",
+    "Slide alongside Rin to match the overlapping tire noise. Boost out to defend your position."
+   ],
+   "goal": "zone",
+   "challenge": {
+    "goal": "zone",
+    "target": 480,
+    "marks": [
+     [
+      78,
+      200
+     ],
+     [
+      240,
+      381
+     ],
+     [
+      428,
+      534
+     ],
+     [
+      584,
+      682
+     ],
+     [
+      731,
+      883
+     ],
+     [
+      930,
+      1057
+     ],
+     [
+      1095,
+      1171
+     ],
+     [
+      1212,
+      1327
+     ],
+     [
+      1590,
+      1712
+     ],
+     [
+      1752,
+      1893
+     ]
+    ],
+    "speed": 0,
+    "place": 3,
+    "radius": 2.7
+   },
+   "requires": [
+    "tour22",
+    "tour23"
+   ],
+   "rivals": [
+    3,
+    2,
+    4,
+    5,
+    6
+   ],
+   "team": -1,
+   "seed": 7408,
+   "skill": 63,
+   "pi": 450,
+   "miss": 11,
+   "rain": true,
+   "length": 2070,
+   "district": 1,
+   "prize": "r02",
+   "bonus": 3500,
+   "slot": 3
+  },
+  {
+   "id": "tour31",
+   "kind": "tour",
+   "ch": 11,
+   "stage": 0,
+   "title": [
+    "七號吊臂",
+    "Crane seven"
+   ],
+   "story": [
+    "啟動舊雷達。每次跨過橘色測速線，系統只記錄當下的車速。",
+    "Wake up the old radar. Each orange line samples your speed once, right as you cross it."
+   ],
+   "goal": "speed",
+   "challenge": {
+    "goal": "speed",
+    "target": 3,
+    "marks": [
+     [
+      271,
+      0
+     ],
+     [
+      468,
+      0
+     ],
+     [
+      723,
+      0
+     ],
+     [
+      970,
+      0
+     ],
+     [
+      1210,
+      0
+     ]
+    ],
+    "speed": 190,
+    "place": 0,
+    "radius": 2.7
+   },
+   "requires": [
+    "tour24"
+   ],
+   "rivals": [
+    15,
+    3,
+    4,
+    5,
+    6
+   ],
+   "team": -1,
+   "seed": 9690,
+   "skill": 68,
+   "pi": 510,
+   "miss": 8,
+   "rain": false,
+   "length": 1390,
+   "district": 2,
+   "prize": "",
+   "bonus": 1200,
+   "slot": 6
+  },
+  {
+   "id": "tour32",
+   "kind": "tour",
+   "ch": 11,
+   "stage": 1,
+   "title": [
+    "港口夜班",
+    "Night shift"
+   ],
+   "story": [
+    "當班技師記得每隔幾個貨櫃就有一道門。穿過正確車道，找回被塗掉的車號。",
+    "Follow the shift mechanic’s gates to identify the missing car number."
+   ],
+   "goal": "gate",
+   "challenge": {
+    "goal": "gate",
+    "target": 5,
+    "marks": [
+     [
+      271,
+      3.25
+     ],
+     [
+      468,
+      0
+     ],
+     [
+      723,
+      -3.25
+     ],
+     [
+      970,
+      3.25
+     ],
+     [
+      1210,
+      -3.25
+     ],
+     [
+      1495,
+      0
+     ],
+     [
+      1715,
+      3.25
+     ]
+    ],
+    "speed": 0,
+    "place": 0,
+    "radius": 2.7
+   },
+   "requires": [
+    "tour31"
+   ],
+   "rivals": [
+    15,
+    3,
+    4,
+    5,
+    6
+   ],
+   "team": -1,
+   "seed": 9690,
+   "skill": 70,
+   "pi": 530,
+   "miss": 8,
+   "rain": false,
+   "length": 1820,
+   "district": 2,
+   "prize": "",
+   "bonus": 2000,
+   "slot": 7
+  },
+  {
+   "id": "tour33",
+   "kind": "tour",
+   "ch": 11,
+   "stage": 2,
+   "title": [
+    "最後通話",
+    "Last call"
+   ],
+   "story": [
+    "軒割在出彎處等你的訊號。先甩尾蓄力，拉直車身後再按氮氣衝過測速線。",
+    "Xuan is waiting for a signal. Charge a drift and add nitro once the car straightens."
+   ],
+   "goal": "speed",
+   "challenge": {
+    "goal": "speed",
+    "target": 4,
+    "marks": [
+     [
+      271,
+      0
+     ],
+     [
+      468,
+      0
+     ],
+     [
+      723,
+      0
+     ],
+     [
+      970,
+      0
+     ],
+     [
+      1210,
+      0
+     ],
+     [
+      1495,
+      0
+     ],
+     [
+      1715,
+      0
+     ]
+    ],
+    "speed": 215,
+    "place": 0,
+    "radius": 2.7
+   },
+   "requires": [
+    "tour31"
+   ],
+   "rivals": [
+    15,
+    3,
+    4,
+    5,
+    6
+   ],
+   "team": -1,
+   "seed": 9690,
+   "skill": 72,
+   "pi": 550,
+   "miss": 8,
+   "rain": false,
+   "length": 1830,
+   "district": 2,
+   "prize": "",
+   "bonus": 2000,
+   "slot": 8
+  },
+  {
+   "id": "tour34",
+   "kind": "tour",
+   "ch": 11,
+   "stage": 3,
+   "title": [
+    "停錶之前",
+    "Stop the clock"
+   ],
+   "story": [
+    "六台車重新排上起跑線。跟緊軒割，趕在計時中斷前把最後幾組讀數送回維修區。",
+    "Six cars return to the grid. Chase Xuan and transmit the final speed readings before the clock stops."
+   ],
+   "goal": "speed",
+   "challenge": {
+    "goal": "speed",
+    "target": 5,
+    "marks": [
+     [
+      271,
+      0
+     ],
+     [
+      468,
+      0
+     ],
+     [
+      723,
+      0
+     ],
+     [
+      970,
+      0
+     ],
+     [
+      1210,
+      0
+     ],
+     [
+      1495,
+      0
+     ],
+     [
+      1715,
+      0
+     ],
+     [
+      1980,
+      0
+     ]
+    ],
+    "speed": 225,
+    "place": 2,
+    "radius": 2.7
+   },
+   "requires": [
+    "tour32",
+    "tour33"
+   ],
+   "rivals": [
+    15,
+    3,
+    4,
+    5,
+    6
+   ],
+   "team": -1,
+   "seed": 9690,
+   "skill": 74,
+   "pi": 570,
+   "miss": 8,
+   "rain": false,
+   "length": 2150,
+   "district": 2,
+   "prize": "r03",
+   "bonus": 3500,
+   "slot": 6
   }
  ],
  "weeks": [
@@ -15300,5 +16240,328 @@
    "真相重現",
    "Truth uncovered"
   ]
+ ],
+ "tour": [
+  {
+   "place": [
+    "蘇花海崖",
+    "Suhua Cliffs"
+   ],
+   "tag": "COAST",
+   "color": "35edd8",
+   "car": "r01",
+   "seed": 3702,
+   "intro": [
+    "許岑從舊車拆下一台錄音機。裡面只有三段雜音，第一段混著海浪和起跑的蜂鳴聲。",
+    "Cen finds an old recorder in the car. Three damaged tapes remain. Surf and a starting buzzer bleed through the first."
+   ],
+   "payoff": [
+    "林曜交出潮汐號的鑰匙。把第一段錄音放慢，能聽見有人報出合歡山的彎道編號。",
+    "Yao hands over the Tidebreak keys. Slowed down, the tape reveals a corner number on Hehuan."
+   ],
+   "ids": [
+    "tour11",
+    "tour12",
+    "tour13",
+    "tour14"
+   ],
+   "ch": 9,
+   "bends": [
+    [
+     104,
+     124,
+     0,
+     0.6632251157578453
+    ],
+    [
+     262,
+     167,
+     0.6632251157578453,
+     -1.3962634015954638
+    ],
+    [
+     526,
+     145,
+     -0.7330382858376184,
+     1.2391837689159741
+    ],
+    [
+     709,
+     122,
+     0.5061454830783556,
+     -0.7853981633974483
+    ],
+    [
+     877,
+     158,
+     -0.2792526803190927,
+     -0.6981317007977319
+    ],
+    [
+     1120,
+     183,
+     -0.9773843811168246,
+     1.3962634015954638
+    ],
+    [
+     1335,
+     152,
+     0.4188790204786391,
+     0.5061454830783555
+    ],
+    [
+     1535,
+     116,
+     0.9250245035569946,
+     -0.9250245035569946
+    ],
+    [
+     1755,
+     124,
+     0,
+     0.6632251157578453
+    ],
+    [
+     1913,
+     167,
+     0.6632251157578453,
+     -1.3962634015954638
+    ],
+    [
+     2177,
+     145,
+     -0.7330382858376184,
+     1.2391837689159741
+    ],
+    [
+     2360,
+     122,
+     0.5061454830783556,
+     -0.7853981633974483
+    ],
+    [
+     2528,
+     158,
+     -0.2792526803190927,
+     -0.6981317007977319
+    ]
+   ]
+  },
+  {
+   "place": [
+    "合歡雪嶺",
+    "Hehuan Pass"
+   ],
+   "tag": "RIDGE",
+   "color": "a5bcff",
+   "car": "r02",
+   "seed": 7408,
+   "intro": [
+    "第二段錄音有兩種輪胎聲。星野凜拿出當年的路書，指出那晚有兩台車先後過彎。",
+    "The second tape holds two tire sounds. Rin’s notes place a second car in the pass."
+   ],
+   "payoff": [
+    "星野凜讓你接手雪隼。兩台車的無線電裡都有同一聲貨櫃吊臂的警示音。",
+    "Rin gives you the Snowfinch. Both radios picked up the same container crane alarm."
+   ],
+   "ids": [
+    "tour21",
+    "tour22",
+    "tour23",
+    "tour24"
+   ],
+   "ch": 10,
+   "bends": [
+    [
+     66,
+     144,
+     0,
+     -1.0122909661567112
+    ],
+    [
+     228,
+     163,
+     -1.0122909661567112,
+     1.8325957145940461
+    ],
+    [
+     416,
+     128,
+     0.8203047484373349,
+     -1.0297442586766545
+    ],
+    [
+     572,
+     120,
+     -0.20943951023931956,
+     1.0122909661567112
+    ],
+    [
+     719,
+     174,
+     0.8028514559173916,
+     -1.6929693744344996
+    ],
+    [
+     918,
+     149,
+     -0.8901179185171081,
+     1.1344640137963142
+    ],
+    [
+     1083,
+     98,
+     0.24434609527920614,
+     0.6981317007977318
+    ],
+    [
+     1200,
+     137,
+     0.9424777960769379,
+     -1.2566370614359172
+    ],
+    [
+     1383,
+     129,
+     -0.3141592653589793,
+     0.3141592653589793
+    ],
+    [
+     1578,
+     144,
+     0,
+     -1.0122909661567112
+    ],
+    [
+     1740,
+     163,
+     -1.0122909661567112,
+     1.8325957145940461
+    ],
+    [
+     1928,
+     128,
+     0.8203047484373349,
+     -1.0297442586766545
+    ],
+    [
+     2084,
+     120,
+     -0.20943951023931956,
+     1.0122909661567112
+    ],
+    [
+     2231,
+     174,
+     0.8028514559173916,
+     -1.6929693744344996
+    ],
+    [
+     2430,
+     149,
+     -0.8901179185171081,
+     1.1344640137963142
+    ]
+   ]
+  },
+  {
+   "place": [
+    "高雄南港區",
+    "Kaohsiung Docks"
+   ],
+   "tag": "DOCKS",
+   "color": "ff9258",
+   "car": "r03",
+   "seed": 9690,
+   "intro": [
+    "許岑查出警示音來自第七座吊臂。軒割傳來一張舊賽程表，最後一欄被人塗掉了。",
+    "Cen traces the alarm to crane seven. Xuan sends a race schedule with the last column blacked out."
+   ],
+   "payoff": [
+    "最後一段錄音裡，軒割喊的是「停止計時」。許岑把三段原檔交給裁判，替當年被取消成績的車手申請複查。你拿到了碼頭廠車的鑰匙。",
+    "Xuan was calling for the clock to stop. Cen sends all three tapes to the stewards for a review of the lost result. The dock racer is yours."
+   ],
+   "ids": [
+    "tour31",
+    "tour32",
+    "tour33",
+    "tour34"
+   ],
+   "ch": 11,
+   "bends": [
+    [
+     128,
+     131,
+     0,
+     0.6632251157578453
+    ],
+    [
+     336,
+     143,
+     0.6632251157578453,
+     -1.0297442586766545
+    ],
+    [
+     564,
+     141,
+     -0.3665191429188092,
+     0.9075712110370513
+    ],
+    [
+     777,
+     149,
+     0.5410520681182421,
+     -1.2740903539558606
+    ],
+    [
+     966,
+     122,
+     -0.7330382858376184,
+     0.8552113334772216
+    ],
+    [
+     1207,
+     139,
+     0.12217304763960307,
+     0.7155849933176752
+    ],
+    [
+     1427,
+     152,
+     0.8377580409572782,
+     -1.3264502315156905
+    ],
+    [
+     1665,
+     143,
+     -0.4886921905584123,
+     0.4886921905584123
+    ],
+    [
+     1936,
+     131,
+     0,
+     0.6632251157578453
+    ],
+    [
+     2144,
+     143,
+     0.6632251157578453,
+     -1.0297442586766545
+    ],
+    [
+     2372,
+     141,
+     -0.3665191429188092,
+     0.9075712110370513
+    ],
+    [
+     2585,
+     149,
+     0.5410520681182421,
+     -1.2740903539558606
+    ]
+   ]
+  }
  ]
 }

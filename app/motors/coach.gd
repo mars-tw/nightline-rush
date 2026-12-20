@@ -52,6 +52,7 @@ static func coat(key:String,c:Dictionary,studio:bool):
 		out.set_shader_parameter("lamp",vals[3] if vals.size()>3 else 0.)
 		return out
 	out.shader=PAINT
+	out.set_shader_parameter("enamel",1.0 if key=="paint" else 0.0)
 	out.set_shader_parameter("pigment",Color(vals[0]))
 	out.set_shader_parameter("studio",load("res://art/garage.png" if studio else "res://art/harbor.png"))
 	out.set_shader_parameter("gloss",vals[1])

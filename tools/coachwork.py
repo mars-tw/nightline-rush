@@ -107,12 +107,12 @@ def body(gt,boss,edition=""):
  init();addmesh('Coachwork')
  tireR=.375 if gt else .356
  hw={"r01":1.015,"r02":1.01,"r03":1.072}.get(edition,1.054 if gt else .993)
- wheelbase=[-1.345 if gt else -1.32,1.39 if gt else 1.31]
+ wheelbase=[-1.427 if gt else -1.395,1.417 if gt else 1.346]
  nose=-2.36 if gt else -2.29
  tail=2.30 if gt else 2.25
  length=tail-nose
- roof={"r01":1.225,"r02":1.324,"r03":1.145}.get(edition,1.135 if boss else 1.165 if gt else 1.233)
- wid=[(nose,.792),(nose+.16,.922),(nose+.41,.982),(-1.36,1),(-.78,.939),(-.18,.896 if gt else .951),(.47,.926 if gt else .948),(.91,.975),(1.39,1.028),(1.78,1.003),(tail-.19,.965),(tail-.091,.932),(tail-.032,.885),(tail,.817)]
+ roof={"r01":1.188,"r02":1.263,"r03":1.122}.get(edition,1.135 if boss else 1.165 if gt else 1.204)
+ wid=[(nose,.792),(nose+.16,.922),(nose+.41,.982),(-1.42,1.008),(-.78,.939),(-.18,.896 if gt else .951),(.47,.926 if gt else .948),(.91,.975),(1.4,1.04),(1.78,1.008),(tail-.19,.965),(tail-.091,.932),(tail-.032,.885),(tail,.817)]
  deck=[(nose,.45 if gt else .52),(nose+.14,.531 if gt else .605),(-1.62,.602 if gt else .697),(-1.0,.67 if gt else .772),(-.3,.75 if gt else .795),(.4,.768 if gt else .82),(1.22,.798 if gt else .878),(1.85,.765 if gt else .872),(tail-.10,.749 if gt else .861),(tail,.664 if gt else .799)]
  def W(z):return hw*interp(wid,z)
  def H(z):return interp(deck,z)
@@ -123,7 +123,7 @@ def body(gt,boss,edition=""):
   return H(z)-.035*u*u+arch(z)*smooth((u-.4)*2.12)**1.65-.063*smooth((u-.823)/.177)**2.7
  def cap(z,u,lift=0):return u*W(z),top(z,abs(u))+lift,z
  def cut(z):
-  r=tireR+.045
+  r=tireR+.038
   a=well(z)
   return max(.123,tireR+sqrt(max(0,r*r-a*a))) if a<=r else .123
  def sidepoint(s,z,t,depth=.0):
@@ -134,7 +134,7 @@ def body(gt,boss,edition=""):
   return (s*(width+depth),y,z)
  zs=[nose+i*length/104 for i in range(105)]
  for z0 in wheelbase:
-  r=tireR+.045
+  r=tireR+.038
   for sign in [-1,1]:zs+=[z0+sign*(r+.002),z0+sign*r,z0+sign*(r-.006)]
  zs=sorted(set(zs))
  for s in [1,-1]:
@@ -156,10 +156,10 @@ def body(gt,boss,edition=""):
    patch(lambda a,b:cap(basez+.056*b-.07*a,s*(.18+.285*a),.005+.009*(1-b)),'carbon',7,2)
    strip([cap(basez-.07*k/8,s*(.18+.285*k/8),.016) for k in range(9)],.003,'brushed')
   for j in range(3 if gt else 1):
-   basez=-1.31+j*.063
+   basez=wheelbase[0]+.01+j*.063
    patch(lambda u,v:cap(basez+v*.032-u*.051,s*(.74+.19*u),.009),'trim',8,1)
   for ax in wheelbase:
-   r=tireR+.046
+   r=tireR+.039
    seg=[(-r,.116),(-r,tireR)]
    seg += [(r*sin(t),tireR+r*cos(t))for t in ((i/40-.5)*pi for i in range(1,40))]
    seg+=[(r,tireR),(r,.116)]
@@ -173,8 +173,12 @@ def body(gt,boss,edition=""):
    for k in range(4,40,6):
     dz,y=seg[k];z=ax+dz
     ell((s*(max(hw-.006,W(z)-.008)+.023),y+.023,z),(.005,.008,.008),'brushed',6)
+   # Caliper fixed to the upright, independent of the spinning disc.
+   xo=hw-.145+(.024 if ax>0 else 0)
+   block((s*(xo+.077),tireR,ax+.188),(.048,.166,.067),'brake',.021)
+   block((s*(xo+.102),tireR,ax+.188),(.005,.083,.012),'line',.004)
    # Inner wheelhouse
-   lathe((s*(hw-.205),tireR,ax),[(0,.002),(0,tireR+.033)],'black','x')
+   lathe((s*(hw-.205),tireR,ax),[(0,.002),(0,tireR+.029)],'black','x')
   strip([sidepoint(s,z,.735,.005)for z in [(-.89+i*1.78/42)for i in range(43)]],.004,'trim')
   block((s*(hw-.035),.108,.01),(.16,.084,1.77),'carbon',.017)
   block((s*(hw+.041),.098,.02),(.022,.017,1.81),'accent' if gt else 'paint',.006)
@@ -424,11 +428,13 @@ def body(gt,boss,edition=""):
  for s in [-1,1]:
   for j,ax in enumerate(wheelbase):
    radius=tireR
-   offset=hw-.126
+   offset=hw-.145+(.024 if j else 0)
    pos=(s*offset,tireR,ax)
    addmesh(('Front' if not j else 'Rear')+('R' if s==1 else 'L'),pos)
    def ring(prof,ma,n=40):lathe(pos,[(s*w,r)for w,r in prof],ma,'x',n)
    ring([(-.14,.199),(-.14,radius-.042),(-.123,radius-.009),(-.10,radius),(.101,radius),(.123,radius-.009),(.142,radius-.036),(.145,radius-.072),(.139,.266),(.111,.265)],'tire',48)
+   for groove in [-.07,-.024,.024,.07]:
+    ring([(groove-.007,radius+.0005),(groove+.007,radius+.0005)],'black',48)
    for r in [radius-.018,radius-.056]:
     arc((s*(offset+.139),tireR,ax),r,.0026,'carbon','x',n=44)
    ring([(.041,.239),(.12,.252),(.145,.267),(.145,.278),(.131,.28),(.116,.271)],'mirror')
@@ -441,7 +447,6 @@ def body(gt,boss,edition=""):
     t=k*pi/12
     for r in [.183,.214]:
      lathe((s*(offset+.065),tireR+r*cos(t),ax+r*sin(t)),[(0,.0053),(s*.002,.001)],'black','x',6)
-   block((s*(offset+.072),tireR,ax+.18),(.056,.19,.073),'brake',.024)
    ring([(.09,.018),(.126,.088),(.146,.078),(.154,.049),(.157,.002)],'rim')
    ring([(.151,.047),(.166,.044),(.17,.011)],'carbon')
    for i in range(10 if gt else 6):

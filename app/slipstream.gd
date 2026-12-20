@@ -28,6 +28,11 @@ var last_spark=-1.
 var wheel_marks=[]
 var yaw_angles=[]
 var dash=0.
+var footprints=[]
+var springs=[]
+var occlusion:ImmediateMesh
+var release=0.
+var rolling=0.
 
 func vessel(additive:bool):
 	var draw=MeshInstance3D.new()
@@ -51,6 +56,7 @@ func vessel(additive:bool):
 func init(parent,track,cam):
 	root=parent;route=track;camera=cam
 	rng.seed=int(track.cfg.seed)+119
+	occlusion=vessel(false)
 	ribbon=vessel(false)
 	smoke=vessel(false)
 	glow=vessel(true)
@@ -74,45 +80,42 @@ func follow(cars,idx,dt,input,vehicles,tires):
 	kick*=exp(-dt*10.)
 	impact=lerpf(impact,float(me[17]),1.-exp(-dt*29.))
 	# Preserve the car's lateral momentum but cap the lens offset on the track edge.
-	var desired_pan=clampf(me[3]*.105+slip*.63,-1.47,1.47)
-	var ease=1.-exp(-dt*8.6)
+	var desired_pan=clampf(me[3]*.078+slip*.77,-1.32,1.32)
+	release=lerpf(release,1. if me[21]>0 else 0.,1.-exp(-dt*(16. if me[21]>0 else 6.)))
 	var bank=route.right(dist)
 	dash=lerpf(dash,boost,1.-exp(-dt*(13. if boost>dash else 5.2)))
 	pan=lerpf(pan,desired_pan,1.-exp(-dt*6.))
-	lean=lerpf(lean,clampf(curve*v*.060+.053*slip+.0048*me[3],-.117,.117),1.-exp(-dt*7.4))
+	lean=lerpf(lean,clampf(curve*v*.038+.028*slip+.0025*me[3],-.073,.073),1.-exp(-dt*7.4))
 	boom=lerpf(boom,float(me[1]),1.-exp(-dt*6.4)) if init_done else float(me[1])
 	var yaw=route.heading(dist-1.)
 	# Aim the camera forward through the corner. Use unwrapped tangent angles.
 	var ahead=route.heading(dist+16.+ratio*13.)
 	swing=lerpf(swing,clampf(ahead-yaw,-.48,.48),1.-exp(-dt*6.2))
 	var lateral=clampf(boom-me[1],-1.7,1.7)
-	var back=5.68-ratio*.22+dash*.39+absf(slip)*.26
-	var lift=1.98-ratio*.24-dash*.095+absf(slip)*.18+acceleration*.003
+	var back=5.95-ratio*.18+dash*.34+absf(slip)*.33+release*.13
+	var lift=1.95-ratio*.28-dash*.11+absf(slip)*.19+acceleration*.002-release*.061
 	var flutter=ratio*ratio*(.004+dash*.011)
 	var bump=sin(time*51.)*flutter+sin(time*79.)*impact*.085
-	var side=clampf(me[1]+lateral*.23-pan*.59-swing*2.05,-6.62,6.62)
+	var side=clampf(me[1]+lateral*.23-pan*.58-swing*1.48,-6.62,6.62)
 	var rig=route.loc(dist-back,side,lift+bump)
 	rig+=bank*(impact*.21*sin(64.*time)+kick*.045)
 	camera.position=rig
-	var look=route.loc(dist+6.7,me[1]*.91+me[3]*.074+swing*1.15,.64+ratio*.055-dash*.022)
+	var look=route.loc(dist+6.7,me[1]*.91+me[3]*.048+swing*1.85,.51+ratio*.036-dash*.03)
 	camera.look_at(look)
 	camera.rotate_object_local(Vector3.FORWARD,lean+impact*.028*sin(time*62.))
-	var f=55.0+ratio*11.2+dash*8.3+kick*1.8+absf(slip)*3.2
+	var f=53.5+ratio*10.4+dash*7.8+kick*1.6+absf(slip)*2.5+release*1.8
 	camera.fov=lerpf(camera.fov,f,1.-exp(-dt*9.2)) if init_done else f
+	occlusion.clear_surfaces()
+	occlusion.surface_begin(Mesh.PRIMITIVE_TRIANGLES)
 	for i in cars.size():
 		var k=cars[i]
 		var c=vehicles[i]
 		var d:float=k[0]
-		var direction=(route.center(d+1.)-route.center(d-1.)).normalized()
-		var cross=route.right(d)
-		var up=cross.cross(direction).normalized()
-		c.position=route.loc(d,k[1],.032)
-		c.look_at(c.position+direction,up)
 		if i==yaw_angles.size():yaw_angles.append(k[14])
 		yaw_angles[i]=lerpf(yaw_angles[i],k[14],1.-exp(-dt*(11. if absf(k[4])>.1 else 17.)))
-		c.rotate_object_local(Vector3.UP,-yaw_angles[i])
-		c.rotate_object_local(Vector3.FORWARD,-clampf(k[15]*.039+route.curve(d)*1.27,-.062,.062))
-		if i==idx:c.rotate_object_local(Vector3.RIGHT,clampf(acceleration*.0018,-.052,.036)-kick*.043)
+		if i==springs.size():
+			springs.append([Vector3.ZERO,Vector3.ZERO,0.])
+			footprints.append([])
 		var gap=d-dist
 		c.visible=gap>-8.0&&gap<187.
 		# A chasing rival behind our bumper must never pass through the chase lens.
@@ -126,10 +129,8 @@ func follow(cars,idx,dt,input,vehicles,tires):
 			tag.visible=gap>2.45&&gap<72.0
 			tag.pixel_size=clampf((gap+6.0)*.00089,.004,.019)
 			tag.position.y=1.85
-		for j in 4:
-			var tire=tires[4*i+j]
-			tire.rotation.x-=dt*k[2]/.353
-			if j<2:tire.rotation.y=clampf(-k[15]*.31+k[4]*.56,-.58,.58)
+		seat(c,k,i,tires,dt,i==idx)
+	occlusion.surface_end()
 	if !route.compact:
 		var tails=PackedVector4Array()
 		for i in cars.size():
@@ -167,17 +168,12 @@ func effects(k,car,inputs,dt,pack,player,vehicles):
 	var origin=car.global_position
 	var rear=car.basis.z
 	var axle=car.basis.x
-	var brake:bool=(inputs&4)!=0
+	var brake:bool=(inputs&12)!=0
+	var shell=car.get_node("Suspension")
 	var throttle:float=k[16]
 	var mark:bool=skid>.18||brake&&k[2]>12
-	var center=origin+rear*1.35
 	if mark:
-		var tyres=[]
-		for side in [-1,1]:
-			var patch=center+axle*side*.876
-			var travel=1.35+side*float(k[14])*.86
-			patch.y=route.loc(d-travel,float(k[1])+side*.84+1.35*sin(-k[14]),.029).y
-			tyres.append(patch)
+		var tyres=[footprints[player][2]+Vector3.UP*.014,footprints[player][3]+Vector3.UP*.014]
 		if wheel_marks&&tyres[0].distance_to(wheel_marks[0])<8:
 			stripes.append([time,wheel_marks,tyres])
 		wheel_marks=tyres
@@ -221,12 +217,12 @@ func effects(k,car,inputs,dt,pack,player,vehicles):
 	glow.clear_surfaces()
 	glow.surface_begin(Mesh.PRIMITIVE_TRIANGLES)
 	for side in [-1,1]:
-		var emitter=car.to_global(Vector3(side*.574,.628,2.407))
+		var emitter=shell.to_global(Vector3(side*.574,.628,2.407))
 		var strength=.85 if brake else .28
 		soft(glow,emitter,right*.59,up*.106,Color(1.,.033,.016,strength))
 		soft(glow,emitter,right*.86,up*.032,Color(1.,.13,.045,strength*.91))
 		if throttle>.01||kick>.15:
-			var tip=car.to_global(Vector3(side*(.43 if car.get_meta("gt",false) else .61),.237,2.46))
+			var tip=shell.to_global(Vector3(side*(.43 if car.get_meta("gt",false) else .61),.237,2.46))
 			var fire=maxf(throttle,kick*1.15)
 			var dir=rear*fire*(.87+.19*sin(76.*time+side))
 			var tint=Color("28ceff") if throttle>.1 else Color("ff9223")
@@ -238,10 +234,10 @@ func effects(k,car,inputs,dt,pack,player,vehicles):
 		var opponent=vehicles[i]
 		if i==player||!opponent.visible||pack[i][0]<d+1.||pack[i][0]>d+58.:continue
 		for side in [-1,1]:
-			var p=opponent.to_global(Vector3(side*.59,.625,2.43))
+			var p=opponent.get_node("Suspension").to_global(Vector3(side*.59,.625,2.43))
 			soft(glow,p,right*.58,up*.17,Color(1.,.028,.013,.51))
 			if pack[i][16]>.05:
-				var tip=opponent.to_global(Vector3(side*(.43 if opponent.get_meta("gt",false) else .61),.244,2.44))
+				var tip=opponent.get_node("Suspension").to_global(Vector3(side*(.43 if opponent.get_meta("gt",false) else .61),.244,2.44))
 				soft(glow,tip,right*.37,up*.26,Color(.046,.65,1.,.89))
 				quad(glow,tip+up*.089,tip-up*.089,tip+opponent.basis.z*.84,tip+opponent.basis.z*.84,Color(.5,.93,1.,.94),Color(.1,.45,1.,0.))
 	for spark in sparks:
@@ -250,4 +246,55 @@ func effects(k,car,inputs,dt,pack,player,vehicles):
 		var q=point-spark[2]*.062
 		quad(glow,point+up*.017,point-up*.017,q,q,Color(1,.73,.09,max(0.,1.-t*2.4)),Color(1,.26,.04,.04))
 	glow.surface_end()
+
+
+func seat(c,k,i,tires,dt,hero):
+	var d:float=k[0]
+	var scale3:Vector3=c.get_meta("dimensions")
+	var origin:Vector3=route.loc(d,k[1])
+	var tangent:Vector3=(route.center(d+1.)-route.center(d-1.)).normalized()
+	var up:Vector3=route.right(d).cross(tangent).normalized()
+	var forward=tangent.rotated(up,-yaw_angles[i])
+	var axis=forward.cross(up).normalized()
+	var patches=[]
+	var avg=0.
+	for j in 4:
+		var rest:Vector3=tires[4*i+j].get_meta("rest")*scale3
+		var p=origin+axis*rest.x-forward*rest.z
+		p.y=route.asphalt_y(p,d+(p-origin).dot(tangent))
+		patches.append(p)
+		avg+=p.y*.25
+	var across:Vector3=patches[1]-patches[0]+patches[3]-patches[2]
+	var ahead:Vector3=patches[0]+patches[1]-patches[2]-patches[3]
+	up=across.cross(ahead).normalized()
+	forward=up.cross(across).normalized()
+	axis=forward.cross(up).normalized()
+	var middle:Vector3=(patches[0]+patches[1]+patches[2]+patches[3])*.25
+	origin.y=avg-((origin-middle)*Vector3(1,0,1)).dot(up)/up.y
+	c.transform=Transform3D(Basis(axis*scale3.x,up*scale3.y,-forward*scale3.z),origin)
+	footprints[i]=patches
+	var st=springs[i]
+	var load=clampf(k[15]*.017+route.curve(d)*k[2]*.028,-.031,.031)
+	var pitch=clampf(acceleration*.00112,-.023,.021)-kick*.026 if hero else 0.
+	var target=Vector3(pitch,-.004-absf(load)*.21,-load)
+	# Critically damped sprung mass with bounded substeps, independent of wheel contact.
+	var steps=maxi(1,ceili(dt*100))
+	var step=dt/steps
+	for n in steps:
+		st[1]+=((target-st[0])*384.-st[1]*31.)*step
+		st[0]+=st[1]*step
+	var body=c.get_node("Suspension")
+	body.rotation=Vector3(st[0].x,0.,st[0].z)
+	body.position.y=st[0].y
+	st[2]=fposmod(st[2]+dt*k[2],100000.)
+	soft(occlusion,origin+up*.024,axis*1.75,forward*3.75,Color(.005,.006,.019,.98))
+	for j in 4:
+		var tire=tires[4*i+j]
+		var radius:float=tire.get_meta("rest").y*scale3.y
+		var patch:Vector3=patches[j]
+		var steering=clampf(-k[15]*.26+k[4]*.50,-.54,.54) if j<2 else 0.
+		tire.position=c.to_local(patch+up*(radius-.003))
+		tire.basis=Basis(Vector3.UP,steering)*Basis(Vector3.RIGHT,-st[2]/radius)
+		soft(occlusion,patch+up*.013,axis*.41,forward*.62,Color(.003,.005,.01,.98))
+		soft(occlusion,patch+up*.022-axis*.55*signf(j%2-.5),axis*1.06,forward*1.8,Color(.003,.005,.01,.87))
 

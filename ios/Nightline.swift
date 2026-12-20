@@ -343,7 +343,7 @@ private final class Nightline: NSObject, GKMatchDelegate {
         let proofs=begin["proofs"] as? [String] ?? []
         waitingForScene = game == nil
         var time: Date? = waitingForScene ? nil : Date().addingTimeInterval(3)
-        timer=Timer.scheduledTimer(withTimeInterval:0.05,repeats:true){ [weak self] timer in
+        let clock=Timer(timeInterval:0.05,repeats:true){ [weak self] timer in
             guard let self=self,!self.waitingForScene else {return}
             if time==nil {time=Date().addingTimeInterval(3)}
             guard let start=time,Date()>=start else {return}
@@ -359,6 +359,8 @@ private final class Nightline: NSObject, GKMatchDelegate {
             }
             if step["end"] as? Bool==true {timer.invalidate()}
         }
+        timer=clock
+        RunLoop.main.add(clock,forMode:.common)
     }
     func match(_ match:GKMatch,player: GKPlayer,didChange state:GKPlayerConnectionState){
         DispatchQueue.main.async {

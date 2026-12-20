@@ -83,6 +83,11 @@ var pos=[]
 var player=0
 var buttons={}
 var active_touches={}
+var preferences={"style":0,"response":1,"mirrored":false,"layout":1,"haptics":true}
+var drive_config=ConfigFile.new()
+var training=0
+var drill
+const DRIVE_PREFS="user://drive.cfg"
 var mask=0
 var pad
 var sim_shots=false
@@ -134,6 +139,11 @@ func _notification(what):
 	if what in [NOTIFICATION_APPLICATION_FOCUS_OUT,NOTIFICATION_APPLICATION_PAUSED]:
 		active_touches.clear()
 		if is_instance_valid(pad):pad.reset()
+		if current=="race"&&!first_race_frame&&mask!=0&&!replaying:
+			if native_enabled:native({"op":"input","mask":0,"ready":true})
+			elif socket&&socket.get_ready_state()==WebSocketPeer.STATE_OPEN:
+				seq+=1
+				socket.send_text(JSON.stringify({"type":"key","seq":seq,"mask":0}))
 		mask=0;last_mask=-1
 	if what==NOTIFICATION_WM_CLOSE_REQUEST&&OS.get_name()=="Windows":
 		loop.stop();engine.stop();road_noise.stop();tires_audio.stop()
@@ -192,9 +202,14 @@ func _ready():
 		if x=="--showroom"&&OS.get_name()!="iOS":showroom=true
 		if x=="--en":lang=1
 	if OS.get_name()=="Windows"&&OS.get_executable_path().get_file().to_lower()=="nightlinerush-arcade.exe":arcade_preview=true
-	if OS.get_name()=="Windows"&&OS.get_executable_path().get_file().to_lower() in ["nightlinerush-tour.exe","nightlinerush-night.exe"]:tour_preview=true
+	if OS.get_name()=="Windows"&&OS.get_executable_path().get_file().to_lower() in ["nightlinerush-tour.exe","nightlinerush-night.exe","nightlinerush-pro.exe"]:tour_preview=true
 	lang=int(ProjectSettings.get_setting("nightline/language",lang))
 	if OS.get_name()=="iOS":lang=0 if OS.get_locale_language().begins_with("zh") else 1
+	if drive_config.load(DRIVE_PREFS)==OK:
+		for option in preferences:
+			var saved=drive_config.get_value("touch",option,preferences[option])
+			if typeof(saved)==typeof(preferences[option]):
+				preferences[option]=saved if saved is bool else clampi(saved,0,2)
 	if FileAccess.file_exists("user://lang.txt"):lang=int(FileAccess.get_file_as_string("user://lang.txt"))%2
 	local=url.begins_with("http://127.0.0.1:")
 	if native_enabled:
@@ -284,7 +299,7 @@ func fit_camera():
 	if !vp:return
 	var area=get_viewport().get_visible_rect().size
 	var ratio=clampf(area.x/maxf(area.y,1.),1.20,2.55)
-	var height=288. if is_compatibility else (720. if native_enabled else 810.)
+	var height=288. if is_compatibility else (720. if native_enabled else 900.)
 	if current!="race":ratio=16./9.
 	var budget=height*height*16./9.
 	var actual=minf(height,sqrt(budget/ratio))
@@ -295,6 +310,7 @@ func reflow():
 	var size=get_viewport().get_visible_rect().size
 	ui.scale=Vector2.ONE*minf(size.x/1440,size.y/810)
 	ui.position=(size-ui.size*ui.scale)*.5
+	if is_instance_valid(pad):pad.arrange(preferences,ui.position/ui.scale)
 	fit_camera()
 
 func setup_audio():
@@ -426,6 +442,7 @@ func toast(s):
 	if is_instance_valid(bar)&&v<=msg_serial:bar.queue_free()
 
 func clear(page):
+	if page not in ["wait","race","results"]:training=0;drill=null
 	load_cycle+=1
 	pad=null
 	current=page
@@ -673,6 +690,7 @@ func arcade_menu():
 	txt(909,450,433,43,tr2("自動油門，按住方向鍵和空白鍵甩尾。","Auto throttle. Hold a turn + SPACE."),20,WHITE)
 	txt(909,493,435,41,tr2("出彎放開空白鍵，再按 Shift 噴氮氣。","Release SPACE, then boost with Shift."),20,HINT)
 	btn(907,561,430,90,tr2("開始試駕     ENTER","Drive     ENTER"),quick_sprint,LIME,27)
+	if grid_preview:btn(332,661,253,70,tr2("彎道特訓","Corner school"),school,PANEL,23,AQUA)
 	btn(61,661,253,70,tr2("前往主選單","Main menu"),home)
 	txt(65,604,732,42,tr2("A / D  轉向       S  煞車       空白鍵  甩尾       Shift  氮氣","A / D   TURN        S   BRAKE        SPACE   DRIFT        SHIFT   NITRO"),23)
 func active_paint(id):
@@ -712,12 +730,13 @@ func settings():
 	clear("settings")
 	status(tr2("設定與帳號","Settings"),-1)
 	txt(78,126,1140,60,tr2("本機生涯存檔" if local||device_save else "Game Center 存檔","Device career" if local||device_save else "Game Center"),32,LIME)
-	para(78,192,1120,85,tr2("左手滑動控制球轉向，右手點煞車減速。轉向時按住煞車甩尾，出彎放開再按氮氣。\n鍵盤用 A、D 轉向，S 煞車，空白鍵甩尾，Shift 氮氣，E 使用道具。","Steer with the left thumb. Tap to brake or hold while turning to drift. Release and slide to nitro.\nKeyboard: A / D steer, S brake, Space drift, Shift nitro, E item."),23)
+	para(78,192,1120,85,tr2("輕點煞車減速，轉向時按住煞車甩尾。出彎時，手指從煞車滑到氮氣就能加速。\n鍵盤用 A、D 轉向，S 煞車，空白鍵甩尾，Shift 氮氣，E 使用道具。","Tap to brake. Hold the brake while steering to drift. Slide straight to nitro on exit.\nKeyboard: A / D steer, S brake, Space drift, Shift nitro, E item."),23)
 	btn(78,324,350,68,tr2("音效與音樂","Audio")+("   ON" if audio_on else "   OFF"),func():audio_on=!audio_on;AudioServer.set_bus_mute(0,!audio_on);settings())
 	btn(450,324,350,68,tr2("收藏與結局","Journal"),journal)
 	btn(824,324,400,68,tr2("隱私權與廣告檢舉","Privacy / Report ad"),privacy)
 	btn(78,438,350,68,tr2("刪除玩家資料","Delete data"),func():confirm(tr2("確定永久刪除本遊戲的車庫與進度？","Permanently delete this game profile?"),func():send({"op":"delete"},switch_account if native_enabled else func():get_tree().quit()),settings),PANEL,22,CORAL)
 	if native_enabled:btn(450,438,350,68,tr2("切換車庫","Switch garage"),switch_account)
+	btn(824,438,400,68,tr2("觸控設定與試按","Touch controls"),drive_settings,PANEL,24,AQUA)
 	btn(78,598,302,70,tr2("回首頁","Home"),home,LIME)
 func privacy():
 	clear("privacy");status(tr2("玩家隱私","Your privacy"),-1)
@@ -877,6 +896,7 @@ func details(v):
 	txt(65,410,1260,50,"AI     /     "+"     ·     ".join(names),21,HINT)
 	if mode=="car"&&m.stage==0:txt(65,482,831,43,tr2("完賽 %d / 3 次","Finishes %d / 3")%mini(3,p.wins.get(m.id,0)),23,AQUA)
 	if mode=="open":
+		if m.id=="play5":btn(828,475,275,62,tr2("彎道特訓","Corner school"),school,PANEL,23,AQUA)
 		if track>=9:route_card(C.tour[track-9],m,915,108,430,265)
 		btn(65,475,313,62,tr2("切換賽道","Next track"),func():track=(track+1)%track_count();details(m))
 		if ctx.has("specCup")&&m.id in ["play0","play5"]:
@@ -1137,7 +1157,8 @@ func stop_race():
 		else:welcome()
 		return
 	packet={};mask=0
-	if in_sprint:arcade_menu()
+	if training:school()
+	elif in_sprint:arcade_menu()
 	elif m.get("kind","")=="tour":tour_map()
 	else:races()
 func handle_packet(data):
@@ -1203,13 +1224,17 @@ func build_hud():
 	block(40,36,5,107,LIME)
 	meta.place=txt(61,40,200,77,"1 / 6",53,WHITE,true)
 	txt(62,107,203,36,("%d LIVE   %d AI"%[packet.players,packet.grid.size()-packet.players]),20,AQUA,true)
-	if m.id=="play5":txt(46,369,302,43,"SPEC    /    PI 600",22,GOLD,true)
+	if m.id=="play5"&&!training:txt(46,369,302,43,"SPEC    /    PI 600",22,GOLD,true)
 	if m.id in ["play1","play2","play3"]&&!device_save:txt(46,369,366,45,tr2("正式排位","RANKED") if packet.ranked else tr2("休閒賽，不計排位","CASUAL   /   UNRANKED"),20,GOLD)
 	block(472,38,496,57,Color("081123be"))
 	meta.time=txt(503,39,428,52,"",30,WHITE,true,1)
 	block(468,102,504,8,Color("1e2d41"))
 	meta.bar=block(468,102,8,8,LIME)
-	if m.goal!="finish"&&!m.has("challenge"):txt(276,114,280,45,goal(m.goal),20,WHITE)
+	if training&&m.id=="play5":
+		drill=load("res://corner_school.gd").new().start(training,packet.cfg)
+		block(471,174,498,52,Color("071329df"))
+		meta.lesson=txt(478,174,484,52,"",23,WHITE,false,1)
+	elif m.goal!="finish"&&!m.has("challenge"):txt(276,114,280,45,goal(m.goal),20,WHITE)
 	if world.ride:attach_navigation()
 	meta.speed=txt(1125,23,165,89,"",76,WHITE,true,2)
 	if !world.ride:txt(1113,104,181,35,"KM / H",23,WHITE,true,2)
@@ -1226,12 +1251,7 @@ func build_hud():
 		pad.english=lang==1
 		pad.pickup=packet.cfg.items
 		ui.add_child(pad)
-		var wide=clampf(ui.position.x/ui.scale.x*.49,0.,79.)
-		var tall=clampf(ui.position.y/ui.scale.y*.43,0.,60.)
-		pad.stick+=Vector2(-wide,tall)
-		pad.brake+=Vector2(wide,tall)
-		pad.nitro+=Vector2(wide,tall)
-		pad.item+=Vector2(wide,tall)
+		pad.arrange(preferences,ui.position/ui.scale)
 		return
 	if packet.cfg.items:touch.append([1120,489,263,91,tr2("道具","Item"),32])
 	for v in touch:
@@ -1242,7 +1262,7 @@ func build_hud():
 func controls(dt):
 	if pad:
 		var k=pos[player]
-		return pad.sample(dt,k[2],k[5],int(k[6]),countdown)
+		return pad.sample(dt,k[2],k[5],int(k[6]),countdown,k[21])
 	var value=0
 	for pair in [[1,KEY_LEFT,KEY_A],[2,KEY_RIGHT,KEY_D],[4,KEY_DOWN,KEY_S],[8,KEY_SPACE,KEY_Z],[16,KEY_SHIFT,KEY_X],[32,KEY_E,KEY_C]]:
 		if Input.is_key_pressed(pair[1])||Input.is_key_pressed(pair[2]):value|=pair[0]
@@ -1262,6 +1282,7 @@ func _input(e):
 			elif e.keycode in [KEY_LEFT,KEY_A]:change_demo(-1)
 			elif e.keycode in [KEY_RIGHT,KEY_D]:change_demo(1)
 			elif e.keycode==KEY_TAB:next_course()
+		elif current=="results"&&training&&e.keycode==KEY_ENTER:start_race(false)
 		elif current=="results"&&in_sprint&&e.keycode==KEY_ENTER:quick_sprint()
 		elif current=="home"&&e.keycode==KEY_ENTER:career()
 		elif current in ["details","tour_brief"]&&e.keycode==KEY_ENTER:start_race(false)
@@ -1270,9 +1291,12 @@ func _input(e):
 	if current in ["home","garage","paint","arcade","tour_car","prize"]:
 		if e is InputEventMouseMotion&&e.button_mask==MOUSE_BUTTON_MASK_LEFT:world.garage_angle+=e.relative.x*.006
 		if e is InputEventScreenDrag:world.garage_angle+=e.relative.x*.006
-	if current!="race":return
+	if current not in ["race","drive_settings"]:return
 	if pad:
-		if e is InputEventScreenTouch:pad.contact(e.index,(e.position-ui.position)/ui.scale,e.pressed&&!e.canceled)
+		if OS.get_name()=="Windows"&&current=="drive_settings":
+			if e is InputEventMouseButton&&e.button_index==MOUSE_BUTTON_LEFT:pad.contact(-1,(e.position-ui.position)/ui.scale,e.pressed)
+			if e is InputEventMouseMotion&&pad.fingers.has(-1):pad.contact(-1,(e.position-ui.position)/ui.scale,true,true)
+		if e is InputEventScreenTouch:pad.contact(e.index,(e.position-ui.position)/ui.scale,e.pressed&&!e.canceled,false,e.canceled)
 		elif e is InputEventScreenDrag:pad.contact(e.index,(e.position-ui.position)/ui.scale,true,true)
 		return
 	if e is InputEventScreenTouch||e is InputEventScreenDrag:
@@ -1285,6 +1309,8 @@ func _input(e):
 
 func _process(dt):
 	if replaying:return
+	if current=="drive_settings"&&pad:
+		pad.sample(dt,50.,75.,1,-1.)
 	if native_enabled&&scene_ready:native_events()
 	if device_save&&busy:
 		inbox_elapsed+=dt
@@ -1315,12 +1341,13 @@ func _process(dt):
 	packet_age+=dt
 	if sim_shots&&pad:
 		var seconds=snap.tick*.05
-		pad.contact(30,pad.stick+Vector2(-78 if seconds<.46 else (68 if seconds>3.4 else 0),0),seconds<.46||seconds>3.4&&seconds<5.55)
+		pad.contact(30,pad.stick,seconds<.46||seconds>3.4&&seconds<5.55)
+		pad.contact(30,pad.stick+Vector2(-78 if seconds<.46 else (68 if seconds>3.4 else 0),0),true,true)
 		pad.contact(31,pad.brake,seconds>3.45&&seconds<5.55)
 		pad.contact(32,pad.nitro,seconds>.6&&seconds<2.6||seconds>6.)
 	mask=controls(dt)
 	if sim_shots&&pad:sim_capture()
-	if elapsed>=.1||mask!=last_mask&&elapsed>=.042:
+	if elapsed>=.1||mask!=last_mask&&elapsed>=(.015 if pad else .042):
 		last_mask=mask
 		seq+=1
 		var data={"type":"key","seq":seq,"mask":mask}
@@ -1343,6 +1370,10 @@ func render_race(dt):
 	world.drive(pos,player,dt,mask)
 	var car=pos[player]
 	if meta.has("radar"):update_navigation(car)
+	if meta.has("lesson"):
+		drill.update(snap.tick,snap.cars[player])
+		meta.lesson.text="%02d / %02d     %s"%[drill.score,drill.bends.size(),drill.prompt(car,lang==1)]
+		meta.lesson.modulate=Color("ffaf70") if drill.inside&&drill.dirty else (LIME if drill.inside&&(drill.boost if training==1 else drill.apex) else WHITE)
 	if !world.ride:engine.pitch_scale=(.75+car[2]*.044+fmod(car[2],17.0)*.029)*(.83 if p.badges.has("v"+p.car+"0")||p.badges.has("engine")&&p.car=="zero" else 1.0)
 	meta.speed.text=str(int(car[2]*3.6))
 	meta.place.text="%d  /  %d"%[snap.order.find(float(player))+1,pos.size()]
@@ -1353,7 +1384,7 @@ func render_race(dt):
 		var power=world.ride.dash
 		screen_fx.set_shader_parameter("speed",clampf((car[2]-17.)/51.,0.,1.))
 		screen_fx.set_shader_parameter("boost",power)
-		screen_fx.set_shader_parameter("bend",world.ride.swing)
+		screen_fx.set_shader_parameter("bend",clampf(world.ride.swing+.18*car[4],-.54,.54))
 		screen_fx.set_shader_parameter("damage",absf(car[17]))
 		engine.pitch_scale=(.44+car[18]*2.48)*(1. if packet.grid[player].id=="c01" else .88)
 		engine.volume_db=-11.+car[18]*4.-(5. if car[20]>0 else 0.)
@@ -1377,10 +1408,17 @@ func results():
 	txt(73,130,700,191,"P"+str(int(z.place)),157,LIME if z.ok else CORAL,true)
 	txt(78,344,1067,82,tr2("挑戰成功","Finished") if z.ok else tr2("未達成目標","Objective missed"),44)
 	txt(80,449,1110,58,"%.3f S      /      DRIFT %d M      /      HITS  %d      /      + %d CR"%[z.time,z.drift,z.hits,z.gold],33,GOLD,true)
+	if training&&drill:
+		var key="%d_%d"%[track,training]
+		var best=maxi(drill.score,drive_config.get_value("best",key,0))
+		drive_config.set_value("best",key,best)
+		if !replaying:drive_config.save(DRIVE_PREFS)
+		txt(80,504,1215,47,(tr2("甩尾接氮氣","Drift boost") if training==1 else tr2("彎心走線","Apex line"))+tr2("     成功 %d / %d 彎     本機最佳 %d","     %d / %d corners     Best %d")%[drill.score,drill.bends.size(),best],24,AQUA)
+		btn(950,565,375,86,tr2("換項特訓","Change drill"),school)
 	var go=career if m.kind=="main" else (apex if m.kind=="apex" else races)
 	if in_sprint:go=quick_sprint
 	if m.id=="play5":go=func():start_race(false)
-	btn(79,565,466,86,tr2("再跑一場   ENTER","Race again   ENTER") if in_sprint||m.id=="play5" else (tr2("繼續","Continue") if z.ok else tr2("再試一次","Retry")),go if z.ok||in_sprint else func():details(m),LIME,26)
+	btn(79,565,466,86,tr2("再跑一場   ENTER","Race again   ENTER") if in_sprint||m.id=="play5" else (tr2("繼續","Continue") if z.ok else tr2("再試一次","Retry")),go if z.ok||in_sprint||m.id=="play5" else func():details(m),LIME,26)
 	btn(568,565,353,86,tr2("賽事中心","Races"),races)
 	if in_sprint:
 		btn(950,565,375,86,tr2("換車或換賽道","Change car / track"),arcade_menu)
@@ -1836,4 +1874,64 @@ func update_navigation(k):
 		c=LIME if k[27]>0 else CORAL
 	meta.next_gate.text=text
 	meta.next_gate.add_theme_color_override("font_color",c)
+
+
+func tune(field):
+	if preferences[field] is bool:preferences[field]=!preferences[field]
+	else:preferences[field]=(preferences[field]+1)%3
+	drive_config.set_value("touch",field,preferences[field])
+	if drive_config.save(DRIVE_PREFS)!=OK:push_warning("Unable to save control settings")
+	drive_settings()
+
+func drive_settings():
+	clear("drive_settings")
+	status(tr2("觸控設定與試按","Touch controls"),-1)
+	var rows=[
+		["style",tr2("轉向方式","Steering"),tr2("浮動控制球|固定控制球|左右點按","Floating|Fixed|Tap arrows")],
+		["response",tr2("靈敏度","Sensitivity"),tr2("穩定|標準|靈敏","Smooth|Normal|Quick")],
+		["layout",tr2("按鈕大小","Button size"),tr2("小|中|大","Small|Medium|Large")],
+		["mirrored",tr2("轉向用手","Steer with"),tr2("左手|右手","Left|Right")],
+		["haptics",tr2("甩尾震動","Drift haptics"),tr2("關閉|開啟","Off|On")]]
+	for i in rows.size():
+		var k=rows[i][0]
+		var x=56+268*i
+		txt(x,114,251,42,rows[i][1],23,HINT,false,1)
+		var enabled=i!=1||preferences.style!=2
+		var choice=rows[i][2].split("|")[int(preferences[k])] if enabled else "—"
+		btn(x,166,250,79,choice,tune.bind(k) if enabled else null,PANEL,25,AQUA)
+	var lines=tr2("在轉向區按下再左右滑動。|從控制球中心往左右滑動。|按住左箭頭或右箭頭轉向。","Touch down and slide sideways.|Slide from the centre of the stick.|Hold either steering arrow.").split("|")
+	txt(72,286,1296,53,lines[preferences.style]+tr2("轉向時按住煞車，出彎滑到氮氣。"," Hold brake to drift, slide to nitro on exit."),25,WHITE,false,1)
+	txt(419,420,602,47,tr2("在這裡試按，不會消耗氮氣","Try the controls here"),22,GOLD,false,1)
+	btn(554,532,332,84,tr2("完成","Done"),settings,LIME,27)
+	pad=load("res://touch_drive.gd").new()
+	pad.english=lang==1
+	ui.add_child(pad)
+	pad.arrange(preferences,ui.position/ui.scale)
+	pad.hint=false
+
+
+func school():
+	in_sprint=false
+	clear("school");status(tr2("彎道特訓","Corner school"),-1)
+	m=missions.play5
+	room_code=""
+	txt(74,109,1294,52,l(C.places[track])+"     /     PI 600",34,LIME)
+	btn(968,105,176,61,tr2("上一條","Previous"),func():track=posmod(track-1,track_count());school())
+	btn(1160,105,178,61,tr2("下一條","Next"),func():track=(track+1)%track_count();school())
+	for i in 2:
+		var x=74+i*649
+		block(x,202,618,376,Color("0d192eda"))
+		block(x,202,618,4,AQUA if !i else GOLD)
+		txt(x+28,223,558,65,tr2("甩尾接氮氣","Drift boost") if !i else tr2("彎心走線","Apex line"),34,WHITE)
+		var desc=tr2("轉向時按住煞車，甩尾至少 24 公尺。過了彎心，照提示滑到氮氣，別碰牆。","Hold brake while turning, drift for 24 m, then slide to nitro when prompted. Avoid the walls.") if !i else tr2("在彎道中段靠內線，以至少 137 km/h 通過彎心，保持路線直到出彎，別碰牆。","Keep to the inside through the apex at 137 km/h or more. Exit without touching the wall.")
+		para(x+28,296,554,104,desc,24)
+		txt(x+28,402,554,44,tr2("本機最佳   %d 彎","Personal best    %d corners")%drive_config.get_value("best","%d_%d"%[track,i+1],0),22,HINT)
+		btn(x+28,472,557,78,tr2("開始特訓","Start drill"),begin_drill.bind(i+1),LIME if !i else GOLD,26)
+	txt(77,596,1268,50,tr2("每個彎各計一次。特訓紀錄只存在這台裝置，名次與獎勵沿用同級追逐規則。","One point per clean corner. Records stay on this device. Spec race rewards still apply."),21,HINT)
+	btn(74,675,287,73,tr2("返回","Back"),arcade_menu if grid_preview else races)
+	btn(382,675,323,73,tr2("觸控設定與試按","Touch controls"),drive_settings)
+
+func begin_drill(which):
+	training=which
+	start_race(false)
 

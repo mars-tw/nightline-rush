@@ -1,0 +1,12 @@
+{
+  "asset": "ridge",
+  "license": "CC-BY-SA-4.0",
+  "author": "Nightline Rush / mars-tw",
+  "source": "Original generated bitmap, identical to distributed master. Edit directly in a raster editor. Generation is not deterministic.",
+  "prompt": "Create ONE original extra-wide panoramic environment texture for a high-end 3D night racing game. Photorealistic landscape photograph, 3:1 landscape aspect ratio or the widest possible. A level, perfectly horizontal, wide cylindrical panorama from a driver's eye with natural color and soft atmospheric perspective. The horizon is EXACTLY at the vertical midpoint. The upper 1/3 is open textured sky, the middle third contains the main scenery, the bottom third is darker land or water. Edge to edge scene with no borders or typography. No roads, no racetrack, no driver, no car, no barriers, no signage, no text, no people, no logos, no icons, no UI whatsoever. Real aerial perspective, rich shadows, not an illustration. Cinematic blue hour high mountain pass above a rugged Taiwanese alpine forest in winter, natural uneven snow-laced evergreen trees with individually readable branches below the horizon, tremendous craggy snow-streaked mountain ridges rising into misty ribbons of twilight after a storm. Realistic bluish snow in the last light, a razor edge of apricot alpenglow on upper peaks, slate blue sky. Sawtooth chain of mountains filling the middle. Vary the size and distance of every tree. Immersive natural beauty, strong silhouettes yet real photographic detail.",
+  "parameters": {
+    "horizon": 0.546,
+    "yaw": 0.57,
+    "azimuthSpan": 3.5
+  }
+}

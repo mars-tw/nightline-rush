@@ -1,59 +1,74 @@
 shader_type spatial;
-render_mode unshaded, cull_disabled;
-uniform vec3 pigment : source_color = vec3(0.8,0.1,0.04);
-uniform sampler2D studio : source_color, filter_linear_mipmap, repeat_enable;
-uniform float gloss=0.86;
-uniform float metal=0.5;
-uniform float lamp=0.0;
-uniform float glazing=0.0;
-uniform float weave=0.0;
-uniform float race=0.0;
+render_mode unshaded,cull_disabled;
+uniform vec3 pigment:source_color=vec3(.7,.3,.02);
+uniform sampler2D studio:source_color,filter_linear_mipmap,repeat_disable;
+uniform vec3 horizon=vec3(.55,.5,3.8);
+uniform vec3 air:source_color=vec3(.34,.46,.61);
+uniform float gloss=.86;
+uniform float metal=.5;
+uniform float lamp=0.;
+uniform float glazing=0.;
+uniform float weave=0.;
+uniform float race=0.;
 uniform float travel=0.;
 uniform float covered=0.;
-varying vec3 p;
-void vertex(){p=VERTEX;}
+varying vec3 local_pos;
+varying float depth;
+void vertex(){
+ local_pos=VERTEX;
+ depth=length((MODELVIEW_MATRIX*vec4(VERTEX,1.)).xyz);
+}
+float line_gloss(float u,float size){
+ return exp(-abs(u)*size);
+}
 void fragment(){
- vec3 n=normalize((INV_VIEW_MATRIX * vec4(NORMAL,0.)).xyz);
- vec3 eye=normalize((INV_VIEW_MATRIX * vec4(VIEW,0.)).xyz);
- n *= mix(-1.,1.,step(0.,dot(n,eye)));
+ vec3 n=normalize((INV_VIEW_MATRIX*vec4(NORMAL,0.)).xyz);
+ vec3 eye=normalize((INV_VIEW_MATRIX*vec4(VIEW,0.)).xyz);
+ n*=mix(-1.,1.,step(0.,dot(n,eye)));
  vec3 r=reflect(-eye,n);
- float fr=pow(1.-abs(dot(eye,n)),3.);
- vec2 uv=vec2(atan(r.z,r.x)/6.283185+0.54,0.61-0.48*r.y);
- vec3 env=textureLod(studio,uv,1.2+(1.0-gloss)*5.).rgb;
- float roof=dot(n,normalize(vec3(0.55,0.94,0.11)));
- float light=0.15+0.63*max(roof,0.)+0.19*max(n.z,0.)+0.2*max(-n.x,0.);
- float high=smoothstep(0.08,.75,p.y);
- float occlusion=mix(0.64,1.,high);
- vec3 paint=pigment;
- if(weave>0.0){
+ float ndv=clamp(dot(eye,n),0.,1.);
+ float fresnel=pow(1.-ndv,4.);
+ float u=horizon.y+atan(r.x,-r.z)/horizon.z;
+ float v=clamp(horizon.x-asin(clamp(r.y,-.99,.99))*.69,.01,.98);
+ vec2 uv=vec2(1.-abs(mod(u,2.)-1.),v);
+ vec3 env=textureLod(studio,uv,.74+(1.-gloss)*4.75).rgb;
+ vec3 p=local_pos;
+ float key=clamp(dot(n,normalize(vec3(-.52,.71,-.21))),0.,1.);
+ float warm=clamp(dot(n,normalize(vec3(.62,.28,.48))),0.,1.);
+ float top=clamp(n.y*.5+.5,0.,1.);
+ float shoulder=smoothstep(.27,.86,p.y);
+ float shade=mix(.42,1.,smoothstep(.045,.58,p.y));
+ vec3 color=pigment;
+ if(weave>.0){
   vec2 st=(p.xz+vec2(p.y*.54,p.y))*112.;
-  float twill=.5+.5*sin((st.x+st.y)*3.14159)*cos((st.x-st.y)*1.57);
-  paint*=0.67+.46*twill;
+  color*=.79+.24*sin((st.x+st.y)*3.14159)*cos((st.x-st.y)*1.57);
  }
- vec3 outCol=paint*light*occlusion;
+ float period=mix(20.,8.,covered);
+ float along=mod(travel+period*.5-p.z*.9,period)-period*.5;
+ float reach=race*exp(-abs(along)*.31);
+ vec3 skylight=vec3(.53,.71,1.)*(.06+.63*top*top+.24*key);
+ vec3 sunset=vec3(1.,.65,.37)*(.11+.39*warm*warm);
  float clear=gloss*gloss;
- outCol+=env*clear*(0.18+fr*1.06+glazing*.42+metal*.18);
- outCol+=vec3(.27,.47,.76)*clear*(.04+fr*.48)*smoothstep(-.22,.36,r.y);
- // Long light strips run across the car's clear coat. Reflections follow each curved panel.
- float h1=abs(r.y-.31-.08*r.x);
- float h2=abs(r.y-.74+.13*r.z);
- float h3=abs(r.x+.45+.1*r.y);
- float broad=.14*exp(-h1*10.)+.12*exp(-h2*6.);
- float streak=.87*(1.-smoothstep(.004,.039,h1))+.74*(1.-smoothstep(.011,.035,h2))+.46*(1.-smoothstep(.004,.024,h3));
- vec3 spec=vec3(.76,.86,1.)*(broad+streak)*(.25+fr*.62+.20*metal);
- spec*=smoothstep(-.28,.12,r.y);
- outCol+=spec*clear*mix(1.,.68,race);
- outCol+=clear*vec3(1.,.55,.18)*pow(max(dot(r,normalize(vec3(-.4,.15,-.9))),0.),32.)*.62;
- outCol+=pigment*clear*(.08+.41*high)*(.64+.36*sin(4.*n.y));
- if(race>0.){
-  float period=mix(20.,8.,covered);
-  float dist=mod(travel+period*.5-p.z+r.z*4.8,period)-period*.5;
-  float band=exp(-abs(dist)*1.47);
-  float overhead=exp(-abs(dist)*.38);
-  outCol*=mix(.62,.24,covered)+overhead*.39;
-  outCol+=gloss*gloss*band*vec3(.44,.61,.85)*smoothstep(.21,.85,r.y);
-  outCol+=gloss*gloss*exp(-abs(r.y-.10)*17.)*vec3(.019,.15,.25);
- }
- if(glazing>0.)outCol=outCol*.46+vec3(.002,.006,.012);
- ALBEDO=outCol+pigment*lamp;
+ float canopy=mix(1.,.27,covered);
+ vec3 base=color*(skylight+sunset)*shade*canopy*mix(.82,.55,race);
+ base+=color*(.04+reach*.20)*(.32+.68*top);
+ float flake=pow(max(0.,dot(eye,reflect(-normalize(vec3(-.4,.6,.65)),n))),18.);
+ base+=color*clear*(.023+.07*shoulder+.22*flake);
+ float a=abs(r.y-.21+.08*r.x);
+ float b=abs(r.y-.63-.12*r.z);
+ vec3 stripe=vec3(.68,.83,1.)*(line_gloss(a,18.)*.22+line_gloss(a,130.)*.59+line_gloss(b,46.)*.37);
+ float lamps=abs(mod(travel-p.z*1.3+r.z*5.6+period*.5,period)-period*.5);
+ vec3 overhead=vec3(1.,.85,.62)*(line_gloss(lamps,2.3)*.82+line_gloss(lamps,18.)*2.3);
+ stripe+=race*overhead*smoothstep(.41,.85,r.y);
+ stripe+=vec3(.39,.69,1.)*line_gloss(r.y-.095,48.)*.39;
+ vec3 reflection=env*(.30+.7*canopy)*(1.2+.8*glazing)+stripe*(.34+.57*metal);
+ float critical=clear*(.25+.42*metal+.55*fresnel);
+ float skyward=smoothstep(-.12,.21,r.y);
+ vec3 finish=base+reflection*critical+clear*fresnel*vec3(.10,.17,.29);
+ finish+=vec3(.11,.155,.205)*clear*skyward*(.4+.6*metal)*(.11+.76*shoulder);
+ finish*=mix(.64,1.,smoothstep(.10,.68,p.y)+.24*top);
+ if(glazing>.0)finish=mix(vec3(.004,.008,.015),reflection,.19+.46*fresnel);
+ if(lamp>0.)finish+=pigment*lamp;
+ float mist=race*(1.-exp(-max(depth-12.,0.)*.0048));
+ ALBEDO=mix(finish,air,mist*.91);
 }

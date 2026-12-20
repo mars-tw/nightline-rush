@@ -139,7 +139,13 @@ func build_car(c:Dictionary,high=false,paint={}):
 	var w=.943 if gt else .90
 	var roof=1.287 if !gt else (1.135 if c.id=="zero" else 1.175)
 	root.set_meta("gt",gt)
-	shadow(root,3.1,5.88,.005,.95)
+	if !is_garage&&course:
+		for finish in root.get_meta("coats",[]):
+			finish.set_shader_parameter("studio",course.vista.panorama)
+			finish.set_shader_parameter("horizon",course.vista.params)
+			finish.set_shader_parameter("air",course.vista.mist)
+	shadow(root,3.38,6.15,.018,.89)
+	if high:shadow(root,2.72,5.64,.03,.87)
 	if !paint.is_empty():
 		var v=library.decals.get(paint.decal,{})
 		if v:
@@ -279,6 +285,7 @@ func race(data):
 	cfg=data.cfg
 	if cfg.has("arcade"):
 		course=Road.new().init(cfg)
+		course.scene_settings=library.scenery
 		course.build(car_root)
 		ride=Chase.new().init(car_root,course,camera)
 	else:build_track()

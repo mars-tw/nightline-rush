@@ -1,4 +1,4 @@
-import {writeFileSync} from 'node:fs'
+import {readFileSync,writeFileSync} from 'node:fs'
 const split=s=>s.split('|'), pair=(z,e)=>[z,e], pad=n=>String(n).padStart(2,'0')
 const teams=[['赤弦','Crimson Chord'],['蒼穹','Skyline Works'],['逆光','Afterlight']]
 const places=[['台灣・基隆港','Keelung'],['日本・榛山','Haruna Ridge'],['澳洲・金岸','Gold Coast'],['義大利・白石城','Pietra'],['德國・松林環道','Pine Ring'],['英國・霧灣','Mist Bay'],['美國・港區高架','West Harbor'],['加拿大・極光谷','Aurora Valley'],['黑峰島','Black Apex']]
@@ -97,6 +97,7 @@ for(const w of weeks)for(let j=0;j<8;j++)mission('a'+pad(w.id)+j,'event',[1,2,5,
  w.theme.map((x,k)=>x+' · '+(k?['Trials','Challenge','Boss']:['活動賽','高手賽','首領賽'])[j===7?2:j>=5?1:0]+' '+(j+1)),
  ['完成本週指定賽事，累積賽季積分。最後一場挑戰黑峰車手。','Earn season points. Face the Black Apex driver in the final.'],['finish','podium','boost','drift','clean','win','clean','win'][j],{week:w.id,...(j===7?{rivals:[10+w.id%6]}:{})})
 for(const [i,t] of ['Sprint','Duel','Grid','Items','Trial'].entries())mission('play'+i,'open',i,0,[['自由練習','山道決戰','巔峰排位','道具狂飆','零號計時'][i],t],['自由選擇車款。','Choose your car.'],'finish',{rivals:i===1?[2]:i===4?[15]:[1,2,3,4,5],length:2300})
+mission('play5','open',0,0,['同級追逐','Spec challenge'],['六車統一 PI 600 與配件規格。跟緊前車蓄積氮氣，在出彎前選好超車路線，搶進前三名。','All six cars have the same PI 600 tune. Draft to build nitro and choose your passing line before the exit. Finish in the top three.'],'podium',{rivals:[2,1,4,3,15],length:2100,pi:600,skill:91,miss:6})
 const endings=split('世界漂移冠軍|雙王牌車隊|獨立挑戰者|原廠首席車手|世界車隊總冠軍|創立新車隊|平民車隊奇蹟|重建傳奇車隊|下一代車隊經理|帝王繼承者|自由的車手|真相重現').map((z,i)=>[z,split('Drift champion|Twin aces|Independent|Factory lead|Team champion|New garage|Miracle team|Legacy restored|Next manager|Heir to the throne|Free driver|Truth uncovered')[i]])
 // One extra championship, two weekly trials, a monthly officers' race and the anniversary.
 const specials=[
@@ -130,7 +131,8 @@ car('r02','Snowfinch 4R',3,31,'tour',658,'e3e9fc',[83,83,95,102,101,78])
 car('r03','Dockside GT-7',4,32,'tour',862,'ff6528',[101,91,82,87,85,101])
 import {tourData} from './tour.mjs'
 const tour=tourData(places,missions)
-const data={teams,places,slots,tiers,cars,missions,weeks,decals,npc,endings,tour}
+const scenery=Object.fromEntries(['ridge','coast','dock','fir','surfaces'].map(name=>[name,JSON.parse(readFileSync(new URL('../skins/source/'+name+'.json',import.meta.url))).parameters]))
+const data={teams,places,slots,tiers,cars,missions,weeks,decals,npc,endings,tour,scenery}
 writeFileSync(new URL('../app/data/catalog.json',import.meta.url),JSON.stringify(data,null,1)+'\n')
 console.log('missions',missions.length,'cars',Object.keys(cars).length)
 

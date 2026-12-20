@@ -3,7 +3,7 @@ import {design,dynamics,integrate,pilot,extraFrame} from './arcade.mjs'
 const clamp=(n,l,h)=>Math.min(h,Math.max(l,n))
 export function rules(m,track=m.ch){
  const seed=m.seed
- return {length:m.length,track,seed:track>=9&&!m.challenge?[3702,7408,9690][track-9]:seed,wet:m.rain||track===10,...(m.challenge?{challenge:m.challenge}:{}),items:m.id==='play3',a:30+track*2,b:8+(seed%6),f:89+(seed%23),g:39+(track%4)*4,phase:seed%12}
+ return {length:m.length,track,...(m.id==='play5'?{specRace:true}:{}),seed:track>=9&&!m.challenge?[3702,7408,9690][track-9]:seed,wet:m.rain||track===10,...(m.challenge?{challenge:m.challenge}:{}),items:m.id==='play3',a:30+track*2,b:8+(seed%6),f:89+(seed%23),g:39+(track%4)*4,phase:seed%12}
 }
 export function bend(q,d){
  return -q.a/Math.pow(q.f,2)*Math.sin(d/q.f+q.phase)-q.b/Math.pow(q.g,2)*Math.sin(d/q.g)
@@ -16,6 +16,12 @@ export function makeRace(m,humans,npcs,track){
   const n=npcs[i]
   const pi=m.pi-(grid.length-1)*4
   grid.push({h:false,slot:grid.length,alias:n.alias,style:n.style,id:n.car,npc:i,pi,skill:m.skill,miss:m.miss,stats:n.stats.slice()})
+ }
+ if(cfg.specRace){
+  if(!arcade)throw Error('spec race requires an arcade client')
+  for(const o of grid){
+   o.pi=600;o.stats=[87,91,90,91,91,90];o.style=o.h?'driver':['driver','brake','drift','speed','line','all'][o.slot]
+  }
  }
  if(motion===3)cfg.arcade=3
  const cars=grid.map((o,i)=>({...(arcade?dynamics():{}),i,d:-((Math.floor((grid.length-1-i)/2))*6),x:i%2?2:-2,v:0,side:0,slip:0,n:70,boost:0,drift:0,hits:0,lock:0,t:0,thrust:0,shield:0,slow:0,item:0,pick:0}))

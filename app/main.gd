@@ -118,6 +118,7 @@ var device_save=false
 var inbox_elapsed=0.
 var region=0
 var tour_preview=false
+var grid_preview=false
 var focus_stage=""
 var guest=false
 var fade_time=0.0
@@ -186,11 +187,12 @@ func _ready():
 		if x=="--qa":qa=true
 		if x=="--arcade":arcade_preview=true
 		if x=="--tour":tour_preview=true
+		if x=="--spec":grid_preview=true
 		if x=="--exhibition"&&OS.get_name()!="iOS":exhibition=true
 		if x=="--showroom"&&OS.get_name()!="iOS":showroom=true
 		if x=="--en":lang=1
 	if OS.get_name()=="Windows"&&OS.get_executable_path().get_file().to_lower()=="nightlinerush-arcade.exe":arcade_preview=true
-	if OS.get_name()=="Windows"&&OS.get_executable_path().get_file().to_lower()=="nightlinerush-tour.exe":tour_preview=true
+	if OS.get_name()=="Windows"&&OS.get_executable_path().get_file().to_lower() in ["nightlinerush-tour.exe","nightlinerush-night.exe"]:tour_preview=true
 	lang=int(ProjectSettings.get_setting("nightline/language",lang))
 	if OS.get_name()=="iOS":lang=0 if OS.get_locale_language().begins_with("zh") else 1
 	if FileAccess.file_exists("user://lang.txt"):lang=int(FileAccess.get_file_as_string("user://lang.txt"))%2
@@ -648,7 +650,7 @@ func quick_sprint():
 	if busy:return
 	in_sprint=true
 	room_code=""
-	m=missions.play0
+	m=missions.play5 if grid_preview else missions.play0
 	start_race(false)
 func arcade_menu():
 	in_sprint=false
@@ -658,13 +660,13 @@ func arcade_menu():
 	shade(Color("060a1600"),Color("060c1dfe"))
 	block(60,53,6,34,LIME)
 	txt(82,49,515,38,"NIGHTLINE   /   RUSH      +      ARCADE",29,WHITE,true)
-	txt(65,107,540,54,tr2("六車自由練習","Six-car sprint"),34)
-	txt(67,167,618,41,tr2("本機試駕   •   5 名 AI   •   離開後不存檔","LOCAL   /   5 AI   /   TEMPORARY GARAGE"),21,AQUA)
+	txt(65,107,650,54,tr2("同級追逐   /   PI 600","Spec challenge   /   PI 600") if grid_preview else tr2("六車自由練習","Six-car sprint"),34)
+	txt(67,167,755,41,tr2("六車統一性能   •   目標前三名   •   不存檔","EQUAL TUNE    /    TOP 3    /    LOCAL") if grid_preview else tr2("本機試駕   •   5 名 AI   •   離開後不存檔","LOCAL   /   5 AI   /   TEMPORARY GARAGE"),21,AQUA)
 	block(871,66,508,645,Color("081023ec"))
 	block(871,66,508,5,LIME)
 	txt(907,94,417,45,"SELECT    /    %02d    +    %02d"%[1+p.cars.find(p.car),p.cars.size()],25,LIME,true)
 	txt(905,150,450,57,("軒割  ·  " if p.car=="zero"&&lang==0 else "")+namecar(p.car),30)
-	txt(907,214,403,33,("GT   /   " if C.cars[p.car].tier>=4 else "STREET   /   ")+C.tiers[C.cars[p.car].tier]+"     +     PI  %d"%ctx.setup.pi,23,AQUA,true)
+	txt(907,214,403,33,("GT   /   " if C.cars[p.car].tier>=4 else "STREET   /   ")+C.tiers[C.cars[p.car].tier]+"     +     PI  %d"%(600 if grid_preview else ctx.setup.pi),23,AQUA,true)
 	btn(907,270,208,59,tr2("‹   上一台","‹   Previous"),func():change_demo(-1))
 	btn(1130,270,207,59,tr2("下一台   ›","Next   ›"),func():change_demo(1))
 	btn(907,352,430,75,l(C.places[track])+"     /    TAB   ›",next_course,Color("18283c"),24)
@@ -801,7 +803,7 @@ func races():
 	 ["09   TRIAL",tr2("零號計時","Ghost trial"),func():details(missions.play4)],
 	 ["10   SPECIAL",tr2("特殊車任務","Mastery"),func():listing("car")],
 	 ["11   EXTRA","BLACK APEX" if p.cursor>=82||p.endings else "???",apex if p.endings else null],
-	 ["12   FREE RUN",tr2("自由練習","Practice"),func():details(missions.play0)]]
+	 ["12   SPEC  /  600",tr2("同級追逐","Spec challenge"),func():details(missions.play5)] if ctx.has("specCup") else ["12   FREE RUN",tr2("自由練習","Practice"),func():details(missions.play0)]]
 	for i in list.size():
 		var x=55+(i%4)*336
 		var y=125+int(i/4)*171
@@ -877,6 +879,8 @@ func details(v):
 	if mode=="open":
 		if track>=9:route_card(C.tour[track-9],m,915,108,430,265)
 		btn(65,475,313,62,tr2("切換賽道","Next track"),func():track=(track+1)%track_count();details(m))
+		if ctx.has("specCup")&&m.id in ["play0","play5"]:
+			btn(399,475,400,62,tr2("切換至同級追逐","Switch to spec challenge") if m.id=="play0" else tr2("切換至自由練習","Switch to practice"),func():details(missions.play5 if m.id=="play0" else missions.play0),Color("24324b"),22,AQUA)
 		if !device_save&&m.id in ["play1","play2","play3"]:
 			btn(399,475,342,62,tr2("好友房號","Room")+"  "+(room_code if room_code else "—"),room_dialog)
 	elif mode!="car":txt(65,481,1080,51,tr2("自動加速   /   左手轉向   /   轉向時按住煞車甩尾   /   出彎按氮氣","Auto throttle   /   Steer + brake to drift   /   Nitro on exit"),21,HINT)
@@ -1199,12 +1203,13 @@ func build_hud():
 	block(40,36,5,107,LIME)
 	meta.place=txt(61,40,200,77,"1 / 6",53,WHITE,true)
 	txt(62,107,203,36,("%d LIVE   %d AI"%[packet.players,packet.grid.size()-packet.players]),20,AQUA,true)
+	if m.id=="play5":txt(46,369,302,43,"SPEC    /    PI 600",22,GOLD,true)
 	if m.id in ["play1","play2","play3"]&&!device_save:txt(46,369,366,45,tr2("正式排位","RANKED") if packet.ranked else tr2("休閒賽，不計排位","CASUAL   /   UNRANKED"),20,GOLD)
 	block(472,38,496,57,Color("081123be"))
 	meta.time=txt(503,39,428,52,"",30,WHITE,true,1)
 	block(468,102,504,8,Color("1e2d41"))
 	meta.bar=block(468,102,8,8,LIME)
-	if m.goal!="finish"&&!m.has("challenge"):txt(276,114,298,45,goal(m.goal),20,WHITE)
+	if m.goal!="finish"&&!m.has("challenge"):txt(276,114,280,45,goal(m.goal),20,WHITE)
 	if world.ride:attach_navigation()
 	meta.speed=txt(1125,23,165,89,"",76,WHITE,true,2)
 	if !world.ride:txt(1113,104,181,35,"KM / H",23,WHITE,true,2)
@@ -1374,7 +1379,8 @@ func results():
 	txt(80,449,1110,58,"%.3f S      /      DRIFT %d M      /      HITS  %d      /      + %d CR"%[z.time,z.drift,z.hits,z.gold],33,GOLD,true)
 	var go=career if m.kind=="main" else (apex if m.kind=="apex" else races)
 	if in_sprint:go=quick_sprint
-	btn(79,565,466,86,tr2("再跑一場   ENTER","Race again   ENTER") if in_sprint else (tr2("繼續","Continue") if z.ok else tr2("再試一次","Retry")),go if z.ok||in_sprint else func():details(m),LIME,26)
+	if m.id=="play5":go=func():start_race(false)
+	btn(79,565,466,86,tr2("再跑一場   ENTER","Race again   ENTER") if in_sprint||m.id=="play5" else (tr2("繼續","Continue") if z.ok else tr2("再試一次","Retry")),go if z.ok||in_sprint else func():details(m),LIME,26)
 	btn(568,565,353,86,tr2("賽事中心","Races"),races)
 	if in_sprint:
 		btn(950,565,375,86,tr2("換車或換賽道","Change car / track"),arcade_menu)

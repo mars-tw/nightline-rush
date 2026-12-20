@@ -57,9 +57,9 @@ function aim(s,k,o){
    line=alt;break
   }
  }
- const slide=Math.abs(forecast)>.0075&&k.v>33&&['drift','all','brake'].includes(o.style)&&!miss
+ const slide=Math.abs(forecast)>(q.specRace?.0045:.0075)&&k.v>33&&['drift','all','brake'].includes(o.style)&&!miss
  const steer=clamp((line-k.x)*.30-k.side*.062+clamp(forecast*k.v*k.v*.016,-.71,.71)*(slide?1.12:1),-1,1)
- const sprint=(o.style==='nitro'||o.style==='all'||dice>.67)&&Math.abs(next)<.003&&k.n>22&&k.d>85
+ const sprint=q.specRace?(k.n>6&&(k.d<54&&s.tick>=9+k.i*2||k.d>140&&Math.abs(next)<.003&&k.exit<3&&!miss)):(o.style==='nitro'||o.style==='all'||dice>.67)&&Math.abs(next)<.003&&k.n>22&&k.d>85
  return {steer,drift:slide,nitro:sprint,use:true,err:miss}
 }
 export function pilot(s,k,o){return aim(s,k,o)}
@@ -130,11 +130,11 @@ export function integrate(s,k,o,input,ai){
  k.n=clamp(k.n+(boost?-1.43:loaded?.64:.14+.21*k.drafting),0,100)
  const vbase=40+o.pi*.040+st[0]*.115
  let top=vbase*(1+k.gas*(.186+st[5]*.001)+k.drafting*.046)
- if(ai)top*=(.693+.245*(o.skill||60)/100+(o.style==='speed'?.012:0))*(input.err?.82:1)
+ if(ai&&!q.specRace)top*=(.693+.245*(o.skill||60)/100+(o.style==='speed'?.012:0))*(input.err?.82:1)
  const turnLoad=Math.max(0,Math.abs(angleDemand)-(14+slide*16)*grip)
  top*=1-clamp(turnLoad*.0075,0,.37)
  if(k.slow>0)top*=.67
- const throttle=(6.3+o.pi*.005+st[1]*.052)*(1+.44*(1-fast))*(ai?.89:1)
+ const throttle=(6.3+o.pi*.005+st[1]*.052)*(1+.44*(1-fast))*(ai&&!q.specRace?.89:1)
  const push=throttle*(k.shift>0?.46:1)+k.gas*14+2.8*k.drafting
  k.v=clamp(k.v+(input.brake?-Math.min(k.v,1.66+.003*st[3]):clamp(top-k.v,-1.36,push*.05)),0,125)
  k.impact*=.67

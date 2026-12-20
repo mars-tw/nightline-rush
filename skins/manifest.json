@@ -7,8 +7,8 @@
       "author": "Nightline Rush / mars-tw",
       "source": "tools/coachwork.py",
       "rebuild": "blender --background --factory-startup --python tools/coachwork.py",
-      "sha256": "51f65836729168ec060e3712d25477386ee35b5a0bc1aa092d500fce912cb744",
-      "sourceSha256": "4c94b45c09090a62f62f18ce88df23735fec95982185c61354d991f7efd4e177"
+      "sha256": "177fe0d300f3afce2eb5e6afbf1ca56e05d59292d2510cd96435627b19ac33df",
+      "sourceSha256": "7002d3ad11699203f2e9366f773594aa70dcf3d8a18a4c763beae64c304a58c9"
     },
     {
       "path": "app/motors/gt.glb",
@@ -16,8 +16,8 @@
       "author": "Nightline Rush / mars-tw",
       "source": "tools/coachwork.py",
       "rebuild": "blender --background --factory-startup --python tools/coachwork.py",
-      "sha256": "e0186432aeaba2fc9f6b03dc99f5daeea24e4edde6090c908b3cb6b0feefadbc",
-      "sourceSha256": "4c94b45c09090a62f62f18ce88df23735fec95982185c61354d991f7efd4e177"
+      "sha256": "9192d54d4e73969a1af1d8a285363ab32d601bf27107160c78ea6580a3e29ec7",
+      "sourceSha256": "7002d3ad11699203f2e9366f773594aa70dcf3d8a18a4c763beae64c304a58c9"
     },
     {
       "path": "app/motors/apex.glb",
@@ -25,8 +25,8 @@
       "author": "Nightline Rush / mars-tw",
       "source": "tools/coachwork.py",
       "rebuild": "blender --background --factory-startup --python tools/coachwork.py",
-      "sha256": "ed367ee03c123c2b658d9daebf80122be5265a8129402bbe5015af7225e16614",
-      "sourceSha256": "4c94b45c09090a62f62f18ce88df23735fec95982185c61354d991f7efd4e177"
+      "sha256": "472d0525019b6e94a62f7654356da2ac75917283d190a5c2760e129be0ecf08c",
+      "sourceSha256": "7002d3ad11699203f2e9366f773594aa70dcf3d8a18a4c763beae64c304a58c9"
     },
     {
       "path": "app/motors/street_run.glb",
@@ -34,8 +34,8 @@
       "author": "Nightline Rush / mars-tw",
       "source": "tools/coachwork.py",
       "rebuild": "blender --background --factory-startup --python tools/coachwork.py",
-      "sha256": "3a5c8da6ddd6f8457bbbea921b178fb07b2de10d260fc8c7c6ae246db2b29490",
-      "sourceSha256": "4c94b45c09090a62f62f18ce88df23735fec95982185c61354d991f7efd4e177"
+      "sha256": "adc3f02346c7176ac0ac497f931ad7ab4c5c7b9d1cab109b6f5225d6ff34887c",
+      "sourceSha256": "7002d3ad11699203f2e9366f773594aa70dcf3d8a18a4c763beae64c304a58c9"
     },
     {
       "path": "app/motors/gt_run.glb",
@@ -43,8 +43,8 @@
       "author": "Nightline Rush / mars-tw",
       "source": "tools/coachwork.py",
       "rebuild": "blender --background --factory-startup --python tools/coachwork.py",
-      "sha256": "9ef47410fff7481ed28a1bc9c2162a31c64b592f5ab2ec90c7ea9354d63da96a",
-      "sourceSha256": "4c94b45c09090a62f62f18ce88df23735fec95982185c61354d991f7efd4e177"
+      "sha256": "30be1b792f027b418820ed7ed19d6aaef90d22ebc7d78cae46d12327ec7ab74a",
+      "sourceSha256": "7002d3ad11699203f2e9366f773594aa70dcf3d8a18a4c763beae64c304a58c9"
     },
     {
       "path": "app/art/garage.png",
@@ -102,8 +102,8 @@
       "author": "Nightline Rush / mars-tw",
       "source": "tools/coachwork.py",
       "rebuild": "blender --background --factory-startup --python tools/coachwork.py",
-      "sha256": "bffec0d49aee628b24fb4a952267e6deddd0ec5a171f1bda0cffda91c3c78775",
-      "sourceSha256": "4c94b45c09090a62f62f18ce88df23735fec95982185c61354d991f7efd4e177"
+      "sha256": "6a12d09b2bf0d59d0420559cd7b98bd565169bed8f426f2277bd5f2b5a7ffe41",
+      "sourceSha256": "7002d3ad11699203f2e9366f773594aa70dcf3d8a18a4c763beae64c304a58c9"
     },
     {
       "path": "app/motors/r01_run.glb",
@@ -111,8 +111,8 @@
       "author": "Nightline Rush / mars-tw",
       "source": "tools/coachwork.py",
       "rebuild": "blender --background --factory-startup --python tools/coachwork.py",
-      "sha256": "35dd59bed8be09eaa44c200e3cde10da1d2275c74b1c0e64d7f033fc89f0e496",
-      "sourceSha256": "4c94b45c09090a62f62f18ce88df23735fec95982185c61354d991f7efd4e177"
+      "sha256": "007ea514cb76ada9392396ba3c453a115bd187fbf94f78b38e3b07543acbba20",
+      "sourceSha256": "7002d3ad11699203f2e9366f773594aa70dcf3d8a18a4c763beae64c304a58c9"
     },
     {
       "path": "app/motors/r02.glb",
@@ -120,8 +120,8 @@
       "author": "Nightline Rush / mars-tw",
       "source": "tools/coachwork.py",
       "rebuild": "blender --background --factory-startup --python tools/coachwork.py",
-      "sha256": "5ecc77f2132fc0815ea0bfe8eef1b24c8498eb13c552a818843c1b3a8c22f449",
-      "sourceSha256": "4c94b45c09090a62f62f18ce88df23735fec95982185c61354d991f7efd4e177"
+      "sha256": "d62bc8dff90d579c05cedb82a32f0019395d0ceff4f5f4a27825ab482ce87f99",
+      "sourceSha256": "7002d3ad11699203f2e9366f773594aa70dcf3d8a18a4c763beae64c304a58c9"
     },
     {
       "path": "app/motors/r02_run.glb",
@@ -129,8 +129,8 @@
       "author": "Nightline Rush / mars-tw",
       "source": "tools/coachwork.py",
       "rebuild": "blender --background --factory-startup --python tools/coachwork.py",
-      "sha256": "b8e072269764b66a1edbd5675911534c1b3e6d9cab0ee7f763095601deb240e1",
-      "sourceSha256": "4c94b45c09090a62f62f18ce88df23735fec95982185c61354d991f7efd4e177"
+      "sha256": "f231c549b4cb85048a5009436fdac83d4e025a1fb44f3435569ef78f14bc973d",
+      "sourceSha256": "7002d3ad11699203f2e9366f773594aa70dcf3d8a18a4c763beae64c304a58c9"
     },
     {
       "path": "app/motors/r03.glb",
@@ -138,8 +138,8 @@
       "author": "Nightline Rush / mars-tw",
       "source": "tools/coachwork.py",
       "rebuild": "blender --background --factory-startup --python tools/coachwork.py",
-      "sha256": "f05e4baeb73a0172489a2d59f7218e73dc98a9ffc5e38c0344bd023232420794",
-      "sourceSha256": "4c94b45c09090a62f62f18ce88df23735fec95982185c61354d991f7efd4e177"
+      "sha256": "c4387977f6478990fe15a610dc184f01c30a6e74f8375f377d94c18aa281e127",
+      "sourceSha256": "7002d3ad11699203f2e9366f773594aa70dcf3d8a18a4c763beae64c304a58c9"
     },
     {
       "path": "app/motors/r03_run.glb",
@@ -147,8 +147,53 @@
       "author": "Nightline Rush / mars-tw",
       "source": "tools/coachwork.py",
       "rebuild": "blender --background --factory-startup --python tools/coachwork.py",
-      "sha256": "14659f4cfa43de9fec71c4662494660767d375e3c572a62c8e5553cd1cd12c0e",
-      "sourceSha256": "4c94b45c09090a62f62f18ce88df23735fec95982185c61354d991f7efd4e177"
+      "sha256": "48126e15cf8bde6360605a46e076a2845d2f5bd1d37fabf00ec408ef383e5a2e",
+      "sourceSha256": "7002d3ad11699203f2e9366f773594aa70dcf3d8a18a4c763beae64c304a58c9"
+    },
+    {
+      "path": "app/art/terrain/ridge.png",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "skins/source/ridge.json",
+      "rebuild": "Original raster master plus editable generation and UV recipe. Run node tools/catalog.mjs, then import in Godot.",
+      "sha256": "bbb52192cd0192277c33b26448602ee71043441c79c34f71d18ab36af118047d",
+      "sourceSha256": "120d71ad45d74f6fd7e5e4c9c3db34efb37f5fa44e853266a21a35e39e34a88f"
+    },
+    {
+      "path": "app/art/terrain/coast.png",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "skins/source/coast.json",
+      "rebuild": "Original raster master plus editable generation and UV recipe. Run node tools/catalog.mjs, then import in Godot.",
+      "sha256": "5b9d49ea9d17c0e0439006841a5818f1aefcc5ee42303e43129a320e84f06683",
+      "sourceSha256": "4c96632b5440806454a7a47569b22ba10f7310adb430ea3feadf1feef5d66ac0"
+    },
+    {
+      "path": "app/art/terrain/dock.png",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "skins/source/dock.json",
+      "rebuild": "Original raster master plus editable generation and UV recipe. Run node tools/catalog.mjs, then import in Godot.",
+      "sha256": "3a70ed6ecb700ba33b204faa3690eaa97e0b57bc2d29d28c07aac6744fae8c50",
+      "sourceSha256": "fc81770ced1278e198ff120d7219741553de7545dfed5bc8576e6affdcac5c37"
+    },
+    {
+      "path": "app/art/terrain/surfaces.png",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "skins/source/surfaces.json",
+      "rebuild": "Original raster master plus editable generation and UV recipe. Run node tools/catalog.mjs, then import in Godot.",
+      "sha256": "104c02e0dec2c7facbeb20333342b533a1ed6f5ad0e5479dcf877c948614169d",
+      "sourceSha256": "660d3aa62e50d92318468955865e5868cff86d232771080e53ca06ad20ba3efd"
+    },
+    {
+      "path": "app/art/terrain/fir.png",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "skins/source/fir.json",
+      "rebuild": "Original raster master plus editable generation and UV recipe. Run node tools/catalog.mjs, then import in Godot.",
+      "sha256": "70cfeaf72ba81bc0c3e1c4a82d6ee2a14de0914a779aead09b5a13ced3720c6e",
+      "sourceSha256": "ebe9ab3805438750d57772cca728b6eff3fa740aa69d105fceb10fd93b2579fe"
     }
   ],
   "styles": {
@@ -156,7 +201,7 @@
     "author": "Nightline Rush / mars-tw",
     "source": "tools/catalog.mjs",
     "rebuild": "node tools/catalog.mjs",
-    "sourceSha256": "569a7d1b73a2520d556b529e65c3083f242aebffa83b41dd521fa0ff97e5d7c9",
+    "sourceSha256": "fed10167f32900e5320a33ce179cec330f08c134c6df5e2a99888819e7ec4fb2",
     "cars": {
       "c01": "a3feb436f45eb21c300ba2cd6eeb668364e73727be6855affa2f93977f811659",
       "c02": "dcacf5649ba990d3478e1f6518c28f291e0866dcb7afdbf0fa1a2e1a1b3116ca",

@@ -14,7 +14,7 @@ const worst=()=>.999999
 const good=()=>0
 test('catalog IDs, routes, names, ownership and schedules',()=>{
  assert.equal(Object.keys(byId).length,C.missions.length)
- for(const [kind,n] of Object.entries({main:160,apex:12,side:48,car:81,tech:27,event:96,open:5}))
+ for(const [kind,n] of Object.entries({main:160,apex:12,side:48,car:81,tech:27,event:96,open:6}))
   assert.equal(C.missions.filter(m=>m.kind===kind).length,n)
  for(const t of [0,1,2])assert.equal(C.missions.filter(m=>m.kind==='main'&&[t,-1].includes(m.team)).length,80)
  for(const m of C.missions){

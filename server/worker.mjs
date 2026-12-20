@@ -51,7 +51,7 @@ async function reserve(env,now,uid,run,code,region){
  const row=await env.DB.prepare('INSERT INTO room_budget VALUES(?,0) ON CONFLICT DO NOTHING').bind(period).run()
  const used=await env.DB.prepare('UPDATE room_budget SET used=used+175 WHERE period=? AND used+175<=? RETURNING used').bind(period,Math.floor(budget*.85)).first()
  if(!used||used.used>budget*.70&&parseInt(uid.slice(0,2),16)%2)return 'gamekit'
- run.room=[region,run.mid,run.track,Math.floor(now/90000)*10+(run.spec.motion||0)].join('-')
+ run.room=[region,run.mid,run.track,Math.floor(now/90000)*10+(run.spec.motion||0)+(run.spec.tour?5:0)].join('-')
  return 'ranked'
 }
 function testUser(env,uid,now){return /^trial-[0-9a-f]{16}$/.test(uid)&&now<Date.parse(env.TRIAL_UNTIL||'')}
@@ -66,7 +66,7 @@ async function handle(request,env){
  if(url.pathname==='/ssv'&&request.method==='GET')return grant(env,url,now)
  if(url.pathname==='/race'&&request.headers.get('Upgrade')==='websocket'){
   const room=url.searchParams.get('room')
-  guard(/^(apac|enam|weur|oc)-play[123]-[0-8]-[0-9]+$/.test(room||''))
+  guard(/^(apac|enam|weur|oc)-play[123]-(?:[0-9]|1[01])-[0-9]+$/.test(room||''))
   const ticket=open(env.SIGNING_KEY,url.searchParams.get('access'),'grid',now)
   guard(ticket.room===room&&(Number(env.RANKED_BUDGET)>0||testUser(env,ticket.uid,now)))
   return env.GRID.get(env.GRID.idFromName(room),{locationHint:room.split('-')[0]}).fetch(request)
@@ -113,7 +113,7 @@ async function handle(request,env){
   const {key,mid,track,ts}=p.run
   guard(a.key===key&&Array.isArray(a.proofs)&&a.proofs.length>=1&&a.proofs.length<=(mid==='play1'?2:6))
   const users=a.proofs.map(t=>open(env.SIGNING_KEY,t,'peer',now)),idx=users.findIndex(u=>u.uid===uid)
-  guard(idx>=0&&new Set(users.map(x=>x.uid)).size===users.length&&users.every(x=>x.mid===mid&&x.track===track&&x.spec.motion===p.run.spec.motion)&&users[idx].key===key)
+  guard(idx>=0&&new Set(users.map(x=>x.uid)).size===users.length&&users.every(x=>x.mid===mid&&x.track===track&&x.spec.motion===p.run.spec.motion&&x.spec.tour===p.run.spec.tour)&&users[idx].key===key)
   const res=replay(makeRace(byId[mid],users.map(x=>x.spec),C.npc,track),a.inputs,idx)
   guard(now-ts>=(res.time-.5)*1000,'time')
   out=settle(p,key,res,users.length,false,c)
@@ -129,12 +129,12 @@ async function handle(request,env){
     const slot=await env.DB.prepare("INSERT INTO room_budget VALUES('device-lab',175) ON CONFLICT(period) DO UPDATE SET used=used+175 WHERE used<5075 RETURNING used").first()
     guard(slot,'quota')
     out.transport='ranked'
-    out.room=['apac',out.mid,out.track,(Number(env.LAB_GROUP)||1)*10+(out.spec.motion||0)].join('-')
+    out.room=['apac',out.mid,out.track,(Number(env.LAB_GROUP)||1)*10+(out.spec.motion||0)+(out.spec.tour?5:0)].join('-')
    }
    if(out.transport==='gamekit')out.peer=sign(env.SIGNING_KEY,{use:'peer',uid,key:out.key,spec:out.spec,mid:out.mid,track:out.track,exp:now+600000})
    if(out.transport==='ranked'){
    
-    out.spec={...setup(p,true),...(out.spec.motion?{motion:out.spec.motion}:{}),...(out.spec.paint?{paint:out.spec.paint}:{})}
+    out.spec={...setup(p,true),...(out.spec.motion?{motion:out.spec.motion}:{}),...(out.spec.tour?{tour:1}:{}),...(out.spec.paint?{paint:out.spec.paint}:{})}
     out.access=sign(env.SIGNING_KEY,{use:'grid',uid,key:out.key,room:out.room,exp:now+480000})
    }
   }

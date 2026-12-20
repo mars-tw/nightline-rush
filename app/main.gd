@@ -114,6 +114,11 @@ var prior_tickets=0
 var ad_poll=0
 var ad_loading=false
 const POLICY="https://example.invalid/privacy"
+var device_save=false
+var inbox_elapsed=0.
+var region=0
+var tour_preview=false
+var focus_stage=""
 var guest=false
 var fade_time=0.0
 
@@ -155,7 +160,7 @@ func _ready():
 	scene_view=TextureRect.new()
 	scene_view.visible=false
 	scene_view.expand_mode=TextureRect.EXPAND_IGNORE_SIZE
-	scene_view.stretch_mode=TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	scene_view.stretch_mode=TextureRect.STRETCH_SCALE
 	cl.add_child(scene_view)
 	scene_view.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	cl=CanvasLayer.new()
@@ -180,10 +185,12 @@ func _ready():
 		if x.begins_with("--view="):qa_mode=x.trim_prefix("--view=")
 		if x=="--qa":qa=true
 		if x=="--arcade":arcade_preview=true
+		if x=="--tour":tour_preview=true
 		if x=="--exhibition"&&OS.get_name()!="iOS":exhibition=true
 		if x=="--showroom"&&OS.get_name()!="iOS":showroom=true
 		if x=="--en":lang=1
 	if OS.get_name()=="Windows"&&OS.get_executable_path().get_file().to_lower()=="nightlinerush-arcade.exe":arcade_preview=true
+	if OS.get_name()=="Windows"&&OS.get_executable_path().get_file().to_lower()=="nightlinerush-tour.exe":tour_preview=true
 	lang=int(ProjectSettings.get_setting("nightline/language",lang))
 	if OS.get_name()=="iOS":lang=0 if OS.get_locale_language().begins_with("zh") else 1
 	if FileAccess.file_exists("user://lang.txt"):lang=int(FileAccess.get_file_as_string("user://lang.txt"))%2
@@ -222,7 +229,7 @@ func ensure_world():
 	world.library=C
 	vp=SubViewport.new()
 	vp.transparent_bg=true
-	vp.size=Vector2i(512,288) if is_compatibility else (Vector2i(1280,720) if native_enabled else Vector2i(1440,810))
+	fit_camera()
 	vp.msaa_3d=Viewport.MSAA_DISABLED if is_compatibility||native_enabled else Viewport.MSAA_2X
 	vp.own_world_3d=true
 	vp.render_target_update_mode=SubViewport.UPDATE_DISABLED
@@ -235,7 +242,9 @@ func ensure_world():
 
 func show_world(enabled):
 	scene_view.visible=enabled
-	if enabled:ensure_world()
+	if enabled:
+		ensure_world()
+		fit_camera()
 	if world:
 		world.visible=enabled
 		vp.render_target_update_mode=SubViewport.UPDATE_ALWAYS if enabled else SubViewport.UPDATE_DISABLED
@@ -255,6 +264,7 @@ func launch_preview():
 	if exhibition:args.append("--exhibition")
 	if showroom:args.append("--showroom")
 	if arcade_preview:args.append("--arcade")
+	if tour_preview:args.append("--tour")
 	var handle=OS.create_process("node.exe",args,false)
 	if handle<0:welcome();return
 	for i in 50:
@@ -268,10 +278,22 @@ func launch_preview():
 			return
 	welcome()
 
+func fit_camera():
+	if !vp:return
+	var area=get_viewport().get_visible_rect().size
+	var ratio=clampf(area.x/maxf(area.y,1.),1.20,2.55)
+	var height=288. if is_compatibility else (720. if native_enabled else 810.)
+	if current!="race":ratio=16./9.
+	var budget=height*height*16./9.
+	var actual=minf(height,sqrt(budget/ratio))
+	vp.size=Vector2i(roundi(ratio*actual),roundi(actual))
+	scene_view.stretch_mode=TextureRect.STRETCH_SCALE if current=="race" else TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+
 func reflow():
 	var size=get_viewport().get_visible_rect().size
 	ui.scale=Vector2.ONE*minf(size.x/1440,size.y/810)
 	ui.position=(size-ui.size*ui.scale)*.5
+	fit_camera()
 
 func setup_audio():
 	if audio_ready:return
@@ -414,10 +436,10 @@ func clear(page):
 		first_race_frame=false
 		engine.stop();road_noise.stop();tires_audio.stop()
 		scene_view.material=null
-		show_world(page in ["home","garage","paint","arcade"])
+		show_world(page in ["home","garage","paint","arcade","tour_car","prize"])
 		backdrop.texture=PORT
 		backdrop.modulate=Color.WHITE
-		if page not in ["home","garage","paint","arcade","apex","details"]:shade(Color("070d19f9"),Color("0a1225d8"))
+		if page not in ["home","garage","paint","arcade","apex","details","tour_car","prize"]:shade(Color("070d19f9"),Color("0a1225d8"))
 
 func status(title,tab=0):
 	block(-1200,-500,4000,583,Color("080e1beb"))
@@ -429,14 +451,21 @@ func status(title,tab=0):
 	if tab>=0:nav(tab)
 func nav(tab):
 	block(-1200,715,4000,590,Color("070d19fa"))
-	var a=[tr2("首頁","Home"),tr2("車庫","Garage"),tr2("賽事","Races"),tr2("收藏","Collection")]
-	var f=[home,garage,races,collection]
-	for i in 4:
-		var x=46+i*345
-		btn(x,722,314,75,a[i],f[i],Color("131e2f") if i==tab else Color("080e19"),25,LIME if i==tab else HINT)
-		if i==tab:block(x+73,715,168,4,LIME)
+	var a=[tr2("首頁","Home"),tr2("車庫","Garage"),tr2("巡迴地圖","Tour map"),tr2("賽事","Races"),tr2("收藏","Collection")]
+	var f=[home,garage,tour_map,races,collection]
+	for i in 5:
+		var selected=[0,1,4,2,3][i]==tab
+		var x=54+i*269
+		btn(x,722,255,75,a[i],f[i],Color("19273c") if selected else Color("080e19"),24,LIME if selected else HINT)
+		if selected:block(x+48,715,159,4,LIME)
 func send(a,cb):
 	if busy:return
+	if device_save:
+		inbox_elapsed=0.
+		next_call=cb
+		busy=true
+		native({"op":"deviceCareer","action":a})
+		return
 	if url.is_empty():toast(tr2("尚未連接遊戲伺服器。","Server unavailable."));return
 	next_call=cb
 	busy=true
@@ -447,7 +476,7 @@ func received(_result,code,_headers,body):
 	var obj=JSON.parse_string(body.get_string_from_utf8()) if !body.is_empty() else null
 	if code!=200||!(obj is Dictionary)||obj.has("error"):
 		var reason=str(obj.get("error","")) if obj is Dictionary else "offline"
-		var errors={"ads_unavailable":"廣告服務尚未開放。","pending":"正在等待驗證，請稍後再試。","funds":"金幣或材料不足","tickets":"抽券不足","rotation":"活動已更新，請重新整理","locked":"尚未達成解鎖條件","cooldown":"今日已達上限或仍在冷卻中","car":"請先選用指定車款並完成前一階段","invalid":"請檢查裝備和任務條件","expired":"比賽已過期","offline":"無法連線，請稍後重試"}
+		var errors={"save":"未能儲存，原有進度已保留。","online":"請先切換到 Game Center。","ads_unavailable":"廣告服務尚未開放。","pending":"正在等待驗證，請稍後再試。","funds":"金幣或材料不足","tickets":"抽券不足","rotation":"活動已更新，請重新整理","locked":"尚未達成解鎖條件","cooldown":"今日已達上限或仍在冷卻中","car":"請先選用指定車款並完成前一階段","invalid":"請檢查裝備和任務條件","expired":"比賽已過期","offline":"無法連線，請稍後重試"}
 		if reason=="unauthorized"&&!device_lab:
 			p={}
 			token=""
@@ -494,22 +523,37 @@ func cancel_load():
 	else:welcome()
 
 func welcome():
+	device_save=false
 	beta_active=false
 	clear("welcome")
 	txt(70,145,1000,136,"NIGHTLINE RUSH",104,LIME,true)
-	para(76,290,930,106,tr2("登入 Game Center 同步車庫與比賽紀錄。","Sign in with Game Center to sync your garage and progress."),27)
-	btn(76,466,468,82,tr2("登入 Game Center","Connect Game Center"),func():native({"op":"auth"}),LIME)
+	para(76,290,930,106,tr2("本機生涯可離線遊玩。Game Center 使用獨立的雲端車庫。","Play a career on this device or use your separate Game Center garage."),27)
+	btn(76,466,386,82,tr2("本機生涯","Device career"),enter_device,LIME)
+	btn(478,466,434,82,"Game Center",func():native({"op":"auth"}))
 	if native_enabled:
 		btn(76,600,355,61,tr2("隱私權政策","Privacy policy"),func():OS.shell_open(POLICY))
-		btn(570,466,380,82,tr2("離線試駕","Practice offline"),practice)
+		btn(928,466,412,82,tr2("單場試駕","Practice offline"),practice)
 		btn(1210,83,134,67,tr2("EN","繁中"),language)
 	if beta_test:
-		btn(978,466,384,82,tr2("廣告抽車測試","Test ad & draw"),beta_open,GOLD)
+		btn(478,600,434,61,tr2("廣告抽車測試","Test ad & draw"),beta_open,GOLD)
 		txt(76,374,1220,45,tr2("左右滑動控制球。直線點煞車，轉向時按住甩尾，出彎按氮氣。","Steer with the stick. Tap to brake. Hold while turning to drift. Boost on exit."),22,AQUA)
-	if device_lab:btn(978,466,365,82,"Device Lab",func():native({"op":"pair"}),GOLD)
+	if device_lab:btn(978,600,365,61,"Device Lab",func():native({"op":"pair"}),GOLD)
 	if !native_enabled:para(76,550,1080,100,tr2("電腦試玩請從 Play.cmd 啟動。","Use Play.cmd for the desktop preview."),24)
+func enter_device():
+	if !native_enabled||busy||!scene_ready:return
+	device_save=true
+	token="";p={};ctx={};pool=0;track=0;focus_stage=""
+	clear("loading")
+	txt(86,330,1200,79,tr2("正在開啟本機車庫…","Opening device garage…"),32,AQUA)
+	send({"op":"profile"},boot)
+
+func switch_account():
+	if busy:return
+	p={};ctx={};token="";pool=0;track=0;focus_stage=""
+	welcome()
+
 func beta_open():
-	if !beta_test:return
+	if !beta_test||busy:return
 	beta_return_pool=current=="pool"
 	beta_active=true
 	beta_message=""
@@ -569,6 +613,8 @@ func boot():
 	if !audio_ready:setup_audio()
 	guest=false
 	print("NL_READY ",p.car," ",ctx.allowed.size())
+	var pending=tour_next()
+	if pending:region=int(pending.district)
 	if arcade_preview&&local:arcade_menu()
 	elif showroom&&local:garage()
 	elif exhibition&&local:apex()
@@ -577,6 +623,14 @@ func boot():
 		target_index=0
 		show_pool()
 	else:home()
+	if sim_shots&&device_save:
+		await RenderingServer.frame_post_draw
+		await get_tree().process_frame
+		if current=="home":
+			tour_brief(missions.tour11)
+			await RenderingServer.frame_post_draw
+			await get_tree().process_frame
+			if current=="tour_brief":start_race(true)
 	if qa:
 		await get_tree().process_frame
 		qa_start()
@@ -627,20 +681,23 @@ func home():
 	block(-1300,-300,4000,380,Color("060c18db"))
 	block(52,25,7,31,LIME)
 	txt(75,15,403,51,"NR    /    NIGHTLINE    RUSH",30,WHITE,true)
-	txt(489,15,410,51,("LOCAL   /   " if local else "GAME CENTER   /   ")+"LV. "+num(1+p.xp/500),24,HINT,true)
+	txt(489,15,410,51,("DEVICE   /   " if local||device_save else "GAME CENTER   /   ")+"LV. "+num(1+p.xp/500),24,HINT,true)
 	txt(847,15,276,51,"CR   "+str(int(p.gold)),29,GOLD,true,2)
 	btn(1155,15,97,50,tr2("EN","繁中"),language,PANEL,20)
 	btn(1266,15,120,50,tr2("設定","Settings"),settings,PANEL,20)
 	txt(63,133,580,39,"WORLD SERIES   /   S"+num(ctx.clock.season+1)+"     •     WEEK "+num(ctx.clock.w),26,LIME,true)
+	btn(1064,107,302,66,tr2("每日與每週任務","Daily & weekly"),tasks,Color("0a1122e9"),22,AQUA)
 	txt(55,157,612,147,"NIGHTLINE",128,WHITE,true)
 	txt(55,261,487,141,"RUSH",132,LIME,true)
-	block(62,433,4,62,CORAL)
-	txt(88,428,508,31,tr2("職業生涯","CAREER")+"   /   "+num(min(p.cursor,80))+"   /   80",20,HINT)
-	var next=story_now()
-	txt(86,459,545,53,l(C.places[next.ch]) if next else tr2("車隊總部","Team HQ"),32)
-	btn(62,547,336,88,tr2("繼續生涯       〉","Continue career   ›"),career,LIME,29)
-	if arcade_preview:btn(414,547,185,88,tr2("街機試駕","Arcade"),arcade_menu,PANEL,23)
-	else:btn(414,547,185,88,tr2("快速競速","Quick race"),func():details(missions.play0),PANEL,23)
+	var next=tour_next()
+	block(62,413,548,109,Color("081124e0"))
+	block(62,413,5,109,AQUA)
+	txt(85,422,492,37,tr2("三段錄音   /   巡迴進度  ","LOST TAPES   /   TOUR  ")+"%02d / 12"%tour_wins(),20,AQUA)
+	txt(85,458,507,48,(l(C.tour[next.district].place)+"   /   "+l(next.title)) if next else tr2("查看巡迴地圖","Explore tour map"),25,WHITE)
+	btn(62,544,246,85,tr2("巡迴地圖   〉","Tour map   ›"),tour_map,LIME,26)
+	btn(320,544,176,85,tr2("生涯","Career")+" "+num(min(p.cursor,80)),career,PANEL,22)
+	if arcade_preview:btn(509,544,156,85,tr2("街機試駕","Arcade"),arcade_menu,PANEL,21)
+	else:btn(509,544,156,85,tr2("自由練習","Sprint"),func():details(missions.play0),PANEL,21)
 	if p.wallet[0]>0:btn(62,648,337,49,tr2("新手車庫   ·   剩餘 %d 抽","Rookie garage  ·  %d draws")%p.wallet[0],collection,Color("182031"),20,GOLD)
 	txt(918,599,445,61,namecar(p.car),36,WHITE,false,2)
 	txt(918,654,445,33,C.tiers[C.cars[p.car].tier]+"    /    PI   "+str(int(ctx.setup.pi)),26,LIME,true,2)
@@ -649,12 +706,13 @@ func home():
 func settings():
 	clear("settings")
 	status(tr2("設定與帳號","Settings"),-1)
-	txt(78,126,1140,60,tr2("本機試玩存檔" if local else "Game Center 存檔","Local preview" if local else "Game Center"),32,LIME)
+	txt(78,126,1140,60,tr2("本機生涯存檔" if local||device_save else "Game Center 存檔","Device career" if local||device_save else "Game Center"),32,LIME)
 	para(78,192,1120,85,tr2("左手滑動控制球轉向，右手點煞車減速。轉向時按住煞車甩尾，出彎放開再按氮氣。\n鍵盤用 A、D 轉向，S 煞車，空白鍵甩尾，Shift 氮氣，E 使用道具。","Steer with the left thumb. Tap to brake or hold while turning to drift. Release and slide to nitro.\nKeyboard: A / D steer, S brake, Space drift, Shift nitro, E item."),23)
 	btn(78,324,350,68,tr2("音效與音樂","Audio")+("   ON" if audio_on else "   OFF"),func():audio_on=!audio_on;AudioServer.set_bus_mute(0,!audio_on);settings())
 	btn(450,324,350,68,tr2("收藏與結局","Journal"),journal)
 	btn(824,324,400,68,tr2("隱私權與廣告檢舉","Privacy / Report ad"),privacy)
-	btn(78,438,350,68,tr2("刪除玩家資料","Delete data"),func():confirm(tr2("確定永久刪除本遊戲的車庫與進度？","Permanently delete this game profile?"),func():send({"op":"delete"},func():get_tree().quit()),settings),PANEL,22,CORAL)
+	btn(78,438,350,68,tr2("刪除玩家資料","Delete data"),func():confirm(tr2("確定永久刪除本遊戲的車庫與進度？","Permanently delete this game profile?"),func():send({"op":"delete"},switch_account if native_enabled else func():get_tree().quit()),settings),PANEL,22,CORAL)
+	if native_enabled:btn(450,438,350,68,tr2("切換車庫","Switch garage"),switch_account)
 	btn(78,598,302,70,tr2("回首頁","Home"),home,LIME)
 func privacy():
 	clear("privacy");status(tr2("玩家隱私","Your privacy"),-1)
@@ -730,9 +788,9 @@ func races():
 	status(tr2("賽事中心","Race hub"),2)
 	var list=[
 	 ["01   CAREER",tr2("職業生涯","Career"),career],
-	 ["02   DUEL",tr2("山道雙人賽","1 v 1"),func():details(missions.play1)],
-	 ["03   GRID",tr2("六人排位","Ranked six"),func():details(missions.play2)],
-	 ["04   ARCADE",tr2("六人道具賽","Item race"),func():details(missions.play3)],
+	 ["02   DUEL",tr2("山道雙人賽","1 v 1") if !device_save else tr2("連線對決","Online duel"),func():details(missions.play1)],
+	 ["03   GRID",tr2("六人連線","Online grid"),func():details(missions.play2)],
+	 ["04   ARCADE",tr2("六人道具賽","Item race") if !device_save else tr2("單機道具賽","Offline items"),func():details(missions.play3)],
 	 ["05   STORIES",tr2("人物支線","Rivals"),func():listing("side")],
 	 ["06   TUNING",tr2("技術挑戰","Skills"),func():listing("tech")],
 	 ["07   SEASON",tr2("本週活動","This week"),func():listing("event")],
@@ -740,14 +798,14 @@ func races():
 	 ["09   TRIAL",tr2("零號計時","Ghost trial"),func():details(missions.play4)],
 	 ["10   SPECIAL",tr2("特殊車任務","Mastery"),func():listing("car")],
 	 ["11   EXTRA","BLACK APEX" if p.cursor>=82||p.endings else "???",apex if p.endings else null],
-	 ["12   RECORDS",tr2("車手紀錄","Journal"),journal]]
+	 ["12   FREE RUN",tr2("自由練習","Practice"),func():details(missions.play0)]]
 	for i in list.size():
 		var x=55+(i%4)*336
 		var y=125+int(i/4)*171
 		btn(x,y,318,150,"",list[i][2],Color("d5fa43") if i==0 else PANEL)
 		txt(x+24,y+15,280,44,list[i][0],24,INK if !i else HINT,true)
 		txt(x+24,y+64,281,55,list[i][1],30,INK if !i else WHITE)
-	txt(60,645,1310,46,tr2("公開配對最多等 25 秒，空位由 AI 補上。單人練習可在首頁直接開始。","Public races fill remaining slots with AI after 25s. Practice starts immediately from Home."),20,HINT)
+	txt(60,645,1310,46,tr2("本機生涯會自動存檔。要與真人對戰，請到設定切換至 Game Center。","Saved on this device. Switch to Game Center for live multiplayer.") if device_save else tr2("公開配對最多等 25 秒，空位由 AI 補上。單人練習可在首頁直接開始。","Public races fill remaining slots with AI after 25s. Practice starts immediately from Home."),20,HINT)
 func listing(kind,offset=0):
 	clear("list")
 	mode=kind
@@ -761,7 +819,7 @@ func listing(kind,offset=0):
 	if offset>0:btn(60,611,202,65,tr2("上一頁","Previous"),func():listing(kind,offset-6))
 	if offset+6<list.size():btn(1177,611,202,65,tr2("下一頁","Next"),func():listing(kind,offset+6))
 	btn(576,611,290,65,tr2("返回賽事","All races"),races)
-	if kind=="special":btn(897,611,433,65,tr2("本季前 20 名","Season top 20"),func():send({"op":"board"},cup_board),GOLD)
+	if kind=="special"&&!device_save:btn(897,611,433,65,tr2("本季前 20 名","Season top 20"),func():send({"op":"board"},cup_board),GOLD)
 func cup_board():
 	clear("board");status(tr2("軒割盃","Xuan Cup")+"  /  S"+num(ctx.clock.season+1),2)
 	for i in mini(board.size(),20):
@@ -778,15 +836,22 @@ func tasks():
 	var t=[d.n,d.drift,d.cars.size(),d.online,w.n,w.tracks.size(),w.top,w.tech]
 	var needs=[3,1500,2,1,15,5,5,1]
 	var words=tr2("完成比賽|甩尾公尺|使用不同車種|真人完賽|完成比賽|不同賽道|取得前三|技術挑戰","Finishes|Drift metres|Cars used|Human match|Finishes|Tracks|Podium|Skills").split("|")
+	if device_save:
+		t[3]=d.get("clean",0)
+		words[3]=tr2("碰撞不超過 2 次完賽","Finish with at most 2 hits")
 	var prizes=["CR 3000","+10 MAT","+1 PART","+1 CAR","+5 CAR","+5 PART","+30 MAT","BADGE"]
 	for i in 8:
 		var x=63+(i%2)*665
 		var y=112+i/2*141
 		var got=(d if i<4 else w).claims.has(float(i))
-		btn(x,y,646,122,"",func():act({"op":"claim","id":i},tasks))
+		btn(x,y,646,122,"",func():act({"op":"claim","id":i},tasks) if !got&&t[i]>=needs[i] else races())
 		txt(x+17,y+11,560,36,("DAILY" if i<4 else "WEEKLY")+"     /     "+prizes[i],22,HINT,true)
 		txt(x+17,y+57,598,42,words[i]+"   "+str(int(t[i]))+" / "+str(needs[i])+("     ✓" if got else ("    + " if t[i]>=needs[i] else "")),24,LIME if t[i]>=needs[i] else WHITE)
 func details(v):
+	if v.get("kind","")=="tour":tour_brief(v);return
+	if device_save&&v.get("id","") in ["play1","play2"]:
+		confirm(tr2("真人連線需要 Game Center。要回到登入畫面嗎？本機車庫會保留。","Online races use Game Center. Return to sign-in? Your device career will stay here."),switch_account,races)
+		return
 	if v.is_empty():races();return
 	clear("details")
 	m=v;mode=m.kind
@@ -794,7 +859,9 @@ func details(v):
 		if !ZERO:ZERO=load("res://art/xuan.png")
 		backdrop.texture=ZERO;shade(Color("020309fd"),Color("0a0a1433"))
 	else:
-		if mode=="open":backdrop.texture=SKY
+		if mode=="open":
+			if !SKY:SKY=load("res://art/harbor.png")
+			backdrop.texture=SKY
 		shade(Color("040919fa"),Color("0a15258a"))
 	status(l(m.title),2)
 	txt(64,115,960,61,l(C.places[track if mode=="open" else m.ch])+"   /   "+str(int(m.length))+" M",32,LIME)
@@ -805,10 +872,11 @@ func details(v):
 	txt(65,410,1260,50,"AI     /     "+"     ·     ".join(names),21,HINT)
 	if mode=="car"&&m.stage==0:txt(65,482,831,43,tr2("完賽 %d / 3 次","Finishes %d / 3")%mini(3,p.wins.get(m.id,0)),23,AQUA)
 	if mode=="open":
-		btn(65,475,313,62,tr2("切換賽道","Next track"),func():track=(track+1)%8;details(m))
-		if m.id in ["play1","play2","play3"]:
+		if track>=9:route_card(C.tour[track-9],m,915,108,430,265)
+		btn(65,475,313,62,tr2("切換賽道","Next track"),func():track=(track+1)%track_count();details(m))
+		if !device_save&&m.id in ["play1","play2","play3"]:
 			btn(399,475,342,62,tr2("好友房號","Room")+"  "+(room_code if room_code else "—"),room_dialog)
-	elif mode!="car":txt(65,481,920,51,tr2("自動加速   /   方向鍵轉向   /   空白鍵甩尾   /   Shift 氮氣","Auto throttle   /   Arrows to steer   /   Space drift   /   Shift nitro"),21,HINT)
+	elif mode!="car":txt(65,481,1080,51,tr2("自動加速   /   左手轉向   /   轉向時按住煞車甩尾   /   出彎按氮氣","Auto throttle   /   Steer + brake to drift   /   Nitro on exit"),21,HINT)
 	btn(64,568,405,92,tr2("駕駛愛車出賽","Race my car"),func():start_race(false),LIME,28)
 	if mode=="car"&&p.car!=m.car:btn(489,568,333,92,tr2("換上指定車","Select featured car"),func():act({"op":"drive","id":m.car},func():details(m)))
 	if mode not in ["car","open"]:btn(489,568,333,92,tr2("免費借車","Free loaner"),func():start_race(true))
@@ -965,8 +1033,9 @@ func show_pool():
 		var text=tr2("看廣告領 1 張券","Watch ad for 1 ticket")
 		if device_lab:text=tr2("示範廣告領測試券","Demo ad for test ticket")
 		if beta_test:text=tr2("前往獨立廣告抽車測試","Open isolated test draw")
+		elif device_save:text=tr2("連線車庫限定","Online garage only")
 		if local:text=tr2("本機測試領 1 張券","Simulate 1 ticket")
-		btn(405,552,570,76,text if beta_test else text+"    ·    %d / 5"%p.ads.n,beta_open if beta_test else (ad_dialog if p.ads.n<5&&!ad_loading else null),Color("243348"),21,GOLD)
+		btn(405,552,570,76,text if beta_test else text+"    ·    %d / 5"%p.ads.n,beta_open if beta_test else (ad_dialog if !device_save&&p.ads.n<5&&!ad_loading else null),Color("243348"),21,GOLD)
 		txt(990,565,355,47,tr2("券與保底跨週保留","Pity carries over"),18,HINT)
 	else:txt(406,550,882,68,tr2("重複車輛會轉換為 12 份材料。","Duplicate cars yield 12 materials."),21,HINT)
 func ad_dialog():
@@ -1036,7 +1105,7 @@ func start_race(loan):
 		clear("wait");native({"op":"trial"});return
 	use_loan=loan
 	reconnect=0;seq=0
-	act({"op":"start","id":m.id,"loan":loan,"track":track,"code":room_code,"motion":3},connect_race)
+	act({"op":"start","id":m.id,"loan":loan,"track":track,"code":room_code,"motion":3,"tour":1},connect_race)
 func connect_race():
 	clear("wait")
 	txt(73,135,1170,94,l(m.title),45,LIME)
@@ -1062,6 +1131,7 @@ func stop_race():
 		return
 	packet={};mask=0
 	if in_sprint:arcade_menu()
+	elif m.get("kind","")=="tour":tour_map()
 	else:races()
 func handle_packet(data):
 	if qa&&data.type!="state":print("PACKET ",data.type)
@@ -1092,7 +1162,9 @@ func handle_packet(data):
 				first_race_frame=true
 				wait_for_track(load_cycle)
 		"state":
-			if current=="race"&&int(data.tick)>int(snap.tick):snap=data;packet_age=0.
+			if current=="race"&&int(data.tick)>int(snap.tick):
+				snap=data;packet_age=0.
+				if countdown>0:countdown=0.
 		"result":
 			if socket:socket.close();socket=null
 			ctx=data.payload;p=ctx.p
@@ -1114,7 +1186,7 @@ func wait_for_track(epoch):
 
 func build_hud():
 	meta={}
-	var desktop=OS.get_name()=="Windows"&&qa_mode!="mobile"
+	var desktop=OS.get_name()=="Windows"&&qa_mode not in ["mobile","tour"]
 	if world.ride:
 		meta.gauge=load("res://telemetry.gd").new()
 		meta.gauge.mobile=!desktop
@@ -1124,16 +1196,17 @@ func build_hud():
 	block(40,36,5,107,LIME)
 	meta.place=txt(61,40,200,77,"1 / 6",53,WHITE,true)
 	txt(62,107,203,36,("%d LIVE   %d AI"%[packet.players,packet.grid.size()-packet.players]),20,AQUA,true)
-	if m.id in ["play1","play2","play3"]:txt(54,159,366,45,tr2("正式排位","RANKED") if packet.ranked else tr2("休閒賽，不計排位","CASUAL   /   UNRANKED"),20,GOLD)
+	if m.id in ["play1","play2","play3"]&&!device_save:txt(46,369,366,45,tr2("正式排位","RANKED") if packet.ranked else tr2("休閒賽，不計排位","CASUAL   /   UNRANKED"),20,GOLD)
 	block(472,38,496,57,Color("081123be"))
 	meta.time=txt(503,39,428,52,"",30,WHITE,true,1)
 	block(468,102,504,8,Color("1e2d41"))
 	meta.bar=block(468,102,8,8,LIME)
-	if m.goal!="finish":txt(46,201,405,43,goal(m.goal),21,WHITE)
+	if m.goal!="finish"&&!m.has("challenge"):txt(276,114,298,45,goal(m.goal),20,WHITE)
+	if world.ride:attach_navigation()
 	meta.speed=txt(1125,23,165,89,"",76,WHITE,true,2)
 	if !world.ride:txt(1113,104,181,35,"KM / H",23,WHITE,true,2)
 	btn(1320,42,70,70,"×",stop_race,Color("10182eca"),32)
-	meta.count=txt(475,188,490,154,"",118,LIME,true,1)
+	meta.count=txt(475,236 if m.has("challenge") else 188,490,154,"",118,LIME,true,1)
 	meta.cue=txt(424,345,592,76,"",30,GOLD,false,1)
 	if !world.ride:
 		meta.nitro=block(565,737,302,9,AQUA)
@@ -1183,8 +1256,10 @@ func _input(e):
 			elif e.keycode==KEY_TAB:next_course()
 		elif current=="results"&&in_sprint&&e.keycode==KEY_ENTER:quick_sprint()
 		elif current=="home"&&e.keycode==KEY_ENTER:career()
-		elif current=="details"&&e.keycode==KEY_ENTER:start_race(false)
-	if current in ["home","garage","paint","arcade"]:
+		elif current in ["details","tour_brief"]&&e.keycode==KEY_ENTER:start_race(false)
+		elif current=="tour"&&e.keycode==KEY_ENTER:select_stage()
+		elif current=="race"&&e.keycode==KEY_M&&meta.has("radar"):meta.radar.full=!meta.radar.full
+	if current in ["home","garage","paint","arcade","tour_car","prize"]:
 		if e is InputEventMouseMotion&&e.button_mask==MOUSE_BUTTON_MASK_LEFT:world.garage_angle+=e.relative.x*.006
 		if e is InputEventScreenDrag:world.garage_angle+=e.relative.x*.006
 	if current!="race":return
@@ -1203,6 +1278,12 @@ func _input(e):
 func _process(dt):
 	if replaying:return
 	if native_enabled&&scene_ready:native_events()
+	if device_save&&busy:
+		inbox_elapsed+=dt
+		if inbox_elapsed>20.:
+			busy=false
+			switch_account()
+			toast(tr2("讀取逾時，請重開本機生涯。","Timed out. Reopen your device career."))
 	if socket:
 		socket.poll()
 		var state=socket.get_ready_state()
@@ -1253,6 +1334,7 @@ func _process(dt):
 func render_race(dt):
 	world.drive(pos,player,dt,mask)
 	var car=pos[player]
+	if meta.has("radar"):update_navigation(car)
 	if !world.ride:engine.pitch_scale=(.75+car[2]*.044+fmod(car[2],17.0)*.029)*(.83 if p.badges.has("v"+p.car+"0")||p.badges.has("engine")&&p.car=="zero" else 1.0)
 	meta.speed.text=str(int(car[2]*3.6))
 	meta.place.text="%d  /  %d"%[snap.order.find(float(player))+1,pos.size()]
@@ -1279,6 +1361,7 @@ func render_race(dt):
 		if car[4]!=0:meta.cue.text="DRIFT   %d M"%car[10]
 	if packet.cfg.items&&!pad:buttons[32].text=tr2("等待道具|衝刺|護盾|干擾|充能|抓地","Item|Sprint|Shield|Slow|Nitro|Grip").split("|")[int(car[6])]
 func results():
+	if m.get("kind","")=="tour":tour_results(ctx.out);return
 	clear("results")
 	var z=ctx.out
 	print("NL_RESULT ",z.time," place ",z.place," ok ",z.ok)
@@ -1297,6 +1380,7 @@ func results():
 		await get_tree().create_timer(.2).timeout
 		get_tree().quit(0 if z.ok else 1)
 func native(a):
+	if device_save&&a.op=="report":OS.shell_open("https://example.invalid/support");return
 	if native_enabled&&a.op=="report":
 		send({"op":"report"},func():toast(tr2("已收到廣告回報。","Report received.")))
 		return
@@ -1319,7 +1403,9 @@ func native_events():
 				if msg.get("capture",false):
 					await RenderingServer.frame_post_draw
 					await get_tree().process_frame
-					if current=="welcome":practice()
+					if current=="welcome":
+						sim_shots=true
+						enter_device()
 		"labcode":
 			if device_lab:send({"op":"redeemTrial","pass":msg.value},func():send({"op":"profile"},boot))
 		"practice":
@@ -1329,7 +1415,10 @@ func native_events():
 			handle_packet(msg.start)
 		"guest":
 			guest=true;ctx=msg.payload;p=ctx.p;m=missions.play0;start_race(false)
+		"deviceResult":
+			if device_save:received(0,200,{},JSON.stringify(msg.payload).to_utf8_buffer())
 		"identity":
+			if device_save:return
 			url=msg.endpoint
 			send(msg,boot)
 		"betaGarage":
@@ -1510,4 +1599,219 @@ func sim_capture():
 	img.save_png((qa_dir+"/" if qa&&!qa_dir.is_empty() else "user://")+"race-%d.png"%n)
 	trace_stage("shot_"+str(n)+"_tick_"+str(snap.tick))
 	capture_pending=false
+
+
+# Three tapes, two parallel leads in each district, and a local first-clear archive.
+func track_count():
+	return C.places.size() if ctx.get("tourVersion",0)==1 else 9
+func tour_wins():
+	var wins=0
+	for district in C.tour:
+		for id in district.ids:
+			if p.wins.has(id):wins+=1
+	return wins
+func tour_stars():
+	var stars=0
+	for entry in p.get("tour",{}).values():stars+=int(entry.stars)
+	return stars
+func tour_next():
+	for district in C.tour:
+		for id in district.ids:
+			if ctx.allowed.has(id)&&!p.wins.has(id):return missions[id]
+	return {}
+func score_info(id):
+	return p.get("tour",{}).get(id,{"stars":0,"score":0,"tries":0,"fastest":0})
+func mode_title(mode_name):
+	return {"gate":tr2("車道門","Lane gates"),"zone":tr2("彎道甩尾","Drift zones"),"speed":tr2("測速門","Speed traps")}[mode_name]
+func objective(v):
+	var ch=v.challenge
+	var desc=""
+	match v.goal:
+		"gate":desc=tr2("通過 %d 道發光門","Clear %d gates")%ch.target
+		"zone":desc=tr2("紫色區段甩尾 %d 公尺","Drift %d m in violet zones")%ch.target
+		"speed":desc=tr2("以 %d km/h 通過 %d 道測速門","Hit %d km/h at %d traps")%[ch.speed,ch.target]
+	if ch.place>0:desc+=tr2("，並取得前 %d 名"," + top %d")%ch.place
+	return desc
+func route_card(district,v,x,y,w,h):
+	var cfg={"track":district.ch,"seed":district.seed,"phase":int(district.seed)%12,"length":v.length,"bends":district.bends}
+	if v.has("challenge"):cfg.challenge=v.challenge
+	var diagram=load("res://navigator.gd").new()
+	diagram.position=Vector2(x,y)
+	diagram.size=Vector2(w,h)
+	ui.add_child(diagram)
+	diagram.bind(load("res://highway.gd").new().init(cfg),cfg,true)
+func stars_row(x,y,n):
+	for j in 3:
+		var strip=block(x+j*31,y,23,9,GOLD if j<int(n) else Color("374860"))
+		strip.rotation_degrees=-8.
+func region_tab(i):
+	region=i
+	focus_stage=""
+	tour_map()
+func focus_mission(id):
+	focus_stage=id
+	tour_map()
+func select_stage():
+	if missions.has(focus_stage)&&ctx.allowed.has(focus_stage):tour_brief(missions[focus_stage])
+func requirements(v):
+	var missing=[]
+	for id in v.requires:
+		if !p.wins.has(id):missing.append(l(missions[id].title))
+	return tr2("先完成「","Finish ")+("、" if !lang else " + ").join(missing)+("」" if !lang else "")
+func tour_map():
+	in_sprint=false
+	if ctx.get("tourVersion",0)!=1:
+		confirm(tr2("目前雲端車庫尚未開放巡迴。切到本機生涯即可離線遊玩，兩邊進度分開保存。","This online garage does not offer the tour yet. Switch to a separate device career?"),enter_device if native_enabled else home,home)
+		return
+	clear("tour")
+	var district=C.tour[region]
+	var ink=Color(district.color)
+	status(tr2("失落的三段錄音","The Lost Tapes")+tr2("     /     %02d 星  ·  共 36 星","     /     %02d of 36 stars")%tour_stars(),4)
+	for i in C.tour.size():
+		var area=C.tour[i]
+		var amount=area.ids.filter(func(id):return p.wins.has(id)).size()
+		var x=54+445*i
+		var t=Color(area.color)
+		btn(x,108,430,88,"",region_tab.bind(i),Color("233c51") if i==region else Color("121e31"))
+		block(x,108,430,4,t if i==region else Color("36465f"))
+		txt(x+21,120,48,57,num(i+1),33,t,true)
+		txt(x+86,125,241,53,l(area.place),25,WHITE)
+		txt(x+330,122,79,54,"%d / 4"%amount,24,t,true,2)
+	if !district.ids.has(focus_stage):
+		focus_stage=district.ids[0]
+		for id in district.ids:
+			if ctx.allowed.has(id)&&!p.wins.has(id):focus_stage=id;break
+	var v=missions[focus_stage]
+	var rec=score_info(v.id)
+	var can=ctx.allowed.has(v.id)
+	txt(58,210,635,38,tr2("任務路線","Mission route")+"     /     "+district.tag,21,ink)
+	for j in 4:
+		var id=district.ids[j]
+		var one=missions[id]
+		var y=257+90*j
+		var hot=id==v.id
+		var allowed=ctx.allowed.has(id)
+		var success=p.wins.has(id)
+		var offset=26 if j in [1,2] else 0
+		var x=57+offset
+		if offset:block(64,y+34,18,3,Color("44546e"))
+		btn(x,y,605-offset,79,"",focus_mission.bind(id),Color("243c52") if hot else Color("0e192df3"))
+		block(x,y,5,79,ink if hot else Color("34485d"))
+		txt(x+19,y+8,58,57,["01","2A","2B","03"][j],28,ink if allowed else HINT,true)
+		txt(x+85,y+1,362,43,l(one.title),24,WHITE if allowed else HINT)
+		txt(x+85,y+43,362,29,mode_title(one.goal),17,ink if allowed else HINT)
+		txt(495,y+3,139,40,tr2("已通關","Cleared") if success else (tr2("可挑戰","Ready") if allowed else tr2("未解鎖","Locked")),18,GOLD if success else HINT,false,2)
+		stars_row(552,y+53,score_info(id).stars)
+	btn(57,624,605,66,tr2("決賽獎勵   ·   ","Final prize   /   ")+namecar(district.car)+"    ›",tour_car,Color("222638"),22,GOLD)
+	route_card(district,v,690,220,688,224)
+	block(690,444,688,158,Color("101e33fa"))
+	txt(715,453,642,49,l(v.title),28,WHITE)
+	txt(715,504,650,41,objective(v),21,ink)
+	var record=tr2("尚未挑戰","No attempts") if !rec.tries else tr2("%d 次出賽    /    最佳 %d    /    ","%d runs    /    Best %d    /    ")%[rec.tries,rec.score]+("%.2f S"%rec.fastest if rec.fastest>0 else tr2("尚未達標","Not cleared"))
+	txt(715,548,639,41,record if can else requirements(v),19,HINT if can else GOLD)
+	btn(690,614,688,76,tr2("查看任務   〉","Mission briefing   ›") if can else tr2("完成前置任務後開放","Complete prerequisites"),select_stage if can else null,LIME if can else PANEL,25)
+func tour_car():
+	clear("tour_car")
+	var area=C.tour[region]
+	var car=C.cars[area.car]
+	var mine=p.cars.has(area.car)
+	world.garage(car,active_paint(area.car),true)
+	shade(Color("06122705"),Color("050b1aff"))
+	status(tr2("巡迴獎勵車","Tour prize car")+"   /   "+l(area.place),4)
+	block(875,119,508,545,Color("0c162af5"))
+	txt(909,153,433,57,namecar(area.car),35,WHITE)
+	txt(910,223,438,48,C.tiers[car.tier]+"       /       PI  %d"%car.pi+"       /       "+area.tag,25,Color(area.color),true)
+	var spec=[tr2("短尾翼斜背跑車。加速靈敏，適合切換車道。","Fastback with a ducktail. Quick acceleration for lane changes."),tr2("高尾翼和車頂進氣口。抓地力和甩尾能力適合連續彎。","High wing and roof scoop. Extra grip and drift control for hairpins."),tr2("雙導流鰭的 GT 廠車。直線極速和氮氣輸出最強。","Twin-fin GT. The fastest of these three on boost.")][region]
+	para(910,296,432,126,spec,23,HINT)
+	para(910,430,432,82,tr2("已加入車庫","In your garage") if mine else tr2("完成「","Clear ")+l(missions[area.ids[3]].title)+tr2("」解鎖，無須抽卡。"," to unlock. No draw needed."),21,GOLD)
+	btn(910,543,431,79,tr2("換上這台車","Drive this car") if mine else tr2("回巡迴地圖","Tour map"),equip_tour.bind(area.car) if mine else tour_map,LIME)
+	if mine:btn(57,605,259,65,tr2("回巡迴地圖","Tour map"),tour_map)
+	else:txt(62,581,708,73,tr2("拖曳可旋轉車身","Drag to rotate"),22,HINT)
+func equip_tour(id):
+	act({"op":"drive","id":id},tour_map)
+func tour_brief(v):
+	if !ctx.allowed.has(v.id):return
+	m=v;mode="tour";region=int(m.district);focus_stage=m.id
+	clear("tour_brief")
+	var a=C.tour[region]
+	var color=Color(a.color)
+	status(l(a.place)+"    /    "+mode_title(m.goal),4)
+	txt(62,108,819,74,l(m.title),39,WHITE)
+	para(65,198,757,163,(l(a.intro)+" " if m.stage==0 else "")+l(m.story),23,HINT)
+	block(62,381,765,4,color)
+	txt(66,405,770,54,objective(m),24,LIME)
+	var reward=namecar(m.prize) if m.prize else l(C.slots[m.slot])+"  "+C.tiers[2+region]
+	txt(66,471,769,48,tr2("首通獎勵    ","First clear    ")+reward+"     + %d CR"%int(m.bonus) if !p.wins.has(m.id) else tr2("獎勵已領，可重跑刷新紀錄","First prize claimed. Replay for records."),22,GOLD)
+	route_card(a,v,855,130,524,255)
+	var expert=ceili(v.challenge.target*1.4) if v.goal=="zone" else mini(v.challenge.marks.size(),int(v.challenge.target)+1)
+	para(858,414,515,132,tr2("通關拿一星。碰撞不超過 2 次、完成 %d %s 可各多拿一星。每顆新星送 3 份材料。","One star for clearing. Earn another for 2 hits or fewer and one for %d %s. Each new star grants 3 materials.")%[expert,tr2("公尺","m") if v.goal=="zone" else tr2("道門","gates")],20,HINT)
+	btn(62,566,545,94,namecar(p.car)+"    /    "+tr2("出賽","Race"),func():start_race(false),LIME,24)
+	btn(626,566,402,94,tr2("免費借車","Free loaner")+"   PI %d"%(v.pi+50),func():start_race(true),PANEL,24,AQUA)
+	btn(1049,566,326,94,tr2("回地圖","Back"),tour_map)
+func tour_results(z):
+	var prize=z.unlock!=""
+	clear("prize" if prize else "results")
+	var a=C.tour[int(m.district)]
+	if prize:
+		world.garage(C.cars[z.unlock],{},true)
+		shade(Color("07112408"),Color("080e1bf8"))
+	status(l(a.place)+"    /    "+l(m.title),4)
+	var x=841 if prize else 75
+	var w=529 if prize else 1290
+	block(x,122,w,426,Color("09152bef"))
+	txt(x+30,146,w-60,54,tr2("解鎖  ","Unlocked  ")+namecar(z.unlock) if prize else (tr2("挑戰完成","Cleared") if z.ok else tr2("未達成目標","Try again")),31,LIME if z.ok else CORAL)
+	txt(x+30,207,w-60,49,"P%d     /     %.2f S     /     +%d CR"%[z.place,z.time,z.gold],26,WHITE,true)
+	var score_line=tr2("甩尾距離","Drift distance") if m.goal=="zone" else tr2("通過門數","Gates cleared")
+	txt(x+30,265,w-54,47,score_line+("   %d m"%z.score if m.goal=="zone" else "   %d / %d"%[z.score,m.challenge.marks.size()])+"    ·    +%d "%z.starGain+tr2("星","stars"),22,AQUA)
+	stars_row(x+33,328,z.earned)
+	var note=l(a.payoff) if prize else (objective(m)+"   /   "+tr2("碰撞 %d 次","Hits %d")%z.hits)
+	if z.ok&&!prize&&z.first:note+=tr2("。首通配件已入庫。"," · Part delivered.")
+	para(x+30,360,w-60,157,note,21,HINT)
+	if !prize&&z.fastest>0:txt(899,324,401,44,("NEW  /  " if z.record else "")+"PB    %.3f S"%z.fastest,25,GOLD,true,2)
+	btn(73,581,410,82,tr2("再跑一次","Retry"),func():start_race(use_loan))
+	btn(500,581,408,82,tr2("巡迴地圖","Tour map"),tour_map)
+	if prize:btn(925,581,446,82,tr2("換上新車","Equip prize car"),equip_tour.bind(z.unlock),LIME)
+	elif z.ok:
+		var next=tour_next()
+		btn(925,581,446,82,tr2("下一關","Continue") if next else tr2("車庫","Garage"),tour_brief.bind(next) if next else garage,LIME)
+	else:btn(925,581,446,82,tr2("任務提示","Briefing"),tour_brief.bind(m),LIME)
+
+
+func attach_navigation():
+	meta.radar=load("res://navigator.gd").new()
+	ui.add_child(meta.radar)
+	meta.radar.bind(world.course,packet.cfg)
+	meta.radar.refresh(pos,player)
+	if !packet.cfg.has("challenge"):return
+	block(461,177,518,66,Color("071329dc"))
+	meta.contract=txt(473,180,494,34,"",20,WHITE,false,1)
+	meta.next_gate=txt(473,211,494,29,"",18,AQUA,false,1)
+
+func update_navigation(k):
+	meta.radar.refresh(pos,player)
+	if !meta.has("contract")||k.size()<29:return
+	var q=packet.cfg.challenge
+	var n=int(k[26])
+	var info=mode_title(q.goal)+"    %d / %d"%[int(k[25]),q.target]
+	if q.place>0:info+="    ·    "+tr2("前 %d 名","Top %d")%q.place
+	meta.contract.text=info
+	var text=tr2("衝向終點","Finish the race")
+	var c=AQUA
+	if n<q.marks.size():
+		var mark=q.marks[n]
+		var dist=ceili(mark[0]-k[0])
+		match q.goal:
+			"gate":
+				text=tr2("下一門  %d m    /    ","NEXT  %d m    /    ")%maxi(0,dist)+([tr2("左側","LEFT"),tr2("中間","CENTER"),tr2("右側","RIGHT")][int(signf(mark[1]))+1])
+			"speed":
+				text=tr2("測速  %d m    /    至少 %d km/h","TRAP  %d m    /    %d km/h MIN")%[maxi(0,dist),q.speed]
+				c=GOLD
+			"zone":
+				text=tr2("甩尾區還有 %d m","ZONE IN %d m")%dist if dist>0 else tr2("區內甩尾    /    剩 %d m","DRIFT NOW    /    %d m LEFT")%maxi(0,int(mark[1]-k[0]))
+				c=Color("daacff")
+	if k[28]>0:
+		text=tr2("通過！","CLEAR") if k[27]>0 else tr2("未通過","MISSED")
+		c=LIME if k[27]>0 else CORAL
+	meta.next_gate.text=text
+	meta.next_gate.add_theme_color_override("font_color",c)
 

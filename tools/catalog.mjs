@@ -124,7 +124,13 @@ for(const m of missions.filter(m=>m.kind==='main'&&m.stage>0&&m.stage<9)){
  const rival=npc[m.rivals[0]].name
  m.story=m.story.map((_,lang)=>rival[lang]+'   /   '+(branch?teamText[m.team][lang]:storyBeats[m.stage][lang])+' '+(branch?storyline[m.ch][lang+2]:(m.team>=0?teamText[m.team][lang]:'')))
 }
-const data={teams,places,slots,tiers,cars,missions,weeks,decals,npc,endings}
+// Tour-only vehicles are appended after generating standard and weekly pools.
+car('r01','Tidebreak RS',2,30,'tour',482,'20d8c6',[84,91,90,88,79,85])
+car('r02','Snowfinch 4R',3,31,'tour',658,'e3e9fc',[83,83,95,102,101,78])
+car('r03','Dockside GT-7',4,32,'tour',862,'ff6528',[101,91,82,87,85,101])
+import {tourData} from './tour.mjs'
+const tour=tourData(places,missions)
+const data={teams,places,slots,tiers,cars,missions,weeks,decals,npc,endings,tour}
 writeFileSync(new URL('../app/data/catalog.json',import.meta.url),JSON.stringify(data,null,1)+'\n')
 console.log('missions',missions.length,'cars',Object.keys(cars).length)
 

@@ -114,6 +114,9 @@ private final class Nightline: NSObject, GKMatchDelegate {
             emit(["type":"config","url":endpoint,"lab":lab,"testflight":testFlight,"capture":captureSprint])
             if !captureSprint && !endpoint.isEmpty { updateConsent() }
         case "pair": pairLab()
+        case "deviceCareer":
+            guard let action=a["action"] as? Packet else {return}
+            deviceCareer(action)
         case "auth": login()
         case "guest": beginPractice(a["car"] as? String ?? "c01")
         case "betaGarage":
@@ -147,6 +150,30 @@ private final class Nightline: NSObject, GKMatchDelegate {
             else { masks[localID] = v }
         case "stop": stop()
         default: break
+        }
+    }
+    // A failed read or write must never replace a working profile with a fresh garage.
+    func deviceCareer(_ action: Packet) {
+        do {
+            let directory=try files.url(for:.applicationSupportDirectory,in:.userDomainMask,appropriateFor:nil,create:true)
+            let save=directory.appendingPathComponent("nightline-career-v1.json")
+            let exists=files.fileExists(atPath:save.path)
+            let deleting=(action["op"] as? String)=="delete"
+            let old=exists && !deleting ? try String(contentsOf:save,encoding:.utf8) : ""
+            let result=invoke("deviceAction",[old,action,UUID().uuidString,Int64(Date().timeIntervalSince1970*1000)])
+            guard let content=result["data"] as? String, let payload=result["payload"] as? Packet else {
+                emit(["type":"deviceResult","payload":["error":result["error"] as? String ?? "save"]])
+                return
+            }
+            if deleting {
+                if exists {try files.removeItem(at:save)}
+            } else {
+                guard !content.isEmpty else { throw CocoaError(.fileWriteUnknown) }
+                if old != content { try Data(content.utf8).write(to:save,options:[.atomic,.completeFileProtectionUntilFirstUserAuthentication]) }
+            }
+            emit(["type":"deviceResult","payload":payload])
+        } catch {
+            emit(["type":"deviceResult","payload":["error":"save"]])
         }
     }
     func login() {
@@ -256,7 +283,7 @@ private final class Nightline: NSObject, GKMatchDelegate {
         request.minPlayers=2
         request.maxPlayers=run["mid"] as? String=="play1" ? 2 : 6
         let physics = (run["spec"] as? Packet)?["motion"] as? Int
-        let prefix = physics.map { "v" + String($0) + "-" } ?? ""
+        let prefix = (run["spec"] as? Packet)?["tour"] != nil ? "tour1-" : (physics.map { "v" + String($0) + "-" } ?? "")
         let group=prefix+(run["mid"] as? String ?? "")+"-"+String(run["track"] as? Int ?? 0)+"-"+code
         request.playerGroup=group.utf8.reduce(17) { ($0 &* 31 &+ Int($1)) & 0x7fffffff }
         emit(["type":"wait","players":1,"seconds":25])

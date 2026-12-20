@@ -29,7 +29,7 @@ const SKY=preload("res://art/harbor.png")
 func init(data):
 	cfg=data
 	rng.seed=int(cfg.seed)
-	color=[Color("38edee"),Color("ff537c"),Color("ffc244"),Color("fb7945"),Color("a9f451"),Color("86d9ff"),Color("bfa5ff"),Color("51ffd0"),Color("ffb936")][int(cfg.track)]
+	color=[Color("38edee"),Color("ff537c"),Color("ffc244"),Color("fb7945"),Color("a9f451"),Color("86d9ff"),Color("bfa5ff"),Color("51ffd0"),Color("ffb936"),Color("35edd8"),Color("a5bcff"),Color("ff9258")][int(cfg.track)]
 	led=Color("ff5337") if int(cfg.track)%3!=1 else Color("44edfd")
 	metro=555.0 if int(cfg.track) in [0,2,3,6] else 180.0
 	var p=Vector3(0,0,offset)
@@ -44,7 +44,9 @@ func init(data):
 			curvature=seg[3]*PI*.5/seg[1]*sin(t*PI)
 		var bank=clampf(curvature*6.8,-.107,.107)
 		var y=2.85*sin(d/85.0+cfg.phase)+1.64*sin(d/49.0)-.78*cos(d/25.0)
-		if int(cfg.track) in [1,4,7,8]:y*=1.69
+		if int(cfg.track) in [1,4,7,8,10]:y*=1.69
+		if int(cfg.track)==9:y+=4.8*sin(d/148.)
+		if int(cfg.track)==11:y*=.45
 		p.y=y
 		positions.append(p)
 		rights.append(Vector3(cos(yaw),-bank,sin(yaw)).normalized())
@@ -70,6 +72,7 @@ func curve(d:float):
 func loc(d:float,x:float,h:float=0.0):
 	return center(d)+right(d)*x+Vector3.UP*h
 func underground(d:float):
+	if int(cfg.track)>=9:return false
 	var v=fposmod(d+metro,820.0)
 	return v>=56&&v<232
 
@@ -273,7 +276,8 @@ func extend(ahead:float):
 			var f=(b-a).normalized()
 			var tunnel=underground(d)
 			var curve_here=curve(d)
-			var forest=int(cfg.track) in [1,4,7,8]
+			var forest=int(cfg.track) in [1,4,7,8,10]
+			if cfg.has("challenge"):challenge_marks(d,cfg.challenge)
 			for s in [-1,1]:
 				var A=a+r*7.43*s
 				var B=b+t*7.43*s
@@ -301,7 +305,7 @@ func extend(ahead:float):
 				else:
 					long_panel(a,b,r,t,7.46*s,-.31,11.8*s,-.31,Color("091122"))
 					long_panel(a,b,r,t,7.48*s,-.33,7.48*s,-3.4,Color("080e20"))
-					long_panel(a,b,r,t,7.55*s,-8.4,118*s,-8.4,Color("0d172b"))
+					if int(cfg.track)!=9:long_panel(a,b,r,t,7.55*s,-8.4,118*s,-8.4,Color("0d172b"))
 					if d%20==0:
 						var base=a+s*8.94*r
 						var high=base+y*8.0
@@ -317,11 +321,21 @@ func extend(ahead:float):
 							for j in 4:
 								var start=post+y*(.47*j+.27)-f*.03
 								plane(start,start+s*r*.67+y*.21,start+s*r*.67+y*.44,start+y*.23,INK)
-					if forest:
+					if int(cfg.track)==9:
+						coast(d,s,a,b,r,t)
+					elif int(cfg.track)==11:
+						docks(d,s,a,b,r,t)
+					elif forest:
 						var high=4.1+sin(d/19.)*1.43
-						var face=Color("1d2637").lightened(rng.randf()*.038)
-						long_panel(a,b,r,t,10*s,-.65,16*s,high,face)
-						long_panel(a,b,r,t,16*s,high,32*s,high+8,Color("131d2f"))
+						var high_end=4.1+sin((d+4.)/19.)*1.43
+						var face=(Color("829ab6") if int(cfg.track)==10 else Color("1d2637")).lightened(rng.randf()*.038)
+						var edge_a=a+r*16*s+y*high
+						var edge_b=b+t*16*s+y*high_end
+						plane(a+r*10*s-y*.65,b+t*10*s-y*.65,edge_b,edge_a,face.darkened(.4),face)
+						plane(edge_a,edge_b,edge_b+t*s*16+y*8,edge_a+r*s*16+y*8,Color("91aed4") if int(cfg.track)==10 else Color("131d2f"))
+						if int(cfg.track)==10:
+							long_panel(a,b,r,t,7.58*s,.15,10*s,.35,WHITE)
+							if d%80==0:summit(d,s)
 						for j in 2:
 							var base=loc(d+j*2,s*rng.randf_range(11.2,18.),1)
 							var h=rng.randf_range(6.0,15.0)
@@ -331,6 +345,7 @@ func extend(ahead:float):
 								var peak=bottom+y*h*.68
 								plane(bottom-arm,bottom+f,peak,peak,Color("0e1827"),Color("1b3644"))
 								plane(bottom+f,bottom+arm,peak,peak,Color("0b1120"),Color("183040"))
+								if int(cfg.track)==10:plane((bottom-arm).lerp(peak,.45)+f*.1,(bottom+arm).lerp(peak,.53)+f*.1,peak,peak,Color("adc9ed"),WHITE)
 								arm*=.75
 					elif d%(40 if compact else 20)==0:buildings(d,s)
 				if s*curve_here<-.0034&&d%12==0:arrow(d,s,7.12,2.22)
@@ -360,6 +375,95 @@ func extend(ahead:float):
 						for sign2 in [-1,1]:
 							plane(st+r*1.22*sign2,st+f*.62,st+f*.88,st+r*1.22*sign2+f*.26,color)
 		commit(225 if compact else 350)
+
+func summit(d,s):
+	var p=loc(d,52*s,-6)
+	var high=Vector3.UP*(44.+13.*sin(d/35.))
+	var f=Vector3(sin(heading(d)),0,-cos(heading(d)))
+	var peak=p+high
+	for sign_z in [-1,1]:
+		var side=p+f*sign_z*52.
+		var ridge=p-right(d)*s*24.
+		plane(side,ridge,peak,peak,Color("284569"),Color("85a2cc"))
+		plane(side.lerp(peak,.57),ridge.lerp(peak,.67),peak,peak,Color("c0d6fc"),WHITE)
+
+func coast(d,s,a,b,r,t):
+	var y=Vector3.UP
+	if s<0:
+		var ea=a-r*18+y*(11.+sin(d/27.)*2.)
+		var eb=b-t*18+y*(11.+sin((d+4.)/27.)*2.)
+		plane(a-r*9-y,b-t*9-y,eb,ea,Color("0a2334"),Color("205068"))
+		plane(ea,eb,b-t*28+y*(28.+sin((d+4.)/19.)*7.),a-r*28+y*(28.+sin(d/19.)*7.),Color("173e55"),Color("0e1d32"))
+		return
+	var sea_a=Vector3(a.x,-9.,a.z)
+	var sea_b=Vector3(b.x,-9.,b.z)
+	var ra=Vector3(r.x,0,r.z)
+	var rb=Vector3(t.x,0,t.z)
+	long_panel(sea_a,sea_b,ra,rb,8.5,0.,125,0.,Color("083c56"),Color("115976"))
+	if d%12==0:
+		for i in 4:
+			var x=13.+i*12+6*sin(d*.12+i)
+			long_panel(sea_a,sea_b,ra,rb,x,.04,x+1.8,.04,Color("378f9c"))
+	if d%176==0:
+		var foot=loc(d,25,-8)
+		for j in 6:
+			var p=foot+y*j*4
+			var w=r*(2.55-j*.29)
+			plane(p-w,p+w,p+w+4*y,p-w+4*y,WHITE if j%2==0 else Color("cc5152"))
+		var lamp=foot+y*24
+		plane(lamp-r*2,lamp+r*2,lamp+r*2+y*2,lamp-r*2+y*2,Color("fff18b"))
+
+func docks(d,s,a,b,r,t):
+	var y=Vector3.UP
+	var lot=floori(d/12.)
+	var paint=[Color("bf4430"),Color("1b5b7b"),Color("e88f37"),Color("366587")]
+	if posmod(lot,5)!=0:
+		for n in range(1+posmod(lot*s,3)):
+			var tint=paint[posmod(lot+n*s,4)]
+			var h=n*2.62-.25
+			long_panel(a,b,r,t,12.4*s,h,12.4*s,h+2.55,tint.darkened(.32))
+			long_panel(a,b,r,t,12.4*s,h+2.55,17.8*s,h+2.55,tint)
+			for j in 6:
+				var base=a.lerp(b,j/6.)+r.lerp(t,j/6.)*12.35*s+h*y
+				plane(base,base+y*2.47,base+y*2.47+(b-a)*.036,base+(b-a)*.036,tint.darkened(.53))
+			if d%12==0:
+				var c=a+r*12.39*s+h*y
+				plane(c,c+r*s*5.4,c+r*s*5.4+y*2.55,c+y*2.55,tint)
+	if d%92==0:
+		var col=Color("fe833e")
+		var base=a+r*s*21-y
+		var high=base+y*25
+		plane(base-r,base+r,high+r*.55,high-r*.55,col.darkened(.53),col)
+		plane(high-r*22,high+r*22,high+r*22+y*1.25,high-r*22+y*1.25,col)
+		for k in [-1,1]:
+			var p=high+k*18*r
+			plane(p,p+r*.19,high+r*.18+y*7,high-r*.1+y*7,LIGHT)
+			plane(p,p+r*.07,p+r*.07-y*10,p-y*10,Color("8593a4"))
+		plane(high-r*.22,high+r*.22,high+r*.22+y*7,high-r*.22+y*7,col)
+
+func challenge_marks(d,test):
+	for gate in test.marks:
+		if test.goal=="zone"&&d>=gate[0]&&d<gate[1]:
+			for side in [-1,1]:
+				long_panel(center(d),center(d+4),right(d),right(d+4),side*5.74,.059,side*6.07,.06,Color("d082ff"))
+				long_panel(center(d),center(d+4),right(d),right(d+4),side*7.31,.41,side*7.31,.68,Color("9440ff"))
+		if gate[0]<d||gate[0]>=d+4:continue
+		var at_d=gate[0]
+		var across=right(at_d)
+		var y=Vector3.UP
+		var width=test.radius if test.goal=="gate" else 6.93
+		var middle=gate[1] if test.goal=="gate" else 0.
+		var base=loc(at_d,middle,.068)
+		var tint=Color("53ffe0") if test.goal=="gate" else (Color("ff9e47") if test.goal=="speed" else Color("dd87ff"))
+		for side in [-1,1]:
+			var post=base+across*side*width
+			plane(post,post+across*side*.21,post+across*side*.21+y*4.2,post+y*4.2,tint)
+			var ptr=post+y*2.62
+			plane(ptr+y*.52,ptr-y*.52,ptr-across*side*.62,ptr-across*side*.62,tint)
+		plane(base-across*width+4.02*y,base+across*width+4.02*y,base+across*width+4.24*y,base-across*width+4.24*y,tint)
+		long_panel(center(at_d),center(at_d+.53),across,right(at_d+.53),middle-width,.065,middle+width,.065,tint)
+		var name="GATE" if test.goal=="gate" else ("DRIFT" if test.goal=="zone" else "%d KM/H"%int(test.speed))
+		text_sign(at_d-.25,middle,4.76,name,.011,tint)
 
 func update(car: Array,inputs:int):
 	extend(car[0]+(214 if compact else 350))

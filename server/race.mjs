@@ -3,7 +3,7 @@ import {design,dynamics,integrate,pilot,extraFrame} from './arcade.mjs'
 const clamp=(n,l,h)=>Math.min(h,Math.max(l,n))
 export function rules(m,track=m.ch){
  const seed=m.seed
- return {length:m.length,track,seed,wet:m.rain,items:m.id==='play3',a:30+track*2,b:8+(seed%6),f:89+(seed%23),g:39+(track%4)*4,phase:seed%12}
+ return {length:m.length,track,seed:track>=9&&!m.challenge?[3702,7408,9690][track-9]:seed,wet:m.rain||track===10,...(m.challenge?{challenge:m.challenge}:{}),items:m.id==='play3',a:30+track*2,b:8+(seed%6),f:89+(seed%23),g:39+(track%4)*4,phase:seed%12}
 }
 export function bend(q,d){
  return -q.a/Math.pow(q.f,2)*Math.sin(d/q.f+q.phase)-q.b/Math.pow(q.g,2)*Math.sin(d/q.g)
@@ -19,6 +19,7 @@ export function makeRace(m,humans,npcs,track){
  }
  if(motion===3)cfg.arcade=3
  const cars=grid.map((o,i)=>({...(arcade?dynamics():{}),i,d:-((Math.floor((grid.length-1-i)/2))*6),x:i%2?2:-2,v:0,side:0,slip:0,n:70,boost:0,drift:0,hits:0,lock:0,t:0,thrust:0,shield:0,slow:0,item:0,pick:0}))
+ if(cfg.challenge)for(const k of cars)Object.assign(k,{score:0,checkpoint:0,lastCheck:0,feedback:0})
  return {cfg,grid,cars,tick:0}
 }
 function bot(s,k,o){
@@ -30,6 +31,26 @@ function bot(s,k,o){
  const control=clamp((lane-k.x)*.5+curve*42,-1,1)
  const canBoost=Math.abs(curve)<.0026&&(o.style==='nitro'||o.style==='all'||o.style==='speed'||r>.56)
  return {steer:control,drift:Math.abs(curve)>.005&&['drift','all'].includes(o.style),nitro:canBoost&&k.n>4,use:true,err}
+}
+// Only distances swept during this fixed step count. Interpolate the crossing rather than
+// sampling the next frame, so frame rate, device and replay cannot change a near miss.
+export function scoreStep(test,k,oldD,oldX,oldV,oldDrift){
+ if(k.feedback>0)k.feedback--
+ const [a,b]=test.marks[k.checkpoint]||[]
+ const distance=k.d-oldD
+ if(a===undefined||!(distance>0))return
+ if(test.goal==='zone'){
+  const overlap=Math.max(0,Math.min(b,k.d)-Math.max(a,oldD))
+  if(overlap>0)k.score+=(k.drift-oldDrift)*overlap/distance
+  if(k.d>=b)k.checkpoint++
+ }else if(oldD<a&&k.d>=a){
+  const t=(a-oldD)/distance
+  const hit=test.goal==='gate'?Math.abs(oldX+(k.x-oldX)*t-b)<=test.radius:(oldV+(k.v-oldV)*t)*3.6>=test.speed
+  k.score+=Number(hit)
+  k.checkpoint++
+  k.lastCheck=hit?1:-1
+  k.feedback=14
+ }
 }
 export function step(s,inputs=[]){
  const {cfg:q,cars,grid}=s;s.tick++
@@ -56,7 +77,12 @@ export function step(s,inputs=[]){
   if(k.slow>0)k.slow--
   if(k.shield>0)k.shield--
   if(k.thrust>0)k.thrust--
-  if(q.arcade){integrate(s,k,o,u,ai);continue}
+  if(q.arcade){
+   const before=k.d,x=k.x,v=k.v,drift=k.drift
+   integrate(s,k,o,u,ai)
+   if(q.challenge)scoreStep(q.challenge,k,before,x,v,drift)
+   continue
+  }
   const nitro=u.nitro&&k.n>=1.6
   k.n=clamp(k.n+(nitro?-1.55:slide?.76:.19),0,100)
   if(nitro)k.boost++
@@ -103,10 +129,10 @@ export function step(s,inputs=[]){
 export function order(s){return [...s.cars].sort((a,b)=>a.t&&b.t?a.t-b.t:a.t?-1:b.t?1:b.d-a.d)}
 export function result(s,i){
  const k=s.cars[i],list=order(s)
- return {place:list.indexOf(k)+1,humanPlace:list.filter(c=>s.grid[c.i].h).indexOf(k)+1,time:+k.t.toFixed(3),drift:Math.floor(k.drift),hits:k.hits,boost:k.boost,track:s.cfg.track,car:s.grid[i].id}
+ return {place:list.indexOf(k)+1,humanPlace:list.filter(c=>s.grid[c.i].h).indexOf(k)+1,time:+k.t.toFixed(3),drift:Math.floor(k.drift),hits:k.hits,boost:k.boost,track:s.cfg.track,car:s.grid[i].id,...(s.cfg.challenge?{score:Math.floor(k.score)}:{})}
 }
 export function frame(s){
- return {type:'state',tick:s.tick,order:order(s).map(k=>k.i),cars:s.cars.map(k=>[k.d,k.x,k.v,k.side,k.slip,k.n,k.item,k.shield,k.thrust,k.slow,k.drift,k.hits,k.boost,k.t,...(s.cfg.arcade?extraFrame(k):[])].map(x=>Math.round(x*100)/100))}
+ return {type:'state',tick:s.tick,order:order(s).map(k=>k.i),cars:s.cars.map(k=>[k.d,k.x,k.v,k.side,k.slip,k.n,k.item,k.shield,k.thrust,k.slow,k.drift,k.hits,k.boost,k.t,...(s.cfg.arcade?extraFrame(k):[]),...(s.cfg.challenge?[Math.floor(k.score),k.checkpoint,k.lastCheck,k.feedback]:[])].map(x=>Math.round(x*100)/100))}
 }
 export function decode(input){const mask=Number.isInteger(input)?input:0
  return {steer:((mask&1?-1:0)+(mask&2?1:0))*(1-((mask>>6)&3)*.25),brake:!!(mask&4),drift:!!(mask&8),nitro:!!(mask&16),use:!!(mask&32)}}

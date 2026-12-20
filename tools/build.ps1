@@ -1,4 +1,4 @@
-param([ValidateSet("Windows","iOS","Both","Arcade")][string]$Target="Both",[string]$Engine=$env:GODOT,[switch]$Store,[switch]$TestFlight,[ValidatePattern('^ios(-[0-9]+)?$')][string]$IosOutput='ios')
+param([ValidateSet("Windows","iOS","Both","Arcade","Tour")][string]$Target="Both",[string]$Engine=$env:GODOT,[switch]$Store,[switch]$TestFlight,[ValidatePattern('^ios(-[0-9]+)?$')][string]$IosOutput='ios')
 $ErrorActionPreference='Stop'
 if($TestFlight -and $Store){throw 'Choose either Store or TestFlight'}
 $root=Split-Path -Parent $PSScriptRoot
@@ -23,7 +23,9 @@ if($Target -ne 'iOS'){
       $config=[Text.Encoding]::UTF8.GetString($before).Replace('[preset.0.options]',"[preset.0.options]`ncustom_template/release=`"$($template.Replace('\','/'))`"")
       [IO.File]::WriteAllText($preset,$config,[Text.UTF8Encoding]::new($false))
     }
-    if($Target -eq 'Arcade'){
+    if($Target -eq 'Tour'){
+      Invoke-NightlineEngine --export-release Windows ../release/NightlineRush-Tour.exe
+    }elseif($Target -eq 'Arcade'){
       Invoke-NightlineEngine --export-release Windows ../release/NightlineRush-Arcade.exe
     }else{
       Invoke-NightlineEngine --export-release Windows ../release/NightlineRush.exe

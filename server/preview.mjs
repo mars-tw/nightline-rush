@@ -55,7 +55,7 @@ export function createPreview(path=':memory:',now=Date.now,exhibition=false){
     guard(!req.headers.origin&&run&&run.key===msg.key&&now()-run.ts<600000)
     clearTimeout(timeout)
     const match=['play1','play2','play3'].includes(run.mid)
-    const name=match?[run.mid,run.track,run.spec.motion||1,msg.code?.slice(0,8)||'public'].join('-'):run.key
+    const name=match?[run.mid,run.track,run.spec.motion||1,run.spec.tour||0,msg.code?.slice(0,8)||'public'].join('-'):run.key
     let lobby=rooms.get(name)
     if(!lobby){lobby=[];rooms.set(name,lobby)}
     room=lobby.find(r=>r.people.some(p=>p.user===id&&p.run.key===run.key))||lobby.find(r=>!r.sim)
@@ -78,8 +78,8 @@ if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url)){
  mkdirSync(home,{recursive:true})
  const args=process.argv.slice(2),dir=fileURLToPath(new URL('..',import.meta.url))
  const exhibition=args.includes('--arcade')?'arcade':args.includes('--showroom')?'showroom':args.includes('--exhibition')
- const preview=createPreview(args.includes('--qa')||exhibition?':memory:':join(home,'preview.sqlite'),Date.now,exhibition)
- const binary=join(dir,'release',args.includes('--arcade')?'NightlineRush-Arcade.exe':'NightlineRush.exe')
+ const preview=createPreview(args.includes('--qa')||exhibition?':memory:':join(home,args.includes('--tour')?'tour.sqlite':'preview.sqlite'),Date.now,exhibition)
+ const binary=join(dir,'release',args.includes('--tour')?'NightlineRush-Tour.exe':args.includes('--arcade')?'NightlineRush-Arcade.exe':'NightlineRush.exe')
  const movie=args.includes('--qa')&&args.includes('--view=movie')&&!args.includes('--sample')
  const filmPath=args.find(x=>x.startsWith('--shots='))?.slice(8)
  const engine=process.env.GODOT||'godot'

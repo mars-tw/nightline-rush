@@ -154,4 +154,3 @@ test('six human clients keep common order on the new item circuit',()=>{
   assert.deepEqual(advance(bits).state,frame(s))
  }
 })
-

@@ -1,6 +1,12 @@
 name: Mobile playability
 on:
   workflow_dispatch:
+    inputs:
+      devices:
+        description: "Simulator selection"
+        type: choice
+        default: both
+        options: [both, phone, tablet]
 permissions:
   contents: read
 jobs:
@@ -8,7 +14,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        device: [phone, tablet]
+        device: ${{ fromJSON(inputs.devices == 'phone' && '["phone"]' || inputs.devices == 'tablet' && '["tablet"]' || '["phone","tablet"]') }}
     name: Test touches on ${{ matrix.device }}
     runs-on: macos-15-intel
     timeout-minutes: 44
@@ -102,9 +108,9 @@ jobs:
           data=$(xcrun simctl get_app_container "$id" "$bundle" data)
           sleep 12
           xcrun simctl launch --stdout="$PWD/out.log" --stderr="$PWD/err.log" "$id" "$bundle" --rendering-method gl_compatibility --rendering-driver opengl3 -- --capture-sprint
-          for n in {1..320}; do
+          for n in {1..300}; do
             if [[ -f "$data/Documents/race-4.png" ]]; then break; fi
-            if (( n % 30 == 0 )); then
+            if (( n % 24 == 0 )); then
               echo "Progress $n"
               ls "$data/Documents"
               for file in "$data"/Documents/nightline*.json; do
@@ -121,7 +127,7 @@ jobs:
               fi
               xcrun simctl io "$id" screenshot "screen/probe-$n.png"
             fi
-            sleep 1
+            sleep 4
           done
           sleep 1
           ls -l "$data/Documents"
@@ -132,9 +138,14 @@ jobs:
           echo
           find "$data" -name 'race-*.png' -exec cp {} screen/ \;
           ls -l screen/
-          test -s screen/race-0.png
-          test -s screen/race-4.png
-          ! cmp -s screen/race-0.png screen/race-4.png
+          python3 - <<'PY'
+          from pathlib import Path
+          import hashlib
+          frames=[Path('screen/race-%d.png' % i).read_bytes() for i in range(5)]
+          assert all(pic.startswith(b'\x89PNG') and len(pic)>32000 for pic in frames)
+          assert len({hashlib.sha256(pic).digest() for pic in frames})==5
+          print("Five distinct frames captured")
+          PY
       - uses: actions/upload-artifact@v4
         if: always()
         with:

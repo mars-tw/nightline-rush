@@ -2,7 +2,7 @@ import {dirname,join} from 'node:path'
 import {runInNewContext} from 'node:vm'
 import {readFileSync,writeFileSync} from 'node:fs'
 import assert from 'node:assert/strict'
-const swift=readFileSync(process.argv[2]||'release/ios-7/NightlineRush/dummy.swift','utf8')
+const swift=readFileSync(process.argv[2]||'release/ios-8/NightlineRush/dummy.swift','utf8')
 const source=Buffer.from(swift.match(/compiledSimulation = "([A-Za-z0-9+/=]+)"/)[1],'base64').toString()
 const engine={}
 runInNewContext(source,engine,{timeout:5000})
@@ -21,6 +21,11 @@ for(let i=0;i<170;i++){
  const key=i<9?1:i<38?16:i<61?0:i<75?138:i<95?74:16
  r.frames.push(N.advance([key]).state)
 }
+const session=N.deviceAction('',{op:'profile'},'first',Date.now())
+r.device=session.payload
+const attempt=N.deviceAction(session.data,{op:'start',id:'tour11',motion:3,tour:1,loan:true},'test',Date.now())
+r.deviceRun=attempt.payload
+r.tourStart={...N.start({mid:'tour11',track:9,grid:[{spec:attempt.payload.out.spec}]}),you:0}
 writeFileSync(process.argv[3]||'.cache/frames7.json',JSON.stringify(r))
 const routes=Array.from({length:12},(_,track)=>N.start({mid:'play0',track,grid:[{spec:N.car()}]}).cfg)
 writeFileSync(join(dirname(process.argv[3]||'.cache/frames7.json'),'sections.json'),JSON.stringify(routes))

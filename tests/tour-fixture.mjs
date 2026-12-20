@@ -40,4 +40,3 @@ for(const area of C.tour){
 sample.finished=call({op:'profile'})
 writeFileSync(join(path,'fixture.json'),JSON.stringify(sample))
 console.log(sample.finished.p.cars,Object.keys(sample.finished.p.tour).length,'tour missions')
-

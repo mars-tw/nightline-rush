@@ -149,4 +149,3 @@ func _draw():
 	text_at(Vector2(12,size.y-8),("ROUTE    /    %d M"%int(config.length)) if preview else ("FULL    /    %d %%"%clampi(int(d*100/config.length),0,100) if full else "RADAR    /    200 M"),17,WHITE)
 	if !preview:
 		text_at(Vector2(size.x-34,size.y-6),"-" if full else "+",24,tint)
-

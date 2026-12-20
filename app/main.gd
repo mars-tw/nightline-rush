@@ -460,6 +460,7 @@ func nav(tab):
 		if selected:block(x+48,715,159,4,LIME)
 func send(a,cb):
 	if busy:return
+	a.tour=1
 	if device_save:
 		inbox_elapsed=0.
 		next_call=cb
@@ -615,7 +616,9 @@ func boot():
 	print("NL_READY ",p.car," ",ctx.allowed.size())
 	var pending=tour_next()
 	if pending:region=int(pending.district)
-	if arcade_preview&&local:arcade_menu()
+	if arcade_preview&&local:
+		if tour_preview:track=9
+		arcade_menu()
 	elif showroom&&local:garage()
 	elif exhibition&&local:apex()
 	elif device_lab:
@@ -1725,8 +1728,21 @@ func tour_car():
 	para(910,296,432,126,spec,23,HINT)
 	para(910,430,432,82,tr2("已加入車庫","In your garage") if mine else tr2("完成「","Clear ")+l(missions[area.ids[3]].title)+tr2("」解鎖，無須抽卡。"," to unlock. No draw needed."),21,GOLD)
 	btn(910,543,431,79,tr2("換上這台車","Drive this car") if mine else tr2("回巡迴地圖","Tour map"),equip_tour.bind(area.car) if mine else tour_map,LIME)
-	if mine:btn(57,605,259,65,tr2("回巡迴地圖","Tour map"),tour_map)
+	if mine:
+		btn(57,605,259,65,tr2("回巡迴地圖","Tour map"),tour_map)
+		btn(334,605,308,65,tr2("查看錄音紀錄","Read transcript"),transcript)
 	else:txt(62,581,708,73,tr2("拖曳可旋轉車身","Drag to rotate"),22,HINT)
+func transcript():
+	var area=C.tour[region]
+	if !p.wins.has(area.ids[3]):return
+	clear("archive")
+	status(tr2("錄音紀錄","Tape archive")+"   /   "+l(area.place),4)
+	txt(76,123,1280,70,"TAPE   "+num(region+1)+"   /   "+area.tag,47,Color(area.color),true)
+	para(77,225,1240,140,l(area.intro),25,WHITE)
+	block(78,389,1215,3,Color(area.color))
+	para(77,428,1240,158,l(area.payoff),24,HINT)
+	btn(78,599,361,73,tr2("回獎勵車","View prize"),tour_car,LIME)
+	btn(462,599,361,73,tr2("巡迴地圖","Tour map"),tour_map)
 func equip_tour(id):
 	act({"op":"drive","id":id},tour_map)
 func tour_brief(v):

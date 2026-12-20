@@ -21,7 +21,10 @@ export function createPreview(path=':memory:',now=Date.now,exhibition=false){
   if(exhibition){
    const p=profile()
    p.cars.push('n1','zero','n2','n3','story4')
-   if(exhibition!=='arcade')Object.assign(p,{cursor:82,endings:[0],ex:12,team:0,car:exhibition==='showroom'?'c01':'story4'})
+   if(exhibition==='tour-demo'){
+    p.cars=['r01','r02','r03',...p.cars]
+    p.car='r01'
+   }else if(exhibition!=='arcade')Object.assign(p,{cursor:82,endings:[0],ex:12,team:0,car:exhibition==='showroom'?'c01':'story4'})
    put(id,p)
   }
   return k
@@ -77,7 +80,7 @@ if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url)){
  const home=join(process.env.LOCALAPPDATA||homedir(),'NightlineRush')
  mkdirSync(home,{recursive:true})
  const args=process.argv.slice(2),dir=fileURLToPath(new URL('..',import.meta.url))
- const exhibition=args.includes('--arcade')?'arcade':args.includes('--showroom')?'showroom':args.includes('--exhibition')
+ const exhibition=args.includes('--arcade')?(args.includes('--tour')?'tour-demo':'arcade'):args.includes('--showroom')?'showroom':args.includes('--exhibition')
  const preview=createPreview(args.includes('--qa')||exhibition?':memory:':join(home,args.includes('--tour')?'tour.sqlite':'preview.sqlite'),Date.now,exhibition)
  const binary=join(dir,'release',args.includes('--tour')?'NightlineRush-Tour.exe':args.includes('--arcade')?'NightlineRush-Arcade.exe':'NightlineRush.exe')
  const movie=args.includes('--qa')&&args.includes('--view=movie')&&!args.includes('--sample')

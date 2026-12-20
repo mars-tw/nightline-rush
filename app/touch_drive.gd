@@ -34,6 +34,8 @@ var haptics=true
 var layout=1
 var anchor=stick
 var origin=stick
+var arrow_pulse=0.
+var arrow_sign=0
 var band=0
 var pressed_bits=0
 var brake_pulse=0.
@@ -58,18 +60,19 @@ func arrange(prefs:Dictionary,margin:Vector2):
 	var inward=(layout-1)*28.
 	button_scale=[.91,1.,1.09][layout]
 	stick=Vector2(174-x+inward,620+y-inward*.37)
-	brake=Vector2(1110+x-inward*1.65,635+y-inward*.38)
+	brake=Vector2(1110+x-inward*(1.12 if inward<0. else 1.65),635+y-inward*.38)
 	nitro=Vector2(1297+x-inward*.64,553+y-inward*.34)
 	item=nitro-Vector2(0,167*button_scale)
 	if mirrored:
 		for p in ["stick","brake","nitro","item"]:
 			set(p,Vector2(1440-get(p).x,get(p).y))
+		item=Vector2(brake.x+92,448+y)
 	anchor=stick
 	origin=stick
 
 func reset():
 	fingers.clear();deflection=Vector2.ZERO;slide=false;held=0.;mask=0
-	band=0;pressed_bits=0;anchor=stick;origin=stick
+	band=0;pressed_bits=0;anchor=stick;origin=stick;arrow_pulse=0.;arrow_sign=0
 	brake_pulse=0.;nitro_pulse=0.;item_pulse=0.
 	last_exit=false;exit_flash=0.;lock_direction=0
 	queue_redraw()
@@ -79,6 +82,7 @@ func contact(index:int,point:Vector2,pressed:bool,drag:bool=false,cancelled:bool
 	if !pressed:
 		if owner=="stick":
 			deflection=Vector2.ZERO;anchor=stick;band=0;lock_direction=0
+			if cancelled:arrow_pulse=0.
 		if cancelled:
 			if owner=="brake":brake_pulse=0.;pressed_bits&=~4;held=0.;slide=false
 			if owner=="nitro":nitro_pulse=0.;pressed_bits&=~16
@@ -90,7 +94,7 @@ func contact(index:int,point:Vector2,pressed:bool,drag:bool=false,cancelled:bool
 		if dx<413&&point.y>430&&"stick" not in fingers.values():
 			owner="stick"
 			origin=point if style==0 else stick
-			anchor=origin.clamp(stick-Vector2(45,56),stick+Vector2(66,53))
+			anchor=origin.clamp(stick-Vector2(32,50),stick+Vector2(32,51))
 		elif point.distance_to(brake)<=108*button_scale:owner="brake"
 		elif point.distance_to(nitro)<=96*button_scale:owner="nitro"
 		elif pickup&&point.distance_to(item)<=70*button_scale:owner="item"
@@ -103,8 +107,12 @@ func contact(index:int,point:Vector2,pressed:bool,drag:bool=false,cancelled:bool
 		var x=point.x-origin.x
 		if style==0&&absf(x)>travel:
 			origin.x=point.x-signf(x)*travel
-			anchor.x=clampf(origin.x,stick.x-45,stick.x+66)
-		if style==2:x=signf(x)*travel if absf(x)>10 else 0.
+			anchor.x=clampf(origin.x,stick.x-32,stick.x+32)
+		if style==2:
+			x=signf(x)*travel if absf(x)>10 else 0.
+			if signf(x)!=signf(deflection.x):
+				arrow_pulse=.056 if x else 0.
+				arrow_sign=int(signf(x))
 		deflection=Vector2(clampf(x/travel,-1.,1.),0)
 	if owner=="brake"&&point.distance_to(nitro)<=85*button_scale:
 		fingers[index]="nitro";brake_pulse=0.;pressed_bits=(pressed_bits&~4)|16
@@ -116,9 +124,11 @@ func pulse(ms:int):
 
 func sample(dt:float,speed:float,gas:float,gear_item:int,timer:float,exit_ticks:float=0.):
 	var v=fingers.values()
-	var amount=absf(deflection.x)
+	var steer=deflection.x if arrow_pulse<=0. else float(arrow_sign)
+	arrow_pulse=maxf(0.,arrow_pulse-dt)
+	var amount=absf(steer)
 	var turn=0
-	var direction=int(signf(deflection.x))
+	var direction=int(signf(steer))
 	if direction!=lock_direction:band=0
 	lock_direction=direction
 	var edges=[.138,.35,.56,.78]
@@ -178,7 +188,7 @@ func _draw():
 			draw_arc(anchor,112*button_scale,PI*1.28+i*.36,PI*1.28+i*.36+.31,12,AQUA if i<band else Color("8bafcc68"),5.,true)
 	for sx in [-1,1]:
 		var p=anchor+Vector2(sx*78*button_scale,0)
-		if style==2:ring(p,66*button_scale,AQUA,sx*deflection.x>0)
+		if style==2:ring(p,66*button_scale,AQUA,sx*lock_direction>0)
 		if sx*deflection.x<.45||style==2:
 			draw_polyline(PackedVector2Array([p+Vector2(-12*sx,-18),p,p+Vector2(-12*sx,18)]),WHITE,4.,true)
 	ring(brake,91.*button_scale,GOLD,bool(mask&12))
@@ -189,7 +199,7 @@ func _draw():
 		draw_polyline(PackedVector2Array([pos-path.rotated(-.85)*15,pos,pos-path.rotated(.85)*15]),AQUA,5.,true)
 	var txt=("DRIFT" if slide else "BRAKE") if english else ("甩尾" if slide else "煞車")
 	caption(brake+Vector2(0,-14),txt,32,GOLD if mask&12 else WHITE)
-	caption(brake+Vector2(0,28),("SLIDE TO N₂O" if slide else "TURN + HOLD") if english else ("滑向氮氣" if slide else "轉向甩尾"),19,GOLD)
+	caption(brake+Vector2(0,28),("TO NITRO" if slide else "TURN + HOLD") if english else ("滑向氮氣" if slide else "轉向甩尾"),19,GOLD)
 	ring(nitro,78.*button_scale,AQUA,bool(mask&16))
 	if exit_flash>0.:draw_arc(nitro,89.*button_scale+(.44-exit_flash)*25.,0.,TAU,72,Color(LIME,exit_flash*2.),6.,true)
 	if fuel>.2:draw_arc(nitro,84.*button_scale,-PI*.5,TAU*fuel/100.-PI*.5,80,AQUA,6.,true)

@@ -6,7 +6,6 @@ var index=0
 var score=0
 var result=0
 var mark=0.
-var hits=0
 var apex=false
 var boost=false
 var dirty=false
@@ -30,11 +29,11 @@ func update(tick,k):
 	var t=(d-b[0])/b[1]
 	if t>=0.&&!inside:
 		inside=true
-		hits=last_hits;mark=last_drift
+		mark=last_drift
 		apex=false;boost=false;dirty=false;exit_ready=false
 	if inside:
-		if k[11]>hits||absf(k[17])>.3:dirty=true
-		if t>=.34&&t<=.67&&k[1]*signf(b[3])>=1.&&absf(k[1])<5.7&&k[2]>=38.:apex=true
+		if absf(k[17])>.76||(k[11]>last_hits&&absf(k[1])>=6.08):dirty=true
+		if t>=.34&&t<=.67&&k[1]*signf(b[3])>=1.&&absf(k[1])<5.7&&k[2]*3.6>=137.:apex=true
 		if t>=.50&&k[10]-mark>=24.&&k[21]>0.:exit_ready=true
 		if exit_ready&&k[16]>.87:boost=true
 		if d>=b[0]+b[1]+12.:

@@ -202,7 +202,7 @@ func _ready():
 		if x=="--showroom"&&OS.get_name()!="iOS":showroom=true
 		if x=="--en":lang=1
 	if OS.get_name()=="Windows"&&OS.get_executable_path().get_file().to_lower()=="nightlinerush-arcade.exe":arcade_preview=true
-	if OS.get_name()=="Windows"&&OS.get_executable_path().get_file().to_lower() in ["nightlinerush-tour.exe","nightlinerush-night.exe"]:tour_preview=true
+	if OS.get_name()=="Windows"&&OS.get_executable_path().get_file().to_lower() in ["nightlinerush-tour.exe","nightlinerush-night.exe","nightlinerush-pro.exe"]:tour_preview=true
 	lang=int(ProjectSettings.get_setting("nightline/language",lang))
 	if OS.get_name()=="iOS":lang=0 if OS.get_locale_language().begins_with("zh") else 1
 	if drive_config.load(DRIVE_PREFS)==OK:
@@ -1233,7 +1233,7 @@ func build_hud():
 	if training&&m.id=="play5":
 		drill=load("res://corner_school.gd").new().start(training,packet.cfg)
 		block(471,174,498,52,Color("071329df"))
-		meta.lesson=txt(478,174,484,52,"",23,AQUA,false,1)
+		meta.lesson=txt(478,174,484,52,"",23,WHITE,false,1)
 	elif m.goal!="finish"&&!m.has("challenge"):txt(276,114,280,45,goal(m.goal),20,WHITE)
 	if world.ride:attach_navigation()
 	meta.speed=txt(1125,23,165,89,"",76,WHITE,true,2)
@@ -1373,7 +1373,7 @@ func render_race(dt):
 	if meta.has("lesson"):
 		drill.update(snap.tick,snap.cars[player])
 		meta.lesson.text="%02d / %02d     %s"%[drill.score,drill.bends.size(),drill.prompt(car,lang==1)]
-		meta.lesson.modulate=CORAL if drill.inside&&drill.dirty else WHITE
+		meta.lesson.modulate=Color("ffaf70") if drill.inside&&drill.dirty else (LIME if drill.inside&&(drill.boost if training==1 else drill.apex) else WHITE)
 	if !world.ride:engine.pitch_scale=(.75+car[2]*.044+fmod(car[2],17.0)*.029)*(.83 if p.badges.has("v"+p.car+"0")||p.badges.has("engine")&&p.car=="zero" else 1.0)
 	meta.speed.text=str(int(car[2]*3.6))
 	meta.place.text="%d  /  %d"%[snap.order.find(float(player))+1,pos.size()]
@@ -1907,6 +1907,7 @@ func drive_settings():
 	pad.english=lang==1
 	ui.add_child(pad)
 	pad.arrange(preferences,ui.position/ui.scale)
+	pad.hint=false
 
 
 func school():

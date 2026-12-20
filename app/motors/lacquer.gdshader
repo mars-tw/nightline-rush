@@ -84,7 +84,11 @@ void fragment(){
   vec3 sun=vec3(1.,.78,.49)*side*canopy;
   vec3 coat=scenery*(.35+.58*film)+stripe*(.34+.41*film)+sun*(.47+film);
   coat+=vec3(.51,.73,1.)*(.22*lip+.31*edge)*canopy;
-  finish=metallic*(1.-film*.67)+coat*mix(.41,1.,shoulder);
+  float profile=smoothstep(.25,.98,p.y);
+  float face=clamp(.38+.62*n.y+.27*profile,.24,1.);
+  vec3 falloff=mix(vec3(.37,.46,.60),vec3(1.09,1.04,1.),face);
+  finish=metallic*falloff*(1.-film*.67)+coat*mix(.42,1.,shoulder);
+  finish+=vec3(.78,.89,1.)*pow(max(dot(r,normalize(vec3(.25,.63,-.71))),0.),96.)*.46*canopy;
  }
  if(lamp>0.)finish+=pigment*lamp;
  float mist=race*(1.-exp(-max(depth-12.,0.)*.0048));

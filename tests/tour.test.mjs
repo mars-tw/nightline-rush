@@ -11,7 +11,7 @@ import {buildSync} from 'esbuild'
 const epoch=Date.UTC(2026,11,20),c=current(epoch)
 const spec={...setup(profile()),motion:3,tour:1}
 test('12 route presets and three new arcs have exact map previews, geometry and reachable markers',()=>{
- assert.equal(C.places.length,12);assert.equal(C.missions.length,446);assert.equal(Object.keys(C.cars).length,68)
+ assert.equal(C.places.length,12);assert.equal(C.missions.length,447);assert.equal(Object.keys(C.cars).length,68)
  const layouts=new Set()
  for(const district of C.tour){
   assert.equal(C.cars[district.car].source,'tour')
@@ -154,3 +154,4 @@ test('six human clients keep common order on the new item circuit',()=>{
   assert.deepEqual(advance(bits).state,frame(s))
  }
 })
+

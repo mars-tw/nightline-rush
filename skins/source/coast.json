@@ -1,0 +1,12 @@
+{
+  "asset": "coast",
+  "license": "CC-BY-SA-4.0",
+  "author": "Nightline Rush / mars-tw",
+  "source": "Original generated bitmap, identical to distributed master. Edit directly in a raster editor. Generation is not deterministic.",
+  "prompt": "Create ONE original extra-wide panoramic environment texture for a high-end 3D night racing game. Photorealistic landscape photograph, 3:1 landscape aspect ratio or the widest possible. A level, perfectly horizontal, wide cylindrical panorama from a driver's eye with natural color and soft atmospheric perspective. The horizon is EXACTLY at the vertical midpoint. The upper 1/3 is open textured sky, the middle third contains the main scenery, the bottom third is darker land or water. Edge to edge scene with no borders or typography. No roads, no racetrack, no driver, no car, no barriers, no signage, no text, no people, no logos, no icons, no UI whatsoever. Real aerial perspective, rich shadows, not an illustration. A dramatic high cliff on the mountainous east coast of Taiwan overlooking the western Pacific, just after sunset. Jagged limestone islands and wave-washed outcrops step into the distance in soft ocean mist, luminous orange horizon under heavy indigo broken clouds, streaks of rose on a quiet deep-teal sea, far coastal village warm lights in the distance. Horizon visible at center height, slate headlands on left and islands on right, cinematic atmospheric depth. Beautiful, lived-in, real world.",
+  "parameters": {
+    "horizon": 0.53,
+    "yaw": 0.51,
+    "azimuthSpan": 3.74
+  }
+}

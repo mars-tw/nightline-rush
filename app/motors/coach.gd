@@ -32,11 +32,22 @@ static func coat(key:String,c:Dictionary,studio:bool):
 			render_mode unshaded,cull_disabled;
 			uniform vec3 pigment : source_color;
 			uniform float lamp;
+			uniform vec3 horizon=vec3(.55,.5,3.8);
+			uniform sampler2D studio:source_color,filter_linear_mipmap;
+			uniform float gloss;
 			void fragment(){
-				float rim=1.-abs(dot(normalize(NORMAL),normalize(VIEW)));
-				ALBEDO=pigment*(.42+.42*max(NORMAL.y,0.)+lamp)+vec3(.19,.27,.43)*rim*rim;
+				vec3 n=normalize((INV_VIEW_MATRIX*vec4(NORMAL,0.)).xyz);
+				vec3 v=normalize((INV_VIEW_MATRIX*vec4(VIEW,0.)).xyz);
+				float rim=1.-abs(dot(n,v));
+				vec3 r=reflect(-v,n);
+				float u=horizon.y+atan(r.x,-r.z)/horizon.z;
+				vec3 env=texture(studio,vec2(1.-abs(mod(u,2.)-1.),clamp(horizon.x-.58*r.y,.01,.98))).rgb;
+				vec3 light=vec3(.36,.41,.51)*(.43+max(0.,n.y));
+				ALBEDO=pigment*(light+.09+lamp)+(env*.55+vec3(.13,.21,.32)*rim*rim)*gloss*gloss;
 			}"""
 		out.shader=compat_shader
+		out.set_shader_parameter("studio",load("res://art/garage.png" if studio else "res://art/harbor.png"))
+		out.set_shader_parameter("gloss",vals[1])
 		out.set_shader_parameter("pigment",Color(vals[0]))
 		out.set_shader_parameter("lamp",vals[3] if vals.size()>3 else 0.)
 		return out

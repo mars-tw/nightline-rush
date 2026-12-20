@@ -1,0 +1,15 @@
+{
+  "asset": "surfaces",
+  "license": "CC-BY-SA-4.0",
+  "author": "Nightline Rush / mars-tw",
+  "source": "Original generated bitmap, identical to distributed master. Edit directly in a raster editor. Generation is not deterministic.",
+  "prompt": "Create a production texture atlas as one perfectly square 2048x2048 image, exactly 2 columns and 2 rows of four equal-size square photographs, tiles touch with no borders, no margins, absolutely NO labels or text. Photogrammetric diffuse material maps for a modern lifelike 3D racing game, orthographic closeup of each surface, flat even overcast illumination, no projected shadows, no objects, no framing. Upper left tile: fine grain fresh dark charcoal racing asphalt with tiny pale gray aggregate, tiny scuffs and subtle hairline cracks, a flat 3m x 3m square of road surface viewed vertically from above with NO lane markings, NO repeating stripes. Upper right tile: rugged vertical dark weathered coastal slate cliff rock with geological horizontal layers broken and cracked, fine texture of rough blue grey rock. Lower left tile: pale blue white fresh snow blanketing a bank of subtle wind piled soft undulations and powdery granular sheen, close up, no tracks, no vegetation. Lower right tile: aged slightly distressed gray reinforced concrete bridge barrier material, pitted surface, weather streaks and hairline cracks, no markings. Each tile should have uniform average lighting and color from edge to edge, highly tileable, PBR albedo. These are four completely flat materials in a perfectly aligned grid, photographed individually edge to edge.",
+  "parameters": {
+    "quadrants": [
+      "asphalt",
+      "cliff",
+      "snow",
+      "concrete"
+    ]
+  }
+}

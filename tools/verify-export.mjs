@@ -42,7 +42,7 @@ assert.equal(start.grid.length,6)
 let tick
 for(let i=0;i<6000;i++){tick=ctx.NL.advance([0]);if(tick.end)break}
 assert(tick.end&&tick.inputs.length>0)
-assert.equal(C.missions.length,446)
+assert.equal(C.missions.length,447)
 assert.equal(C.places.length,12)
 const career=ctx.NL.deviceAction('',{op:'profile'},'read',Date.now())
 assert.equal(career.payload.p.wallet[0],100)

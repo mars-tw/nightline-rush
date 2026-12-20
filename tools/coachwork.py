@@ -105,21 +105,22 @@ def init():
 def body(gt,boss,edition=""):
  global wheelbase,tireR,hw
  init();addmesh('Coachwork')
- tireR=.367 if gt else .347
- hw={"r01":.984,"r02":1.008,"r03":1.066}.get(edition,1.034 if gt else .963)
+ tireR=.375 if gt else .356
+ hw={"r01":1.015,"r02":1.01,"r03":1.072}.get(edition,1.054 if gt else .993)
  wheelbase=[-1.345 if gt else -1.32,1.39 if gt else 1.31]
  nose=-2.36 if gt else -2.29
  tail=2.30 if gt else 2.25
  length=tail-nose
- roof={"r01":1.225,"r02":1.382,"r03":1.145}.get(edition,1.135 if boss else 1.175 if gt else 1.287)
- wid=[(nose,.792),(nose+.16,.922),(nose+.41,.982),(-1.36,1),(-.78,.939),(-.18,.896 if gt else .951),(.47,.926 if gt else .948),(.91,.975),(1.39,1.02),(1.86,1.001),(tail-.08,.936),(tail,.832)]
+ roof={"r01":1.225,"r02":1.324,"r03":1.145}.get(edition,1.135 if boss else 1.165 if gt else 1.233)
+ wid=[(nose,.792),(nose+.16,.922),(nose+.41,.982),(-1.36,1),(-.78,.939),(-.18,.896 if gt else .951),(.47,.926 if gt else .948),(.91,.975),(1.39,1.028),(1.78,1.003),(tail-.19,.965),(tail-.091,.932),(tail-.032,.885),(tail,.817)]
  deck=[(nose,.45 if gt else .52),(nose+.14,.531 if gt else .605),(-1.62,.602 if gt else .697),(-1.0,.67 if gt else .772),(-.3,.75 if gt else .795),(.4,.768 if gt else .82),(1.22,.798 if gt else .878),(1.85,.765 if gt else .872),(tail-.10,.749 if gt else .861),(tail,.664 if gt else .799)]
  def W(z):return hw*interp(wid,z)
  def H(z):return interp(deck,z)
  def well(z):return min(abs(z-w)for w in wheelbase)
  def arch(z):return (.249 if z<0 else .136)*exp(-(well(z)/.51)**2) if gt else (.133 if z<0 else .065)*exp(-(well(z)/.5)**2)
- def shoulder(z):return H(z)+arch(z)-.036
- def top(z,u):return H(z)-.029*u*u+arch(z)*smooth((u-.42)*2.0)**1.6-.027*smooth((u-.87)/.13)**2
+ def shoulder(z):return H(z)+arch(z)-.098
+ def top(z,u):
+  return H(z)-.035*u*u+arch(z)*smooth((u-.4)*2.12)**1.65-.063*smooth((u-.823)/.177)**2.7
  def cap(z,u,lift=0):return u*W(z),top(z,abs(u))+lift,z
  def cut(z):
   r=tireR+.045
@@ -129,7 +130,7 @@ def body(gt,boss,edition=""):
   roll=shoulder(z);floor=cut(z)
   # Offset flared side skins, starting at fender lip up to belt line.
   y=floor+(roll-floor)*t
-  width=W(z)+interp([(0,-.044),(.11,-.022),(.31,-.038),(.68,-.006),(.84,.003),(1,0)],t)*smooth((.60-roll+roll-floor)/.4)
+  width=W(z)+interp([(0,-.065),(.11,-.039),(.34,-.056),(.68,-.004),(.86,.013),(.96,.007),(1,0)],t)*smooth((.65-floor)/.4)
   return (s*(width+depth),y,z)
  zs=[nose+i*length/104 for i in range(105)]
  for z0 in wheelbase:
@@ -140,6 +141,13 @@ def body(gt,boss,edition=""):
   uv=[0,.24,.42,.53,.595,.625,.64,.665,.715,.77,.826,.867,.915,.945,.978,1]
   surface([[cap(z,s*u)for u in uv]for z in zs],'paint')
   surface([[sidepoint(s,z,u)for u in [0,.07,.16,.31,.56,.71,.79,.84,.94,1]]for z in zs],'paint')
+  # A rolling shoulder, fading crease and a rocker blade running into the rear wheel arch.
+  strip([sidepoint(s,-.87+1.67*j/36,.87-.035*sin(j/36*pi),.003) for j in range(37)],.0037,'paint')
+  patch(lambda u,v:sidepoint(s,-.83+u*1.67,.098+.093*u+.085*v+.11*u**5,.012),'carbon',38,4)
+  strip([sidepoint(s,-.84+j*1.69/30,.20+.094*j/30+.104*(j/30)**5,.014)for j in range(31)],.007,'accent')
+  patch(lambda u,v:cap(1.5+u*.60,s*(.706+.115*v+.055*u),.004),'paint',18,6)
+  for k in range(3):
+   patch(lambda u,v:cap(1.7+k*.073+v*.028+.038*u,s*(.812+.112*u),.006),'trim',9,2)
   # Projector recess, bonnet seams and side sills.
   for u in [.56,.59]:
    strip([cap(-2.153+1.23*i/32,s*(u+.08*i/32),.003)for i in range(33)],.0028,'trim' if u==.56 else 'paint',5)
@@ -188,7 +196,7 @@ def body(gt,boss,edition=""):
  if edition=="r01":zf,crest,back,zr=-1.03,-.295,.445,1.695
  if edition=="r02":zf,crest,back,zr=-.85,-.245,1.022,1.751
  if edition=="r03":zf,crest,back,zr=-1.214,-.468,.28,1.50
- sidebase=.74 if gt else .803
+ sidebase=.76 if gt else .795
  def cabin(z,s):
   v=interp([(zf,0),(zf+.11,.16),(crest-.09,.95),(crest+.07,1),((crest+back)*.5,1.017),(back,1),(back+.18,.91),(zr-.18,.17),(zr,0)],z)
   v=max(0,v)
@@ -202,7 +210,7 @@ def body(gt,boss,edition=""):
    return (x*(1-t)+u*t+s*eps,y*(1-t)+v*t,z)
   def roofpt(z,t,eps=0):
    x,y,u,v=cabin(z,s)
-   return (u*t,v+.035*(1-t*t)+eps,z)
+   return (u*t,v+.047*(1-t*t)-.017*t**5+eps,z)
   for start,end,ma in [(zf,crest,'glass'),(crest,back,'paint' if not boss else 'carbon'),(back,zr,'glass')]:
    patch(lambda t,u:roofpt(start+t*(end-start),u),ma,24,9)
   patch(lambda t,u:gl(zf+t*(zr-zf),u),'glass',72,6)
@@ -234,8 +242,11 @@ def body(gt,boss,edition=""):
  # Front and rear fascia bow across the width. These are skinned surfaces with inset lamp beds.
  for side,z in [(-1,nose),(1,tail)]:
   def facept(t,y,th=0):
-   return (t*W(z),y,z+side*(.046*(1-t*t)+th-.055*(1-smooth((y-.1)/.28))))
-  patch(lambda a,b:facept(a*2-1,.101+(top(z,abs(a*2-1))-.101)*b),'paint',44,8)
+   curve=.042*(1-t*t)+.021*exp(-((y-.379)/.073)**2)-.031*exp(-((y-.145)/.087)**2)
+   return (t*W(z),y,z+side*(curve+th-.046*(1-smooth((y-.1)/.28))))
+  patch(lambda a,b:facept(a*2-1,.101+(top(z,abs(a*2-1))-.101)*b),'paint',54,19)
+  # Close the rolled deck and bonnet lips against the bowed fascia.
+  patch(lambda u,v:(W(z)*(u*2-1),top(z,abs(u*2-1))+.009*sin(v*pi),z+side*(.044*(1-(u*2-1)**2))*v),'paint',48,5)
   for direction in [-1,1]:
    def bumper(u,v):
     zz=z-side*u*.224
@@ -291,13 +302,13 @@ def body(gt,boss,edition=""):
   elif not gt:
    # A pair of recessed circular tail lamps per side.
    for j in range(2):
-    r=.094 if not j else .108
+    r=.082 if not j else .097
     x=s*(.432+j*.265)
     pos=(x,.613,tail+.082-.01*j)
     lathe(pos,[(-.034,r+.018),(-.004,r+.015),(.004,r),(.006,.002)],'trim')
     lathe(pos,[(.007,r*.92),(.012,.002)],'brake')
-    for scale in [.61,.82]:
-     arc((x,.613,pos[2]+.022),r*scale,.011,'led',n=40)
+    for scale in [.71,.87]:
+     arc((x,.613,pos[2]+.022),r*scale,.007,'led',n=40)
     lathe(pos,[(.014,r*.41),(.016,.002)],'black')
     arc((x,.613,pos[2]+.017),r*.27,.0038,'signal',n=20)
   else:
@@ -327,6 +338,20 @@ def body(gt,boss,edition=""):
    x=s*(.104+j*(.192 if gt else .321))
    patch(lambda u,b:(x*(1+.064*u),.055+.06*u+b*(.105+.04*u),tail-.353+u*.447),'carbon',5,2)
    strip([(x,.108,tail-.24),(x*1.06,.094,tail+.106),(x*1.06,.205,tail+.101)],.009,'carbon')
+ # Concave diffuser apron. Its upper edge dips in the middle for the tag.
+ def apron(t,v):
+  x=(2*t-1)*.847
+  high=.304+.128*(abs(x)/.847)**1.7
+  return (x,.105+(high-.105)*v,tail+.096-.096*abs(x)**5-.022*v+.012*sin(v*pi))
+ patch(apron,'carbon',55,7)
+ strip([apron(j/54,.99) for j in range(55)],.012,'trim')
+ strip([apron(j/54,.18) for j in range(55)],.009,'accent')
+ for s in [-1,1]:
+  for j in range(3):
+   x=.696+.044*j
+   strip([(s*x,.229,tail+.075),(s*(x+.04),.34,tail+.054)],.009,'brushed')
+  strip([(s*.05,.751,tail+.048),(s*.57,.746,tail+.044),(s*.835,.701,tail+.008),(s*.919,.67,tail-.081)],.007,'carbon')
+  patch(lambda t,v:sidepoint(s,1.908+.282*t,.28+v*.28+.08*t,.007),'carbon',10,6)
  block((0,.124,tail-.082),(1.787,.082,.32),'carbon',.026)
  block((0,.164,tail+.061),(.235,.057,.036),'led' if gt else 'trim')
  arc((-.77,.234,tail+.109),.044,.012,'tow','z',n=18)
@@ -376,15 +401,17 @@ def body(gt,boss,edition=""):
   ell((0,roof+.043,.31),(.251,.08,.285),'accent',24)
   block((0,roof+.051,.07),(.361,.051,.065),'black')
   for s in [-1,1]:
-   block((s*.744,1.033,1.916),(.052,.466,.31),'paint',.021,-.195)
+   profile=[(1.746,.843),(1.823,.884),(1.939,1.167),(2.06,1.262),(1.896,1.277),(1.834,1.231)]
+   surface([[(s*x,y,z)for z,y in profile]for x in [.685,.718]],'carbon',True,True)
+   strip([(s*.722,.9,1.818),(s*.722,1.165,1.935),(s*.722,1.26,2.06)],.012,'accent')
    for j in range(2):
     x=s*(.158+.235*j)
     lathe((x,.52,nose-.08),[(-.06,.109),(.06,.112),(.08,.092)],'trim',n=26)
     lathe((x,.52,nose-.08),[(-.065,.089),(-.07,.005)],'day',n=22)
    for z in [-.884,1.79]:
     block((s*.89,.204,z),(.238,.288,.032),'accent',.005)
-  block((0,1.283,1.955),(1.672,.066,.32),'carbon',.018,-.09)
-  block((0,1.296,2.114),(1.68,.045,.023),'accent',.006)
+  surface([[(x,1.248+.075*x*x+h,1.92+z-.076*x*x)for z,h in [(-.144,.0),(-.082,.042),(.004,.055),(.21,.079),(.21,.061),(.12,.012),(-.09,-.016)]] for x in [-.863+j*1.726/32 for j in range(33)]],'carbon',True,True)
+  strip([(x,1.327+.075*x*x,2.13-.076*x*x)for x in [-.863+j*1.726/32 for j in range(33)]],.011,'accent')
   block((0,1.26,2.099),(.45,.025,.029),'led')
  else:
   # Low-profile curved deck spoiler with integral feet.

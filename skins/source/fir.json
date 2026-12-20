@@ -1,0 +1,23 @@
+{
+  "asset": "fir",
+  "license": "CC-BY-SA-4.0",
+  "author": "Nightline Rush / mars-tw",
+  "source": "Original generated bitmap, identical to distributed master. Edit directly in a raster editor. Generation is not deterministic.",
+  "prompt": "One transparent environment cutout texture, wide landscape format, exactly three separate realistic full-body alpine evergreen trees for a high quality 3D racing game. Three distinct mature Taiwan fir trees photographed straight-on. Isolated on TRANSPARENT BACKGROUND, including every gap between branches, no ground, no shadows on ground, no floating particles, no sky. Left third a tall, narrow dark green alpine fir dusted with snow, middle third a larger bushy pine with snow laid on layers of branches, right third a green wind-bent cedar tree with only a little frost. Each tree fully visible from trunk base to crown; the three trunks at exactly one sixth, one half, five sixths of image width. Enough transparent gap between separate trees for cutting into 3 equal width sprites. They never overlap or touch the frame. Exquisitely irregular needle silhouettes, bark and real twig detail. Natural diffuse cool daylight suitable for blue hour. Photoreal, not painted. No typography or graphic symbols.",
+  "parameters": {
+    "uv": [
+      [
+        0.006,
+        0.249
+      ],
+      [
+        0.255,
+        0.655
+      ],
+      [
+        0.657,
+        0.999
+      ]
+    ]
+  }
+}

@@ -7,12 +7,12 @@ export function current(now,epoch=Date.UTC(2026,11,14)){
 export function response(p,c,now,out=[]){
  const {grants,run,...save}=p
  return {p:save,week:rotation(c),clock:c,now,out,allowed:C.missions.filter(m=>unlocked(p,m,c)).map(m=>m.id),
- setup:setup(p),rankSetup:setup(p,true),tourVersion:1}
+ setup:setup(p),rankSetup:setup(p,true),tourVersion:1,specCup:1}
 }
 export function start(p,a,c,now,ranked=false,newKey=()=>crypto.randomUUID()){
  const m=byId[a.id]
  guard(m&&unlocked(p,m,c)&&m.goal!=='choice','locked')
- if(m.kind==='tour'||m.kind==='open'&&a.track>=9)guard([2,3].includes(a.motion),'invalid')
+ if(m.kind==='tour'||m.kind==='open'&&(a.track>=9||m.id==='play5'))guard([2,3].includes(a.motion),'invalid')
  if(m.kind==='car')guard(m.car===p.car&&!a.loan&&(m.stage!==1||p.wins['v'+m.car+0]>=3),'car')
  const loan=m.id==='x0'||m.id==='play4'?1000:a.loan&&['main','apex','tech','side','event','special','tour'].includes(m.kind)?Math.min(1000,m.pi+50):0
  const track=m.kind==='open'&&Number.isInteger(a.track)&&a.track>=0&&a.track<C.places.length?a.track:m.ch

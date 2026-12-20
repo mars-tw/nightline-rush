@@ -61,7 +61,7 @@ async function handle(request,env){
   const page=publicPage(url)
   if(page)return request.method==='HEAD'?new Response(null,{headers:page.headers}):page
  }
- if(url.pathname==='/status')return json({service:'nightline-rush',version:5,motion:[1,2,3],tour:1,tracks:C.places.length,configured:!!(env.SIGNING_KEY&&env.BUNDLE_ID),ads:env.SSV_VERIFIED==='true',ranked:Number(env.RANKED_BUDGET)>0})
+ if(url.pathname==='/status')return json({service:'nightline-rush',version:6,motion:[1,2,3],tour:1,specCup:1,tracks:C.places.length,configured:!!(env.SIGNING_KEY&&env.BUNDLE_ID),ads:env.SSV_VERIFIED==='true',ranked:Number(env.RANKED_BUDGET)>0})
  if(!env.SIGNING_KEY)return json({error:'configuration'},503)
  if(url.pathname==='/ssv'&&request.method==='GET')return grant(env,url,now)
  if(url.pathname==='/race'&&request.headers.get('Upgrade')==='websocket'){
@@ -104,7 +104,7 @@ async function handle(request,env){
  if(legacy&&C.cars[selected]?.source==='tour')p.car='c01'
  if(legacy){
   guard(a.op!=='drive'||C.cars[a.id]?.source!=='tour','locked')
-  if(a.op==='start')guard(byId[a.id]?.kind!=='tour'&&!(a.track>8),'locked')
+  if(a.op==='start')guard(byId[a.id]?.kind!=='tour'&&a.id!=='play5'&&!(a.track>8),'locked')
  }
  let out=[]
  if(a.op==='report'){
@@ -151,8 +151,8 @@ async function handle(request,env){
  const body=response(p,c,now,out)
  if(legacy){
   body.p.cars=body.p.cars.filter(id=>C.cars[id]?.source!=='tour')
-  body.allowed=body.allowed.filter(id=>byId[id]?.kind!=='tour')
-  delete body.tourVersion
+  body.allowed=body.allowed.filter(id=>byId[id]?.kind!=='tour'&&id!=='play5')
+  delete body.tourVersion;delete body.specCup
   if(a.op!=='drive')p.car=selected
  }
  if(!rev||(!login&&a.op!=='profile'))await save(env,uid,rev,p)

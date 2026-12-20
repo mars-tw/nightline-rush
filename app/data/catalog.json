@@ -13883,6 +13883,35 @@
    "team": -1
   },
   {
+   "id": "play5",
+   "kind": "open",
+   "ch": 0,
+   "stage": 0,
+   "title": [
+    "同級追逐",
+    "Spec challenge"
+   ],
+   "story": [
+    "六車統一 PI 600 與配件規格。跟緊前車蓄積氮氣，在出彎前選好超車路線，搶進前三名。",
+    "All six cars have the same PI 600 tune. Draft to build nitro and choose your passing line before the exit. Finish in the top three."
+   ],
+   "goal": "podium",
+   "seed": 48833,
+   "pi": 600,
+   "skill": 91,
+   "miss": 6,
+   "rivals": [
+    2,
+    1,
+    4,
+    3,
+    15
+   ],
+   "rain": false,
+   "length": 2100,
+   "team": -1
+  },
+  {
    "id": "x0",
    "kind": "special",
    "ch": 8,
@@ -16563,5 +16592,46 @@
     ]
    ]
   }
- ]
+ ],
+ "scenery": {
+  "ridge": {
+   "horizon": 0.546,
+   "yaw": 0.57,
+   "azimuthSpan": 3.5
+  },
+  "coast": {
+   "horizon": 0.53,
+   "yaw": 0.51,
+   "azimuthSpan": 3.74
+  },
+  "dock": {
+   "horizon": 0.615,
+   "yaw": 0.52,
+   "azimuthSpan": 3.87
+  },
+  "fir": {
+   "uv": [
+    [
+     0.006,
+     0.249
+    ],
+    [
+     0.255,
+     0.655
+    ],
+    [
+     0.657,
+     0.999
+    ]
+   ]
+  },
+  "surfaces": {
+   "quadrants": [
+    "asphalt",
+    "cliff",
+    "snow",
+    "concrete"
+   ]
+  }
+ }
 }

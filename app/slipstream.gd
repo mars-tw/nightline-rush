@@ -86,18 +86,18 @@ func follow(cars,idx,dt,input,vehicles,tires):
 	var ahead=route.heading(dist+16.+ratio*13.)
 	swing=lerpf(swing,clampf(ahead-yaw,-.48,.48),1.-exp(-dt*6.2))
 	var lateral=clampf(boom-me[1],-1.7,1.7)
-	var back=5.95-ratio*.16+dash*.47+absf(slip)*.35
-	var lift=2.17-ratio*.27-dash*.105+absf(slip)*.23+acceleration*.004
+	var back=5.68-ratio*.22+dash*.39+absf(slip)*.26
+	var lift=1.98-ratio*.24-dash*.095+absf(slip)*.18+acceleration*.003
 	var flutter=ratio*ratio*(.004+dash*.011)
 	var bump=sin(time*51.)*flutter+sin(time*79.)*impact*.085
 	var side=clampf(me[1]+lateral*.23-pan*.59-swing*2.05,-6.62,6.62)
 	var rig=route.loc(dist-back,side,lift+bump)
 	rig+=bank*(impact*.21*sin(64.*time)+kick*.045)
 	camera.position=rig
-	var look=route.loc(dist+6.7,me[1]*.91+me[3]*.074+swing*1.15,.64+ratio*.035-dash*.057)
+	var look=route.loc(dist+6.7,me[1]*.91+me[3]*.074+swing*1.15,.64+ratio*.055-dash*.022)
 	camera.look_at(look)
 	camera.rotate_object_local(Vector3.FORWARD,lean+impact*.028*sin(time*62.))
-	var f=55.0+ratio*13.4+dash*11.0+kick*2.4+absf(slip)*3.5
+	var f=55.0+ratio*11.2+dash*8.3+kick*1.8+absf(slip)*3.2
 	camera.fov=lerpf(camera.fov,f,1.-exp(-dt*9.2)) if init_done else f
 	for i in cars.size():
 		var k=cars[i]
@@ -130,8 +130,17 @@ func follow(cars,idx,dt,input,vehicles,tires):
 			var tire=tires[4*i+j]
 			tire.rotation.x-=dt*k[2]/.353
 			if j<2:tire.rotation.y=clampf(-k[15]*.31+k[4]*.56,-.58,.58)
+	if !route.compact:
+		var tails=PackedVector4Array()
+		for i in cars.size():
+			if i==idx:continue
+			var car=cars[i]
+			if absf(car[0]-dist)<132.:
+				tails.append(Vector4(car[1],car[0],car[16],0))
+		while tails.size()<5:tails.append(Vector4(0,-800,0,0))
+		route.mat.set_shader_parameter("traffic",tails)
 	route.update(me,input)
-	effects(me,vehicles[idx],input,dt)
+	effects(me,vehicles[idx],input,dt,cars,idx,vehicles)
 	init_done=true
 
 func quad(surface,a,b,c,d,tint,tail):
@@ -150,7 +159,7 @@ func soft(mesh,p,r,u,c):
 		mesh.surface_add_vertex(p+r*cos(a)+u*sin(a))
 		mesh.surface_add_vertex(p+r*cos(b)+u*sin(b))
 
-func effects(k,car,inputs,dt):
+func effects(k,car,inputs,dt,pack,player,vehicles):
 	var d:float=k[0]
 	var skid=clampf(float(k[23]),0.,1.)
 	var right=camera.basis.x
@@ -203,17 +212,18 @@ func effects(k,car,inputs,dt):
 		smoke.surface_begin(Mesh.PRIMITIVE_TRIANGLES)
 		for puff in puffs:
 			var t=time-puff[0]
-			var r=.39+t*2.53
+			var r=.48+t*2.83
 			var p=puff[1]+t*puff[2]
 			var opacity=maxf(0.,(1.-t/puff[3]))*puff[4]
-			soft(smoke,p,right*r*1.7,up*r,Color(.72,.79,.91,opacity))
+			soft(smoke,p,right*r*1.54,up*r*.85,Color(.72,.79,.91,opacity*.74))
+			soft(smoke,p+up*.23+right*r*.40,right*r*.82,up*r*.69,Color(.62,.71,.82,opacity*.49))
 		smoke.surface_end()
 	glow.clear_surfaces()
 	glow.surface_begin(Mesh.PRIMITIVE_TRIANGLES)
 	for side in [-1,1]:
 		var emitter=car.to_global(Vector3(side*.574,.628,2.407))
-		var strength=.92 if brake else .39
-		soft(glow,emitter,right*.59,up*.145,Color(1.,.033,.016,strength))
+		var strength=.85 if brake else .28
+		soft(glow,emitter,right*.59,up*.106,Color(1.,.033,.016,strength))
 		soft(glow,emitter,right*.86,up*.032,Color(1.,.13,.045,strength*.91))
 		if throttle>.01||kick>.15:
 			var tip=car.to_global(Vector3(side*(.43 if car.get_meta("gt",false) else .61),.237,2.46))
@@ -224,6 +234,16 @@ func effects(k,car,inputs,dt):
 			for r in [up*.091,right*.103]:
 				quad(glow,tip+r,tip-r,tip+dir*1.37,tip+dir*1.37,Color(tint,.85),Color(tint,0))
 				quad(glow,tip+r*.49,tip-r*.49,tip+dir*.6,tip+dir*.6,Color(.93,1,1,.98),Color(tint,.2))
+	for i in vehicles.size():
+		var opponent=vehicles[i]
+		if i==player||!opponent.visible||pack[i][0]<d+1.||pack[i][0]>d+58.:continue
+		for side in [-1,1]:
+			var p=opponent.to_global(Vector3(side*.59,.625,2.43))
+			soft(glow,p,right*.58,up*.17,Color(1.,.028,.013,.51))
+			if pack[i][16]>.05:
+				var tip=opponent.to_global(Vector3(side*(.43 if opponent.get_meta("gt",false) else .61),.244,2.44))
+				soft(glow,tip,right*.37,up*.26,Color(.046,.65,1.,.89))
+				quad(glow,tip+up*.089,tip-up*.089,tip+opponent.basis.z*.84,tip+opponent.basis.z*.84,Color(.5,.93,1.,.94),Color(.1,.45,1.,0.))
 	for spark in sparks:
 		var t=time-spark[0]
 		var point=spark[1]+spark[2]*t-Vector3.UP*6*t*t

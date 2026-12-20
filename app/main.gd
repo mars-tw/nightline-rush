@@ -801,7 +801,7 @@ func races():
 	 ["09   TRIAL",tr2("零號計時","Ghost trial"),func():details(missions.play4)],
 	 ["10   SPECIAL",tr2("特殊車任務","Mastery"),func():listing("car")],
 	 ["11   EXTRA","BLACK APEX" if p.cursor>=82||p.endings else "???",apex if p.endings else null],
-	 ["12   FREE RUN",tr2("自由練習","Practice"),func():details(missions.play0)]]
+	 ["12   SPEC  /  600",tr2("同級追逐","Spec challenge"),func():details(missions.play5)] if ctx.has("specCup") else ["12   FREE RUN",tr2("自由練習","Practice"),func():details(missions.play0)]]
 	for i in list.size():
 		var x=55+(i%4)*336
 		var y=125+int(i/4)*171
@@ -877,6 +877,8 @@ func details(v):
 	if mode=="open":
 		if track>=9:route_card(C.tour[track-9],m,915,108,430,265)
 		btn(65,475,313,62,tr2("切換賽道","Next track"),func():track=(track+1)%track_count();details(m))
+		if ctx.has("specCup")&&m.id in ["play0","play5"]:
+			btn(399,475,400,62,tr2("切換至同級追逐","Switch to spec challenge") if m.id=="play0" else tr2("切換至自由練習","Switch to practice"),func():details(missions.play5 if m.id=="play0" else missions.play0),Color("24324b"),22,AQUA)
 		if !device_save&&m.id in ["play1","play2","play3"]:
 			btn(399,475,342,62,tr2("好友房號","Room")+"  "+(room_code if room_code else "—"),room_dialog)
 	elif mode!="car":txt(65,481,1080,51,tr2("自動加速   /   左手轉向   /   轉向時按住煞車甩尾   /   出彎按氮氣","Auto throttle   /   Steer + brake to drift   /   Nitro on exit"),21,HINT)
@@ -1199,12 +1201,13 @@ func build_hud():
 	block(40,36,5,107,LIME)
 	meta.place=txt(61,40,200,77,"1 / 6",53,WHITE,true)
 	txt(62,107,203,36,("%d LIVE   %d AI"%[packet.players,packet.grid.size()-packet.players]),20,AQUA,true)
+	if m.id=="play5":txt(46,369,302,43,"SPEC    /    PI 600",22,GOLD,true)
 	if m.id in ["play1","play2","play3"]&&!device_save:txt(46,369,366,45,tr2("正式排位","RANKED") if packet.ranked else tr2("休閒賽，不計排位","CASUAL   /   UNRANKED"),20,GOLD)
 	block(472,38,496,57,Color("081123be"))
 	meta.time=txt(503,39,428,52,"",30,WHITE,true,1)
 	block(468,102,504,8,Color("1e2d41"))
 	meta.bar=block(468,102,8,8,LIME)
-	if m.goal!="finish"&&!m.has("challenge"):txt(276,114,298,45,goal(m.goal),20,WHITE)
+	if m.goal!="finish"&&!m.has("challenge"):txt(276,114,280,45,goal(m.goal),20,WHITE)
 	if world.ride:attach_navigation()
 	meta.speed=txt(1125,23,165,89,"",76,WHITE,true,2)
 	if !world.ride:txt(1113,104,181,35,"KM / H",23,WHITE,true,2)
@@ -1374,7 +1377,8 @@ func results():
 	txt(80,449,1110,58,"%.3f S      /      DRIFT %d M      /      HITS  %d      /      + %d CR"%[z.time,z.drift,z.hits,z.gold],33,GOLD,true)
 	var go=career if m.kind=="main" else (apex if m.kind=="apex" else races)
 	if in_sprint:go=quick_sprint
-	btn(79,565,466,86,tr2("再跑一場   ENTER","Race again   ENTER") if in_sprint else (tr2("繼續","Continue") if z.ok else tr2("再試一次","Retry")),go if z.ok||in_sprint else func():details(m),LIME,26)
+	if m.id=="play5":go=func():start_race(false)
+	btn(79,565,466,86,tr2("再跑一場   ENTER","Race again   ENTER") if in_sprint||m.id=="play5" else (tr2("繼續","Continue") if z.ok else tr2("再試一次","Retry")),go if z.ok||in_sprint else func():details(m),LIME,26)
 	btn(568,565,353,86,tr2("賽事中心","Races"),races)
 	if in_sprint:
 		btn(950,565,375,86,tr2("換車或換賽道","Change car / track"),arcade_menu)

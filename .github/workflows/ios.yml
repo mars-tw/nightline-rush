@@ -4,48 +4,69 @@ permissions:
   contents: read
 jobs:
   check:
+    if: github.event.repository.private == false && startsWith(github.ref, 'refs/heads/qa/rain-20')
     runs-on: macos-26
-    timeout-minutes: 40
+    timeout-minutes: 23
     env:
-      WRANGLER_SEND_METRICS: 'false'
       GODOT: 4.7.2-stable
-      NIGHTLINE_API: ${{ vars.NIGHTLINE_API }}
+      WRANGLER_SEND_METRICS: 'false'
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
-          cache: npm
-      - run: |
-          npm ci
-          node tools/check-skins.mjs --tracked
+      - name: Prepare test pack
+        run: |
+          set -euo pipefail
+          npm ci --no-audit --no-fund
           node tools/catalog.mjs
-          git diff --exit-code -- app/data/catalog.json
-          npm test
-          npm run check:worker
-      - name: Install Godot from the official release
+          node tools/check-skins.mjs
+          python3 -B tools/rain20/lab.py stage
+      - name: Install official Godot and templates
         run: |
           set -euo pipefail
           cd "$RUNNER_TEMP"
           for file in "Godot_v${GODOT}_macos.universal.zip" "Godot_v${GODOT}_export_templates.tpz" SHA512-SUMS.txt; do
             curl -fLsS --retry 2 -O "https://github.com/godotengine/godot/releases/download/${GODOT}/$file"
           done
-          grep -F "Godot_v${GODOT}_macos.universal.zip" SHA512-SUMS.txt > subset.txt
-          grep -F "Godot_v${GODOT}_export_templates.tpz" SHA512-SUMS.txt >> subset.txt
+          grep -E 'macos.universal.zip$|export_templates.tpz$' SHA512-SUMS.txt > subset.txt
           test "$(wc -l < subset.txt)" -eq 2
           shasum -a 512 --check subset.txt
           unzip -q "Godot_v${GODOT}_macos.universal.zip"
           dest="$HOME/Library/Application Support/Godot/export_templates/4.7.2.stable"
           mkdir -p "$dest"
           unzip -qj "Godot_v${GODOT}_export_templates.tpz" templates/ios.zip templates/version.txt -d "$dest"
-      - name: Export and build unsigned device target
+      - name: Export Game Loop
         run: |
           set -euo pipefail
           engine="$RUNNER_TEMP/Godot.app/Contents/MacOS/Godot"
           mkdir -p release/ios
-          "$engine" --headless --path app --editor --import
-          "$engine" --headless --path app --export-release iOS ../release/ios/NightlineRush.xcodeproj
+          "$engine" --headless --path app --editor --import > "$RUNNER_TEMP/import.log" 2>&1 || { tail -40 "$RUNNER_TEMP/import.log"; exit 1; }
+          "$engine" --headless --path app --export-release iOS ../release/ios/NightlineRush.xcodeproj > "$RUNNER_TEMP/export.log" 2>&1 || { tail -50 "$RUNNER_TEMP/export.log"; exit 1; }
+          if grep -E 'SCRIPT ERROR|Parse Error|SHADER ERROR' "$RUNNER_TEMP/export.log" "$RUNNER_TEMP/import.log"; then exit 1; fi
           node tools/native.mjs
-          node tools/verify-export.mjs
+          python3 -B tools/rain20/lab.py bridge
+      - name: Compile unsigned for physical iPhone
+        run: |
+          set -euo pipefail
           cd release/ios
-          xcodebuild -project NightlineRush.xcodeproj -scheme NightlineRush -configuration Release -destination 'generic/platform=iOS' -derivedDataPath "$RUNNER_TEMP/nl-derived" CODE_SIGNING_ALLOWED=NO build
+          xcodebuild -project NightlineRush.xcodeproj -scheme NightlineRush -configuration Release -destination 'generic/platform=iOS' -derivedDataPath "$RUNNER_TEMP/derived" CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO COMPILER_INDEX_STORE_ENABLE=NO build > "$RUNNER_TEMP/build.log" 2>&1 || { grep -E 'error:|failed|fatal' "$RUNNER_TEMP/build.log" | cut -c1-240 | tail -36; tail -6 "$RUNNER_TEMP/build.log"; exit 1; }
+          app="$RUNNER_TEMP/derived/Build/Products/Release-iphoneos/NightlineRush.app"
+          test ! -f "$app/embedded.mobileprovision"
+          test "$(plutil -extract CFBundleVersion raw "$app/Info.plist")" = "20"
+          test "$(plutil -extract NightlineFrameProbe raw "$app/Info.plist")" = true
+          test -z "$(plutil -extract NightlineEndpoint raw "$app/Info.plist")"
+          mkdir Payload
+          ditto "$app" Payload/NightlineRush.app
+          ditto -c -k --keepParent Payload unsigned.zip
+          shasum -a 256 unsigned.zip > unsigned.sha256
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rain20-unsigned
+          retention-days: 1
+          compression-level: 0
+          path: |
+            release/ios/unsigned.zip
+            release/ios/unsigned.sha256

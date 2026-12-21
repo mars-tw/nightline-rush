@@ -1,0 +1,58 @@
+{
+  "file": "app/art/lacquer/panel13.png",
+  "author": "Nightline Rush / mars-tw",
+  "license": "CC-BY-SA-4.0",
+  "origin": "OpenAI image generation, original unedited PNG. No reference images.",
+  "layout": "Four flat 4:1 paintings, top to bottom. Each image region belongs to one car. A null id marks the gallery banner only. Center X and Y are fractions of the strip.",
+  "strips": [
+    {
+      "id": "w09",
+      "name": [
+        "彗核熔岩",
+        "Molten Comet"
+      ],
+      "focus": [
+        0.42,
+        0.5
+      ]
+    },
+    {
+      "id": "w10",
+      "name": [
+        "流星銀梭",
+        "Silver Star"
+      ],
+      "focus": [
+        0.46,
+        0.51
+      ]
+    },
+    {
+      "id": "w11",
+      "name": [
+        "深淵鮟鱇",
+        "Lure of the Deep"
+      ],
+      "focus": [
+        0.36,
+        0.47
+      ]
+    },
+    {
+      "id": "w12",
+      "name": [
+        "幻海水母",
+        "Ghost Jelly"
+      ],
+      "focus": [
+        0.42,
+        0.49
+      ]
+    }
+  ],
+  "prompt": "Production albedo texture atlas for a premium arcade racing game. SQUARE canvas, highest detail, exactly FOUR independent super-wide illustrations in a vertical stack. Each of the FOUR full-bleed horizontal strips occupies exactly 25% of the canvas height and 100% width. NO space, lettering, dividers, lines between rows or margins. It is essential that each of the four designs stays entirely within its quarter. Paint only the flat racing vinyl art itself, NO vehicles, mockups, wheels, lettering, racing numbers, badges, logos, signatures or watermarks. Beautiful original illustrations with the craft of premium GT race liveries and Japanese airbrush, precise layered printmaking, dimensional modeling, metallic highlights and crisp tactile material details. Vary the illustration style, composition, outline and negative space on each strip. A clear large central iconic subject in each band with an immediately legible silhouette, razor-sharp contours, exquisite brushwork and intricate details. CENTER the main subject's eye, head or icon EXACTLY halfway across the canvas and halfway up its own strip, occupying the central quarter of the WIDTH and 78% of the HEIGHT of that strip. Keep important details clear of all strip boundaries. Dramatic motion facing LEFT, art flowing right. Sweep the spectacular secondary details sideways right out to the ends, fading organically into the specified colored paint at both ends. No generic decal shapes. Strictly four even strips top to bottom in this order:\n1. Gigantic fragmented blazing rust-red meteor, cracking apart with luminous crevices and a broad fire plume trailing in a wake of charcoal and copper flecks over amber orange.\n2. Polished silver four-point star shooting like a silver dart through a ribbon of saturated blue stardust, tapered indigo stripes, bright white crystalline glints on pearl white.\n3. A spectacular navy blue abyssal anglerfish, shining cyan lure, elegant translucent gleaming teeth, bright teal spines and floating bioluminescent sparks on dark violet.\n4. An opalescent rose moon jellyfish with sinuous translucent tentacles swept horizontally to the right, luminous lavender coral lace and glowing bubbles on deep hot pink.",
+  "size": [
+    1254,
+    1254
+  ]
+}

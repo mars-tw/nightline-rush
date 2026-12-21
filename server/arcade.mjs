@@ -10,10 +10,18 @@ const layouts=[
  [[72,124,51],[24,130,-14],[28,106,33],[52,176,-64],[23,120,-6],[38,115,39],[42,94,0]],
  [[104,124,38],[34,167,-42],[97,145,29],[38,122,-16],[46,158,-56],[85,183,24],[32,152,53],[48,116,0]],
  [[64,140,-58],[18,159,47],[24,125,-12],[27,117,46],[26,170,-51],[24,145,14],[16,96,54],[19,134,-18],[45,126,0]],
- [[135,138,38],[81,150,-21],[89,148,31],[76,157,-42],[42,128,7],[125,146,48],[85,160,-28],[91,150,0]]
+ [[135,138,38],[81,150,-21],[89,148,31],[76,157,-42],[42,128,7],[125,146,48],[85,160,-28],[91,150,0]],
+ [[164,180,32],[82,144,-30],[26,168,49],[190,155,6],[61,149,-49],[80,164,0]],
+ [[70,133,-62],[24,126,28],[24,125,-27],[54,155,72],[28,168,-43],[78,122,3],[26,118,0]],
+ [[98,155,55],[56,160,-19],[106,135,-69],[74,153,27],[29,116,66],[97,174,-9],[40,146,0]],
+ // Paired bridge sweepers, cliff switchbacks, and a late-apex tunnel exit.
+ [[72,123,35],[19,140,-32],[42,158,46],[84,180,-12],[26,147,-63],[40,154,8],[96,132,0]],
+ [[64,108,-43],[27,159,55],[30,142,-47],[40,97,-8],[29,128,57],[36,167,-55],[52,124,0]],
+ [[146,193,27],[47,115,-26],[25,147,38],[130,183,-46],[35,107,-8],[24,114,44],[135,173,0]]
 ]
 export function design(cfg){
- const seq=layouts[[0,1,2,3,2,3,0,1,1,4,5,6][cfg.track]]
+ const seq=layouts[[0,1,2,3,2,3,0,1,1,4,5,6,7,8,9,10,11,12][cfg.track]]
+ if(!seq)throw Error('unknown circuit')
  const distanceScale=1+(cfg.seed%5-2)*.025
  const flip=cfg.track===0?1:cfg.seed%2===0?1:-1
  const bends=[]
@@ -26,6 +34,13 @@ export function design(cfg){
   d+=span;prev=end
  }
  return {...cfg,arcade:2,bends}
+}
+// Road water follows the same distance profile for every driver, including replays.
+export function wetness(q,d){
+ if(!q.storm)return q.wet?1:0
+ const [start,rise,hold,fall]=q.storm
+ const t=clamp(Math.min((d-start)/rise,(start+rise+hold+fall-d)/fall),0,1)
+ return .09+.91*t*t*(3-2*t)
 }
 export function curvature(q,d){
  for(const [start,len,,swing] of q.bends){
@@ -43,10 +58,25 @@ function aim(s,k,o){
  const skill=(o.skill||58)/100
  const dice=((q.seed*193+k.i*449+zone*257)%991)/991
  const miss=dice<(o.miss||8)/100
- const forecast=curvature(q,k.d+k.v*(.19+.23*skill))
+ const plan=o.tactics
+ const forecast=curvature(q,k.d+k.v*(plan?plan.read:.19+.23*skill))
  const next=curvature(q,k.d+27)
  const preferred=[-5.35,5.35,-2.65,2.65,0,5.35][k.i]
  let line=preferred*.93+Math.sin(k.i*5+k.d/72)*.44+clamp((forecast-next)*85,-.65,.65)
+ if(plan){
+  const bend=clamp(forecast*88,-1,1)
+  const phase=k.d/57+k.i
+  const move=plan.burst
+  line=plan.line*.72+plan.apex*bend+Math.sin(phase)*.34
+  if(move==='switch')line+=Math.abs(forecast)>.005&&Math.abs(next)<Math.abs(forecast)?-bend*2.7:Math.sin(phase)*1.2
+  if(move==='guard'&&s.cars.some(v=>v!==k&&k.d-v.d>0&&k.d-v.d<12))line=clamp(4.6*bend,-4.6,4.6)
+  if(move==='draft'){
+   const lead=s.cars.filter(v=>v!==k&&v.d>k.d+4.2&&v.d<k.d+26&&!v.t).sort((a,b)=>a.d-b.d)[0]
+   if(lead)line=lead.x+(k.drafting>.68?(lead.x>0?-2.85:2.85):0.)
+  }
+  if(move==='emperor')line+=Math.sin(k.d/120)*1.1
+  line=clamp(line,-5.1,5.1)
+ }
  if(miss)line+=k.i%2===0?.77:-.77
  for(const other of s.cars){
   const gap=other.d-k.d
@@ -57,10 +87,37 @@ function aim(s,k,o){
    line=alt;break
   }
  }
- const slide=Math.abs(forecast)>(q.specRace?.0045:.0075)&&k.v>33&&['drift','all','brake'].includes(o.style)&&!miss
+ const wide=Math.abs(forecast),road=Math.abs(next)
+ const snap=plan?.burst==='snap'
+ const slide=plan?wide>plan.slide&&k.v>29&&!miss&&(!snap||k.slideFor<7):
+  wide>(q.specRace?.0045:.0075)&&k.v>33&&['drift','all','brake'].includes(o.style)&&!miss
  const steer=clamp((line-k.x)*.30-k.side*.062+clamp(forecast*k.v*k.v*.016,-.71,.71)*(slide?1.12:1),-1,1)
  const sprint=q.specRace?(k.n>6&&(k.d<54&&s.tick>=9+k.i*2||k.d>140&&Math.abs(next)<.003&&k.exit<3&&!miss)):(o.style==='nitro'||o.style==='all'||dice>.67)&&Math.abs(next)<.003&&k.n>22&&k.d>85
- return {steer,drift:slide,nitro:sprint,use:true,err:miss}
+ if(!plan)return {steer,drift:slide,nitro:sprint,use:true,err:miss}
+ const straight=road<.0038&&wide<.006
+ const long=straight&&Math.abs(curvature(q,k.d+62))<.0036
+ const exit=k.exit>0||Math.abs(curvature(q,k.d-25))>.006&&wide<.004
+ const left=q.length-k.d,finish=left<225
+ const pass=s.cars.some(x=>x!==k&&x.d>=k.d-3&&x.d<=k.d+14&&!x.t)
+ let fire=false
+ switch(plan.burst){
+  case 'launch':fire=k.d<64||long;break
+  case 'pass':fire=straight&&pass;break
+  case 'short':fire=straight&&s.tick%31<10;break
+  case 'cruise':fire=long&&k.v>42;break
+  case 'split':fire=straight&&Math.floor(k.d)%240<75;break
+  case 'draft':fire=(k.drafting>.42&&road<.006)||(pass&&straight&&k.d>130);break
+  case 'finish':fire=left<q.length*.37&&straight;break
+  case 'long':fire=long;break
+  case 'snap':fire=k.exit>0||straight&&s.tick%36<12;break
+  case 'shift':fire=k.shift>0||straight&&k.rpm<.69;break
+  case 'switch':fire=exit||pass&&straight;break
+  case 'guard':fire=pass&&road<.0045;break
+  case 'emperor':fire=(k.d<28||exit||long||left<450&&straight);break
+  default:fire=exit||long&&k.d>280
+ }
+ const slow=wide>plan.brake&&k.v>52&&road>=wide*.85&&!slide
+ return {steer,drift:slide,brake:slow,nitro:!slow&&!miss&&!slide&&((fire&&k.n>plan.reserve)||(finish&&k.n>2&&straight)),use:true,err:miss}
 }
 export function pilot(s,k,o){return aim(s,k,o)}
 function transmission(k){
@@ -75,8 +132,9 @@ function transmission(k){
 }
 export function integrate(s,k,o,input,ai){
  const q=s.cfg,st=o.stats,curve=curvature(q,k.d),turn=clamp(input.steer||0,-1,1)
- const wet=q.wet&&o.style!=='rain'
- const grip=(.84+.002*st[3])*(wet?.91:1)
+ const wet=o.style==='rain'?0:wetness(q,k.d)
+ const grip=(.84+.002*st[3])*(1-.09*wet)
+ const sport=q.handling===20
  const steerPower=.85+.00185*st[2]
  const fast=clamp((k.v-12)/32,0,1)
  const angleDemand=curve*k.v*k.v
@@ -86,25 +144,27 @@ export function integrate(s,k,o,input,ai){
  if(k.contact>0)k.contact--
  if(k.exit>0)k.exit--
  if(k.lock>0)k.lock--
- k.wheel+=(turn-k.wheel)*(counter?.54:.37)
+ // Fast initial bite and a quicker unwind. Do not use player PI or collection to select assistance.
+ k.wheel+=(turn-k.wheel)*(sport?(counter?.66:turn===0?.57:.46):(counter?.54:.37))
  if(keeping||initiate){
   const direction=keeping?sign(k.slip):sign(turn)
   const limit=clamp(.43+Math.abs(curve)*22+.16*fast+st[4]*.0009,.42,.97)
   const yaw=direction*limit*(counter?.18:Math.abs(turn)<.1?.62:1)
-  k.slip+=(yaw-k.slip)*(counter?.4:.21)
+  k.slip+=(yaw-k.slip)*(sport?(counter?.52:.255):(counter?.4:.21))
  }else k.slip*=counter?.55:.76
  if(Math.abs(k.slip)<.025)k.slip=0
  const slide=Math.abs(k.slip)
  // While drifting the chassis points into the bend, but inertia keeps the rear moving outward.
  const flow=clamp(curve*k.v*k.v*.23/grip,-9.6,9.6)
  const turning=(k.wheel*(10.9+fast*3.5)*steerPower)*Math.min(1,k.v/9)
- const sideTarget=turning*(1-slide*.38)-flow*(1-slide*.18)
+ const follow=sport&&slide>.18&&k.slip*curve>0?slide*clamp(1-Math.abs(turn)*.25,.55,1):0
+ const sideTarget=turning*(1-slide*.38)-flow*(1-slide*.18-.19*follow)
  const sideResponse=counter?.35:(.32-.195*slide)*grip
  k.side+=(sideTarget-k.side)*sideResponse
  if(k.v<1)k.side*=k.v
  k.x+=k.side*.05
  k.travel=Math.atan2(k.side,Math.max(15,k.v))
- k.angle=clamp(k.travel+.62*k.slip+.047*k.wheel,-.79,.79)
+ k.angle=clamp(k.travel+(sport?.69:.62)*k.slip+.047*k.wheel,-.79,.79)
  k.skid=clamp((slide-.13)*1.4,0,1)
  const loaded=slide>.26&&Math.abs(k.x)<6.18&&k.v>19&&!k.lock
  if(loaded&&Math.abs(curve)>.0018&&k.slip*curve>0){
@@ -114,6 +174,7 @@ export function integrate(s,k,o,input,ai){
  }else if(!keeping&&!initiate){
   if(k.slideFor>=8&&Math.abs(k.x)<6.02&&!k.lock&&!input.brake){
    k.exit=7+Math.round(9*k.charge)
+   if(sport&&input.nitro&&k.n>=1.45)k.exit+=3
    k.n=Math.min(100,k.n+8*k.charge)
   }
   k.slideFor=0;k.charge=0
@@ -135,10 +196,11 @@ export function integrate(s,k,o,input,ai){
  top*=1-clamp(turnLoad*.0075,0,.37)
  if(k.slow>0)top*=.67
  const throttle=(6.3+o.pi*.005+st[1]*.052)*(1+.44*(1-fast))*(ai&&!q.specRace?.89:1)
- const push=throttle*(k.shift>0?.46:1)+k.gas*14+2.8*k.drafting
+ const releasePush=sport&&k.exit>0&&boost?4.5:0
+ const push=throttle*(k.shift>0?.46:1)+k.gas*14+2.8*k.drafting+releasePush
  k.v=clamp(k.v+(input.brake?-Math.min(k.v,1.66+.003*st[3]):clamp(top-k.v,-1.36,push*.05)),0,125)
  k.impact*=.67
- if(Math.abs(k.x)>6.42){
+ if(Math.abs(k.x)>(k.edge??6.42)){
   const signWall=sign(k.x)
   k.x=signWall*6.14;k.side=-signWall*Math.max(1.25,Math.abs(k.side)*.32)
   if(!k.shield&&!k.lock){
@@ -147,7 +209,7 @@ export function integrate(s,k,o,input,ai){
   k.exit=0;k.slideFor=0;k.charge=0;k.slip*=.28
  }
  transmission(k)
- const advance=k.v*.05*Math.max(.87,Math.cos(k.travel))*(1-.047*slide*slide)*(1+clamp(curve*k.x,-.04,.04))
+ const advance=k.v*.05*Math.max(.87,Math.cos(k.travel))*(1-(sport?.032:.047)*slide*slide)*(1+clamp(curve*k.x,-.04,.04))
  k.d+=advance
  if(k.d>=q.length)k.t=(s.tick-(k.d-q.length)/Math.max(.01,advance))*.05
 }

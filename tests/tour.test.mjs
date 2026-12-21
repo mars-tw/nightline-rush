@@ -10,16 +10,16 @@ import {runInNewContext} from 'node:vm'
 import {buildSync} from 'esbuild'
 const epoch=Date.UTC(2026,11,20),c=current(epoch)
 const spec={...setup(profile()),motion:3,tour:1}
-test('12 route presets and three new arcs have exact map previews, geometry and reachable markers',()=>{
- assert.equal(C.places.length,12);assert.equal(C.missions.length,447);assert.equal(Object.keys(C.cars).length,68)
+test('18 route presets and three new arcs have exact map previews, geometry and reachable markers',()=>{
+ assert.equal(C.places.length,18);assert.equal(C.missions.length,517);assert.equal(Object.keys(C.cars).length,87)
  const layouts=new Set()
  for(const district of C.tour){
   assert.equal(C.cars[district.car].source,'tour')
-  for(const suffix of ['','_run']){
-   const mesh=readFileSync('app/motors/'+district.car+suffix+'.glb')
+  {
+   const mesh=readFileSync('app/motors/cars/'+district.car+'.glb')
    assert.equal(mesh.readUInt32LE(8),mesh.length)
    const header=JSON.parse(mesh.subarray(20,20+mesh.readUInt32LE(12)).toString())
-   for(const name of ['FrontL','FrontR','RearL','RearR','Coachwork'])assert(header.nodes.some(x=>x.name===name))
+   for(const name of ['FrontL','FrontR','RearL','RearR','Coachwork','RoadBody'])assert(header.nodes.some(x=>x.name===name))
   }
   layouts.add(JSON.stringify(district.bends.slice(0,4)))
   for(const id of district.ids){

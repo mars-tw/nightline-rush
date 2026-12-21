@@ -42,8 +42,8 @@ assert.equal(start.grid.length,6)
 let tick
 for(let i=0;i<6000;i++){tick=ctx.NL.advance([0]);if(tick.end)break}
 assert(tick.end&&tick.inputs.length>0)
-assert.equal(C.missions.length,447)
-assert.equal(C.places.length,12)
+assert.equal(C.missions.length,517)
+assert.equal(C.places.length,15)
 const career=ctx.NL.deviceAction('',{op:'profile'},'read',Date.now())
 assert.equal(career.payload.p.wallet[0],100)
 const run=ctx.NL.deviceAction(career.data,{op:'start',id:'tour11',loan:true,motion:3,tour:1},'sim',Date.now())
@@ -54,7 +54,7 @@ assert.equal(tour.initial.cars[0].length,29)
 const icon=readFileSync(join(base,'NightlineRush/Images.xcassets/AppIcon.appiconset/Icon-1024.png'))
 assert.equal(icon.readUInt32BE(16),1024);assert.equal(icon.readUInt32BE(20),1024)
 const files=['NightlineRush.pck','NightlineRush.xcframework/ios-arm64/libgodot.a','NightlineRush/dummy.swift','NightlineRush.xcodeproj/project.pbxproj'].map(f=>join(base,f))
-const desktop=/ios-(11|12)$/.test(base)?'release/NightlineRush-Sound.exe':base.endsWith('ios-10')?'release/NightlineRush-Pro.exe':'release/NightlineRush-Night.exe'
+const desktop=base.endsWith('ios-19')?'release/NightlineRush-Modular.exe':base.endsWith('ios-17')?'release/NightlineRush-Detail.exe':base.endsWith('ios-16')?'release/NightlineRush-Paint.exe':base.endsWith('ios-15')?'release/NightlineRush-Studio.exe':base.endsWith('ios-14')?'release/NightlineRush-Chronicles.exe':base.endsWith('ios-13')?'release/NightlineRush-Rivals.exe':/ios-(11|12)$/.test(base)?'release/NightlineRush-Sound.exe':base.endsWith('ios-10')?'release/NightlineRush-Pro.exe':'release/NightlineRush-Night.exe'
 if(existsSync(desktop))files.push(desktop)
 for(const f of files)assert(statSync(f).size>1000)
 console.log(JSON.stringify({verified:'export files and JS replay only',swiftCompiled:false,deviceTest:false,adDeliveryTest:false,offlineTestTicks:tick.state.tick,sha256:Object.fromEntries(files.map(f=>[f,createHash('sha256').update(readFileSync(f)).digest('hex')]))},null,2))

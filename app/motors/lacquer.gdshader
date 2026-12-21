@@ -1,5 +1,6 @@
 shader_type spatial;
 render_mode unshaded,cull_disabled;
+#include "res://motors/film.gdshaderinc"
 uniform vec3 pigment:source_color=vec3(.7,.3,.02);
 uniform sampler2D studio:source_color,filter_linear_mipmap,repeat_disable;
 uniform vec3 horizon=vec3(.55,.5,3.8);
@@ -12,15 +13,37 @@ uniform float glazing=0.;
 uniform float weave=0.;
 uniform float race=0.;
 uniform float travel=0.;
+uniform vec4 light_bank=vec4(.24,.58,.95,0.);
 uniform float covered=0.;
+uniform int part=0;
+uniform bool clay=false;
+uniform sampler2D brdf : filter_linear, repeat_disable;
+uniform vec3 caliper_color:source_color=vec3(.7,.02,.01);
+uniform float patch_length=.087;
+varying float spindle_y;
 varying vec3 local_pos;
 varying float depth;
 void vertex(){
  local_pos=VERTEX;
+ spindle_y=(MODEL_MATRIX*vec4(VERTEX,0.)).y;
+ // Preserve the loaded radius at the contact centre. Flatten only the bottom arc in world space.
+ if((part==1 || (part==16 && UV.x<.046)) && spindle_y<-.30){
+  float rad=length(VERTEX.yz);
+  float falloff=smoothstep(.32,.353,rad);
+  float sag=patch_length*patch_length/0.710;
+  float blend=1.-smoothstep(sag*.22,sag*1.9,.355+spindle_y);
+  VERTEX-=vec3(MODEL_MATRIX[0].y,MODEL_MATRIX[1].y,MODEL_MATRIX[2].y)*max(0.,spindle_y+.355)*blend*falloff;
+  VERTEX.x*=1.+(.022+patch_length*.072)*blend;
+ }
  depth=length((MODELVIEW_MATRIX*vec4(VERTEX,1.)).xyz);
 }
 float line_gloss(float u,float size){
  return exp(-abs(u)*size);
+}
+float grain(vec3 p){
+ vec3 q=fract(floor(p)*vec3(.1031,.1030,.0973));
+ q+=dot(q,q.yxz+33.33);
+ return fract((q.x+q.y)*q.z);
 }
 void fragment(){
  vec3 n=normalize((INV_VIEW_MATRIX*vec4(NORMAL,0.)).xyz);
@@ -39,7 +62,7 @@ void fragment(){
  float top=clamp(n.y*.5+.5,0.,1.);
  float shoulder=smoothstep(.27,.86,p.y);
  float shade=mix(.42,1.,smoothstep(.045,.58,p.y));
- vec3 color=pigment;
+ vec3 color=marked_paint(wrap_ink(pigment,p),p);
  if(weave>.0){
   vec2 st=(p.xz+vec2(p.y*.54,p.y))*112.;
   color*=.79+.24*sin((st.x+st.y)*3.14159)*cos((st.x-st.y)*1.57);
@@ -68,29 +91,142 @@ void fragment(){
  vec3 finish=base+reflection*critical+clear*fresnel*vec3(.10,.17,.29);
  finish+=vec3(.11,.155,.205)*clear*skyward*(.4+.6*metal)*(.11+.76*shoulder);
  finish*=mix(.64,1.,smoothstep(.10,.68,p.y)+.24*top);
- if(glazing>.0)finish=mix(vec3(.004,.008,.015),reflection,.19+.46*fresnel);
- if(enamel>.5){
-  // Separate tinted basecoat and dielectric topcoat. Wheel arches catch sky,
-  // while the lower door skin picks up the roadway under the horizon.
-  float edge=pow(1.-ndv,5.);
-  float film=.042+.958*edge;
-  float sky=smoothstep(-.025,.16,r.y);
-  float lip=exp(-abs(r.y-.08+.055*r.z)*38.);
-  float side=pow(max(dot(r,normalize(vec3(-.76,.37,.50))),0.),65.);
-  vec3 layer=color*(.66+.31*smoothstep(-.5,.75,n.y))*(.62+.58*key+.34*warm);
-  vec3 metallic=mix(layer,base,.52)*mix(.40,1.,canopy)*shade;
-  metallic+=sqrt(color)*(.065*flake+.034*lip)*shoulder;
-  vec3 scenery=env*mix(.43,1.45,sky)*canopy;
-  vec3 sun=vec3(1.,.78,.49)*side*canopy;
-  vec3 coat=scenery*(.35+.58*film)+stripe*(.34+.41*film)+sun*(.47+film);
-  coat+=vec3(.51,.73,1.)*(.22*lip+.31*edge)*canopy;
-  float profile=smoothstep(.25,.98,p.y);
-  float face=clamp(.38+.62*n.y+.27*profile,.24,1.);
-  vec3 falloff=mix(vec3(.37,.46,.60),vec3(1.09,1.04,1.),face);
-  finish=metallic*falloff*(1.-film*.67)+coat*mix(.42,1.,shoulder);
-  finish+=vec3(.78,.89,1.)*pow(max(dot(r,normalize(vec3(.25,.63,-.71))),0.),96.)*.46*canopy;
+ // Two long light banks, plus the colours of the actual circuit in the reflected sky.
+ float bank=r.y-.47+.21*r.x-.086*r.z;
+ float box=line_gloss(bank,22.)*.51+line_gloss(bank-.025,102.)*.72;
+ float rail=line_gloss(r.y+.04-.14*r.x,47.);
+ float contour=pow(1.-ndv,3.);
+ vec3 cool=vec3(.64,.798,1.);
+ vec3 gold=vec3(1.,.733,.46);
+ // A ceiling panel and two wall strips reflected by the curved clearcoat.
+ float span=r.y+.116*r.x-.093*r.z;
+ float panel_top=smoothstep(.045,.104,span)*(1.-smoothstep(.144,.161,span));
+ float strip_edge=line_gloss(span-.15,110.);
+ float gradient=smoothstep(.17,.55,span)*(1.-smoothstep(.55,.78,span));
+ vec3 studio_lights=(cool*(box+.57*panel_top+strip_edge*.69+.24*gradient)+gold*.37*rail)*(1.-race);
+ if(glazing>.0){
+  vec3 tint=mix(vec3(.002,.004,.009),vec3(.009,.017,.032),top);
+  vec3 coated=env*vec3(.26,.34,.46)*canopy+stripe*.18+studio_lights*.34;
+  finish=tint+coated*(.31+.83*fresnel)+cool*(.005+.08*contour);
+  finish*=.5+.5*smoothstep(.61,1.16,p.y);
  }
- if(lamp>0.)finish+=pigment*lamp;
+ if(enamel>.5){
+  // Metallic base, pearl flake, and an untinted, much narrower clear coat.
+
+  vec2 lut=texture(brdf,vec2(ndv,clamp(.13+(1.-gloss)*.38,.095,.45))).rg;
+  float film=clamp(.042*lut.x+lut.y,.038,.94);
+  float baked=clamp(UV.y,.40,1.);
+  float sky=smoothstep(-.04,.23,r.y);
+  float lip=line_gloss(r.y-.08+.055*r.z,32.);
+  float side=pow(max(dot(r,normalize(vec3(-.76,.37,.50))),0.),62.);
+  float panel=smoothstep(.14,.95,p.y);
+  float high=smoothstep(.28,.98,n.y);
+  float sweep=exp(-pow(abs(p.y-.49-.07*sin(p.z*2.05))/.207,2.));
+  vec3 irradiance=mix(vec3(.145,.154,.195),vec3(.87,.956,1.1),.22+.48*panel+.3*high);
+  irradiance+=key*vec3(.103,.125,.17)+warm*vec3(.2,.135,.075);
+  vec3 metallic=color*irradiance*mix(.33,1.,canopy)*shade;
+  metallic+=color*(.035*panel+.093*reach+.09*ink_settings.y)*canopy;
+  float fleck=grain(p*525.);
+  float fade=1.-smoothstep(.00065,.0038,length(fwidth(p)));
+  metallic+=sqrt(color)*(.097*flake+.031*lip+.049*pow(fleck,6.)*fade)*shoulder;
+  float envshade=smoothstep(-.15,.6,r.y);
+  metallic*=mix(.44,1.06,envshade)*(1.-.26*sweep*(1.-high));
+  metallic*=.82+.18*high;
+  metallic+=color*.13*ink_settings.y*sweep*canopy;
+  vec3 scenery=env*(.38+.69*sky)*canopy;
+  vec3 coat=scenery*(.31+.74*film)+stripe*(.23+.38*film)+studio_lights*(.19+.32*film);
+  coat+=vec3(.64,.798,1.)*(.09*lip+.124*contour)*canopy+gold*side*.52*canopy;
+  coat+=cool*(.01+.138*contour)*shoulder*(1.-race)*sky;
+  coat+=cool*line_gloss(span-.62,14.)*.165*canopy;
+  coat+=mix(cool,gold,.42+.38*r.x)*.046*line_gloss(span+.32,6.8)*canopy;
+  coat+=cool*.30*pow(max(dot(r,normalize(vec3(.25,.63,-.71))),0.),94.)*canopy;
+  // A moving sequence of paired luminaires bends around the fender and the shoulder line.
+  float drop=light_bank.w;
+  float reflection_band=r.y-.13+.092*r.x+.068*r.z;
+  float passing=abs(fract((travel-1.31*p.z+5.4*r.z)/24.+.5)-.5);
+  float edge=line_gloss(reflection_band,29.)+line_gloss(reflection_band+.031,134.)*.48;
+  vec3 tube=mix(vec3(1.,.48,.18),light_bank.rgb,smoothstep(-.35,.32,r.x));
+  float railPower=.42+.5*drop;
+  coat+=tube*edge*(.078+race*railPower*(.11+.62*exp(-passing*12.)))*(.52+.48*film);
+  coat+=cool*line_gloss(bank+.18,78.)*(.042+high*.057+drop*.075);
+  metallic*=1.-.126*drop;
+  float sky_visibility=mix(.32,1.,baked);
+  vec3 edge_light=mix(cool,gold,.44+.37*r.x)*film*sky*canopy*.28;
+  finish=metallic*(1.-.73*film)*baked+(coat+edge_light)*mix(.38,1.02,shoulder)*mix(1.,.72,high)*sky_visibility;
+ }else if(part==0){
+  finish*=mix(1.,clamp(UV.y,.42,1.),.70);
+ }
+ int wheel=part==16?int(round(UV.x*32.)):part;
+ if(wheel>=1&&wheel<=7){
+  // Wheel geometry is local to the axle. Light must follow gravity, never spin with a spoke.
+  float rad=length(p.yz);
+  float ground=smoothstep(-.354,-.195,spindle_y);
+  float arch=1.-smoothstep(.172,.37,spindle_y)*.69;
+  float ao=(.19+.81*ground)*arch*mix(.52,1.,canopy);
+  float soft=.26+.49*key+.28*warm+.22*top;
+  vec3 sheen=(env*.43+cool*(box*.73+.64*rail)+stripe*.31)*canopy;
+  if(wheel==1){
+   float rib=smoothstep(.256,.305,rad)*(1.-smoothstep(.316,.335,rad));
+   float shoulder_band=line_gloss(rad-.322,123.);
+   float bead=line_gloss(rad-.278,435.)+line_gloss(rad-.315,540.);
+   float rubber=.006+.007*soft+.003*grain(p*411.);
+   finish=(vec3(.81,.86,1.)*rubber*(.77+.21*rib)+cool*(.046*contour+.011*box+.014*shoulder_band+.009*bead))*ao;
+   float raised=line_gloss(rad-.302,510.)+line_gloss(rad-.324,540.);
+   finish+=vec3(.036,.043,.052)*ao*(.3+.64*top)*raised;
+  }else if(wheel==2){
+   float radial=smoothstep(-.19,.162,spindle_y);
+   float cut=.67+.10*sin(rad*1580.)*(1.-smoothstep(.0006,.003,fwidth(rad)));
+   finish=(vec3(.082,.086,.095)*cut*(.45+.74*radial)+sheen*.034)*ao;
+   float rotor=smoothstep(.107,.116,rad)*(1.-smoothstep(.18,.194,rad));
+   float drill=abs(fract(atan(p.y,p.z)*3.82+rad*18.)-.5);
+   float holes=(1.-smoothstep(.021,.083,drill))*line_gloss(rad-.152,215.)*(1.-smoothstep(.004,.023,fwidth(rad)));
+   finish+=rotor*ao*vec3(.145,.159,.17)*(.39+.45*key+.34*line_gloss(r.y-.12,12.));
+   finish*=1.-.77*holes;
+   finish*=.52+.48*(1.-smoothstep(.136,.191,rad));
+  }else if(wheel==7){
+   finish=vec3(.002,.002,.003)*ao;
+  }else{
+   float matte=wheel==5?.12:(wheel==6?.26:1.);
+   float rimshine=(wheel==4?.78:.53)*matte;
+   float keyline=pow(clamp(.52+.48*r.y,0.,1.),3.);
+   float roll=.44+.41*smoothstep(-.15,.21,spindle_y)+.115*sin(spindle_y*19.);
+   float polish=wheel==6?1.76:(wheel==5?.19:.29+.82*keyline);
+   vec3 metalcolor=wheel==5?vec3(.021,.024,.034):(wheel==6?caliper_color:pigment);
+   if(part!=16)metalcolor=pigment;
+   vec3 keypaint=metalcolor*soft*polish;
+   vec3 polish_env=cool*.38*line_gloss(span-.11,8.)+gold*.24*line_gloss(r.y+.48,6.);
+   finish=(keypaint+(sheen+polish_env)*rimshine+cool*contour*.15*matte)*ao*roll;
+   float burnish=line_gloss(rad-.256,185.)+.62*line_gloss(rad-.249,270.);
+   finish+=ao*matte*(cool*.33*burnish+gold*.21*line_gloss(r.y-.19-.15*r.x,51.))*roll;
+  }
+ }else if(part>=8&&part<=14){
+  // Smoked bezel, cold optical glass, warm die, and a separate deep red stop-light housing.
+  float sparkle=pow(max(0.,dot(r,normalize(vec3(.19,.64,-.74)))),24.);
+  float glint=box*.35+sparkle*.73+rail*.24;
+  if(part==8)finish=vec3(.016,.049,.092)+cool*(glint+.15*contour)+env*.38;
+  if(part==9)finish=vec3(.004,.009,.017)+cool*(.147*glint+.069*contour)+env*.16;
+  if(part==10)finish=pigment*(.051+.16*top)+cool*(glint*.78)+env*.33;
+  if(part==11)finish=vec3(.111,.002,.005)*(.6+top)+gold*glint*.15+env*.031;
+  if(part>=12){
+   float face=abs(dot(n,eye));
+   float power=lamp*(.51+.82*face*face);
+   if(part==12){
+    finish=vec3(1.,.024,.031)*power+vec3(.15,.001,.004);
+    float lens=.5+.5*cos(p.x*94.+p.y*7.);
+    float diode=mix(.72,1.,lens*(1.-smoothstep(.005,.04,length(fwidth(p)))));
+    finish*=diode;
+    finish+=vec3(.17,.121,.062)*max(power-1.,0.)+vec3(.13,.019,.007)*glint;
+   }else{
+    finish=pigment*(power*3.4)+cool*(glint*.31+.17*contour);
+   }
+  }
+ }else if(part==15){
+  finish=pigment*(.44+.14*top)*smoothstep(-.355,-.18,spindle_y)*canopy;
+ }else if(lamp>0.)finish+=pigment*lamp;
+ // Preserve colour below mid-grey, then taper specular peaks instead of clipping to white.
+ vec3 peak=max(finish-vec3(.49),vec3(0.));
+ finish=min(finish,vec3(.49))+peak/(1.+1.96*peak);
+ if(clay)finish=vec3(.67,.69,.71)*(.19+.32*key+.24*warm+.22*top)*clamp(UV.y,.38,1.)+.07*contour;
  float mist=race*(1.-exp(-max(depth-12.,0.)*.0048));
  ALBEDO=mix(finish,air,mist*.91);
 }

@@ -24,7 +24,7 @@ test('all spec entrants share the same car limits irrespective of vehicle and ad
  assert.equal(high.pi,862)
  for(let i=0;i<150;i++){step(grid,[decode(i%3)]);step(base,[decode(i%3)]);assert.deepEqual(frame(grid),frame(base))}
 })
-test('spec cup replay on all twelve roads matches the device simulation and never modifies normal events',()=>{
+test('spec cup replay on all fifteen roads matches the device simulation and never modifies normal events',()=>{
  for(let track=0;track<C.places.length;track++){
   const m=byId.play5
   const run=drive(m,{spec:high,film:true,lane:-5.2,track})
@@ -40,3 +40,4 @@ test('spec cup replay on all twelve roads matches the device simulation and neve
   assert(!makeRace(byId.tour11,[spec],C.npc).cfg.specRace)
  }
 })
+

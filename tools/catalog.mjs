@@ -132,7 +132,38 @@ car('r03','Dockside GT-7',4,32,'tour',862,'ff6528',[101,91,82,87,85,101])
 import {tourData} from './tour.mjs'
 const tour=tourData(places,missions)
 const scenery=Object.fromEntries(['ridge','coast','dock','fir','surfaces'].map(name=>[name,JSON.parse(readFileSync(new URL('../skins/source/'+name+'.json',import.meta.url))).parameters]))
-const data={teams,places,slots,tiers,cars,missions,weeks,decals,npc,endings,tour,scenery}
+import {rivals} from './rivals.mjs'
+const league=rivals(places,missions,cars,npc)
+import {chronicles} from './chronicles.mjs'
+const stories=chronicles(cars,npc,missions)
+const blueprints=JSON.parse(readFileSync(new URL('../skins/source/coachwork.json',import.meta.url))).cars
+if(Object.keys(blueprints).length!==Object.keys(cars).length)throw Error('missing body profiles')
+// The physical atlas layout is editable in the source files. Never assign wraps by catalogue order.
+const originals=new Map()
+const claimed=new Set()
+for(let panel=0;panel<=22;panel++){
+ if(panel===4)continue // four optional, recolourable workshop finishes
+ const page=JSON.parse(readFileSync(new URL('../skins/source/panel'+panel+'.json',import.meta.url)))
+ if(page.file!=='app/art/lacquer/panel'+panel+'.png'||page.strips?.length!==4)throw Error('Invalid sheet '+panel)
+ page.strips.forEach(({id,name,focus},row)=>{
+  if(panel===22&&row===3&&id===null)return
+  const car=cars[id]
+  if(!car||originals.has(id)||claimed.has(name[0]))throw Error('Invalid or duplicate livery '+id)
+  if((panel<4)!==(car.source==='legend')||panel<4&&car.owner!==4*panel+row)throw Error('Driver identity mismatch '+id)
+  if(!Array.isArray(focus)||focus.length!==2||!focus.every(x=>Number.isFinite(x)&&x>0&&x<1))throw Error('Missing focus '+id)
+  originals.set(id,{panel,row,name,focus})
+  claimed.add(name[0])
+ })
+}
+for(const c of Object.values(cars)){
+ const plan=blueprints[c.id]
+ c.livery=originals.get(c.id)
+ if(!c.livery)throw Error('Original art required for '+c.id)
+ if(!plan)throw Error('unknown body '+c.id)
+ c.body=c.id
+ c.shell={belt:plan.belt,hood:plan.base*.5+plan.fore+plan.windshield,name:plan.name,shape:plan.shape,base:plan.base,fore:plan.fore,aft:plan.aft,width:plan.width,height:plan.height,length:plan.base+plan.fore+plan.aft,head:plan.head,tail:plan.lamps,feature:plan.feature}
+}
+const data={stories,league,teams,places,slots,tiers,cars,missions,weeks,decals,npc,endings,tour,scenery}
 writeFileSync(new URL('../app/data/catalog.json',import.meta.url),JSON.stringify(data,null,1)+'\n')
 console.log('missions',missions.length,'cars',Object.keys(cars).length)
 

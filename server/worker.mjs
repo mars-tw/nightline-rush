@@ -51,7 +51,7 @@ async function reserve(env,now,uid,run,code,region){
  const row=await env.DB.prepare('INSERT INTO room_budget VALUES(?,0) ON CONFLICT DO NOTHING').bind(period).run()
  const used=await env.DB.prepare('UPDATE room_budget SET used=used+175 WHERE period=? AND used+175<=? RETURNING used').bind(period,Math.floor(budget*.85)).first()
  if(!used||used.used>budget*.70&&parseInt(uid.slice(0,2),16)%2)return 'gamekit'
- run.room=[region,run.mid,run.track,Math.floor(now/90000)*10+(run.spec.motion||0)+(run.spec.tour?5:0)].join('-')
+ run.room=[region,run.mid,run.track,Math.floor(now/90000)*10+(run.spec.hull?6:run.spec.era?4:run.spec.series?9:(run.spec.motion||0)+(run.spec.tour?5:0))].join('-')
  return 'ranked'
 }
 function testUser(env,uid,now){return /^trial-[0-9a-f]{16}$/.test(uid)&&now<Date.parse(env.TRIAL_UNTIL||'')}
@@ -61,12 +61,12 @@ async function handle(request,env){
   const page=publicPage(url)
   if(page)return request.method==='HEAD'?new Response(null,{headers:page.headers}):page
  }
- if(url.pathname==='/status')return json({service:'nightline-rush',version:6,motion:[1,2,3],tour:1,specCup:1,tracks:C.places.length,configured:!!(env.SIGNING_KEY&&env.BUNDLE_ID),ads:env.SSV_VERIFIED==='true',ranked:Number(env.RANKED_BUDGET)>0})
+ if(url.pathname==='/status')return json({service:'nightline-rush',version:8,motion:[1,2,3],tour:1,specCup:1,series:1,chronicle:1,tracks:C.places.length,configured:!!(env.SIGNING_KEY&&env.BUNDLE_ID),ads:env.SSV_VERIFIED==='true',ranked:Number(env.RANKED_BUDGET)>0})
  if(!env.SIGNING_KEY)return json({error:'configuration'},503)
  if(url.pathname==='/ssv'&&request.method==='GET')return grant(env,url,now)
  if(url.pathname==='/race'&&request.headers.get('Upgrade')==='websocket'){
   const room=url.searchParams.get('room')
-  guard(/^(apac|enam|weur|oc)-play[123]-(?:[0-9]|1[01])-[0-9]+$/.test(room||''))
+  guard(/^(apac|enam|weur|oc)-play[123]-(?:[0-9]|1[0-4])-[0-9]+$/.test(room||''))
   const ticket=open(env.SIGNING_KEY,url.searchParams.get('access'),'grid',now)
   guard(ticket.room===room&&(Number(env.RANKED_BUDGET)>0||testUser(env,ticket.uid,now)))
   return env.GRID.get(env.GRID.idFromName(room),{locationHint:room.split('-')[0]}).fetch(request)
@@ -100,8 +100,19 @@ async function handle(request,env){
  // Old builds have no new models. Keep the selected prize and full inventory in D1,
  // but supply a compatible vehicle for every action started by an old client.
  const legacy=a.tour!==1
+ const older=legacy||a.series!==1
  const selected=p.car
- if(legacy&&C.cars[selected]?.source==='tour')p.car='c01'
+ const preStory=older||a.chronicle!==1
+ const unsupported=id=>legacy&&C.cars[id]?.source==='tour'||older&&C.cars[id]?.source==='signature'||preStory&&C.cars[id]?.source==='legend'
+ if(preStory){
+  guard(a.op!=='start'||byId[a.id]?.kind!=='chronicle','locked')
+  guard(!['drive','bodykit'].includes(a.op)||C.cars[a.id]?.source!=='legend','locked')
+ }
+ if(unsupported(selected))p.car='c01'
+ if(older){
+  guard(a.op!=='bodykit'&&(a.op!=='drive'||!unsupported(a.id)),'locked')
+  if(a.op==='start')guard(byId[a.id]?.kind!=='contract'&&!(a.track>=12),'locked')
+ }
  if(legacy){
   guard(a.op!=='drive'||C.cars[a.id]?.source!=='tour','locked')
   if(a.op==='start')guard(byId[a.id]?.kind!=='tour'&&a.id!=='play5'&&!(a.track>8),'locked')
@@ -122,7 +133,7 @@ async function handle(request,env){
   const {key,mid,track,ts}=p.run
   guard(a.key===key&&Array.isArray(a.proofs)&&a.proofs.length>=1&&a.proofs.length<=(mid==='play1'?2:6))
   const users=a.proofs.map(t=>open(env.SIGNING_KEY,t,'peer',now)),idx=users.findIndex(u=>u.uid===uid)
-  guard(idx>=0&&new Set(users.map(x=>x.uid)).size===users.length&&users.every(x=>x.mid===mid&&x.track===track&&x.spec.motion===p.run.spec.motion&&x.spec.tour===p.run.spec.tour)&&users[idx].key===key)
+  guard(idx>=0&&new Set(users.map(x=>x.uid)).size===users.length&&users.every(x=>x.mid===mid&&x.track===track&&x.spec.motion===p.run.spec.motion&&x.spec.tour===p.run.spec.tour&&x.spec.series===p.run.spec.series&&x.spec.era===p.run.spec.era&&x.spec.hull===p.run.spec.hull)&&users[idx].key===key)
   const res=replay(makeRace(byId[mid],users.map(x=>x.spec),C.npc,track),a.inputs,idx)
   guard(now-ts>=(res.time-.5)*1000,'time')
   out=settle(p,key,res,users.length,false,c)
@@ -138,19 +149,30 @@ async function handle(request,env){
     const slot=await env.DB.prepare("INSERT INTO room_budget VALUES('device-lab',175) ON CONFLICT(period) DO UPDATE SET used=used+175 WHERE used<5075 RETURNING used").first()
     guard(slot,'quota')
     out.transport='ranked'
-    out.room=['apac',out.mid,out.track,(Number(env.LAB_GROUP)||1)*10+(out.spec.motion||0)+(out.spec.tour?5:0)].join('-')
+    out.room=['apac',out.mid,out.track,(Number(env.LAB_GROUP)||1)*10+(out.spec.hull?6:out.spec.era?4:out.spec.series?9:(out.spec.motion||0)+(out.spec.tour?5:0))].join('-')
    }
    if(out.transport==='gamekit')out.peer=sign(env.SIGNING_KEY,{use:'peer',uid,key:out.key,spec:out.spec,mid:out.mid,track:out.track,exp:now+600000})
    if(out.transport==='ranked'){
    
-    out.spec={...setup(p,true),...(out.spec.motion?{motion:out.spec.motion}:{}),...(out.spec.tour?{tour:1}:{}),...(out.spec.paint?{paint:out.spec.paint}:{})}
+    out.spec={...setup(p,true),...(out.spec.motion?{motion:out.spec.motion}:{}),...(out.spec.tour?{tour:1}:{}),...(out.spec.paint?{paint:out.spec.paint}:{}),...(out.spec.series?{series:1,kit:out.spec.kit,era:out.spec.era,hull:out.spec.hull,film:out.spec.film}:{})}
     out.access=sign(env.SIGNING_KEY,{use:'grid',uid,key:out.key,room:out.room,exp:now+480000})
    }
   }
  }
  const body=response(p,c,now,out)
+ if(preStory){
+  delete body.chronicle
+  body.p.cars=body.p.cars.filter(id=>C.cars[id]?.source!=='legend')
+  body.allowed=body.allowed.filter(id=>byId[id]?.kind!=='chronicle')
+  if(a.op!=='drive')p.car=selected
+ }
+ if(older){
+  body.p.cars=body.p.cars.filter(id=>!unsupported(id))
+  body.allowed=body.allowed.filter(id=>byId[id]?.kind!=='contract')
+  delete body.series;delete body.p.bodykits
+  if(a.op!=='drive')p.car=selected
+ }
  if(legacy){
-  body.p.cars=body.p.cars.filter(id=>C.cars[id]?.source!=='tour')
   body.allowed=body.allowed.filter(id=>byId[id]?.kind!=='tour'&&id!=='play5')
   delete body.tourVersion;delete body.specCup
   if(a.op!=='drive')p.car=selected

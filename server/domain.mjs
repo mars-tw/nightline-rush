@@ -17,7 +17,7 @@ export function clock(now,epoch){
  return {d,cycle,w:cycle%12+1,expiry:epoch+(cycle+1)*7*day,season:Math.floor(cycle/4),month:new Date(now).toISOString().slice(0,7),anniversary:cycle%52===0}
 }
 export function profile(){
- return {version:2,tour:{},car:'c01',cars:['c01'],gold:5000,metal:20,xp:0,rating:1000,
+ return {version:2,bodykits:{},tour:{},car:'c01',cars:['c01'],gold:5000,metal:20,xp:0,rating:1000,
   wallet:[100,3,5,0],pity:[0,0,0,0,0,0],draws:0,parts:[],serial:0,equip:{},paint:{},decals:[],ink:0,
   wins:{},bests:{},trust:0,points:0,team:-1,cursor:1,ex:1,choice:0,endings:[],badges:[],
   ads:{d:-1,n:0,last:0},daily:{},weekly:{},season:{},grants:[],run:null}
@@ -36,7 +36,7 @@ export function rotation(ctx){
  return {...a,fleet:a.fleet.filter(x=>!C.cars[x].retired)}
 }
 export function refresh(p,c){
- p.tour??={};p.version=2
+ p.tour??={};p.bodykits??={};p.version=2
  if(p.ads.d!==c.d)p.ads={d:c.d,n:0,last:p.ads.last}
  if(p.daily.d!==c.d)p.daily={d:c.d,n:0,drift:0,cars:[],online:0,claims:[]}
  if(p.weekly.id!==c.cycle)p.weekly={id:c.cycle,n:0,tracks:[],top:0,tech:0,claims:[],done:[]}
@@ -66,6 +66,10 @@ export function setup(p,ranked=false,loan=0){
  const delta=Math.min(ranked?.02:.03,extra)
  return {id:loan?'loan':p.car,pi:Math.floor(normal*(1+delta)),base:normal,delta,stats:s.map(x=>+(x*(1+delta)).toFixed(3))}
 }
+// Only verified wins advance an opponent. Snapshot this on start so replay is stable.
+export function storyProgress(p){
+ return C.stories.roster.map(r=>r.ids.reduce((n,id,i)=>n===i&&p.wins[id]>0?n+1:n,0))
+}
 export function unlocked(p,m,c){
  if(!m)return false
  switch(m.kind){
@@ -77,6 +81,15 @@ export function unlocked(p,m,c){
  case 'special':return p.wins.ex12>0&&(m.stage!==4||c.anniversary)
  case 'event':return m.week===c.w
  case 'apex':return p.endings.some(x=>x<9)&&p.ex>=m.stage+1
+ case 'chronicle':{
+  if(m.requires)return p.wins[m.requires]>0
+  if(p.wins[m.id]>0)return true
+  const r=C.stories.roster[m.person]
+  const n=storyProgress(p).filter(v=>v===4).length
+  if(m.person===15)return p.ex>=10||n>=8&&[0,13,14].every(i=>p.wins[C.stories.roster[i].ids[3]]>0)
+  return n>=r.need||(r.act===1&&p.cursor>20)||(r.act===2&&p.cursor>50)||(r.act===3&&p.ex>=2)
+ }
+ case 'contract':return !m.requires||p.wins[m.requires]>0
  case 'tour':return m.requires.every(id=>p.wins[id]>0)
  case 'open':return true
  }
@@ -131,6 +144,25 @@ export function finish(p,m,res,c,players=1,ranked=false,r=rand){
  guard(res.time>0&&res.place>=1&&res.place<=6)
  const {id,kind:k,stage:j}=m, first=!p.wins[id],ok=passed(m,res)
  let bonus=0,unlock='',earned=0,starGain=0,record=false
+ if(k==='chronicle'){
+  guard(unlocked(p,m,c)&&res.track===m.ch,'locked')
+  if(ok&&first){
+   bonus=m.bonus
+   if(m.prize){
+    grant(p,m.prize);unlock=m.prize
+    badge(p,'driver-'+m.person)
+   }
+  }
+ }
+ if(k==='contract'){
+  guard(unlocked(p,m,c)&&res.track===m.ch,'locked')
+  if(ok&&first){
+   bonus=j?3600:1400
+   if(m.prize){
+    grant(p,m.prize);unlock=m.prize;badge(p,'keys-'+m.person)
+   }
+  }
+ }
  if(k==='tour'){
   guard(unlocked(p,m,c)&&res.track===m.ch&&Number.isInteger(res.score)&&res.score>=0,'locked')
   p.tour??={}
@@ -198,12 +230,25 @@ export function finish(p,m,res,c,players=1,ranked=false,r=rand){
    }
   }
  }
- return {gold,ok,first:ok&&first,...res,...(k==='tour'?{bonus,unlock,earned,starGain,record,fastest:p.tour[id].fastest}:{})}
+ if(k==='chronicle'&&ok&&first&&storyProgress(p).every(v=>v===4))badge(p,'full-grid')
+ return {gold,ok,first:ok&&first,...res,...(k==='contract'||k==='chronicle'?{unlock,bonus}:{}),...(k==='tour'?{bonus,unlock,earned,starGain,record,fastest:p.tour[id].fastest}:{})}
 }
 export function apply(p,a,c,now,r=rand){
  const item=p.parts.find(x=>x.id===a.id)
  switch(a.op){
  case 'draw':return draw(p,a,c,r)
+ case 'bodykit':{
+  guard(owned(p,a.id)&&Object.hasOwn(C.cars,a.id),'car')
+  guard(Array.isArray(a.kit)&&a.kit.length===C.league.slots.length&&C.league.slots.every((n,i)=>Number.isInteger(a.kit[i])&&a.kit[i]>=0&&a.kit[i]<n))
+  if(a.film!==undefined){
+   guard(Number.isInteger(a.film)&&a.film>=0&&a.film<=5)
+   p.films??={}
+   p.films[a.id]=a.film
+  }
+  p.bodykits??={}
+  p.bodykits[a.id]=a.kit.slice()
+  break
+ }
  case 'drive':guard(owned(p,a.id));p.car=a.id;break
  case 'tune':{
   guard(item);const price=250*item.level

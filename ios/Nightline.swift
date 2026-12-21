@@ -25,6 +25,12 @@ private final class Nightline: NSObject, GKMatchDelegate, FullScreenContentDeleg
     var waitingForScene = false
     var testFlight: Bool { Bundle.main.object(forInfoDictionaryKey:"NightlineTestFlight") as? Bool == true }
     var lastBonus: UUID?
+    var adOnScreen=false
+    var lastPacket=[String:TimeInterval]()
+    var inputOrder=[String:Int]()
+    var sendCounter=0
+    var searchStarted=Date()
+    var searchNumber=0
     var consentStarted = false
     func updateConsent() {
         guard !consentStarted else {return}
@@ -111,14 +117,14 @@ private final class Nightline: NSObject, GKMatchDelegate, FullScreenContentDeleg
             #if targetEnvironment(simulator)
             captureSprint = ProcessInfo.processInfo.arguments.contains("--capture-sprint")
             #endif
-            emit(["type":"config","url":endpoint,"lab":lab,"testflight":testFlight,"capture":captureSprint])
+            emit(["type":"config","url":endpoint,"lab":lab,"testflight":testFlight,"capture":captureSprint,"frameProbe":Bundle.main.object(forInfoDictionaryKey:"NightlineFrameProbe") as? Bool == true])
             if !captureSprint && !endpoint.isEmpty { updateConsent() }
         case "pair": pairLab()
         case "deviceCareer":
             guard let action=a["action"] as? Packet else {return}
             deviceCareer(action)
         case "auth": login()
-        case "guest": beginPractice(a["car"] as? String ?? "c01")
+        case "guest": beginPractice(a["car"] as? String ?? "c01",track:a["track"] as? Int ?? 0)
         case "betaGarage":
             guard testFlight else {return}
             emit(invoke("betaGarage",[]))
@@ -146,7 +152,10 @@ private final class Nightline: NSObject, GKMatchDelegate, FullScreenContentDeleg
             guard started else {return}
             if a["ready"] as? Bool == true { waitingForScene=false }
             let v = a["mask"] as? Int ?? 0
-            if game != nil && host != localID { transmit(["op":"keys","v":v],reliable:false) }
+            if game != nil && host != localID {
+                sendCounter+=1
+                transmit(["op":"keys","v":v,"seq":sendCounter],reliable:false)
+            }
             else { masks[localID] = v }
         case "stop": stop()
         default: break
@@ -199,7 +208,7 @@ private final class Nightline: NSObject, GKMatchDelegate, FullScreenContentDeleg
         })
     }
     func prepareAd() {
-        guard !loadingAd else {return}
+        guard !loadingAd && !adOnScreen else {return}
         currentAd = nil
         loadingAd = true
         Task { @MainActor in
@@ -224,7 +233,7 @@ private final class Nightline: NSObject, GKMatchDelegate, FullScreenContentDeleg
         }
     }
     func showAd(_ intent: String) {
-        guard let ad = currentAd, let vc = presenter, vc.presentedViewController == nil else {
+        guard !adOnScreen,let ad = currentAd, let vc = presenter, vc.presentedViewController == nil else {
             emit(["type":"adUnavailable"]);return
         }
         if !testFlight {
@@ -232,6 +241,7 @@ private final class Nightline: NSObject, GKMatchDelegate, FullScreenContentDeleg
             options.customRewardText = intent
             ad.serverSideVerificationOptions = options
         }
+        adOnScreen=true
         let receipt=UUID()
         lastBonus=receipt
         ad.fullScreenContentDelegate = self
@@ -239,16 +249,19 @@ private final class Nightline: NSObject, GKMatchDelegate, FullScreenContentDeleg
             DispatchQueue.main.async {
                 guard let self=self,self.lastBonus==receipt else {return}
                 self.lastBonus=nil
-                if self.testFlight { self.emit(self.invoke("betaCredit",[])) }
+                if self.testFlight { self.emit(self.invoke("betaCredit",[receipt.uuidString])) }
                 else { self.emit(["type":"reward","intent":intent]) }
             }
         }
     }
     func adDidDismissFullScreenContent(_ ad: FullScreenPresentingAd) {
+        adOnScreen=false
         currentAd = nil
-        emit(["type":"adDismissed"])
+        emit(["type":"adDismissed","earned":lastBonus == nil])
     }
     func ad(_ ad: FullScreenPresentingAd, didFailToPresentFullScreenContentWithError error: Error) {
+        adOnScreen=false
+        lastBonus=nil
         currentAd = nil
         emit(["type":"adUnavailable"])
     }
@@ -268,14 +281,15 @@ private final class Nightline: NSObject, GKMatchDelegate, FullScreenContentDeleg
         waitingForScene=false
         timer?.invalidate();timer=nil
         game?.delegate=nil;game?.disconnect();game=nil
+        searchNumber+=1;lastPacket.removeAll();inputOrder.removeAll();sendCounter=0
         started=false;participants=[];requests=[:];masks=[:];host="";pending=[]
     }
-    func beginPractice(_ id:String) {
+    func beginPractice(_ id:String,track:Int) {
         stop()
         let payload=invoke("guest",[])
         let car=invoke("car",[testFlight ? id : "c01"])
         guard payload["p"] != nil, car["id"] != nil else { message("Practice unavailable."); return }
-        run = ["mid":"play0","track":0,"spec":car]
+        run = ["mid":"play0","track":(0..<18).contains(track) ? track : 0,"spec":car]
         host="local"
         participants=[host]
         requests[host]=run
@@ -288,11 +302,22 @@ private final class Nightline: NSObject, GKMatchDelegate, FullScreenContentDeleg
         startSimulation()
     }
     func find(_ code:String) {
+        searchNumber+=1
+        let attempt=searchNumber
+        searchStarted=Date()
         let request=GKMatchRequest()
         request.minPlayers=2
         request.maxPlayers=run["mid"] as? String=="play1" ? 2 : 6
+        request.defaultNumberOfPlayers=request.maxPlayers
         let physics = (run["spec"] as? Packet)?["motion"] as? Int
-        let prefix = (run["spec"] as? Packet)?["tour"] != nil ? "tour1-" : (physics.map { "v" + String($0) + "-" } ?? "")
+        let series = (run["spec"] as? Packet)?["series"] as? Int
+        let spec = run["spec"] as? Packet
+        let prefix: String
+        if spec?["hull"] as? Int == 1 { prefix = "body1-" }
+        else if spec?["era"] != nil { prefix = "chronicle1-" }
+        else if series == 1 { prefix = "rivals1-" }
+        else if spec?["tour"] != nil { prefix = "tour1-" }
+        else { prefix = physics.map { "v" + String($0) + "-" } ?? "" }
         let group=prefix+(run["mid"] as? String ?? "")+"-"+String(run["track"] as? Int ?? 0)+"-"+code
         request.playerGroup=group.utf8.reduce(17) { ($0 &* 31 &+ Int($1)) & 0x7fffffff }
         emit(["type":"wait","players":1,"seconds":25])
@@ -305,7 +330,7 @@ private final class Nightline: NSObject, GKMatchDelegate, FullScreenContentDeleg
         DispatchQueue.main.asyncAfter(deadline:.now()+25,execute:timeout)
         GKMatchmaker.shared().findMatch(for:request) { [weak self] match,_ in
             DispatchQueue.main.async {
-                guard let self=self,!self.started,self.connectionTimeout != nil, let match=match else {return}
+                guard let self=self,self.searchNumber==attempt,!self.started,self.connectionTimeout != nil, let match=match else {return}
                 self.game=match
                 match.delegate=self
                 self.requests[self.localID]=self.run
@@ -324,6 +349,8 @@ private final class Nightline: NSObject, GKMatchDelegate, FullScreenContentDeleg
     func tryStart(force:Bool){
         guard let g=game,!started else {return}
         participants=([localID]+g.players.map{$0.gamePlayerID}).sorted()
+        let joined=participants.filter{requests[$0] != nil}.count
+        emit(["type":"wait","players":joined,"seconds":max(0,25-Int(Date().timeIntervalSince(searchStarted)))])
         guard participants.allSatisfy({requests[$0] != nil}) && participants.count>=2 else {
             if force {stop();beginSolo()};return
         }
@@ -356,7 +383,11 @@ private final class Nightline: NSObject, GKMatchDelegate, FullScreenContentDeleg
             guard let self=self,!self.waitingForScene else {return}
             if time==nil {time=Date().addingTimeInterval(3)}
             guard let start=time,Date()>=start else {return}
-            let inputs = self.participants.map { self.masks[$0] ?? 0 }
+            let now=ProcessInfo.processInfo.systemUptime
+            let inputs = self.participants.map { uid -> Int in
+                if uid != self.localID && now-(self.lastPacket[uid] ?? 0)>0.42 {return 0}
+                return self.masks[uid] ?? 0
+            }
             let step=self.invoke("advance",[inputs])
             guard let frame=step["state"] as? Packet else {return}
             self.transmit(frame,reliable:false)
@@ -375,6 +406,11 @@ private final class Nightline: NSObject, GKMatchDelegate, FullScreenContentDeleg
         DispatchQueue.main.async {
             guard self.game === match else {return}
             if state == .connected {self.sayHello();self.tryStart(force:false)}
+            if state == .disconnected {
+                self.masks[player.gamePlayerID]=0
+                self.lastPacket.removeValue(forKey:player.gamePlayerID)
+                if !self.started {self.requests.removeValue(forKey:player.gamePlayerID);self.tryStart(force:false)}
+            }
             if state == .disconnected && self.started && player.gamePlayerID==self.host {
                 self.stop();self.emit(["type":"error"])
             }
@@ -390,6 +426,12 @@ private final class Nightline: NSObject, GKMatchDelegate, FullScreenContentDeleg
                 self.requests[uid]=packet;self.tryStart(force:false);return
             }
             if packet["op"] as? String=="keys" {
+                guard self.host==self.localID,self.started,self.participants.contains(uid) else {return}
+                if let seq=packet["seq"] as? Int {
+                    guard seq>(self.inputOrder[uid] ?? -1) else {return}
+                    self.inputOrder[uid]=seq
+                }
+                self.lastPacket[uid]=ProcessInfo.processInfo.systemUptime
                 self.masks[uid]=(packet["v"] as? Int ?? 0)&255;return
             }
             guard uid==self.host,let kind=packet["type"] as? String else {return}

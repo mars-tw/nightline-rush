@@ -1,0 +1,58 @@
+{
+  "file": "app/art/lacquer/panel16.png",
+  "author": "Nightline Rush / mars-tw",
+  "license": "CC-BY-SA-4.0",
+  "origin": "OpenAI image generation, original unedited PNG. No reference images.",
+  "layout": "Four flat 4:1 paintings, top to bottom. Each image region belongs to one car. A null id marks the gallery banner only. Center X and Y are fractions of the strip.",
+  "strips": [
+    {
+      "id": "w21",
+      "name": [
+        "北境麋鹿",
+        "Aurora Stag"
+      ],
+      "focus": [
+        0.46,
+        0.47
+      ]
+    },
+    {
+      "id": "w22",
+      "name": [
+        "極光白鯨",
+        "Polar Beluga"
+      ],
+      "focus": [
+        0.44,
+        0.46
+      ]
+    },
+    {
+      "id": "w23",
+      "name": [
+        "蝕日火環",
+        "Ring of Fire"
+      ],
+      "focus": [
+        0.49,
+        0.47
+      ]
+    },
+    {
+      "id": "w24",
+      "name": [
+        "血月天狗",
+        "Blood Moon"
+      ],
+      "focus": [
+        0.42,
+        0.5
+      ]
+    }
+  ],
+  "prompt": "Production albedo texture atlas for a premium arcade racing game. SQUARE canvas, highest detail, exactly FOUR independent super-wide illustrations in a vertical stack. Each of the FOUR full-bleed horizontal strips occupies exactly 25% of the canvas height and 100% width. NO space, lettering, dividers, lines between rows or margins. It is essential that each of the four designs stays entirely within its quarter. Paint only the flat racing vinyl art itself, NO vehicles, mockups, wheels, lettering, racing numbers, badges, logos, signatures or watermarks. Beautiful original illustrations with the craft of premium GT race liveries and Japanese airbrush, precise layered printmaking, dimensional modeling, metallic highlights and crisp tactile material details. Vary the illustration style, composition, outline and negative space on each strip. A clear large central iconic subject in each band with an immediately legible silhouette, razor-sharp contours, exquisite brushwork and intricate details. CENTER the main subject's eye, head or icon EXACTLY halfway across the canvas and halfway up its own strip, occupying the central quarter of the WIDTH and 78% of the HEIGHT of that strip. Keep important details clear of all strip boundaries. Dramatic motion facing LEFT, art flowing right. Sweep the spectacular secondary details sideways right out to the ends, fading organically into the specified colored paint at both ends. No generic decal shapes. Strictly four even strips top to bottom in this order:\n1. A majestic silhouetted elk with branching silver antlers emerging from a night pine forest under trailing ribbons of luminous emerald and blue northern lights, over glacial cyan.\n2. A pearlescent white beluga whale leaping through spectacular mint and violet aurora veils, flurries of white stars and glistening emerald ice floes over green teal.\n3. Perfect round black solar eclipse with an incandescent ring of liquid gold, sharp corona flashes, gold leaf solar prominences and diagonal charcoal ink plumes over bright honey yellow.\n4. A fierce crimson Japanese Tengu mask in left profile with a long nose, silver hair and raven feathers in the wind, against a partially eclipsed ivory moon on dramatic red lacquer.",
+  "size": [
+    1254,
+    1254
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "file": "app/art/lacquer/panel12.png",
+  "author": "Nightline Rush / mars-tw",
+  "license": "CC-BY-SA-4.0",
+  "origin": "OpenAI image generation, original unedited PNG. No reference images.",
+  "layout": "Four flat 4:1 paintings, top to bottom. Each image region belongs to one car. A null id marks the gallery banner only. Center X and Y are fractions of the strip.",
+  "strips": [
+    {
+      "id": "w05",
+      "name": [
+        "疾風游隼",
+        "Peregrine Rush"
+      ],
+      "focus": [
+        0.33,
+        0.6
+      ]
+    },
+    {
+      "id": "w06",
+      "name": [
+        "春燕剪影",
+        "Twin Swallows"
+      ],
+      "focus": [
+        0.46,
+        0.5
+      ]
+    },
+    {
+      "id": "w07",
+      "name": [
+        "霓都天橋",
+        "Neon Viaduct"
+      ],
+      "focus": [
+        0.49,
+        0.49
+      ]
+    },
+    {
+      "id": "w08",
+      "name": [
+        "電子綠豹",
+        "Circuit Cheetah"
+      ],
+      "focus": [
+        0.39,
+        0.47
+      ]
+    }
+  ],
+  "prompt": "Production albedo texture atlas for a premium arcade racing game. SQUARE canvas, highest detail, exactly FOUR independent super-wide illustrations in a vertical stack. Each of the FOUR full-bleed horizontal strips occupies exactly 25% of the canvas height and 100% width. NO space, lettering, dividers, lines between rows or margins. It is essential that each of the four designs stays entirely within its quarter. Paint only the flat racing vinyl art itself, NO vehicles, mockups, wheels, lettering, racing numbers, badges, logos, signatures or watermarks. Beautiful original illustrations with the craft of premium GT race liveries and Japanese airbrush, precise layered printmaking, dimensional modeling, metallic highlights and crisp tactile material details. Vary the illustration style, composition, outline and negative space on each strip. A clear large central iconic subject in each band with an immediately legible silhouette, razor-sharp contours, exquisite brushwork and intricate details. CENTER the main subject's eye, head or icon EXACTLY halfway across the canvas and halfway up its own strip, occupying the central quarter of the WIDTH and 78% of the HEIGHT of that strip. Keep important details clear of all strip boundaries. Dramatic motion facing LEFT, art flowing right. Sweep the spectacular secondary details sideways right out to the ends, fading organically into the specified colored paint at both ends. No generic decal shapes. Strictly four even strips top to bottom in this order:\n1. A peregrine falcon full body in a steep supersonic stoop, wings folded, angular white and black woodblock feathers splintering into fine arrows and speed hatching across intense scarlet.\n2. A graceful pair of midnight blue fork-tailed swallows crossing at the center of an antique golden ring, beautiful pale gold wind spirals and silvery violet mist on wisteria purple.\n3. A synthwave midnight city skyline with a huge blazing hot pink segmented sun and a bending elevated freeway streaking horizontally, ultramarine glass towers, long scarlet reflections over periwinkle blue.\n4. A futuristic chrome and carbon robotic cheetah head with glowing lime optical lenses, sliding electric yellow armor plates, sharp black and acid green circuit shards on lime chartreuse.",
+  "size": [
+    1254,
+    1254
+  ]
+}

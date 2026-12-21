@@ -4,7 +4,7 @@ import {setup,profile,C,passed} from '../server/domain.mjs'
 
 // Uses the six public keyboard bits only. No assistance or track edits in replay.
 export function drive(m,{spec=setup(profile(),false,Math.min(1000,m.pi+50)),lane=-4.55,film=false,coast=false,track=m.ch}={}){
- const s=makeRace(m,[{...spec,motion:2}],C.npc,track),k=s.cars[0],inputs=[]
+ const s=makeRace(m,[{...spec,motion:spec.series===1?3:2}],C.npc,track),k=s.cars[0],inputs=[]
  const frames=film?[{...frame(s),mask:0}]:[]
  const grip=(.84+.002*spec.stats[3])*(s.cfg.wet&&spec.style!=='rain'?.91:1)
  let mask=0

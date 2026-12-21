@@ -27,3 +27,4 @@ for(const d of C.tour){
 }
 if(process.argv[2])writeFileSync(process.argv[2],JSON.stringify(rows,null,2)+'\n')
 console.table(rows.filter(r=>r.mode==='tour'||r.car==='reward'))
+

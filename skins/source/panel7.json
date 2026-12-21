@@ -1,0 +1,58 @@
+{
+  "file": "app/art/lacquer/panel7.png",
+  "author": "Nightline Rush / mars-tw",
+  "license": "CC-BY-SA-4.0",
+  "origin": "OpenAI image generation, original unedited PNG. No reference images.",
+  "layout": "Four flat 4:1 paintings, top to bottom. Each image region belongs to one car. A null id marks the gallery banner only. Center X and Y are fractions of the strip.",
+  "strips": [
+    {
+      "id": "c09",
+      "name": [
+        "狂鯊獵域",
+        "Mecha Shark"
+      ],
+      "focus": [
+        0.4,
+        0.49
+      ]
+    },
+    {
+      "id": "c10",
+      "name": [
+        "蒼穹天文儀",
+        "Orrery"
+      ],
+      "focus": [
+        0.5,
+        0.49
+      ]
+    },
+    {
+      "id": "c11",
+      "name": [
+        "心跳音浪",
+        "Backbeat"
+      ],
+      "focus": [
+        0.5,
+        0.51
+      ]
+    },
+    {
+      "id": "c12",
+      "name": [
+        "金蝶蘭",
+        "Golden Orchid"
+      ],
+      "focus": [
+        0.49,
+        0.51
+      ]
+    }
+  ],
+  "prompt": "Production albedo texture atlas for a premium arcade racing game. SQUARE canvas, highest detail, exactly FOUR independent super-wide illustrations in a vertical stack. Each of the FOUR full-bleed horizontal strips occupies exactly 25% of the canvas height and 100% width. NO space, lettering, dividers, lines between rows or margins. It is essential that each of the four designs stays entirely within its quarter. Paint only the flat racing vinyl art itself, NO vehicles, mockups, wheels, lettering, racing numbers, badges, logos, signatures or watermarks. Beautiful original illustrations with the craft of premium GT race liveries and Japanese airbrush, precise layered printmaking, dimensional modeling, metallic highlights and crisp tactile material details. Vary the illustration style, composition, outline and negative space on each strip. A clear large central iconic subject in each band with an immediately legible silhouette, razor-sharp contours, exquisite brushwork and intricate details. CENTER the main subject's eye, head or icon EXACTLY halfway across the canvas and halfway up its own strip, occupying the central quarter of the WIDTH and 78% of the HEIGHT of that strip. Keep important details clear of all strip boundaries. Dramatic motion facing LEFT, art flowing right. Sweep the spectacular secondary details sideways right out to the ends, fading organically into the specified colored paint at both ends. No generic decal shapes. Strictly four even strips top to bottom in this order:\n1. Fierce hot pink biomechanical great white shark breaching, gleaming steel teeth in wide-open jaw, flying black and white spray with fiery fuchsia pop art halftones over shocking pink.\n2. A beautifully crafted spherical gold and ivory armillary sphere with tiny planets, intersecting tilted orbit rings, engraved radial filigree, sweeping star charts on royal cobalt blue.\n3. A single black carbon hi-fi speaker cone with a vivid cyan pulse at its core, rhythmic frequency bands dissolving into vibrating ice-blue pixels on brilliant cyan.\n4. An exquisitely shaded large white moth orchid, amber and wine red spotted throat in macro, twisting crimson flower buds on curving black stems with Japanese gold leaf on marigold.",
+  "size": [
+    1254,
+    1254
+  ]
+}

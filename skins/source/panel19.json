@@ -1,0 +1,58 @@
+{
+  "file": "app/art/lacquer/panel19.png",
+  "author": "Nightline Rush / mars-tw",
+  "license": "CC-BY-SA-4.0",
+  "origin": "OpenAI image generation, original unedited PNG. No reference images.",
+  "layout": "Four flat 4:1 paintings, top to bottom. Each image region belongs to one car. A null id marks the gallery banner only. Center X and Y are fractions of the strip.",
+  "strips": [
+    {
+      "id": "boss1",
+      "name": [
+        "海皇三叉戟",
+        "Sea Trident"
+      ],
+      "focus": [
+        0.44,
+        0.51
+      ]
+    },
+    {
+      "id": "boss2",
+      "name": [
+        "稻荷狐面",
+        "Inari Mask"
+      ],
+      "focus": [
+        0.46,
+        0.5
+      ]
+    },
+    {
+      "id": "boss3",
+      "name": [
+        "魔焰鬼王",
+        "Oni Flame"
+      ],
+      "focus": [
+        0.41,
+        0.46
+      ]
+    },
+    {
+      "id": "boss4",
+      "name": [
+        "虛空奇點",
+        "Singularity"
+      ],
+      "focus": [
+        0.49,
+        0.5
+      ]
+    }
+  ],
+  "prompt": "Production albedo texture atlas for a premium arcade racing game. SQUARE canvas, highest detail, exactly FOUR independent super-wide illustrations in a vertical stack. Each of the FOUR full-bleed horizontal strips occupies exactly 25% of the canvas height and 100% width. NO space, lettering, dividers, lines between rows or margins. It is essential that each of the four designs stays entirely within its quarter. Paint only the flat racing vinyl art itself, NO vehicles, mockups, wheels, lettering, racing numbers, badges, logos, signatures or watermarks. Beautiful original illustrations with the craft of premium GT race liveries and Japanese airbrush, precise layered printmaking, dimensional modeling, metallic highlights and crisp tactile material details. Vary the illustration style, composition, outline and negative space on each strip. A clear large central iconic subject in each band with an immediately legible silhouette, razor-sharp contours, exquisite brushwork and intricate details. CENTER the main subject's eye, head or icon EXACTLY halfway across the canvas and halfway up its own strip, occupying the central quarter of the WIDTH and 78% of the HEIGHT of that strip. Keep important details clear of all strip boundaries. Dramatic motion facing LEFT, art flowing right. Sweep the spectacular secondary details sideways right out to the ends, fading organically into the specified colored paint at both ends. No generic decal shapes. Strictly four even strips top to bottom in this order:\n1. A triumphant ornate golden trident with three elongated steel barbs facing left, a sapphire suspended in its mount, filigreed waves and blue seafoam splashing across turquoise blue.\n2. An immaculate white Japanese kitsune fox mask, sharp vermilion markings over its eyes, carved gold bells, scarlet braided cords and floating blue spirit fire on royal blue.\n3. A raging fanged horned oni face formed from deep crimson and purple fire, sweeping gold horns and long snaking plumes of electric pink flame against hot magenta.\n4. Dark spherical black hole rimmed by a blue-white gravitational lens, bent indigo checkerboard tiles and thin luminous arcs streaming into the accretion disc over silver white.",
+  "size": [
+    1254,
+    1254
+  ]
+}

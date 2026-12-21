@@ -1,0 +1,64 @@
+{
+  "file": "app/art/lacquer/panel0.png",
+  "author": "Nightline Rush / mars-tw",
+  "license": "CC-BY-SA-4.0",
+  "origin": "OpenAI image generation, native PNG master. No composited car render, no reference images.",
+  "size": [
+    1254,
+    1254
+  ],
+  "layout": "Four horizontal strips with equal height. Positions mapped in app/motors/film.gdshaderinc.",
+  "motifs": [
+    "egret",
+    "peregrine",
+    "wolf",
+    "snow leopard"
+  ],
+  "prompt": "A production texture atlas of 4 original illustrated motorsport wrap paint artworks for Nightline Rush. Generate a SQUARE image at the highest available resolution. STRICT LAYOUT: exactly FOUR independent equal-height full-width horizontal panoramic strips stacked flush from top edge to bottom edge. One strip occupies each exact vertical quarter of the canvas. No dividers or borders. Each is a continuous full-bleed panoramic 4:1 racing graphic. This image will be sampled directly as a digital albedo texture. Draw ONLY the artwork. No cars, wheels, vehicle silhouettes, panel outlines or photos of vehicles, no mockups. No lettering, no numbers, no logos, no typography, no signatures, no watermarks, no brand marks. Each band has one distinctive beautifully rendered emblematic focal subject with finely detailed graphic illustration and dramatic asymmetric speed trails, traditional East Asian brush art meets polished modern professional GT endurance team paint design. Expansive elegant negative spaces, rich near-black shading, exquisite contours, restrained screenprint halftones and very thin pinstripes. In each band put the subject's head or emblem EXACTLY ON THE CENTRAL DOOR AREA at 50% horizontal, midway between the top and bottom of that strip, occupying about the central 24% width; keep the subject's critical details away from all edges. Face toward the LEFT, trailing dramatic sweeping graphics toward the right and thinner filaments extending left. Allow the base color to show on both ends. No scenery or photographic lighting, no 3D mockup, no plain generic geometric stickers. Sharp deliberate values, AAA vehicle customization game asset. Each strip independent, do not bleed between strips. The four different horizontal bands from top to bottom are:\n1 / An exquisite white egret flying low across a sea of layered painterly cresting teal waves and mint foam, spread feathers carved in ink, pearl mist green and petrol teal palette.\n2 / Powerful peregrine falcon head in profile, charcoal grey, ivory feathers, sharp amber eye, trailing a storm of red brush flames and precise warm ivory filaments on saturated tangerine vermilion orange.\n3 / Japanese mythical night wolf, blackened indigo face and luminous eyes with sharp sweeping metallic champagne gold wind ribbons and lavender ink swirls on deep midnight violet.\n4 / A blue glacier snow leopard in side profile surrounded by icy cloud swirls, navy flecks breaking into a cool silver-white blizzard on a pale sky blue field.",
+  "strips": [
+    {
+      "id": "legend00",
+      "name": [
+        "白鷺逐潮",
+        "Egret Tide"
+      ],
+      "focus": [
+        0.47,
+        0.49
+      ]
+    },
+    {
+      "id": "legend01",
+      "name": [
+        "赤隼",
+        "Red Falcon"
+      ],
+      "focus": [
+        0.47,
+        0.49
+      ]
+    },
+    {
+      "id": "legend02",
+      "name": [
+        "金夜狼",
+        "Golden Wolf"
+      ],
+      "focus": [
+        0.47,
+        0.49
+      ]
+    },
+    {
+      "id": "legend03",
+      "name": [
+        "雪豹",
+        "Snow Leopard"
+      ],
+      "focus": [
+        0.47,
+        0.49
+      ]
+    }
+  ]
+}

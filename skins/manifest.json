@@ -2,51 +2,6 @@
   "license": "CC-BY-SA-4.0",
   "files": [
     {
-      "path": "app/motors/street.glb",
-      "license": "CC-BY-SA-4.0",
-      "author": "Nightline Rush / mars-tw",
-      "source": "tools/coachwork.py",
-      "rebuild": "blender --background --factory-startup --python tools/coachwork.py",
-      "sha256": "a40c13e69af545d15847be0ea2730dec11ea40edc5bd226d608db501dc4cddf8",
-      "sourceSha256": "ec2e81d5afba39ea3a8091d80041750454d33fced6a0d612b9b8460878680dbc"
-    },
-    {
-      "path": "app/motors/gt.glb",
-      "license": "CC-BY-SA-4.0",
-      "author": "Nightline Rush / mars-tw",
-      "source": "tools/coachwork.py",
-      "rebuild": "blender --background --factory-startup --python tools/coachwork.py",
-      "sha256": "6bc0119c4493ebde9e23eeae1967f29733b6b557abdd1df8c9cbc8ed99a631c1",
-      "sourceSha256": "ec2e81d5afba39ea3a8091d80041750454d33fced6a0d612b9b8460878680dbc"
-    },
-    {
-      "path": "app/motors/apex.glb",
-      "license": "CC-BY-SA-4.0",
-      "author": "Nightline Rush / mars-tw",
-      "source": "tools/coachwork.py",
-      "rebuild": "blender --background --factory-startup --python tools/coachwork.py",
-      "sha256": "db3c2d766c144d02c553a58a0ce5411e21ec8dc82cebe75e199df4d3cbdd5bec",
-      "sourceSha256": "ec2e81d5afba39ea3a8091d80041750454d33fced6a0d612b9b8460878680dbc"
-    },
-    {
-      "path": "app/motors/street_run.glb",
-      "license": "CC-BY-SA-4.0",
-      "author": "Nightline Rush / mars-tw",
-      "source": "tools/coachwork.py",
-      "rebuild": "blender --background --factory-startup --python tools/coachwork.py",
-      "sha256": "06124af60650193d75b6b60e8248a88cae527a8e3b4d52e7fc7750e0aa6d6686",
-      "sourceSha256": "ec2e81d5afba39ea3a8091d80041750454d33fced6a0d612b9b8460878680dbc"
-    },
-    {
-      "path": "app/motors/gt_run.glb",
-      "license": "CC-BY-SA-4.0",
-      "author": "Nightline Rush / mars-tw",
-      "source": "tools/coachwork.py",
-      "rebuild": "blender --background --factory-startup --python tools/coachwork.py",
-      "sha256": "a777134605db4983885bc668a1dc571c69170d252ba47a1d4107f6e73a5ab983",
-      "sourceSha256": "ec2e81d5afba39ea3a8091d80041750454d33fced6a0d612b9b8460878680dbc"
-    },
-    {
       "path": "app/art/garage.png",
       "source": "app/art/garage.png",
       "originalRaster": true,
@@ -95,60 +50,6 @@
       "rebuild": "Original generated raster, no additional layers. Edit the PNG directly. Reimport with Godot 4.7.2.",
       "sha256": "f2a4c8f11d40fe2e14ea39b2238fd0eacd26981abeccf024ea3744718e547e47",
       "sourceSha256": "f2a4c8f11d40fe2e14ea39b2238fd0eacd26981abeccf024ea3744718e547e47"
-    },
-    {
-      "path": "app/motors/r01.glb",
-      "license": "CC-BY-SA-4.0",
-      "author": "Nightline Rush / mars-tw",
-      "source": "tools/coachwork.py",
-      "rebuild": "blender --background --factory-startup --python tools/coachwork.py",
-      "sha256": "bb2490de54fa9bb0758c2176c00425f46d123a40ec74203bf3064145bb96894a",
-      "sourceSha256": "ec2e81d5afba39ea3a8091d80041750454d33fced6a0d612b9b8460878680dbc"
-    },
-    {
-      "path": "app/motors/r01_run.glb",
-      "license": "CC-BY-SA-4.0",
-      "author": "Nightline Rush / mars-tw",
-      "source": "tools/coachwork.py",
-      "rebuild": "blender --background --factory-startup --python tools/coachwork.py",
-      "sha256": "1ea4aeb1cb8cf3a6b1025f38c9b97205d92a1e0100466b8ead0f39626a0eb5b2",
-      "sourceSha256": "ec2e81d5afba39ea3a8091d80041750454d33fced6a0d612b9b8460878680dbc"
-    },
-    {
-      "path": "app/motors/r02.glb",
-      "license": "CC-BY-SA-4.0",
-      "author": "Nightline Rush / mars-tw",
-      "source": "tools/coachwork.py",
-      "rebuild": "blender --background --factory-startup --python tools/coachwork.py",
-      "sha256": "c7c49188e49b1871866a0bbdb4073e69e409610c11728b377fed202bf9a0fee7",
-      "sourceSha256": "ec2e81d5afba39ea3a8091d80041750454d33fced6a0d612b9b8460878680dbc"
-    },
-    {
-      "path": "app/motors/r02_run.glb",
-      "license": "CC-BY-SA-4.0",
-      "author": "Nightline Rush / mars-tw",
-      "source": "tools/coachwork.py",
-      "rebuild": "blender --background --factory-startup --python tools/coachwork.py",
-      "sha256": "87dddf8941324e6a0d9d373e70a894787d9549dbcb9cafcd7693fa5dc43a5984",
-      "sourceSha256": "ec2e81d5afba39ea3a8091d80041750454d33fced6a0d612b9b8460878680dbc"
-    },
-    {
-      "path": "app/motors/r03.glb",
-      "license": "CC-BY-SA-4.0",
-      "author": "Nightline Rush / mars-tw",
-      "source": "tools/coachwork.py",
-      "rebuild": "blender --background --factory-startup --python tools/coachwork.py",
-      "sha256": "c2dbb25173f49bbfa8e8b4f0bb5c595ca6c3fe2b7b6c723c1f2bc5b0e4f1716f",
-      "sourceSha256": "ec2e81d5afba39ea3a8091d80041750454d33fced6a0d612b9b8460878680dbc"
-    },
-    {
-      "path": "app/motors/r03_run.glb",
-      "license": "CC-BY-SA-4.0",
-      "author": "Nightline Rush / mars-tw",
-      "source": "tools/coachwork.py",
-      "rebuild": "blender --background --factory-startup --python tools/coachwork.py",
-      "sha256": "25987ba8649eda00095725347e28db38a5a563c4a563040fc8f6eb15c1288734",
-      "sourceSha256": "ec2e81d5afba39ea3a8091d80041750454d33fced6a0d612b9b8460878680dbc"
     },
     {
       "path": "app/art/terrain/ridge.png",
@@ -230,6 +131,3399 @@
       "rebuild": "Use the unchanged MP3 as the master. See the settings and prompt for Calculating The Apex and docs/MUSIC.md. Regeneration varies.",
       "sha256": "7de006b7dc9accecc1aae26b245ca17ed6c81337377b94c78b5abd2432ec4008",
       "sourceSha256": "06a20eb27255b51c0c88d3d911e9266e05a59e4709db4a9b9de8772fc441bcf1"
+    },
+    {
+      "path": "app/motors/cars/ace01.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/coachwork.py",
+      "rebuild": "Edit skins/source/coachwork.json, then run blender --background --factory-startup --python tools/coachwork.py",
+      "sha256": "1b7e20a28540097b2203a46f920fd82fa07f1afb9424959297d582ae68df5c8a",
+      "sourceSha256": "9b4639ab754373d30021350b5c921e22979a2fe8bb6d2f1f33a91c713a196acd"
+    },
+    {
+      "path": "app/motors/cars/ace02.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/coachwork.py",
+      "rebuild": "Edit skins/source/coachwork.json, then run blender --background --factory-startup --python tools/coachwork.py",
+      "sha256": "d16f7e4373f5f9922704528cec82aa2e39422dc8fb8e7c76be0e9a6ab0382546",
+      "sourceSha256": "9b4639ab754373d30021350b5c921e22979a2fe8bb6d2f1f33a91c713a196acd"
+    },
+    {
+      "path": "app/motors/cars/ace03.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/coachwork.py",
+      "rebuild": "Edit skins/source/coachwork.json, then run blender --background --factory-startup --python tools/coachwork.py",
+      "sha256": "e2744123b54d57c1e06dfa5e713704815b5bf0bef89189efda89ca6c853396bd",
+      "sourceSha256": "9b4639ab754373d30021350b5c921e22979a2fe8bb6d2f1f33a91c713a196acd"
+    },
+    {
+      "path": "app/motors/cars/boss1.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/coachwork.py",
+      "rebuild": "Edit skins/source/coachwork.json, then run blender --background --factory-startup --python tools/coachwork.py",
+      "sha256": "1c11c3ff55bd69c319283f9d3934e4504fc4a5749f1a5d8a6faaa3a76391517c",
+      "sourceSha256": "9b4639ab754373d30021350b5c921e22979a2fe8bb6d2f1f33a91c713a196acd"
+    },
+    {
+      "path": "app/motors/cars/boss2.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/coachwork.py",
+      "rebuild": "Edit skins/source/coachwork.json, then run blender --background --factory-startup --python tools/coachwork.py",
+      "sha256": "0d1d67a4d6fa1e49f3fdd29fb1e3741c349da9345b5a767a5389d324fc1c11a1",
+      "sourceSha256": "9b4639ab754373d30021350b5c921e22979a2fe8bb6d2f1f33a91c713a196acd"
+    },
+    {
+      "path": "app/motors/cars/boss3.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/coachwork.py",
+      "rebuild": "Edit skins/source/coachwork.json, then run blender --background --factory-startup --python tools/coachwork.py",
+      "sha256": "b79afe85c675571ee71b93f1a9cb9d8a04e76bbaa41435a3e2a8b98c6aea4add",
+      "sourceSha256": "9b4639ab754373d30021350b5c921e22979a2fe8bb6d2f1f33a91c713a196acd"
+    },
+    {
+      "path": "app/motors/cars/boss4.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/coachwork.py",
+      "rebuild": "Edit skins/source/coachwork.json, then run blender --background --factory-startup --python tools/coachwork.py",
+      "sha256": "8d852bd6b894edc2ddc0d28d548e7e7781af310c19fcb0958442c4fd49d9297d",
+      "sourceSha256": "9b4639ab754373d30021350b5c921e22979a2fe8bb6d2f1f33a91c713a196acd"
+    },
+    {
+      "path": "app/motors/cars/boss5.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/coachwork.py",
+      "rebuild": "Edit skins/source/coachwork.json, then run blender --background --factory-startup --python tools/coachwork.py",
+      "sha256": "b761f8b6d7c3110b758cd53f1863394c56a28fc5b01b2ebce0e36298958d72e8",
+      "sourceSha256": "9b4639ab754373d30021350b5c921e22979a2fe8bb6d2f1f33a91c713a196acd"
+    },
+    {
+      "path": "app/motors/cars/c01.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/coachwork.py",
+      "rebuild": "Edit skins/source/coachwork.json, then run blender --background --factory-startup --python tools/coachwork.py",
+      "sha256": "5664a2b1677183d55e34b60ab289499af3a7c5e08e708dbf3e75a17ff402330b",
+      "sourceSha256": "9b4639ab754373d30021350b5c921e22979a2fe8bb6d2f1f33a91c713a196acd"
+    },
+    {
+      "path": "app/motors/cars/c02.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/coachwork.py",
+      "rebuild": "Edit skins/source/coachwork.json, then run blender --background --factory-startup --python tools/coachwork.py",
+      "sha256": "19382ba17cfa1d9973efd1cf76d47b2eb515a7bf22c944e9b9ffee748b698ea0",
+      "sourceSha256": "9b4639ab754373d30021350b5c921e22979a2fe8bb6d2f1f33a91c713a196acd"
+    },
+    {
+      "path": "app/motors/cars/c03.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/coachwork.py",
+      "rebuild": "Edit skins/source/coachwork.json, then run blender --background --factory-startup --python tools/coachwork.py",
+      "sha256": "4420bee7a1eda2f35367b3689ccc87157d266f009ad24f7b2c793d10ac6b7a0f",
+      "sourceSha256": "9b4639ab754373d30021350b5c921e22979a2fe8bb6d2f1f33a91c713a196acd"
+    },
+    {
+      "path": "app/motors/cars/c04.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/coachwork.py",
+      "rebuild": "Edit skins/source/coachwork.json, then run blender --background --factory-startup --python tools/coachwork.py",
+      "sha256": "1fbf5c32cd7eda54605a8ec309b1ee07cfce0dcd193833dfa15b4a0296472b1e",
+      "sourceSha256": "9b4639ab754373d30021350b5c921e22979a2fe8bb6d2f1f33a91c713a196acd"
+    },
+    {
+      "path": "app/motors/cars/c05.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/coachwork.py",
+      "rebuild": "Edit skins/source/coachwork.json, then run blender --background --factory-startup --python tools/coachwork.py",
+      "sha256": "ba71af808b66c67c53cf950ebbbdcacfbb83bc2b0e6d927c24cd4ca38a9dfbbf",
+      "sourceSha256": "9b4639ab754373d30021350b5c921e22979a2fe8bb6d2f1f33a91c713a196acd"
+    },
+    {
+      "path": "app/motors/cars/c06.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/coachwork.py",
+      "rebuild": "Edit skins/source/coachwork.json, then run blender --background --factory-startup --python tools/coachwork.py",
+      "sha256": "4ed920f6a3919525f9e6f18368d6fad96a7dfce13fb7e60c7b95870c3e753387",
+      "sourceSha256": "9b4639ab754373d30021350b5c921e22979a2fe8bb6d2f1f33a91c713a196acd"
+    },
+    {
+      "path": "app/motors/cars/c07.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/coachwork.py",
+      "rebuild": "Edit skins/source/coachwork.json, then run blender --background --factory-startup --python tools/coachwork.py",
+      "sha256": "70792540411f1c7cf9e27a92680e1556d98ee909700ba8e4f11d853bb2227a96",
+      "sourceSha256": "9b4639ab754373d30021350b5c921e22979a2fe8bb6d2f1f33a91c713a196acd"
+    },
+    {
+      "path": "app/motors/cars/c08.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/coachwork.py",
+      "rebuild": "Edit skins/source/coachwork.json, then run blender --background --factory-startup --python tools/coachwork.py",
+      "sha256": "86866f748899583bf1bd65d15607f607c600a3aba743172d7467e04264143608",
+      "sourceSha256": "9b4639ab754373d30021350b5c921e22979a2fe8bb6d2f1f33a91c713a196acd"
+    },
+    {
+      "path": "app/motors/cars/c09.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/coachwork.py",
+      "rebuild": "Edit skins/source/coachwork.json, then run blender --background --factory-startup --python tools/coachwork.py",
+      "sha256": "a48ede705a15a0abf5b702994209e5e25e6816d8b163188cce754ae178cbd651",
+      "sourceSha256": "9b4639ab754373d30021350b5c921e22979a2fe8bb6d2f1f33a91c713a196acd"
+    },
+    {
+      "path": "app/motors/cars/c10.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/coachwork.py",
+      "rebuild": "Edit skins/source/coachwork.json, then run blender --background --factory-startup --python tools/coachwork.py",
+      "sha256": "0b6f678eb75c45234a4aee919b214a481bec4ca591cf7e3f8be08afb7c944bc4",
+      "sourceSha256": "9b4639ab754373d30021350b5c921e22979a2fe8bb6d2f1f33a91c713a196acd"
+    },
+    {
+      "path": "app/motors/cars/c11.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/coachwork.py",
+      "rebuild": "Edit skins/source/coachwork.json, then run blender --background --factory-startup --python tools/coachwork.py",
+      "sha256": "1ab0a714e3852e0227a94fc2c1a0168fb7c348e186541f5d8715d38747ffb2de",
+      "sourceSha256": "9b4639ab754373d30021350b5c921e22979a2fe8bb6d2f1f33a91c713a196acd"
+    },
+    {
+      "path": "app/motors/cars/c12.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/coachwork.py",
+      "rebuild": "Edit skins/source/coachwork.json, then run blender --background --factory-startup --python tools/coachwork.py",
+      "sha256": "d9789bf0e24ebb64b7543367ee6a1ee92d9c2f27d6a005469216bb2e9c2121b3",
+      "sourceSha256": "9b4639ab754373d30021350b5c921e22979a2fe8bb6d2f1f33a91c713a196acd"
+    },
+    {
+      "path": "app/motors/cars/c13.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/coachwork.py",
+      "rebuild": "Edit skins/source/coachwork.json, then run blender --background --factory-startup --python tools/coachwork.py",
+      "sha256": "67a729184fb7c77bd638cca173bd1abda5515a54d8a8de9d837428d1765b66c7",
+      "sourceSha256": "9b4639ab754373d30021350b5c921e22979a2fe8bb6d2f1f33a91c713a196acd"
+    },
+    {
+      "path": "app/motors/cars/c14.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/coachwork.py",
+      "rebuild": "Edit skins/source/coachwork.json, then run blender --background --factory-startup --python tools/coachwork.py",
+      "sha256": "47136e737c8d35c8c58a6468afe42c626f308acd0fab5c032f280c7ce1de88ce",
+      "sourceSha256": "9b4639ab754373d30021350b5c921e22979a2fe8bb6d2f1f33a91c713a196acd"
+    },
+    {
+      "path": "app/motors/cars/c15.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/coachwork.py",
+      "rebuild": "Edit skins/source/coachwork.json, then run blender --background --factory-startup --python tools/coachwork.py",
+      "sha256": "6f90cb7cce93435eaacd901c8d71063f8b4f692e5419b68ba64b7c0be4af5dcf",
+      "sourceSha256": "9b4639ab754373d30021350b5c921e22979a2fe8bb6d2f1f33a91c713a196acd"
+    },
+    {
+      "path": "app/motors/cars/c16.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/coachwork.py",
+      "rebuild": "Edit skins/source/coachwork.json, then run blender --background --factory-startup --python tools/coachwork.py",
+      "sha256": "c7a3f1ced0fc746db99b7ed0e8783eb9dfda1ff94ac105e26965680209e40755",
+      "sourceSha256": "9b4639ab754373d30021350b5c921e22979a2fe8bb6d2f1f33a91c713a196acd"
+    },
+    {
+      "path": "app/motors/cars/c17.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/coachwork.py",
+      "rebuild": "Edit skins/source/coachwork.json, then run blender --background --factory-startup --python tools/coachwork.py",
+      "sha256": "dddbbdf296f8770b6402f3be313d9665a999ced12c24b822a68050ad7d64e76e",
+      "sourceSha256": "9b4639ab754373d30021350b5c921e22979a2fe8bb6d2f1f33a91c713a196acd"
+    },
+    {
+      "path": "app/motors/cars/c18.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/coachwork.py",
+      "rebuild": "Edit skins/source/coachwork.json, then run blender --background --factory-startup --python tools/coachwork.py",
+      "sha256": "549adb5f31e76eed0bdf14c0ee8deaee3130bf5a58b5b3f1c5865631b06cdd13",
+      "sourceSha256": "9b4639ab754373d30021350b5c921e22979a2fe8bb6d2f1f33a91c713a196acd"
+    },
+    {
+      "path": "app/motors/cars/c19.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/coachwork.py",
+      "rebuild": "Edit skins/source/coachwork.json, then run blender --background --factory-startup --python tools/coachwork.py",
+      "sha256": "ec1117b30a2db21f649c271c295250e908f114513f96480707bfdabeeb692631",
+      "sourceSha256": "9b4639ab754373d30021350b5c921e22979a2fe8bb6d2f1f33a91c713a196acd"
+    },
+    {
+      "path": "app/motors/cars/c20.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/coachwork.py",
+      "rebuild": "Edit skins/source/coachwork.json, then run blender --background --factory-startup --python tools/coachwork.py",
+      "sha256": "e5bf978d09d641b1f30e178024faf94487838aee132588fcb66fb22c05e6f309",
+      "sourceSha256": "9b4639ab754373d30021350b5c921e22979a2fe8bb6d2f1f33a91c713a196acd"
+    },
+    {
+      "path": "app/motors/cars/c21.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/coachwork.py",
+      "rebuild": "Edit skins/source/coachwork.json, then run blender --background --factory-startup --python tools/coachwork.py",
+      "sha256": "8979159de3920ae7af587ab187bfda618d56af19da2ac67c7c140293ce5391b6",
+      "sourceSha256": "9b4639ab754373d30021350b5c921e22979a2fe8bb6d2f1f33a91c713a196acd"
+    },
+    {
+      "path": "app/motors/cars/c22.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/coachwork.py",
+      "rebuild": "Edit skins/source/coachwork.json, then run blender --background --factory-startup --python tools/coachwork.py",
+      "sha256": "72cc9adcc66d552467e90b2ad6f7db07c872593d7c5bd6fcc1ac667a4829a625",
+      "sourceSha256": "9b4639ab754373d30021350b5c921e22979a2fe8bb6d2f1f33a91c713a196acd"
+    },
+    {
+      "path": "app/motors/cars/c23.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/coachwork.py",
+      "rebuild": "Edit skins/source/coachwork.json, then run blender --background --factory-startup --python tools/coachwork.py",
+      "sha256": "138d4de4d536ca6be2912b3c2fab1206cdfe05e14cdf56aaf5eeddc17164e9d2",
+      "sourceSha256": "9b4639ab754373d30021350b5c921e22979a2fe8bb6d2f1f33a91c713a196acd"
+    },
+    {
+      "path": "app/motors/cars/c24.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/coachwork.py",
+      "rebuild": "Edit skins/source/coachwork.json, then run blender --background --factory-startup --python tools/coachwork.py",
+      "sha256": "fc4a59e8787a2a9f271e04a001967f4a86a8caad038bc94402ab203103c7e938",
+      "sourceSha256": "9b4639ab754373d30021350b5c921e22979a2fe8bb6d2f1f33a91c713a196acd"
+    },
+    {
+      "path": "app/motors/cars/legend00.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/coachwork.py",
+      "rebuild": "Edit skins/source/coachwork.json, then run blender --background --factory-startup --python tools/coachwork.py",
+      "sha256": "4d2ad0201878cdc4eaf6c26b36965c5e0075423d33653151b8242db4ee58fb05",
+      "sourceSha256": "9b4639ab754373d30021350b5c921e22979a2fe8bb6d2f1f33a91c713a196acd"
+    },
+    {
+      "path": "app/motors/cars/legend01.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/coachwork.py",
+      "rebuild": "Edit skins/source/coachwork.json, then run blender --background --factory-startup --python tools/coachwork.py",
+      "sha256": "8cc7f1909f79be39638490cf5d8ede16fbc2b8e2c15c147c66f41c9c0d6610bf",
+      "sourceSha256": "9b4639ab754373d30021350b5c921e22979a2fe8bb6d2f1f33a91c713a196acd"
+    },
+    {
+      "path": "app/motors/cars/legend02.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/coachwork.py",
+      "rebuild": "Edit skins/source/coachwork.json, then run blender --background --factory-startup --python tools/coachwork.py",
+      "sha256": "f517f18b3d02301053b3523b4a040d34811428293982bacecf3f1202e3bbc6d2",
+      "sourceSha256": "9b4639ab754373d30021350b5c921e22979a2fe8bb6d2f1f33a91c713a196acd"
+    },
+    {
+      "path": "app/motors/cars/legend03.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/coachwork.py",
+      "rebuild": "Edit skins/source/coachwork.json, then run blender --background --factory-startup --python tools/coachwork.py",
+      "sha256": "47d9ba916432ad069b761f1b0914771b6062e7c7903279f6f84ba7b6e5011a46",
+      "sourceSha256": "9b4639ab754373d30021350b5c921e22979a2fe8bb6d2f1f33a91c713a196acd"
+    },
+    {
+      "path": "app/motors/cars/legend04.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/coachwork.py",
+      "rebuild": "Edit skins/source/coachwork.json, then run blender --background --factory-startup --python tools/coachwork.py",
+      "sha256": "980a1e488e29497889d0daa9554ea8204df5e508c70b7c73bc429aca8741d29c",
+      "sourceSha256": "9b4639ab754373d30021350b5c921e22979a2fe8bb6d2f1f33a91c713a196acd"
+    },
+    {
+      "path": "app/motors/cars/legend05.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/coachwork.py",
+      "rebuild": "Edit skins/source/coachwork.json, then run blender --background --factory-startup --python tools/coachwork.py",
+      "sha256": "a97c15b477b009935f70285be1c11bef71d3fb26319afe4b31c9a75de793a6ac",
+      "sourceSha256": "9b4639ab754373d30021350b5c921e22979a2fe8bb6d2f1f33a91c713a196acd"
+    },
+    {
+      "path": "app/motors/cars/legend06.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/coachwork.py",
+      "rebuild": "Edit skins/source/coachwork.json, then run blender --background --factory-startup --python tools/coachwork.py",
+      "sha256": "f14ee42c2bb5f541ef44a935d1cffbf5e7e7db07e1c62c58d4b2f612153e385b",
+      "sourceSha256": "9b4639ab754373d30021350b5c921e22979a2fe8bb6d2f1f33a91c713a196acd"
+    },
+    {
+      "path": "app/motors/cars/legend07.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/coachwork.py",
+      "rebuild": "Edit skins/source/coachwork.json, then run blender --background --factory-startup --python tools/coachwork.py",
+      "sha256": "19ff96e4700b16122da227b467923e4c8d4e110c67625125eaab6c7128556e78",
+      "sourceSha256": "9b4639ab754373d30021350b5c921e22979a2fe8bb6d2f1f33a91c713a196acd"
+    },
+    {
+      "path": "app/motors/cars/legend08.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/coachwork.py",
+      "rebuild": "Edit skins/source/coachwork.json, then run blender --background --factory-startup --python tools/coachwork.py",
+      "sha256": "dd0febad24440a69cec8924cf159b286576913b56ca9ceecfdd314de82425646",
+      "sourceSha256": "9b4639ab754373d30021350b5c921e22979a2fe8bb6d2f1f33a91c713a196acd"
+    },
+    {
+      "path": "app/motors/cars/legend09.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/coachwork.py",
+      "rebuild": "Edit skins/source/coachwork.json, then run blender --background --factory-startup --python tools/coachwork.py",
+      "sha256": "c04187133084bbb87eb8db41525d685a76ccf2163ac6874ede45ea972642c7d8",
+      "sourceSha256": "9b4639ab754373d30021350b5c921e22979a2fe8bb6d2f1f33a91c713a196acd"
+    },
+    {
+      "path": "app/motors/cars/legend10.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/coachwork.py",
+      "rebuild": "Edit skins/source/coachwork.json, then run blender --background --factory-startup --python tools/coachwork.py",
+      "sha256": "1312bb0333769de32ece265c85c89efe54c50a6a8d3972fe26d60bd0afcd2777",
+      "sourceSha256": "9b4639ab754373d30021350b5c921e22979a2fe8bb6d2f1f33a91c713a196acd"
+    },
+    {
+      "path": "app/motors/cars/legend11.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/coachwork.py",
+      "rebuild": "Edit skins/source/coachwork.json, then run blender --background --factory-startup --python tools/coachwork.py",
+      "sha256": "d2c0bee9f5cee857a15f2bcdec9eaf9c4260a70946ce6b422f078cc3d219ec2e",
+      "sourceSha256": "9b4639ab754373d30021350b5c921e22979a2fe8bb6d2f1f33a91c713a196acd"
+    },
+    {
+      "path": "app/motors/cars/legend12.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/coachwork.py",
+      "rebuild": "Edit skins/source/coachwork.json, then run blender --background --factory-startup --python tools/coachwork.py",
+      "sha256": "ea130a5443d40b1594de6df9600e8247a8adff4fdeb1e2b451c578b99ac5eec4",
+      "sourceSha256": "9b4639ab754373d30021350b5c921e22979a2fe8bb6d2f1f33a91c713a196acd"
+    },
+    {
+      "path": "app/motors/cars/legend13.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/coachwork.py",
+      "rebuild": "Edit skins/source/coachwork.json, then run blender --background --factory-startup --python tools/coachwork.py",
+      "sha256": "9c26dff748004f003b216bf0a7b623ade0443b5950f5de2db6ac67986a16912a",
+      "sourceSha256": "9b4639ab754373d30021350b5c921e22979a2fe8bb6d2f1f33a91c713a196acd"
+    },
+    {
+      "path": "app/motors/cars/legend14.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/coachwork.py",
+      "rebuild": "Edit skins/source/coachwork.json, then run blender --background --factory-startup --python tools/coachwork.py",
+      "sha256": "6ed52e40eb21b6a472b4649cff8a3503be7a3f872b0b0915c895cb383a0d52f7",
+      "sourceSha256": "9b4639ab754373d30021350b5c921e22979a2fe8bb6d2f1f33a91c713a196acd"
+    },
+    {
+      "path": "app/motors/cars/legend15.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/coachwork.py",
+      "rebuild": "Edit skins/source/coachwork.json, then run blender --background --factory-startup --python tools/coachwork.py",
+      "sha256": "a4eca274ccf6985620a209bcb9727c36394c30082401547da35574744f2df916",
+      "sourceSha256": "9b4639ab754373d30021350b5c921e22979a2fe8bb6d2f1f33a91c713a196acd"
+    },
+    {
+      "path": "app/motors/cars/n1.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/coachwork.py",
+      "rebuild": "Edit skins/source/coachwork.json, then run blender --background --factory-startup --python tools/coachwork.py",
+      "sha256": "fede1468510214804d10be0baf26a5717882d04fe27b68e68306d62aef6f798c",
+      "sourceSha256": "9b4639ab754373d30021350b5c921e22979a2fe8bb6d2f1f33a91c713a196acd"
+    },
+    {
+      "path": "app/motors/cars/n2.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/coachwork.py",
+      "rebuild": "Edit skins/source/coachwork.json, then run blender --background --factory-startup --python tools/coachwork.py",
+      "sha256": "6d1703779b0c36ede3169a1d6efc78beaeb986cd681f2b290633c1a5c555be05",
+      "sourceSha256": "9b4639ab754373d30021350b5c921e22979a2fe8bb6d2f1f33a91c713a196acd"
+    },
+    {
+      "path": "app/motors/cars/n3.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/coachwork.py",
+      "rebuild": "Edit skins/source/coachwork.json, then run blender --background --factory-startup --python tools/coachwork.py",
+      "sha256": "c577a1856de8371220d74437105a8689480e68701aa2bf8a402547e9a29aead5",
+      "sourceSha256": "9b4639ab754373d30021350b5c921e22979a2fe8bb6d2f1f33a91c713a196acd"
+    },
+    {
+      "path": "app/motors/cars/r01.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/coachwork.py",
+      "rebuild": "Edit skins/source/coachwork.json, then run blender --background --factory-startup --python tools/coachwork.py",
+      "sha256": "9058ca6802539b80c527f2c99e7a6819e17a47d73ca751b82fceb40449b239e9",
+      "sourceSha256": "9b4639ab754373d30021350b5c921e22979a2fe8bb6d2f1f33a91c713a196acd"
+    },
+    {
+      "path": "app/motors/cars/r02.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/coachwork.py",
+      "rebuild": "Edit skins/source/coachwork.json, then run blender --background --factory-startup --python tools/coachwork.py",
+      "sha256": "23192c33ef4f01b100fd7234a401468da4c12457de4eb8563ea63fb2358987df",
+      "sourceSha256": "9b4639ab754373d30021350b5c921e22979a2fe8bb6d2f1f33a91c713a196acd"
+    },
+    {
+      "path": "app/motors/cars/r03.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/coachwork.py",
+      "rebuild": "Edit skins/source/coachwork.json, then run blender --background --factory-startup --python tools/coachwork.py",
+      "sha256": "07b49500bbf27d07e2c8e106759e66a76e21cbb1bca1e6f4f2f22107f8901d8c",
+      "sourceSha256": "9b4639ab754373d30021350b5c921e22979a2fe8bb6d2f1f33a91c713a196acd"
+    },
+    {
+      "path": "app/motors/cars/season0.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/coachwork.py",
+      "rebuild": "Edit skins/source/coachwork.json, then run blender --background --factory-startup --python tools/coachwork.py",
+      "sha256": "a543fdf0567d22ed215616625fc67e27258192b26af6d5655c5326e2a62b6665",
+      "sourceSha256": "9b4639ab754373d30021350b5c921e22979a2fe8bb6d2f1f33a91c713a196acd"
+    },
+    {
+      "path": "app/motors/cars/season1.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/coachwork.py",
+      "rebuild": "Edit skins/source/coachwork.json, then run blender --background --factory-startup --python tools/coachwork.py",
+      "sha256": "163a55b78253ebb2bc743ab9f53a05a38a1a2377786a2572247b0855da9f4695",
+      "sourceSha256": "9b4639ab754373d30021350b5c921e22979a2fe8bb6d2f1f33a91c713a196acd"
+    },
+    {
+      "path": "app/motors/cars/season2.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/coachwork.py",
+      "rebuild": "Edit skins/source/coachwork.json, then run blender --background --factory-startup --python tools/coachwork.py",
+      "sha256": "dde829413d8f3d3cd79bc4e8982a4654e0b05f6682d50b2144d5402d96049c20",
+      "sourceSha256": "9b4639ab754373d30021350b5c921e22979a2fe8bb6d2f1f33a91c713a196acd"
+    },
+    {
+      "path": "app/motors/cars/story0.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/coachwork.py",
+      "rebuild": "Edit skins/source/coachwork.json, then run blender --background --factory-startup --python tools/coachwork.py",
+      "sha256": "44b57f9c25caeed3d94057e5dcf96cf02fb9d40c44873b333e266c9f9a289d3a",
+      "sourceSha256": "9b4639ab754373d30021350b5c921e22979a2fe8bb6d2f1f33a91c713a196acd"
+    },
+    {
+      "path": "app/motors/cars/story1.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/coachwork.py",
+      "rebuild": "Edit skins/source/coachwork.json, then run blender --background --factory-startup --python tools/coachwork.py",
+      "sha256": "4d0b380b19471772f8d519c20ee3f7de462703003301cced63fce0bf8f8cc843",
+      "sourceSha256": "9b4639ab754373d30021350b5c921e22979a2fe8bb6d2f1f33a91c713a196acd"
+    },
+    {
+      "path": "app/motors/cars/story2.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/coachwork.py",
+      "rebuild": "Edit skins/source/coachwork.json, then run blender --background --factory-startup --python tools/coachwork.py",
+      "sha256": "a6fd5441b3109a62455ce3056ab1f9bf81fea320b4754ca2af3851e0d21f46c0",
+      "sourceSha256": "9b4639ab754373d30021350b5c921e22979a2fe8bb6d2f1f33a91c713a196acd"
+    },
+    {
+      "path": "app/motors/cars/story3.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/coachwork.py",
+      "rebuild": "Edit skins/source/coachwork.json, then run blender --background --factory-startup --python tools/coachwork.py",
+      "sha256": "a7d51fc606e897ed0b87e21fadab01f81721e0b7b872fd2cb4190e7415f688ca",
+      "sourceSha256": "9b4639ab754373d30021350b5c921e22979a2fe8bb6d2f1f33a91c713a196acd"
+    },
+    {
+      "path": "app/motors/cars/story4.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/coachwork.py",
+      "rebuild": "Edit skins/source/coachwork.json, then run blender --background --factory-startup --python tools/coachwork.py",
+      "sha256": "d8c348c56dcc5c344f4fcf1cea0ebbd5e1eae5a7b2f6e3922534138aaf4047e3",
+      "sourceSha256": "9b4639ab754373d30021350b5c921e22979a2fe8bb6d2f1f33a91c713a196acd"
+    },
+    {
+      "path": "app/motors/cars/w01.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/coachwork.py",
+      "rebuild": "Edit skins/source/coachwork.json, then run blender --background --factory-startup --python tools/coachwork.py",
+      "sha256": "d0a260b42658e12a1fb5ae72b2ae44ba288b35bdbc5f212de41392c3fe334793",
+      "sourceSha256": "9b4639ab754373d30021350b5c921e22979a2fe8bb6d2f1f33a91c713a196acd"
+    },
+    {
+      "path": "app/motors/cars/w02.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/coachwork.py",
+      "rebuild": "Edit skins/source/coachwork.json, then run blender --background --factory-startup --python tools/coachwork.py",
+      "sha256": "cb0f9306f1e3e8034dea457ba6f0930e3e16e8746333e3817453765dda5a4e61",
+      "sourceSha256": "9b4639ab754373d30021350b5c921e22979a2fe8bb6d2f1f33a91c713a196acd"
+    },
+    {
+      "path": "app/motors/cars/w03.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/coachwork.py",
+      "rebuild": "Edit skins/source/coachwork.json, then run blender --background --factory-startup --python tools/coachwork.py",
+      "sha256": "7e39e9653ae5d2cc7c03f3eae8887793d2662c0e117308222dfa2f825ae28f3f",
+      "sourceSha256": "9b4639ab754373d30021350b5c921e22979a2fe8bb6d2f1f33a91c713a196acd"
+    },
+    {
+      "path": "app/motors/cars/w04.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/coachwork.py",
+      "rebuild": "Edit skins/source/coachwork.json, then run blender --background --factory-startup --python tools/coachwork.py",
+      "sha256": "0ffa0682707da349926862c78e52f970dbe38f27e4add89af72b558d437a38ab",
+      "sourceSha256": "9b4639ab754373d30021350b5c921e22979a2fe8bb6d2f1f33a91c713a196acd"
+    },
+    {
+      "path": "app/motors/cars/w05.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/coachwork.py",
+      "rebuild": "Edit skins/source/coachwork.json, then run blender --background --factory-startup --python tools/coachwork.py",
+      "sha256": "439ab5d17dc89e29064388aa255be715ef88c4508b89f3e61a883c0692d5510d",
+      "sourceSha256": "9b4639ab754373d30021350b5c921e22979a2fe8bb6d2f1f33a91c713a196acd"
+    },
+    {
+      "path": "app/motors/cars/w06.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/coachwork.py",
+      "rebuild": "Edit skins/source/coachwork.json, then run blender --background --factory-startup --python tools/coachwork.py",
+      "sha256": "1fff99153fa801248fabcf97b2368a31748e033a03bda558bc1aa3503a461061",
+      "sourceSha256": "9b4639ab754373d30021350b5c921e22979a2fe8bb6d2f1f33a91c713a196acd"
+    },
+    {
+      "path": "app/motors/cars/w07.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/coachwork.py",
+      "rebuild": "Edit skins/source/coachwork.json, then run blender --background --factory-startup --python tools/coachwork.py",
+      "sha256": "17960226e2f8f6b7621cd6b215b639e590e135d1a9930622290274ff136098a4",
+      "sourceSha256": "9b4639ab754373d30021350b5c921e22979a2fe8bb6d2f1f33a91c713a196acd"
+    },
+    {
+      "path": "app/motors/cars/w08.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/coachwork.py",
+      "rebuild": "Edit skins/source/coachwork.json, then run blender --background --factory-startup --python tools/coachwork.py",
+      "sha256": "8ca117279fbc5ec03e2a3b1542137083f3dbddb250747fca9becb571150b9364",
+      "sourceSha256": "9b4639ab754373d30021350b5c921e22979a2fe8bb6d2f1f33a91c713a196acd"
+    },
+    {
+      "path": "app/motors/cars/w09.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/coachwork.py",
+      "rebuild": "Edit skins/source/coachwork.json, then run blender --background --factory-startup --python tools/coachwork.py",
+      "sha256": "0139696c25758db8ea9102a878d86d7557af267bbddda1eacade5a75993e808a",
+      "sourceSha256": "9b4639ab754373d30021350b5c921e22979a2fe8bb6d2f1f33a91c713a196acd"
+    },
+    {
+      "path": "app/motors/cars/w10.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/coachwork.py",
+      "rebuild": "Edit skins/source/coachwork.json, then run blender --background --factory-startup --python tools/coachwork.py",
+      "sha256": "f68b1c7e9fa4207bc06d98acc3925ee8e4b0b4d7c0d9c47eba6bdf9551e1bdad",
+      "sourceSha256": "9b4639ab754373d30021350b5c921e22979a2fe8bb6d2f1f33a91c713a196acd"
+    },
+    {
+      "path": "app/motors/cars/w11.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/coachwork.py",
+      "rebuild": "Edit skins/source/coachwork.json, then run blender --background --factory-startup --python tools/coachwork.py",
+      "sha256": "5c00c8839c375397245d43c9eecb3a8e421ba833797cdfaa965ef218b69ab763",
+      "sourceSha256": "9b4639ab754373d30021350b5c921e22979a2fe8bb6d2f1f33a91c713a196acd"
+    },
+    {
+      "path": "app/motors/cars/w12.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/coachwork.py",
+      "rebuild": "Edit skins/source/coachwork.json, then run blender --background --factory-startup --python tools/coachwork.py",
+      "sha256": "50b2cbd1f28a33da77c3662e189df1506c183d68b174624f96f3d1e42caae048",
+      "sourceSha256": "9b4639ab754373d30021350b5c921e22979a2fe8bb6d2f1f33a91c713a196acd"
+    },
+    {
+      "path": "app/motors/cars/w13.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/coachwork.py",
+      "rebuild": "Edit skins/source/coachwork.json, then run blender --background --factory-startup --python tools/coachwork.py",
+      "sha256": "cafb93bdfb73ce44b6cc04e7d8986e02fb8e7ccdd1ce111da9c92ce6b7da8e9a",
+      "sourceSha256": "9b4639ab754373d30021350b5c921e22979a2fe8bb6d2f1f33a91c713a196acd"
+    },
+    {
+      "path": "app/motors/cars/w14.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/coachwork.py",
+      "rebuild": "Edit skins/source/coachwork.json, then run blender --background --factory-startup --python tools/coachwork.py",
+      "sha256": "d261485448c68f77d33ee41ad37ab1be8cded7ca15d654f83528346e80e8e462",
+      "sourceSha256": "9b4639ab754373d30021350b5c921e22979a2fe8bb6d2f1f33a91c713a196acd"
+    },
+    {
+      "path": "app/motors/cars/w15.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/coachwork.py",
+      "rebuild": "Edit skins/source/coachwork.json, then run blender --background --factory-startup --python tools/coachwork.py",
+      "sha256": "ade76bdef361c138b7ae768245b8a59bf1dbe0b3d94bf71f768f66c4aa6ce160",
+      "sourceSha256": "9b4639ab754373d30021350b5c921e22979a2fe8bb6d2f1f33a91c713a196acd"
+    },
+    {
+      "path": "app/motors/cars/w16.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/coachwork.py",
+      "rebuild": "Edit skins/source/coachwork.json, then run blender --background --factory-startup --python tools/coachwork.py",
+      "sha256": "f3ebb0e01670e84a4d8e7840492a7dc7b87930cc446aa4e465378f2b86d431d7",
+      "sourceSha256": "9b4639ab754373d30021350b5c921e22979a2fe8bb6d2f1f33a91c713a196acd"
+    },
+    {
+      "path": "app/motors/cars/w17.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/coachwork.py",
+      "rebuild": "Edit skins/source/coachwork.json, then run blender --background --factory-startup --python tools/coachwork.py",
+      "sha256": "9d521f53a8f588925c76a52ace805a923271bd12afc58e4dace477ea7add9172",
+      "sourceSha256": "9b4639ab754373d30021350b5c921e22979a2fe8bb6d2f1f33a91c713a196acd"
+    },
+    {
+      "path": "app/motors/cars/w18.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/coachwork.py",
+      "rebuild": "Edit skins/source/coachwork.json, then run blender --background --factory-startup --python tools/coachwork.py",
+      "sha256": "2cd5cb6bfb4eea8baced96805d3ed01be2699ab8989873baeff81ecd964bd9c3",
+      "sourceSha256": "9b4639ab754373d30021350b5c921e22979a2fe8bb6d2f1f33a91c713a196acd"
+    },
+    {
+      "path": "app/motors/cars/w19.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/coachwork.py",
+      "rebuild": "Edit skins/source/coachwork.json, then run blender --background --factory-startup --python tools/coachwork.py",
+      "sha256": "646d06c8a52a3d9770ae805122eb6e750e3d3fad5a98a71db3d69ae6ba7a1a56",
+      "sourceSha256": "9b4639ab754373d30021350b5c921e22979a2fe8bb6d2f1f33a91c713a196acd"
+    },
+    {
+      "path": "app/motors/cars/w20.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/coachwork.py",
+      "rebuild": "Edit skins/source/coachwork.json, then run blender --background --factory-startup --python tools/coachwork.py",
+      "sha256": "3888381630820d7f767b843e233f3b7da527e377123834dc5383436733dc582a",
+      "sourceSha256": "9b4639ab754373d30021350b5c921e22979a2fe8bb6d2f1f33a91c713a196acd"
+    },
+    {
+      "path": "app/motors/cars/w21.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/coachwork.py",
+      "rebuild": "Edit skins/source/coachwork.json, then run blender --background --factory-startup --python tools/coachwork.py",
+      "sha256": "8a4d63ac07bf77da4023caaf9b7e4309afde3176cc89f35f97c14fa699ce2b92",
+      "sourceSha256": "9b4639ab754373d30021350b5c921e22979a2fe8bb6d2f1f33a91c713a196acd"
+    },
+    {
+      "path": "app/motors/cars/w22.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/coachwork.py",
+      "rebuild": "Edit skins/source/coachwork.json, then run blender --background --factory-startup --python tools/coachwork.py",
+      "sha256": "2bdc3d47f65487417828d3d8b158657bb4254b527b2127352bc604ef491fcb27",
+      "sourceSha256": "9b4639ab754373d30021350b5c921e22979a2fe8bb6d2f1f33a91c713a196acd"
+    },
+    {
+      "path": "app/motors/cars/w23.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/coachwork.py",
+      "rebuild": "Edit skins/source/coachwork.json, then run blender --background --factory-startup --python tools/coachwork.py",
+      "sha256": "c53fe1e8fc688def21b62230bb0bd602ceb0cd522155ff81e229b3707202b904",
+      "sourceSha256": "9b4639ab754373d30021350b5c921e22979a2fe8bb6d2f1f33a91c713a196acd"
+    },
+    {
+      "path": "app/motors/cars/w24.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/coachwork.py",
+      "rebuild": "Edit skins/source/coachwork.json, then run blender --background --factory-startup --python tools/coachwork.py",
+      "sha256": "b43742c0333caf7ed3c9f94b30b65b09fdc0cdeed5530d1403f64b0ca2064c77",
+      "sourceSha256": "9b4639ab754373d30021350b5c921e22979a2fe8bb6d2f1f33a91c713a196acd"
+    },
+    {
+      "path": "app/motors/cars/zero.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/coachwork.py",
+      "rebuild": "Edit skins/source/coachwork.json, then run blender --background --factory-startup --python tools/coachwork.py",
+      "sha256": "ecda543ecf0aaa2531e867a53b6610e9326ff5a48e7255af010a7d5f796b7c34",
+      "sourceSha256": "9b4639ab754373d30021350b5c921e22979a2fe8bb6d2f1f33a91c713a196acd"
+    },
+    {
+      "path": "app/motors/running_gear.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/coachwork.py",
+      "rebuild": "Edit skins/source/coachwork.json, then run blender --background --factory-startup --python tools/coachwork.py",
+      "sha256": "d75ac8c2942055d130b09e47bb83b354a68a3d60ea9d2a60ff62e46d71670fb2",
+      "sourceSha256": "9b4639ab754373d30021350b5c921e22979a2fe8bb6d2f1f33a91c713a196acd"
+    },
+    {
+      "path": "app/motors/running_gear_run.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/coachwork.py",
+      "rebuild": "Edit skins/source/coachwork.json, then run blender --background --factory-startup --python tools/coachwork.py",
+      "sha256": "856b14e0743cbc7860315e69cee630ca7f5df072f4d98a3c6c40596d48efc755",
+      "sourceSha256": "9b4639ab754373d30021350b5c921e22979a2fe8bb6d2f1f33a91c713a196acd"
+    },
+    {
+      "path": "app/art/lacquer/panel0.png",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw (AI-generated PNG, licensable rights only)",
+      "source": "skins/source/panel0.json",
+      "rebuild": "Original editable PNG atlas. Consult the prompt, layout and the paint shader. Regeneration will vary.",
+      "sha256": "63d28ca7b2c408f749893247e20743c721b758bec916ab2a2185382aed29188d",
+      "sourceSha256": "73246c8ef6559609cfd0cbbb2f3ee92c974e722cecd74eb765b0e98f3d6f919d"
+    },
+    {
+      "path": "app/art/lacquer/panel1.png",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw (AI-generated PNG, licensable rights only)",
+      "source": "skins/source/panel1.json",
+      "rebuild": "Original editable PNG atlas. Consult the prompt, layout and the paint shader. Regeneration will vary.",
+      "sha256": "553bc03c22e6dc115926f003ae23d775ad326e67c7253433cb50441685da71a8",
+      "sourceSha256": "4f88d47b54d8e582f8c601a83b14bc49701731150b5ace4cba83878bac6eaab2"
+    },
+    {
+      "path": "app/art/lacquer/panel2.png",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw (AI-generated PNG, licensable rights only)",
+      "source": "skins/source/panel2.json",
+      "rebuild": "Original editable PNG atlas. Consult the prompt, layout and the paint shader. Regeneration will vary.",
+      "sha256": "d52331d1b08539a6cf9e81eb8c4a277d4caf8b72fed62fdef100be153578d887",
+      "sourceSha256": "98abb8b4b52403de3473fcab2c7f6dc385a046014492be3223ef7c61856ebae2"
+    },
+    {
+      "path": "app/art/lacquer/panel3.png",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw (AI-generated PNG, licensable rights only)",
+      "source": "skins/source/panel3.json",
+      "rebuild": "Original editable PNG atlas. Consult the prompt, layout and the paint shader. Regeneration will vary.",
+      "sha256": "c46d0491298d5d208265ad760d128d1a4e0a91f5733032539195c1c9a7da8280",
+      "sourceSha256": "2fb1e145969505103b8b843e0a8f128649729aa4e3a1e4c676d482fa0b363cf9"
+    },
+    {
+      "path": "app/art/lacquer/panel4.png",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw (AI-generated PNG, licensable rights only)",
+      "source": "skins/source/panel4.json",
+      "rebuild": "Original editable PNG atlas. Consult the prompt, layout and the paint shader. Regeneration will vary.",
+      "sha256": "a6ca78f6a1a37d9a297158d09de8138405fac008b0bfb3335ad9d1311289dd4d",
+      "sourceSha256": "61ac58d75bda57965e53bb0dbeb495fd56c6eaf1da103c21236e48b34c8964ef"
+    },
+    {
+      "path": "app/art/lacquer/panel5.png",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw (AI-generated PNG, licensable rights only)",
+      "source": "skins/source/panel5.json",
+      "rebuild": "Original editable PNG atlas. Consult the prompt, layout and the paint shader. Regeneration will vary.",
+      "sha256": "07e6385ca2d20365ec37ea7793bd0184a2d33f8de578decdfdc0259d2818b446",
+      "sourceSha256": "8ab13d81de3170d00d51c5c228f3443a6bbc2a0791fe70e66086c3749ccbbc18"
+    },
+    {
+      "path": "app/art/lacquer/panel6.png",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw (AI-generated PNG, licensable rights only)",
+      "source": "skins/source/panel6.json",
+      "rebuild": "Original editable PNG atlas. Consult the prompt, layout and the paint shader. Regeneration will vary.",
+      "sha256": "e005a51ce71dc288bc29e13e51c7b2f18921966cb06409b7cba90801c24dc2bb",
+      "sourceSha256": "f60c1979248cd4dab39d404fda359069371cd7d9a9c2f0b7ca12baf7cf7b9513"
+    },
+    {
+      "path": "app/art/lacquer/panel7.png",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw (AI-generated PNG, licensable rights only)",
+      "source": "skins/source/panel7.json",
+      "rebuild": "Original editable PNG atlas. Consult the prompt, layout and the paint shader. Regeneration will vary.",
+      "sha256": "54b74a2ee51bb41878b2721a526475da34af4bb7c09037bc25cef15321210039",
+      "sourceSha256": "2ae161841e7543135ad36b31b1fe05e6673abf042cb19370f3e98ce5a903b1ae"
+    },
+    {
+      "path": "app/art/lacquer/panel8.png",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw (AI-generated PNG, licensable rights only)",
+      "source": "skins/source/panel8.json",
+      "rebuild": "Original editable PNG atlas. Consult the prompt, layout and the paint shader. Regeneration will vary.",
+      "sha256": "e0dc6342869eacfb7cbcf7185a570e7fbf722dd06e66a279308b5274f828819d",
+      "sourceSha256": "1952843e66ddf149400deac91b42c7e61f6d88a5b6b18a9fffd76e7ea845f470"
+    },
+    {
+      "path": "app/art/lacquer/panel9.png",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw (AI-generated PNG, licensable rights only)",
+      "source": "skins/source/panel9.json",
+      "rebuild": "Original editable PNG atlas. Consult the prompt, layout and the paint shader. Regeneration will vary.",
+      "sha256": "642f805c78fd970ae9044179ac1f799fbdb2579e886f39093796a3ec6cd624a9",
+      "sourceSha256": "320572bf9828d370ff1db1d72aa5b2011081b09d9245fecc07180b41083d569f"
+    },
+    {
+      "path": "app/art/lacquer/panel10.png",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw (AI-generated PNG, licensable rights only)",
+      "source": "skins/source/panel10.json",
+      "rebuild": "Original editable PNG atlas. Consult the prompt, layout and the paint shader. Regeneration will vary.",
+      "sha256": "d00d3b91e585093d34aa6d809ce7c28a3211ef9260bffc1cac04731bb3e47d43",
+      "sourceSha256": "90c3f149795c3c16137661020c88dee192e61f88b90d1dcf5d6557a8377da7c8"
+    },
+    {
+      "path": "app/art/lacquer/panel11.png",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw (AI-generated PNG, licensable rights only)",
+      "source": "skins/source/panel11.json",
+      "rebuild": "Original editable PNG atlas. Consult the prompt, layout and the paint shader. Regeneration will vary.",
+      "sha256": "8b12b5ef2ba70afb18df77f69039c0863a54bef02df5aa6be01946e25e20d105",
+      "sourceSha256": "3495eda6620bbbe1fb88017471e8441dbd7e1f708fbddb38e66259adfb897b34"
+    },
+    {
+      "path": "app/art/lacquer/panel12.png",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw (AI-generated PNG, licensable rights only)",
+      "source": "skins/source/panel12.json",
+      "rebuild": "Original editable PNG atlas. Consult the prompt, layout and the paint shader. Regeneration will vary.",
+      "sha256": "046fdc156735eb3d5a4ec4542f7d463b12000455f458a9090ec1ee6260ebbbc0",
+      "sourceSha256": "c81e58a60f51eccf5b721d4ae1e9a670318038c83694301ecf9fa305490f747a"
+    },
+    {
+      "path": "app/art/lacquer/panel13.png",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw (AI-generated PNG, licensable rights only)",
+      "source": "skins/source/panel13.json",
+      "rebuild": "Original editable PNG atlas. Consult the prompt, layout and the paint shader. Regeneration will vary.",
+      "sha256": "3fd8e449be5edb1ae598c0fc4adebe3d3ca9105cf065854f0301427a00a23382",
+      "sourceSha256": "e9ebc87466be5481c9ba1c2fbde104a6f72954d8a8685db5023184b5c4c226b3"
+    },
+    {
+      "path": "app/art/lacquer/panel14.png",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw (AI-generated PNG, licensable rights only)",
+      "source": "skins/source/panel14.json",
+      "rebuild": "Original editable PNG atlas. Consult the prompt, layout and the paint shader. Regeneration will vary.",
+      "sha256": "87cfaf6d775914bfbd6310f80be42953034d4739baa8df28609a3e96cee8f6ee",
+      "sourceSha256": "1530fc694dd5f40868f81066bd22d5149cbc2df6db979a9cf2dab3171c65d62e"
+    },
+    {
+      "path": "app/art/lacquer/panel15.png",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw (AI-generated PNG, licensable rights only)",
+      "source": "skins/source/panel15.json",
+      "rebuild": "Original editable PNG atlas. Consult the prompt, layout and the paint shader. Regeneration will vary.",
+      "sha256": "539a610f4a0af363b32309530b57ab2db32bb52048ddf21617b8d943f1cbf195",
+      "sourceSha256": "9da84d5e444c5d7476e536b74d543667f6c9705c7e54a97610c71689ae451de1"
+    },
+    {
+      "path": "app/art/lacquer/panel16.png",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw (AI-generated PNG, licensable rights only)",
+      "source": "skins/source/panel16.json",
+      "rebuild": "Original editable PNG atlas. Consult the prompt, layout and the paint shader. Regeneration will vary.",
+      "sha256": "d9e599b626dcb4117a8adc96eee5e1b95a514b0b9d5a7ec67856f27393a2aa9a",
+      "sourceSha256": "1674eb8b99b31c10a35e82b360070fdf48076629b29228561c7c37eb0748785d"
+    },
+    {
+      "path": "app/art/lacquer/panel17.png",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw (AI-generated PNG, licensable rights only)",
+      "source": "skins/source/panel17.json",
+      "rebuild": "Original editable PNG atlas. Consult the prompt, layout and the paint shader. Regeneration will vary.",
+      "sha256": "fd4955743d6d9465aa2af53bfc4494a48df6735a6ed2defe79bb21c8479e6d34",
+      "sourceSha256": "a9a6f2df65b5693a32019183324df2caf1f3d2c7f0fecfc16aea82e6723e5aff"
+    },
+    {
+      "path": "app/art/lacquer/panel18.png",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw (AI-generated PNG, licensable rights only)",
+      "source": "skins/source/panel18.json",
+      "rebuild": "Original editable PNG atlas. Consult the prompt, layout and the paint shader. Regeneration will vary.",
+      "sha256": "19658b9b8af37a6cd0a137ee40914b992ba69a15e4e1ef922b7d8165306a704f",
+      "sourceSha256": "b7449bfb85e024d1509a08584774cba38310e2d809bacfa01c8d7f9f87319fda"
+    },
+    {
+      "path": "app/art/lacquer/panel19.png",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw (AI-generated PNG, licensable rights only)",
+      "source": "skins/source/panel19.json",
+      "rebuild": "Original editable PNG atlas. Consult the prompt, layout and the paint shader. Regeneration will vary.",
+      "sha256": "f41dff48c7c5523866045dc24ef462575e9678b5489d5930470a2fff9f0e32b9",
+      "sourceSha256": "9b6e18385191d5b32ea2a87309285f25e7781b287a860fca6ef1134caf4283cf"
+    },
+    {
+      "path": "app/art/lacquer/panel20.png",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw (AI-generated PNG, licensable rights only)",
+      "source": "skins/source/panel20.json",
+      "rebuild": "Original editable PNG atlas. Consult the prompt, layout and the paint shader. Regeneration will vary.",
+      "sha256": "6da868b8a118f582afe8d2eafee20a7507f7577a8a9f586bf3cf8f39e2652f18",
+      "sourceSha256": "ec181a7e38f688d14f7b907cf7540fef914c71ed84ba90519d9b6422f3278b46"
+    },
+    {
+      "path": "app/art/lacquer/panel21.png",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw (AI-generated PNG, licensable rights only)",
+      "source": "skins/source/panel21.json",
+      "rebuild": "Original editable PNG atlas. Consult the prompt, layout and the paint shader. Regeneration will vary.",
+      "sha256": "752e22a0b3381debe14fa641696aaeddfad73de2e1ec6ef125d42b2789720973",
+      "sourceSha256": "9dda69fe5e4ea68f76a92478ea107a65f3a42dd1bffa3ecf92ed0a1dc1a6f3e0"
+    },
+    {
+      "path": "app/art/lacquer/panel22.png",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw (AI-generated PNG, licensable rights only)",
+      "source": "skins/source/panel22.json",
+      "rebuild": "Original editable PNG atlas. Consult the prompt, layout and the paint shader. Regeneration will vary.",
+      "sha256": "4e76d739e750fde734dc96588fc1db8acb15a1a697f825b9a81346ca474eb2bf",
+      "sourceSha256": "728d8d6b18199ded40abba029edc93285bae2ad8a83c8c189cff5b9e1f6faa68"
+    },
+    {
+      "path": "app/motors/platform/Parts/ace01.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/modules/modules.py",
+      "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
+      "sha256": "2630b22df7c556591809b88c956e31edaa1d3155531eb557230d286f19a5d190",
+      "sourceSha256": "39a7d54ef7c97dd4e46e198a639c51e23c7ff5e6c079807cd7593fd64177b201"
+    },
+    {
+      "path": "app/motors/platform/Parts/ace02.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/modules/modules.py",
+      "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
+      "sha256": "50692722ab6bb9e0c4a4b583e410b48fd5115923f82b4aa127ce535a0dc65c49",
+      "sourceSha256": "39a7d54ef7c97dd4e46e198a639c51e23c7ff5e6c079807cd7593fd64177b201"
+    },
+    {
+      "path": "app/motors/platform/Parts/ace03.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/modules/modules.py",
+      "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
+      "sha256": "f38920bf457f113945c59b1fe893144c2baff21f9d7752a46d5d63defb14f297",
+      "sourceSha256": "39a7d54ef7c97dd4e46e198a639c51e23c7ff5e6c079807cd7593fd64177b201"
+    },
+    {
+      "path": "app/motors/platform/Parts/boss1.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/modules/modules.py",
+      "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
+      "sha256": "0b4096e59402aa9a5a0a359a622f06841ba1f2e86f0987461da3bff728bb3361",
+      "sourceSha256": "39a7d54ef7c97dd4e46e198a639c51e23c7ff5e6c079807cd7593fd64177b201"
+    },
+    {
+      "path": "app/motors/platform/Parts/boss2.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/modules/modules.py",
+      "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
+      "sha256": "680ef51834c17916d2e754254fd03197ad16b4ae83cc0c137e149d345f38f130",
+      "sourceSha256": "39a7d54ef7c97dd4e46e198a639c51e23c7ff5e6c079807cd7593fd64177b201"
+    },
+    {
+      "path": "app/motors/platform/Parts/boss3.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/modules/modules.py",
+      "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
+      "sha256": "3daa1d73b9fbe2e36eee46be33826007ce5d99f52622045602ec1802b6af632f",
+      "sourceSha256": "39a7d54ef7c97dd4e46e198a639c51e23c7ff5e6c079807cd7593fd64177b201"
+    },
+    {
+      "path": "app/motors/platform/Parts/boss4.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/modules/modules.py",
+      "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
+      "sha256": "a5ac92919e8174a161da9e07646764ed66a5f23fca100300123c749115226848",
+      "sourceSha256": "39a7d54ef7c97dd4e46e198a639c51e23c7ff5e6c079807cd7593fd64177b201"
+    },
+    {
+      "path": "app/motors/platform/Parts/boss5.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/modules/modules.py",
+      "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
+      "sha256": "6948ff329019090f37a67505db1aa192bd3183933f82d2b5762af39c727f07e9",
+      "sourceSha256": "39a7d54ef7c97dd4e46e198a639c51e23c7ff5e6c079807cd7593fd64177b201"
+    },
+    {
+      "path": "app/motors/platform/Parts/c01.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/modules/modules.py",
+      "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
+      "sha256": "4920f8628a59ca8c9d445018c310d4ed4843acab1dede72ee802e8b883cc2139",
+      "sourceSha256": "39a7d54ef7c97dd4e46e198a639c51e23c7ff5e6c079807cd7593fd64177b201"
+    },
+    {
+      "path": "app/motors/platform/Parts/c02.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/modules/modules.py",
+      "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
+      "sha256": "74824d4bd6ddcb25b3038f03065aea2ab2a4f2fda52df782f7235901a8761deb",
+      "sourceSha256": "39a7d54ef7c97dd4e46e198a639c51e23c7ff5e6c079807cd7593fd64177b201"
+    },
+    {
+      "path": "app/motors/platform/Parts/c03.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/modules/modules.py",
+      "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
+      "sha256": "36c134119df462a54e14b52cbd4cabee2a8d63957deaf4d1f1b1d8542345195f",
+      "sourceSha256": "39a7d54ef7c97dd4e46e198a639c51e23c7ff5e6c079807cd7593fd64177b201"
+    },
+    {
+      "path": "app/motors/platform/Parts/c04.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/modules/modules.py",
+      "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
+      "sha256": "fef7cd6f4f042f8f0237aaf28e53cc29ca148682daeb35a46bc1d434491958ef",
+      "sourceSha256": "39a7d54ef7c97dd4e46e198a639c51e23c7ff5e6c079807cd7593fd64177b201"
+    },
+    {
+      "path": "app/motors/platform/Parts/c05.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/modules/modules.py",
+      "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
+      "sha256": "824dfccf0f9a53eecdbe11a9aaea4a32f9a818661b416cad45cf197c7e9c3e41",
+      "sourceSha256": "39a7d54ef7c97dd4e46e198a639c51e23c7ff5e6c079807cd7593fd64177b201"
+    },
+    {
+      "path": "app/motors/platform/Parts/c06.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/modules/modules.py",
+      "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
+      "sha256": "bcd19b764a1dde540d63097582479f13449f3687775a67b947d6797b263485aa",
+      "sourceSha256": "39a7d54ef7c97dd4e46e198a639c51e23c7ff5e6c079807cd7593fd64177b201"
+    },
+    {
+      "path": "app/motors/platform/Parts/c07.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/modules/modules.py",
+      "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
+      "sha256": "9b4c1306b08e269938a2023a6f873db689fc3048106c97864ab9d7f754997e47",
+      "sourceSha256": "39a7d54ef7c97dd4e46e198a639c51e23c7ff5e6c079807cd7593fd64177b201"
+    },
+    {
+      "path": "app/motors/platform/Parts/c08.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/modules/modules.py",
+      "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
+      "sha256": "c78262e90633e2f40d2a0fd7529fd3ec0968c4e7de6b75e04dfb6bb193c95550",
+      "sourceSha256": "39a7d54ef7c97dd4e46e198a639c51e23c7ff5e6c079807cd7593fd64177b201"
+    },
+    {
+      "path": "app/motors/platform/Parts/c09.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/modules/modules.py",
+      "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
+      "sha256": "fc291b1762ea2cfa14ad993f6109e574024ee3b15f21faf0fd059e20137158f2",
+      "sourceSha256": "39a7d54ef7c97dd4e46e198a639c51e23c7ff5e6c079807cd7593fd64177b201"
+    },
+    {
+      "path": "app/motors/platform/Parts/c10.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/modules/modules.py",
+      "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
+      "sha256": "2e5290ff3d8ae4f40a7dead51c9761adc4e7f8607d3a2aeb7a485b9f42867d52",
+      "sourceSha256": "39a7d54ef7c97dd4e46e198a639c51e23c7ff5e6c079807cd7593fd64177b201"
+    },
+    {
+      "path": "app/motors/platform/Parts/c11.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/modules/modules.py",
+      "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
+      "sha256": "2c1ee9a421275d25ba9f859929cb033498f68fad396c12e4c7ac2bd663dba11f",
+      "sourceSha256": "39a7d54ef7c97dd4e46e198a639c51e23c7ff5e6c079807cd7593fd64177b201"
+    },
+    {
+      "path": "app/motors/platform/Parts/c12.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/modules/modules.py",
+      "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
+      "sha256": "37baa38298ff537cb4559a309bb2c8e8da9eb369f3d79b731f22426e2b56d34a",
+      "sourceSha256": "39a7d54ef7c97dd4e46e198a639c51e23c7ff5e6c079807cd7593fd64177b201"
+    },
+    {
+      "path": "app/motors/platform/Parts/c13.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/modules/modules.py",
+      "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
+      "sha256": "8f236832101d73854811b50343d9feaf959a753be78efb4c83ccdf8272557438",
+      "sourceSha256": "39a7d54ef7c97dd4e46e198a639c51e23c7ff5e6c079807cd7593fd64177b201"
+    },
+    {
+      "path": "app/motors/platform/Parts/c14.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/modules/modules.py",
+      "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
+      "sha256": "650dc4108fe189b2999c668e30ad30ec38544e20c105283c236d4fcac2101cdb",
+      "sourceSha256": "39a7d54ef7c97dd4e46e198a639c51e23c7ff5e6c079807cd7593fd64177b201"
+    },
+    {
+      "path": "app/motors/platform/Parts/c15.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/modules/modules.py",
+      "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
+      "sha256": "048f4515067466e0fc0776142dac2125388609bc4daafa67b084e61de8381c81",
+      "sourceSha256": "39a7d54ef7c97dd4e46e198a639c51e23c7ff5e6c079807cd7593fd64177b201"
+    },
+    {
+      "path": "app/motors/platform/Parts/c16.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/modules/modules.py",
+      "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
+      "sha256": "cab9b97ff517ded328b323991b14491c7c4b6a5153dcfa5a42227e10288514af",
+      "sourceSha256": "39a7d54ef7c97dd4e46e198a639c51e23c7ff5e6c079807cd7593fd64177b201"
+    },
+    {
+      "path": "app/motors/platform/Parts/c17.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/modules/modules.py",
+      "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
+      "sha256": "77e76e8fefb5b17fd25040ebcb65aa52bcc4d91e8996b9091270068eca4ce33c",
+      "sourceSha256": "39a7d54ef7c97dd4e46e198a639c51e23c7ff5e6c079807cd7593fd64177b201"
+    },
+    {
+      "path": "app/motors/platform/Parts/c18.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/modules/modules.py",
+      "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
+      "sha256": "2c0909467d8bbdb932d2f3377c237896fa01fe9ceeb5ec8088e9f36e61b070e5",
+      "sourceSha256": "39a7d54ef7c97dd4e46e198a639c51e23c7ff5e6c079807cd7593fd64177b201"
+    },
+    {
+      "path": "app/motors/platform/Parts/c19.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/modules/modules.py",
+      "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
+      "sha256": "b1996781bf15c141d9c7e6d8175dc665ed40a0c03f6173fd2f0120abb434f3cd",
+      "sourceSha256": "39a7d54ef7c97dd4e46e198a639c51e23c7ff5e6c079807cd7593fd64177b201"
+    },
+    {
+      "path": "app/motors/platform/Parts/c20.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/modules/modules.py",
+      "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
+      "sha256": "383e9371c25b8e5ada41b1081db7c186211187f26e9123f985dce209564a9fd5",
+      "sourceSha256": "39a7d54ef7c97dd4e46e198a639c51e23c7ff5e6c079807cd7593fd64177b201"
+    },
+    {
+      "path": "app/motors/platform/Parts/c21.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/modules/modules.py",
+      "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
+      "sha256": "1c667e75fedbd82349058a5ed8e25c3ae1dd5bba8464c2f7ed31a6a41ec63236",
+      "sourceSha256": "39a7d54ef7c97dd4e46e198a639c51e23c7ff5e6c079807cd7593fd64177b201"
+    },
+    {
+      "path": "app/motors/platform/Parts/c22.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/modules/modules.py",
+      "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
+      "sha256": "cd3b5ee5d947a717bcf12c49467b6953b45df7a96f8ebd48ff2032e01161fdfe",
+      "sourceSha256": "39a7d54ef7c97dd4e46e198a639c51e23c7ff5e6c079807cd7593fd64177b201"
+    },
+    {
+      "path": "app/motors/platform/Parts/c23.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/modules/modules.py",
+      "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
+      "sha256": "94abc51713f04729e6bf9808aca9c112d0472a15dcd4a5dd843f67b0da8a6339",
+      "sourceSha256": "39a7d54ef7c97dd4e46e198a639c51e23c7ff5e6c079807cd7593fd64177b201"
+    },
+    {
+      "path": "app/motors/platform/Parts/c24.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/modules/modules.py",
+      "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
+      "sha256": "6d71244706a496882e8cce04661497d6f0c9798a0f22bac495e73ae1fdd915d4",
+      "sourceSha256": "39a7d54ef7c97dd4e46e198a639c51e23c7ff5e6c079807cd7593fd64177b201"
+    },
+    {
+      "path": "app/motors/platform/Parts/legend00.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/modules/modules.py",
+      "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
+      "sha256": "b4bc5d6fde09386c14c3ba970a559c26af7ee408075fb3f1538bef79509a739c",
+      "sourceSha256": "39a7d54ef7c97dd4e46e198a639c51e23c7ff5e6c079807cd7593fd64177b201"
+    },
+    {
+      "path": "app/motors/platform/Parts/legend01.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/modules/modules.py",
+      "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
+      "sha256": "b7e8b0db5101ea50dfe6255c2974d311eed36ca0585ab90cbd59edb56cfdc778",
+      "sourceSha256": "39a7d54ef7c97dd4e46e198a639c51e23c7ff5e6c079807cd7593fd64177b201"
+    },
+    {
+      "path": "app/motors/platform/Parts/legend02.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/modules/modules.py",
+      "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
+      "sha256": "57486bc7ff10b5adda548f528708a8b43250777c3a42bbcf719d83249cd25054",
+      "sourceSha256": "39a7d54ef7c97dd4e46e198a639c51e23c7ff5e6c079807cd7593fd64177b201"
+    },
+    {
+      "path": "app/motors/platform/Parts/legend03.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/modules/modules.py",
+      "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
+      "sha256": "681c7d3b6b2a9b28846732d994c53133b356581fafc141ce19eb4568de52653f",
+      "sourceSha256": "39a7d54ef7c97dd4e46e198a639c51e23c7ff5e6c079807cd7593fd64177b201"
+    },
+    {
+      "path": "app/motors/platform/Parts/legend04.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/modules/modules.py",
+      "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
+      "sha256": "81f5455e312236e6ea06ed110e46b5e8c879361b2b3ed972952cec02d9889b0b",
+      "sourceSha256": "39a7d54ef7c97dd4e46e198a639c51e23c7ff5e6c079807cd7593fd64177b201"
+    },
+    {
+      "path": "app/motors/platform/Parts/legend05.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/modules/modules.py",
+      "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
+      "sha256": "c4f4b344f973009979fd862d3f29be8803bef493173bf4803e2af6ed549b8267",
+      "sourceSha256": "39a7d54ef7c97dd4e46e198a639c51e23c7ff5e6c079807cd7593fd64177b201"
+    },
+    {
+      "path": "app/motors/platform/Parts/legend06.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/modules/modules.py",
+      "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
+      "sha256": "402e750d4c839aaa3bc13a215c319412a740fe39ccc924da02edda5dfa246bc4",
+      "sourceSha256": "39a7d54ef7c97dd4e46e198a639c51e23c7ff5e6c079807cd7593fd64177b201"
+    },
+    {
+      "path": "app/motors/platform/Parts/legend07.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/modules/modules.py",
+      "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
+      "sha256": "84189b5b661223cb691ea183d0b45406660601df2d0d1077fdccb5cb0cf81f20",
+      "sourceSha256": "39a7d54ef7c97dd4e46e198a639c51e23c7ff5e6c079807cd7593fd64177b201"
+    },
+    {
+      "path": "app/motors/platform/Parts/legend08.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/modules/modules.py",
+      "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
+      "sha256": "5803c16bfe8a2f55864422bb48c16f43c20a17a4c2a4d2052f84f1a24f6dda21",
+      "sourceSha256": "39a7d54ef7c97dd4e46e198a639c51e23c7ff5e6c079807cd7593fd64177b201"
+    },
+    {
+      "path": "app/motors/platform/Parts/legend09.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/modules/modules.py",
+      "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
+      "sha256": "c035e66fe7ee66dac732a1d39b815a64bc6d548f6e16c998f281e8ace20a3c77",
+      "sourceSha256": "39a7d54ef7c97dd4e46e198a639c51e23c7ff5e6c079807cd7593fd64177b201"
+    },
+    {
+      "path": "app/motors/platform/Parts/legend10.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/modules/modules.py",
+      "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
+      "sha256": "4a1a965b6d6533e0f3cdd404a354b57bdb603aeacb669e9b1b284104e62f3f54",
+      "sourceSha256": "39a7d54ef7c97dd4e46e198a639c51e23c7ff5e6c079807cd7593fd64177b201"
+    },
+    {
+      "path": "app/motors/platform/Parts/legend11.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/modules/modules.py",
+      "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
+      "sha256": "0fb9d6b22fd93d5a4631c04338d21c0aec5a7738215de79436fa7d732542a3d0",
+      "sourceSha256": "39a7d54ef7c97dd4e46e198a639c51e23c7ff5e6c079807cd7593fd64177b201"
+    },
+    {
+      "path": "app/motors/platform/Parts/legend12.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/modules/modules.py",
+      "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
+      "sha256": "36a4be7b6a5d10010e62883997b02f44c91b8d556d8fdbc961fa728100b2fc7a",
+      "sourceSha256": "39a7d54ef7c97dd4e46e198a639c51e23c7ff5e6c079807cd7593fd64177b201"
+    },
+    {
+      "path": "app/motors/platform/Parts/legend13.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/modules/modules.py",
+      "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
+      "sha256": "777184caa73daf8617ba4ce0a8d42e7f495f112029690e49b79cf4062d1cfd84",
+      "sourceSha256": "39a7d54ef7c97dd4e46e198a639c51e23c7ff5e6c079807cd7593fd64177b201"
+    },
+    {
+      "path": "app/motors/platform/Parts/legend14.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/modules/modules.py",
+      "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
+      "sha256": "10e7ec81ed930c6de92d12e14a04dfd88150cf93c5167f635625b4076f72fc3b",
+      "sourceSha256": "39a7d54ef7c97dd4e46e198a639c51e23c7ff5e6c079807cd7593fd64177b201"
+    },
+    {
+      "path": "app/motors/platform/Parts/legend15.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/modules/modules.py",
+      "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
+      "sha256": "903a8efe4551f658b5cb94bfa3ac04c64ca10c2c63d496aef4961eef50f29277",
+      "sourceSha256": "39a7d54ef7c97dd4e46e198a639c51e23c7ff5e6c079807cd7593fd64177b201"
+    },
+    {
+      "path": "app/motors/platform/Parts/n1.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/modules/modules.py",
+      "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
+      "sha256": "db739d10be879512ed56bf5a25f4d941cd1fbb394814309ead2cb8526fa317c3",
+      "sourceSha256": "39a7d54ef7c97dd4e46e198a639c51e23c7ff5e6c079807cd7593fd64177b201"
+    },
+    {
+      "path": "app/motors/platform/Parts/n2.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/modules/modules.py",
+      "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
+      "sha256": "4bc3286a3662c737b5a48fea96cefc585a5445d1ee19842bcdb955d3c293cd9d",
+      "sourceSha256": "39a7d54ef7c97dd4e46e198a639c51e23c7ff5e6c079807cd7593fd64177b201"
+    },
+    {
+      "path": "app/motors/platform/Parts/n3.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/modules/modules.py",
+      "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
+      "sha256": "aafe2fbc84a1b67c59702ca37b43c872afd1efd866a43342e50b66b946529f8b",
+      "sourceSha256": "39a7d54ef7c97dd4e46e198a639c51e23c7ff5e6c079807cd7593fd64177b201"
+    },
+    {
+      "path": "app/motors/platform/Parts/r01.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/modules/modules.py",
+      "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
+      "sha256": "b5daaf12b76017eb2880762f80d0d345f43ed60bf6c2e567abc1ac8aa985f312",
+      "sourceSha256": "39a7d54ef7c97dd4e46e198a639c51e23c7ff5e6c079807cd7593fd64177b201"
+    },
+    {
+      "path": "app/motors/platform/Parts/r02.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/modules/modules.py",
+      "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
+      "sha256": "b669ce12adbb1c31044497665fb393a1fbc3514d9bdefa123c7a01f58d77f39f",
+      "sourceSha256": "39a7d54ef7c97dd4e46e198a639c51e23c7ff5e6c079807cd7593fd64177b201"
+    },
+    {
+      "path": "app/motors/platform/Parts/r03.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/modules/modules.py",
+      "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
+      "sha256": "4101faad1451ddc0ddc08e6e928521835e3c7216bad7972671385bb8e80a0e21",
+      "sourceSha256": "39a7d54ef7c97dd4e46e198a639c51e23c7ff5e6c079807cd7593fd64177b201"
+    },
+    {
+      "path": "app/motors/platform/Parts/season0.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/modules/modules.py",
+      "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
+      "sha256": "71cab73b4c5b8416ed32302b895385b4603f6b4fad1e257841b5f5e171d17f5d",
+      "sourceSha256": "39a7d54ef7c97dd4e46e198a639c51e23c7ff5e6c079807cd7593fd64177b201"
+    },
+    {
+      "path": "app/motors/platform/Parts/season1.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/modules/modules.py",
+      "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
+      "sha256": "b1a8edd8ac53cf8d1fb6ba8ba223cbca4bb777cb1d38d79969bb57d7bc2d7569",
+      "sourceSha256": "39a7d54ef7c97dd4e46e198a639c51e23c7ff5e6c079807cd7593fd64177b201"
+    },
+    {
+      "path": "app/motors/platform/Parts/season2.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/modules/modules.py",
+      "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
+      "sha256": "41208d8ded414042549f4aa4488bfbb760f1e2a324ae2a371b7f801c8a943113",
+      "sourceSha256": "39a7d54ef7c97dd4e46e198a639c51e23c7ff5e6c079807cd7593fd64177b201"
+    },
+    {
+      "path": "app/motors/platform/Parts/story0.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/modules/modules.py",
+      "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
+      "sha256": "0a99e3d5220f1fb289d29767861871a9a00af1ebd7b49cd2531135e00689c813",
+      "sourceSha256": "39a7d54ef7c97dd4e46e198a639c51e23c7ff5e6c079807cd7593fd64177b201"
+    },
+    {
+      "path": "app/motors/platform/Parts/story1.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/modules/modules.py",
+      "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
+      "sha256": "4cd6ca95359eca394e4e2c599edf72bc60c41b3323eecc2ea4152efcf5630ee4",
+      "sourceSha256": "39a7d54ef7c97dd4e46e198a639c51e23c7ff5e6c079807cd7593fd64177b201"
+    },
+    {
+      "path": "app/motors/platform/Parts/story2.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/modules/modules.py",
+      "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
+      "sha256": "e701512be21971b20c639befb34fc5cadee1ba5c615935c9615ca724df1831bb",
+      "sourceSha256": "39a7d54ef7c97dd4e46e198a639c51e23c7ff5e6c079807cd7593fd64177b201"
+    },
+    {
+      "path": "app/motors/platform/Parts/story3.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/modules/modules.py",
+      "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
+      "sha256": "a2dabdc64bed56626970695c0a365b0be66b84d202a2f62db5fd4c930059c1a0",
+      "sourceSha256": "39a7d54ef7c97dd4e46e198a639c51e23c7ff5e6c079807cd7593fd64177b201"
+    },
+    {
+      "path": "app/motors/platform/Parts/story4.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/modules/modules.py",
+      "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
+      "sha256": "6d7e1929fc52fb4d5df769ed0fc70f6a04fb354ddc7e7705a5f8642e869c41d7",
+      "sourceSha256": "39a7d54ef7c97dd4e46e198a639c51e23c7ff5e6c079807cd7593fd64177b201"
+    },
+    {
+      "path": "app/motors/platform/Parts/w01.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/modules/modules.py",
+      "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
+      "sha256": "af757f101144f8c0f22b740a4a09647ce73af404bdd09cba1870ec73917a6621",
+      "sourceSha256": "39a7d54ef7c97dd4e46e198a639c51e23c7ff5e6c079807cd7593fd64177b201"
+    },
+    {
+      "path": "app/motors/platform/Parts/w02.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/modules/modules.py",
+      "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
+      "sha256": "1a2ebafc52f106a9b351d8a4aa2cd80d15a77266e333e3439a937388081f4288",
+      "sourceSha256": "39a7d54ef7c97dd4e46e198a639c51e23c7ff5e6c079807cd7593fd64177b201"
+    },
+    {
+      "path": "app/motors/platform/Parts/w03.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/modules/modules.py",
+      "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
+      "sha256": "9068f0b9771c93f2247c524b383357518c89079409cbb1d4cc487dd787b219db",
+      "sourceSha256": "39a7d54ef7c97dd4e46e198a639c51e23c7ff5e6c079807cd7593fd64177b201"
+    },
+    {
+      "path": "app/motors/platform/Parts/w04.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/modules/modules.py",
+      "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
+      "sha256": "996d52dc190329035ee0e7ce193fde21f83dd03ebd7e5f16a541105b70eb5849",
+      "sourceSha256": "39a7d54ef7c97dd4e46e198a639c51e23c7ff5e6c079807cd7593fd64177b201"
+    },
+    {
+      "path": "app/motors/platform/Parts/w05.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/modules/modules.py",
+      "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
+      "sha256": "1dff5517e61b3a610081ad41224f38584bb768dcbd8bb6643e065b09a5636f86",
+      "sourceSha256": "39a7d54ef7c97dd4e46e198a639c51e23c7ff5e6c079807cd7593fd64177b201"
+    },
+    {
+      "path": "app/motors/platform/Parts/w06.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/modules/modules.py",
+      "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
+      "sha256": "471bda3e1156b6dc9fdb513c0d3140cab83beb91138814096c610cb232616644",
+      "sourceSha256": "39a7d54ef7c97dd4e46e198a639c51e23c7ff5e6c079807cd7593fd64177b201"
+    },
+    {
+      "path": "app/motors/platform/Parts/w07.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/modules/modules.py",
+      "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
+      "sha256": "e8af8caf4fcda387f9adf709ff6036487a73c5c147fac775b095a125d4d64138",
+      "sourceSha256": "39a7d54ef7c97dd4e46e198a639c51e23c7ff5e6c079807cd7593fd64177b201"
+    },
+    {
+      "path": "app/motors/platform/Parts/w08.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/modules/modules.py",
+      "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
+      "sha256": "1f727ec646a30dec22b77246a2bdf149c2b1e375f0370bfdb29a7a388bba37ef",
+      "sourceSha256": "39a7d54ef7c97dd4e46e198a639c51e23c7ff5e6c079807cd7593fd64177b201"
+    },
+    {
+      "path": "app/motors/platform/Parts/w09.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/modules/modules.py",
+      "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
+      "sha256": "82f1ba78b42f80ec180af87fc5e2f5f89fb81e0cc13bd54f8f5132857cb6e11c",
+      "sourceSha256": "39a7d54ef7c97dd4e46e198a639c51e23c7ff5e6c079807cd7593fd64177b201"
+    },
+    {
+      "path": "app/motors/platform/Parts/w10.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/modules/modules.py",
+      "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
+      "sha256": "e7fba6faa4bf58f55483b04a67a2e738ff6ecd12e72695ccca4392ff6228703f",
+      "sourceSha256": "39a7d54ef7c97dd4e46e198a639c51e23c7ff5e6c079807cd7593fd64177b201"
+    },
+    {
+      "path": "app/motors/platform/Parts/w11.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/modules/modules.py",
+      "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
+      "sha256": "54e686707ee6bc427e0c166965d7ad4d50c8b3faa1261ddf0a12ad54167bc1e2",
+      "sourceSha256": "39a7d54ef7c97dd4e46e198a639c51e23c7ff5e6c079807cd7593fd64177b201"
+    },
+    {
+      "path": "app/motors/platform/Parts/w12.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/modules/modules.py",
+      "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
+      "sha256": "85cf9a60403dff4be0ffffd139b1f4e99df48086591feedc57e2265aad378911",
+      "sourceSha256": "39a7d54ef7c97dd4e46e198a639c51e23c7ff5e6c079807cd7593fd64177b201"
+    },
+    {
+      "path": "app/motors/platform/Parts/w13.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/modules/modules.py",
+      "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
+      "sha256": "954b86cadb19d7788f6a41ff164533c8359ee0a0a2b9b87182209bb3e8c9e20d",
+      "sourceSha256": "39a7d54ef7c97dd4e46e198a639c51e23c7ff5e6c079807cd7593fd64177b201"
+    },
+    {
+      "path": "app/motors/platform/Parts/w14.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/modules/modules.py",
+      "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
+      "sha256": "532fd9ae7b6a55ef118f42ed684929c0d0099a0945686146faffd9f2b75a7ee2",
+      "sourceSha256": "39a7d54ef7c97dd4e46e198a639c51e23c7ff5e6c079807cd7593fd64177b201"
+    },
+    {
+      "path": "app/motors/platform/Parts/w15.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/modules/modules.py",
+      "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
+      "sha256": "06363d4dc28e0df18beb3233dcd8185cf0749b3a0a7e41fea381c506b8dc13f2",
+      "sourceSha256": "39a7d54ef7c97dd4e46e198a639c51e23c7ff5e6c079807cd7593fd64177b201"
+    },
+    {
+      "path": "app/motors/platform/Parts/w16.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/modules/modules.py",
+      "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
+      "sha256": "963488f939af3de5764328a65d47084dc367a0720ac518d589e274b2775f303e",
+      "sourceSha256": "39a7d54ef7c97dd4e46e198a639c51e23c7ff5e6c079807cd7593fd64177b201"
+    },
+    {
+      "path": "app/motors/platform/Parts/w17.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/modules/modules.py",
+      "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
+      "sha256": "17540f8c72ef6106e174199ae53e4cb839e1f09e798b4359091791ac2c40a561",
+      "sourceSha256": "39a7d54ef7c97dd4e46e198a639c51e23c7ff5e6c079807cd7593fd64177b201"
+    },
+    {
+      "path": "app/motors/platform/Parts/w18.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/modules/modules.py",
+      "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
+      "sha256": "97bfb65fc48a8822174373668dbf80da6613956b57650003d6c597056a64bec6",
+      "sourceSha256": "39a7d54ef7c97dd4e46e198a639c51e23c7ff5e6c079807cd7593fd64177b201"
+    },
+    {
+      "path": "app/motors/platform/Parts/w19.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/modules/modules.py",
+      "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
+      "sha256": "c374b5c2b349ca19ea9438ce81d75b110d7542bafc70f837fde24cdb734425fc",
+      "sourceSha256": "39a7d54ef7c97dd4e46e198a639c51e23c7ff5e6c079807cd7593fd64177b201"
+    },
+    {
+      "path": "app/motors/platform/Parts/w20.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/modules/modules.py",
+      "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
+      "sha256": "eb8e1c7097e8ce2d14e37e2e9d8fc4526645a4667feae1fd8c00863875d0f38e",
+      "sourceSha256": "39a7d54ef7c97dd4e46e198a639c51e23c7ff5e6c079807cd7593fd64177b201"
+    },
+    {
+      "path": "app/motors/platform/Parts/w21.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/modules/modules.py",
+      "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
+      "sha256": "48ee05bba556002093521db253156e445cc2e7be3a5213bb091e9ca827e6ef21",
+      "sourceSha256": "39a7d54ef7c97dd4e46e198a639c51e23c7ff5e6c079807cd7593fd64177b201"
+    },
+    {
+      "path": "app/motors/platform/Parts/w22.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/modules/modules.py",
+      "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
+      "sha256": "808e609e73159d78bfc2702104c42d8d126fcb5008adc02585970c55112e6fea",
+      "sourceSha256": "39a7d54ef7c97dd4e46e198a639c51e23c7ff5e6c079807cd7593fd64177b201"
+    },
+    {
+      "path": "app/motors/platform/Parts/w23.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/modules/modules.py",
+      "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
+      "sha256": "3b223126c2f2ddd9b481650b4623b63ea9b4345d633d5d1a5106318469050167",
+      "sourceSha256": "39a7d54ef7c97dd4e46e198a639c51e23c7ff5e6c079807cd7593fd64177b201"
+    },
+    {
+      "path": "app/motors/platform/Parts/w24.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/modules/modules.py",
+      "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
+      "sha256": "0f93c4f8ab48aa992015cea428a458f34f451aa6eca9b9b1e4f4ea55b0e7150b",
+      "sourceSha256": "39a7d54ef7c97dd4e46e198a639c51e23c7ff5e6c079807cd7593fd64177b201"
+    },
+    {
+      "path": "app/motors/platform/Parts/zero.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/modules/modules.py",
+      "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
+      "sha256": "28d945a34d7b05e1521dc5d5af9dbee38df8ee7b03309ac3f788c3d6383122e4",
+      "sourceSha256": "39a7d54ef7c97dd4e46e198a639c51e23c7ff5e6c079807cd7593fd64177b201"
+    },
+    {
+      "path": "app/motors/platform/Race/ace01.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/modules/modules.py",
+      "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
+      "sha256": "aa2a3a0d854d720b2ec9608c7f020625fa152c30ff7307f4d2bb99a7ef984d18",
+      "sourceSha256": "39a7d54ef7c97dd4e46e198a639c51e23c7ff5e6c079807cd7593fd64177b201"
+    },
+    {
+      "path": "app/motors/platform/Race/ace02.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/modules/modules.py",
+      "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
+      "sha256": "a585ec8aa623d4065f4e7cba8b74220e6f1c0c47c0bb867004eaa16c387e360d",
+      "sourceSha256": "39a7d54ef7c97dd4e46e198a639c51e23c7ff5e6c079807cd7593fd64177b201"
+    },
+    {
+      "path": "app/motors/platform/Race/ace03.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/modules/modules.py",
+      "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
+      "sha256": "e2fefc4b27f9c216f757765216e41c5500efebe6f8d83f9632430f7f8d10ed75",
+      "sourceSha256": "39a7d54ef7c97dd4e46e198a639c51e23c7ff5e6c079807cd7593fd64177b201"
+    },
+    {
+      "path": "app/motors/platform/Race/boss1.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/modules/modules.py",
+      "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
+      "sha256": "7cbe53e017a72f43bb6a7fa7837186be74e0d8f12b34d89e629621c399baaae5",
+      "sourceSha256": "39a7d54ef7c97dd4e46e198a639c51e23c7ff5e6c079807cd7593fd64177b201"
+    },
+    {
+      "path": "app/motors/platform/Race/boss2.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/modules/modules.py",
+      "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
+      "sha256": "7d3148bedbebd9cdbe9863bbb6dae397bde1eb01924355b4ada03bd4045fb381",
+      "sourceSha256": "39a7d54ef7c97dd4e46e198a639c51e23c7ff5e6c079807cd7593fd64177b201"
+    },
+    {
+      "path": "app/motors/platform/Race/boss3.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/modules/modules.py",
+      "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
+      "sha256": "c5e3da5ddbfea88159e3b0e7b2c25422ecd96e80cc185d2fbe2703659225fcf4",
+      "sourceSha256": "39a7d54ef7c97dd4e46e198a639c51e23c7ff5e6c079807cd7593fd64177b201"
+    },
+    {
+      "path": "app/motors/platform/Race/boss4.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/modules/modules.py",
+      "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
+      "sha256": "12e09f2749fb734b82adaf73825f9af0081f57f5283680b5b9b3ca44586894df",
+      "sourceSha256": "39a7d54ef7c97dd4e46e198a639c51e23c7ff5e6c079807cd7593fd64177b201"
+    },
+    {
+      "path": "app/motors/platform/Race/boss5.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/modules/modules.py",
+      "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
+      "sha256": "9e4f366fab5bbe654d40c28e1bc56c565ba0469aacfed59c603185520491dc64",
+      "sourceSha256": "39a7d54ef7c97dd4e46e198a639c51e23c7ff5e6c079807cd7593fd64177b201"
+    },
+    {
+      "path": "app/motors/platform/Race/c01.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/modules/modules.py",
+      "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
+      "sha256": "a41992e900e482a90405bf77ec500460ced6b3231597886a66b1769b1e727c16",
+      "sourceSha256": "39a7d54ef7c97dd4e46e198a639c51e23c7ff5e6c079807cd7593fd64177b201"
+    },
+    {
+      "path": "app/motors/platform/Race/c02.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/modules/modules.py",
+      "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
+      "sha256": "c9aaed44683536ba561549d165556aba9dfa106038d6f783790b96d3ba7dc088",
+      "sourceSha256": "39a7d54ef7c97dd4e46e198a639c51e23c7ff5e6c079807cd7593fd64177b201"
+    },
+    {
+      "path": "app/motors/platform/Race/c03.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/modules/modules.py",
+      "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
+      "sha256": "37152d366bf8a4a7692c6744fb3512b8cc4a06b10bb81e3cd6f2e0f08780f549",
+      "sourceSha256": "39a7d54ef7c97dd4e46e198a639c51e23c7ff5e6c079807cd7593fd64177b201"
+    },
+    {
+      "path": "app/motors/platform/Race/c04.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/modules/modules.py",
+      "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
+      "sha256": "69cccf30c1e7644027f7bfba805a120bd62b82b79335d8755187c7f5ab64efe5",
+      "sourceSha256": "39a7d54ef7c97dd4e46e198a639c51e23c7ff5e6c079807cd7593fd64177b201"
+    },
+    {
+      "path": "app/motors/platform/Race/c05.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/modules/modules.py",
+      "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
+      "sha256": "d329ebd06dcb968f26d0eb731ec39947202e86a325b9069b0f2d646b52300019",
+      "sourceSha256": "39a7d54ef7c97dd4e46e198a639c51e23c7ff5e6c079807cd7593fd64177b201"
+    },
+    {
+      "path": "app/motors/platform/Race/c06.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/modules/modules.py",
+      "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
+      "sha256": "f90bbc864258bb5c6f3a9ea3be9223e6e14b7c5e1b2408d63e6bde9ff6224c1f",
+      "sourceSha256": "39a7d54ef7c97dd4e46e198a639c51e23c7ff5e6c079807cd7593fd64177b201"
+    },
+    {
+      "path": "app/motors/platform/Race/c07.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/modules/modules.py",
+      "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
+      "sha256": "e3aec80afdfd132437d7b791f2fda0b060b2bf10c757d175a17c50bdba62709d",
+      "sourceSha256": "39a7d54ef7c97dd4e46e198a639c51e23c7ff5e6c079807cd7593fd64177b201"
+    },
+    {
+      "path": "app/motors/platform/Race/c08.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/modules/modules.py",
+      "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
+      "sha256": "54d29e7c6eb865dd0fabbc1a724ee33ab17b47e335474cef66a82834a342e195",
+      "sourceSha256": "39a7d54ef7c97dd4e46e198a639c51e23c7ff5e6c079807cd7593fd64177b201"
+    },
+    {
+      "path": "app/motors/platform/Race/c09.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/modules/modules.py",
+      "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
+      "sha256": "502318f2e48407fff0e932bc77c2ce952d9b68508c2c5dd092fd5670efadfb54",
+      "sourceSha256": "39a7d54ef7c97dd4e46e198a639c51e23c7ff5e6c079807cd7593fd64177b201"
+    },
+    {
+      "path": "app/motors/platform/Race/c10.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/modules/modules.py",
+      "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
+      "sha256": "8314aa0d6b56c188df75f143744b5c38a20619e6ce7de3578751946848b5d02a",
+      "sourceSha256": "39a7d54ef7c97dd4e46e198a639c51e23c7ff5e6c079807cd7593fd64177b201"
+    },
+    {
+      "path": "app/motors/platform/Race/c11.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/modules/modules.py",
+      "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
+      "sha256": "ca53358a6c479b14a75b1a92ca7ed386cec0ba11e2648904d9cba7a7e17ae4da",
+      "sourceSha256": "39a7d54ef7c97dd4e46e198a639c51e23c7ff5e6c079807cd7593fd64177b201"
+    },
+    {
+      "path": "app/motors/platform/Race/c12.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/modules/modules.py",
+      "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
+      "sha256": "990435c4eaf55db859adf333408afa0e333f4ae694a02077c45137f3d052d89e",
+      "sourceSha256": "39a7d54ef7c97dd4e46e198a639c51e23c7ff5e6c079807cd7593fd64177b201"
+    },
+    {
+      "path": "app/motors/platform/Race/c13.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/modules/modules.py",
+      "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
+      "sha256": "3954d7b9ac721925078cf80c3f114f3cbb066f9218b3ae811a24da057a9c25e7",
+      "sourceSha256": "39a7d54ef7c97dd4e46e198a639c51e23c7ff5e6c079807cd7593fd64177b201"
+    },
+    {
+      "path": "app/motors/platform/Race/c14.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/modules/modules.py",
+      "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
+      "sha256": "d024b7d975640522efd0cf13f74f87f0a7df80a62e116ee7873247d56a27e6dd",
+      "sourceSha256": "39a7d54ef7c97dd4e46e198a639c51e23c7ff5e6c079807cd7593fd64177b201"
+    },
+    {
+      "path": "app/motors/platform/Race/c15.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/modules/modules.py",
+      "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
+      "sha256": "c8a55efd840dff9b2ec5d7fcbb2807b87d1dd269df8170b0ba0bf60aef42cd2a",
+      "sourceSha256": "39a7d54ef7c97dd4e46e198a639c51e23c7ff5e6c079807cd7593fd64177b201"
+    },
+    {
+      "path": "app/motors/platform/Race/c16.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/modules/modules.py",
+      "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
+      "sha256": "11320ddaea9bfa19189b88f6aee138f09333059b6918aafd3e834fc3fce1d5a1",
+      "sourceSha256": "39a7d54ef7c97dd4e46e198a639c51e23c7ff5e6c079807cd7593fd64177b201"
+    },
+    {
+      "path": "app/motors/platform/Race/c17.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/modules/modules.py",
+      "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
+      "sha256": "4cf54dc98a34264b2cb96cf4061f298739a050e43e4e70559f51ced07d4fa612",
+      "sourceSha256": "39a7d54ef7c97dd4e46e198a639c51e23c7ff5e6c079807cd7593fd64177b201"
+    },
+    {
+      "path": "app/motors/platform/Race/c18.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/modules/modules.py",
+      "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
+      "sha256": "c112747857c76c86f7cdb2a9fc0ee57e251fae4df16a564f104163547cd606a9",
+      "sourceSha256": "39a7d54ef7c97dd4e46e198a639c51e23c7ff5e6c079807cd7593fd64177b201"
+    },
+    {
+      "path": "app/motors/platform/Race/c19.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/modules/modules.py",
+      "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
+      "sha256": "989e68e5a35ba1a168d810110870d5dcd41e08564680a326ac476ce00094c785",
+      "sourceSha256": "39a7d54ef7c97dd4e46e198a639c51e23c7ff5e6c079807cd7593fd64177b201"
+    },
+    {
+      "path": "app/motors/platform/Race/c20.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/modules/modules.py",
+      "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
+      "sha256": "cd98cad90e9856b40ba4f661611322bb77dd3e836664e9fa7591d2665a16d445",
+      "sourceSha256": "39a7d54ef7c97dd4e46e198a639c51e23c7ff5e6c079807cd7593fd64177b201"
+    },
+    {
+      "path": "app/motors/platform/Race/c21.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/modules/modules.py",
+      "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
+      "sha256": "f6f29a2da3cd7b6aa9cf4661c29c43140ae33e068064c98d7d21dcae41907fe6",
+      "sourceSha256": "39a7d54ef7c97dd4e46e198a639c51e23c7ff5e6c079807cd7593fd64177b201"
+    },
+    {
+      "path": "app/motors/platform/Race/c22.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/modules/modules.py",
+      "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
+      "sha256": "2a5480b4e181969da76ec89b16c648e6e08ebfbba49a0870fe10504e0c03793a",
+      "sourceSha256": "39a7d54ef7c97dd4e46e198a639c51e23c7ff5e6c079807cd7593fd64177b201"
+    },
+    {
+      "path": "app/motors/platform/Race/c23.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/modules/modules.py",
+      "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
+      "sha256": "ecc12181007097e6a43001c864995a52c482aaabb7868ce4a8465fcaa7e34fa0",
+      "sourceSha256": "39a7d54ef7c97dd4e46e198a639c51e23c7ff5e6c079807cd7593fd64177b201"
+    },
+    {
+      "path": "app/motors/platform/Race/c24.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/modules/modules.py",
+      "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
+      "sha256": "bd6083ba369c82267536c38755b1c42f54847f057cde0610aa9780da5595dc8a",
+      "sourceSha256": "39a7d54ef7c97dd4e46e198a639c51e23c7ff5e6c079807cd7593fd64177b201"
+    },
+    {
+      "path": "app/motors/platform/Race/hardware.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/modules/modules.py",
+      "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
+      "sha256": "86e449c2bff15f1d6fb842ea9178f94fc94930bedb6462d7ddd104d5c738f87f",
+      "sourceSha256": "39a7d54ef7c97dd4e46e198a639c51e23c7ff5e6c079807cd7593fd64177b201"
+    },
+    {
+      "path": "app/motors/platform/Race/legend00.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/modules/modules.py",
+      "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
+      "sha256": "85b829b69bd6c3773ff9844939b693a1dd4fd250383fa110e45f876eb57efcf9",
+      "sourceSha256": "39a7d54ef7c97dd4e46e198a639c51e23c7ff5e6c079807cd7593fd64177b201"
+    },
+    {
+      "path": "app/motors/platform/Race/legend01.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/modules/modules.py",
+      "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
+      "sha256": "06c712a702184d710216961a3c5d8131a68c7afbf7151e8411f05ad44e85bcde",
+      "sourceSha256": "39a7d54ef7c97dd4e46e198a639c51e23c7ff5e6c079807cd7593fd64177b201"
+    },
+    {
+      "path": "app/motors/platform/Race/legend02.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/modules/modules.py",
+      "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
+      "sha256": "c19dbed033cf436ed23cef34d46cd6a0f51f522f59356f3f053f3cb9ac4e4ab8",
+      "sourceSha256": "39a7d54ef7c97dd4e46e198a639c51e23c7ff5e6c079807cd7593fd64177b201"
+    },
+    {
+      "path": "app/motors/platform/Race/legend03.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/modules/modules.py",
+      "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
+      "sha256": "902d2eeb0d8e87eaa86c257744f02c4a7c0f13e9ccef6703588580ae97e6d91b",
+      "sourceSha256": "39a7d54ef7c97dd4e46e198a639c51e23c7ff5e6c079807cd7593fd64177b201"
+    },
+    {
+      "path": "app/motors/platform/Race/legend04.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/modules/modules.py",
+      "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
+      "sha256": "b97a799c055235388cc210e73f9944096478e17e14fc8094ceb3fc143e06d872",
+      "sourceSha256": "39a7d54ef7c97dd4e46e198a639c51e23c7ff5e6c079807cd7593fd64177b201"
+    },
+    {
+      "path": "app/motors/platform/Race/legend05.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/modules/modules.py",
+      "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
+      "sha256": "267e8b0f700aafc5ecebc83d6b645e0be51ecbe9ff8b97adbcd4703bebb5e9e3",
+      "sourceSha256": "39a7d54ef7c97dd4e46e198a639c51e23c7ff5e6c079807cd7593fd64177b201"
+    },
+    {
+      "path": "app/motors/platform/Race/legend06.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/modules/modules.py",
+      "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
+      "sha256": "1412b95d3e0266dad2ba00ade072c23d412c5188cdb25ee09ae705f57bcad979",
+      "sourceSha256": "39a7d54ef7c97dd4e46e198a639c51e23c7ff5e6c079807cd7593fd64177b201"
+    },
+    {
+      "path": "app/motors/platform/Race/legend07.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/modules/modules.py",
+      "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
+      "sha256": "6384aaeb85fe54fcbe1a2d463a6ade8dcfde17bfebf06e00f3f99c6f40bd9133",
+      "sourceSha256": "39a7d54ef7c97dd4e46e198a639c51e23c7ff5e6c079807cd7593fd64177b201"
+    },
+    {
+      "path": "app/motors/platform/Race/legend08.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/modules/modules.py",
+      "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
+      "sha256": "168e1e90b62ee5049ff65c2d7f4cc8d27fde59297064c676b747f9979f4bb1d0",
+      "sourceSha256": "39a7d54ef7c97dd4e46e198a639c51e23c7ff5e6c079807cd7593fd64177b201"
+    },
+    {
+      "path": "app/motors/platform/Race/legend09.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/modules/modules.py",
+      "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
+      "sha256": "b67596a5895640ceae06082576a4471662572a4904f6ecf01ddb3cc5f4120f55",
+      "sourceSha256": "39a7d54ef7c97dd4e46e198a639c51e23c7ff5e6c079807cd7593fd64177b201"
+    },
+    {
+      "path": "app/motors/platform/Race/legend10.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/modules/modules.py",
+      "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
+      "sha256": "132afa97bf3500fec83e8b2628a62cb6386a93ecddc7fb0c40fb39ce777844b3",
+      "sourceSha256": "39a7d54ef7c97dd4e46e198a639c51e23c7ff5e6c079807cd7593fd64177b201"
+    },
+    {
+      "path": "app/motors/platform/Race/legend11.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/modules/modules.py",
+      "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
+      "sha256": "7f3ca6a6e0530ff3d5a4fd508194da9d4c2a61034609a391dfe4184d75cbd3a4",
+      "sourceSha256": "39a7d54ef7c97dd4e46e198a639c51e23c7ff5e6c079807cd7593fd64177b201"
+    },
+    {
+      "path": "app/motors/platform/Race/legend12.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/modules/modules.py",
+      "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
+      "sha256": "75accc1119dca7eccd4b542dea7fbf7397dc9c3b6f63597055fcf0f4b916c788",
+      "sourceSha256": "39a7d54ef7c97dd4e46e198a639c51e23c7ff5e6c079807cd7593fd64177b201"
+    },
+    {
+      "path": "app/motors/platform/Race/legend13.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/modules/modules.py",
+      "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
+      "sha256": "004d8f7be7107caef90afb250ac540ed6d07f2a75340b6b55cc5e70f50b9bbba",
+      "sourceSha256": "39a7d54ef7c97dd4e46e198a639c51e23c7ff5e6c079807cd7593fd64177b201"
+    },
+    {
+      "path": "app/motors/platform/Race/legend14.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/modules/modules.py",
+      "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
+      "sha256": "c9bcd0f280327a4eb263b710908a0c5865027086b6af111b6e86f73c3a5b97f3",
+      "sourceSha256": "39a7d54ef7c97dd4e46e198a639c51e23c7ff5e6c079807cd7593fd64177b201"
+    },
+    {
+      "path": "app/motors/platform/Race/legend15.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/modules/modules.py",
+      "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
+      "sha256": "cb5077946386edf614c311e35a40c70ff5c1436ac972b58b2682ae5fdc8f8902",
+      "sourceSha256": "39a7d54ef7c97dd4e46e198a639c51e23c7ff5e6c079807cd7593fd64177b201"
+    },
+    {
+      "path": "app/motors/platform/Race/n1.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/modules/modules.py",
+      "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
+      "sha256": "cf6efbd7f47bdeae7356cfb934edf828356018d513bf934a27ca5e7ef6e80fa0",
+      "sourceSha256": "39a7d54ef7c97dd4e46e198a639c51e23c7ff5e6c079807cd7593fd64177b201"
+    },
+    {
+      "path": "app/motors/platform/Race/n2.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/modules/modules.py",
+      "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
+      "sha256": "b08804083cc0d1c30213a3b415d54c4c1cef59504b838670b358eda6d4cd301d",
+      "sourceSha256": "39a7d54ef7c97dd4e46e198a639c51e23c7ff5e6c079807cd7593fd64177b201"
+    },
+    {
+      "path": "app/motors/platform/Race/n3.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/modules/modules.py",
+      "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
+      "sha256": "dd106d7a245ca84f68785d7ca966fd6cf537dd089eebb6c1fe9bfc4895ec4602",
+      "sourceSha256": "39a7d54ef7c97dd4e46e198a639c51e23c7ff5e6c079807cd7593fd64177b201"
+    },
+    {
+      "path": "app/motors/platform/Race/r01.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/modules/modules.py",
+      "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
+      "sha256": "513dc8b2b8817951ea4462e701e6243298ad9be112b27626ae93799ee0c32680",
+      "sourceSha256": "39a7d54ef7c97dd4e46e198a639c51e23c7ff5e6c079807cd7593fd64177b201"
+    },
+    {
+      "path": "app/motors/platform/Race/r02.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/modules/modules.py",
+      "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
+      "sha256": "40501bdcb05c2ec497580c652299ef63f0fdf041ea74d73c9d383c3c75d3539e",
+      "sourceSha256": "39a7d54ef7c97dd4e46e198a639c51e23c7ff5e6c079807cd7593fd64177b201"
+    },
+    {
+      "path": "app/motors/platform/Race/r03.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/modules/modules.py",
+      "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
+      "sha256": "10908595a507c9b7b32166a3cb6e177f855a0773415620652a1d163d9f176153",
+      "sourceSha256": "39a7d54ef7c97dd4e46e198a639c51e23c7ff5e6c079807cd7593fd64177b201"
+    },
+    {
+      "path": "app/motors/platform/Race/season0.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/modules/modules.py",
+      "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
+      "sha256": "e3bbe74490e2f569e0afc5bd29fbf7d7dc03eed51a9bba9f5b6c85b5ae7c86a6",
+      "sourceSha256": "39a7d54ef7c97dd4e46e198a639c51e23c7ff5e6c079807cd7593fd64177b201"
+    },
+    {
+      "path": "app/motors/platform/Race/season1.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/modules/modules.py",
+      "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
+      "sha256": "26ee033ff99829c89373f7a99e35bac03f07b69ab05d56dea2e4899aca15f39d",
+      "sourceSha256": "39a7d54ef7c97dd4e46e198a639c51e23c7ff5e6c079807cd7593fd64177b201"
+    },
+    {
+      "path": "app/motors/platform/Race/season2.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/modules/modules.py",
+      "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
+      "sha256": "9dc662a3d12c10bafa1849afa206d97ca7c91b9472c5017858aba9dd0fb3fb70",
+      "sourceSha256": "39a7d54ef7c97dd4e46e198a639c51e23c7ff5e6c079807cd7593fd64177b201"
+    },
+    {
+      "path": "app/motors/platform/Race/story0.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/modules/modules.py",
+      "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
+      "sha256": "7947a407d77a9eb1de334f1d6614fbacd033ffa00fa31f5c2841efa23eddf8ab",
+      "sourceSha256": "39a7d54ef7c97dd4e46e198a639c51e23c7ff5e6c079807cd7593fd64177b201"
+    },
+    {
+      "path": "app/motors/platform/Race/story1.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/modules/modules.py",
+      "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
+      "sha256": "6516ccb42a5f9f67296527b55081e1c62fa6c0e88862dc14625af3efc0e99c9e",
+      "sourceSha256": "39a7d54ef7c97dd4e46e198a639c51e23c7ff5e6c079807cd7593fd64177b201"
+    },
+    {
+      "path": "app/motors/platform/Race/story2.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/modules/modules.py",
+      "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
+      "sha256": "b054c28fdcac05d61d7c12d13ef74d570b7b970b75f6aeff77e8c35ce59d8255",
+      "sourceSha256": "39a7d54ef7c97dd4e46e198a639c51e23c7ff5e6c079807cd7593fd64177b201"
+    },
+    {
+      "path": "app/motors/platform/Race/story3.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/modules/modules.py",
+      "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
+      "sha256": "b70424e9778825eb2fbd18b90824dddd24db0ac17a47a5d51453bbcfc9ca2040",
+      "sourceSha256": "39a7d54ef7c97dd4e46e198a639c51e23c7ff5e6c079807cd7593fd64177b201"
+    },
+    {
+      "path": "app/motors/platform/Race/story4.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/modules/modules.py",
+      "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
+      "sha256": "e73a2a17431080bd3e168cbcff508e1c545cdeead01c51db1aa9f78e6d5d25b0",
+      "sourceSha256": "39a7d54ef7c97dd4e46e198a639c51e23c7ff5e6c079807cd7593fd64177b201"
+    },
+    {
+      "path": "app/motors/platform/Race/w01.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/modules/modules.py",
+      "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
+      "sha256": "e7ee1d69f345dae7ade9d0b0a594eccdf76487ae4e0cec6f92c65d2495ea1750",
+      "sourceSha256": "39a7d54ef7c97dd4e46e198a639c51e23c7ff5e6c079807cd7593fd64177b201"
+    },
+    {
+      "path": "app/motors/platform/Race/w02.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/modules/modules.py",
+      "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
+      "sha256": "1dd0522bda8a877336f0c124485c3f168c86b7a4ecf242e6fddcc64f7f07aa99",
+      "sourceSha256": "39a7d54ef7c97dd4e46e198a639c51e23c7ff5e6c079807cd7593fd64177b201"
+    },
+    {
+      "path": "app/motors/platform/Race/w03.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/modules/modules.py",
+      "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
+      "sha256": "62ef3deacde1172437dcc2ef8474f5b8ce200bdb507070ed7640abc223d8dbaa",
+      "sourceSha256": "39a7d54ef7c97dd4e46e198a639c51e23c7ff5e6c079807cd7593fd64177b201"
+    },
+    {
+      "path": "app/motors/platform/Race/w04.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/modules/modules.py",
+      "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
+      "sha256": "ad0ff0a546fa527779649432d27655077f306fdf0ec6c85f2678e2f25a93ec9c",
+      "sourceSha256": "39a7d54ef7c97dd4e46e198a639c51e23c7ff5e6c079807cd7593fd64177b201"
+    },
+    {
+      "path": "app/motors/platform/Race/w05.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/modules/modules.py",
+      "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
+      "sha256": "48bee539a46d319bcea2514abb1fce31e49eee67862256d06c069ce9a198b95f",
+      "sourceSha256": "39a7d54ef7c97dd4e46e198a639c51e23c7ff5e6c079807cd7593fd64177b201"
+    },
+    {
+      "path": "app/motors/platform/Race/w06.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/modules/modules.py",
+      "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
+      "sha256": "b3db04d87b9c74c729af49e49da32a6b1f9eacd02e426132c08b259cdacb8876",
+      "sourceSha256": "39a7d54ef7c97dd4e46e198a639c51e23c7ff5e6c079807cd7593fd64177b201"
+    },
+    {
+      "path": "app/motors/platform/Race/w07.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/modules/modules.py",
+      "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
+      "sha256": "394e49e8ce3ebcc1be93a3abe3c555ae121b2488b7ef82d8e40106a7d2ccaf62",
+      "sourceSha256": "39a7d54ef7c97dd4e46e198a639c51e23c7ff5e6c079807cd7593fd64177b201"
+    },
+    {
+      "path": "app/motors/platform/Race/w08.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/modules/modules.py",
+      "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
+      "sha256": "68415a2af27510098296790849466004fbbbef048a857d67e39bd48229d7423c",
+      "sourceSha256": "39a7d54ef7c97dd4e46e198a639c51e23c7ff5e6c079807cd7593fd64177b201"
+    },
+    {
+      "path": "app/motors/platform/Race/w09.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/modules/modules.py",
+      "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
+      "sha256": "2b4bc1326f73a9d26bb74714ffc3f75ff7fdc9f243c498e511326439665a833e",
+      "sourceSha256": "39a7d54ef7c97dd4e46e198a639c51e23c7ff5e6c079807cd7593fd64177b201"
+    },
+    {
+      "path": "app/motors/platform/Race/w10.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/modules/modules.py",
+      "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
+      "sha256": "4c194a7fc931a0e760c38496221a75ae0493f01e34ed62f1b21d02516bb90010",
+      "sourceSha256": "39a7d54ef7c97dd4e46e198a639c51e23c7ff5e6c079807cd7593fd64177b201"
+    },
+    {
+      "path": "app/motors/platform/Race/w11.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/modules/modules.py",
+      "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
+      "sha256": "7de5a286a6d9219e3314b4ab871264dda082ee85024228c5df1a3af0f61062fa",
+      "sourceSha256": "39a7d54ef7c97dd4e46e198a639c51e23c7ff5e6c079807cd7593fd64177b201"
+    },
+    {
+      "path": "app/motors/platform/Race/w12.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/modules/modules.py",
+      "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
+      "sha256": "775a027a82eb6614feab84f8cdd9ba492a7c1438292fe01486647bdde97f9713",
+      "sourceSha256": "39a7d54ef7c97dd4e46e198a639c51e23c7ff5e6c079807cd7593fd64177b201"
+    },
+    {
+      "path": "app/motors/platform/Race/w13.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/modules/modules.py",
+      "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
+      "sha256": "17be1da89a91a25b3c22093a92f3a39f9485387fe2b42f0ebd504acfda9ac8d7",
+      "sourceSha256": "39a7d54ef7c97dd4e46e198a639c51e23c7ff5e6c079807cd7593fd64177b201"
+    },
+    {
+      "path": "app/motors/platform/Race/w14.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/modules/modules.py",
+      "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
+      "sha256": "9b5f96068d4c1f2947fc3f252ccbf329406849f10f29180e9390f4c35a0f4222",
+      "sourceSha256": "39a7d54ef7c97dd4e46e198a639c51e23c7ff5e6c079807cd7593fd64177b201"
+    },
+    {
+      "path": "app/motors/platform/Race/w15.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/modules/modules.py",
+      "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
+      "sha256": "50927bd320832b8c0c0edcff44c190d0b34ed90fd42ccb5cf460e2a1f75a3951",
+      "sourceSha256": "39a7d54ef7c97dd4e46e198a639c51e23c7ff5e6c079807cd7593fd64177b201"
+    },
+    {
+      "path": "app/motors/platform/Race/w16.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/modules/modules.py",
+      "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
+      "sha256": "dfaf46d7bb13d47c507978e73949711c24048ccde7eb10386745b408722979f5",
+      "sourceSha256": "39a7d54ef7c97dd4e46e198a639c51e23c7ff5e6c079807cd7593fd64177b201"
+    },
+    {
+      "path": "app/motors/platform/Race/w17.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/modules/modules.py",
+      "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
+      "sha256": "25add8c0d69ddbbe3a598e8139657e3d83667ac18a6cb3013d9cdaee10b74ca0",
+      "sourceSha256": "39a7d54ef7c97dd4e46e198a639c51e23c7ff5e6c079807cd7593fd64177b201"
+    },
+    {
+      "path": "app/motors/platform/Race/w18.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/modules/modules.py",
+      "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
+      "sha256": "c010635bb27729cf377bd44a2f481891f7a3183f476225e64ef9d258b09a60ed",
+      "sourceSha256": "39a7d54ef7c97dd4e46e198a639c51e23c7ff5e6c079807cd7593fd64177b201"
+    },
+    {
+      "path": "app/motors/platform/Race/w19.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/modules/modules.py",
+      "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
+      "sha256": "099520f22a1aa10d17966920f0e8958fbb5c6e36a19f65ec2d3bf323dba2d9a3",
+      "sourceSha256": "39a7d54ef7c97dd4e46e198a639c51e23c7ff5e6c079807cd7593fd64177b201"
+    },
+    {
+      "path": "app/motors/platform/Race/w20.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/modules/modules.py",
+      "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
+      "sha256": "4a860db56fdbb8ad17511e64ffcadc7f46ae62db78ea85fdbf42a61b6dfcbe2f",
+      "sourceSha256": "39a7d54ef7c97dd4e46e198a639c51e23c7ff5e6c079807cd7593fd64177b201"
+    },
+    {
+      "path": "app/motors/platform/Race/w21.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/modules/modules.py",
+      "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
+      "sha256": "70eed0685f243656dc73329439442ccba0dca0aa451a44fc4218b08138f80edc",
+      "sourceSha256": "39a7d54ef7c97dd4e46e198a639c51e23c7ff5e6c079807cd7593fd64177b201"
+    },
+    {
+      "path": "app/motors/platform/Race/w22.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/modules/modules.py",
+      "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
+      "sha256": "2fd87bdf465ee9fad992b7d308c79c7ac01c9c261c6f415e9afd347cc0701043",
+      "sourceSha256": "39a7d54ef7c97dd4e46e198a639c51e23c7ff5e6c079807cd7593fd64177b201"
+    },
+    {
+      "path": "app/motors/platform/Race/w23.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/modules/modules.py",
+      "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
+      "sha256": "2ab259167ae89e0a3baccf08889a8c9f014882b01304d0ce28ca60b39b9664d1",
+      "sourceSha256": "39a7d54ef7c97dd4e46e198a639c51e23c7ff5e6c079807cd7593fd64177b201"
+    },
+    {
+      "path": "app/motors/platform/Race/w24.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/modules/modules.py",
+      "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
+      "sha256": "c3a618807cd07def89b1092525b51e38ec12435390cf1e4f468c3995d9b4096e",
+      "sourceSha256": "39a7d54ef7c97dd4e46e198a639c51e23c7ff5e6c079807cd7593fd64177b201"
+    },
+    {
+      "path": "app/motors/platform/Race/zero.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/modules/modules.py",
+      "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
+      "sha256": "48d71c22d6bcfdd86376ab7bfa8ae84f87fa90c151eb324e7a930ee1ff18a5bd",
+      "sourceSha256": "39a7d54ef7c97dd4e46e198a639c51e23c7ff5e6c079807cd7593fd64177b201"
+    },
+    {
+      "path": "app/motors/platform/Showroom/ace01.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/modules/modules.py",
+      "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
+      "sha256": "c022596ae8d42ae76027261ba6eabca062a96272dddbd5168dd06090de675131",
+      "sourceSha256": "39a7d54ef7c97dd4e46e198a639c51e23c7ff5e6c079807cd7593fd64177b201"
+    },
+    {
+      "path": "app/motors/platform/Showroom/ace02.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/modules/modules.py",
+      "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
+      "sha256": "9aa0ede9fe3305ff930c146431ae6c7ee54abce09f214608d6baaef98067df7d",
+      "sourceSha256": "39a7d54ef7c97dd4e46e198a639c51e23c7ff5e6c079807cd7593fd64177b201"
+    },
+    {
+      "path": "app/motors/platform/Showroom/ace03.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/modules/modules.py",
+      "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
+      "sha256": "095edaee5e36f0efe7f1b73638606befe73284661288088b76eab1909bb46261",
+      "sourceSha256": "39a7d54ef7c97dd4e46e198a639c51e23c7ff5e6c079807cd7593fd64177b201"
+    },
+    {
+      "path": "app/motors/platform/Showroom/boss1.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/modules/modules.py",
+      "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
+      "sha256": "7a7616b890998720bbfa0be347116bb576fd8117040169174982e1700156805f",
+      "sourceSha256": "39a7d54ef7c97dd4e46e198a639c51e23c7ff5e6c079807cd7593fd64177b201"
+    },
+    {
+      "path": "app/motors/platform/Showroom/boss2.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/modules/modules.py",
+      "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
+      "sha256": "04ea2a561e0974eb964f6bcdfcf0012c5415ee99eb6898a9666c606c7b1b3940",
+      "sourceSha256": "39a7d54ef7c97dd4e46e198a639c51e23c7ff5e6c079807cd7593fd64177b201"
+    },
+    {
+      "path": "app/motors/platform/Showroom/boss3.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/modules/modules.py",
+      "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
+      "sha256": "27d22692cc02ab8d3749f84862db1e52059efac9cfe82bbd0dc52adce900d622",
+      "sourceSha256": "39a7d54ef7c97dd4e46e198a639c51e23c7ff5e6c079807cd7593fd64177b201"
+    },
+    {
+      "path": "app/motors/platform/Showroom/boss4.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/modules/modules.py",
+      "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
+      "sha256": "3bde38e515ecc098b812d905a0c5b01355ac96ca473e1cf1cad8bb5884802229",
+      "sourceSha256": "39a7d54ef7c97dd4e46e198a639c51e23c7ff5e6c079807cd7593fd64177b201"
+    },
+    {
+      "path": "app/motors/platform/Showroom/boss5.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/modules/modules.py",
+      "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
+      "sha256": "31058108fc69dd5cc1848083adbd6505a0f17a7bf26097c07bfe3ccac880f496",
+      "sourceSha256": "39a7d54ef7c97dd4e46e198a639c51e23c7ff5e6c079807cd7593fd64177b201"
+    },
+    {
+      "path": "app/motors/platform/Showroom/c01.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/modules/modules.py",
+      "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
+      "sha256": "5e83d80ed2da1414d9ee2a2dabbcbbee9aeefa94b20f46336f1d17d4949ab66b",
+      "sourceSha256": "39a7d54ef7c97dd4e46e198a639c51e23c7ff5e6c079807cd7593fd64177b201"
+    },
+    {
+      "path": "app/motors/platform/Showroom/c02.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/modules/modules.py",
+      "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
+      "sha256": "dc1ddb6f19ddbd203d5b89b5e201de840b8b45848151295793ccf8356b983ea3",
+      "sourceSha256": "39a7d54ef7c97dd4e46e198a639c51e23c7ff5e6c079807cd7593fd64177b201"
+    },
+    {
+      "path": "app/motors/platform/Showroom/c03.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/modules/modules.py",
+      "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
+      "sha256": "d0c6d1a8c3722b3bcc95a881413270852bf58cdef1e07e6be83244bf4c55df21",
+      "sourceSha256": "39a7d54ef7c97dd4e46e198a639c51e23c7ff5e6c079807cd7593fd64177b201"
+    },
+    {
+      "path": "app/motors/platform/Showroom/c04.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/modules/modules.py",
+      "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
+      "sha256": "48de0192f28cee6ec3630cffb778f495338c6d46d353751f6141dc28194b577c",
+      "sourceSha256": "39a7d54ef7c97dd4e46e198a639c51e23c7ff5e6c079807cd7593fd64177b201"
+    },
+    {
+      "path": "app/motors/platform/Showroom/c05.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/modules/modules.py",
+      "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
+      "sha256": "3956a129ea7ca81f71f65441c7ec7ce368e57702785a82fc27a85b284a97907a",
+      "sourceSha256": "39a7d54ef7c97dd4e46e198a639c51e23c7ff5e6c079807cd7593fd64177b201"
+    },
+    {
+      "path": "app/motors/platform/Showroom/c06.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/modules/modules.py",
+      "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
+      "sha256": "d30ae2d99752472eaf746711e097d7f2505952135d5f2bfce877f2f2e6a1f38e",
+      "sourceSha256": "39a7d54ef7c97dd4e46e198a639c51e23c7ff5e6c079807cd7593fd64177b201"
+    },
+    {
+      "path": "app/motors/platform/Showroom/c07.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/modules/modules.py",
+      "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
+      "sha256": "13512867f391b8d56993ad05a23db27434eccb4abcf72d2104adc10d59ec46cd",
+      "sourceSha256": "39a7d54ef7c97dd4e46e198a639c51e23c7ff5e6c079807cd7593fd64177b201"
+    },
+    {
+      "path": "app/motors/platform/Showroom/c08.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/modules/modules.py",
+      "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
+      "sha256": "16cbe9bb732deccb2f4cd59f69857001250e3e6cd01155c361016258d2645b76",
+      "sourceSha256": "39a7d54ef7c97dd4e46e198a639c51e23c7ff5e6c079807cd7593fd64177b201"
+    },
+    {
+      "path": "app/motors/platform/Showroom/c09.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/modules/modules.py",
+      "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
+      "sha256": "22763fb6e0a21c7265a98e49b8c584bf0ee939aaa80c72a02f487135425f8d76",
+      "sourceSha256": "39a7d54ef7c97dd4e46e198a639c51e23c7ff5e6c079807cd7593fd64177b201"
+    },
+    {
+      "path": "app/motors/platform/Showroom/c10.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/modules/modules.py",
+      "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
+      "sha256": "cc904558ff20cfc9126ce462853bc056fbe2f370e6fdcd4f6095cafb4586db07",
+      "sourceSha256": "39a7d54ef7c97dd4e46e198a639c51e23c7ff5e6c079807cd7593fd64177b201"
+    },
+    {
+      "path": "app/motors/platform/Showroom/c11.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/modules/modules.py",
+      "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
+      "sha256": "4218594238d4a2f5ed10296dc9bfffb96837a2c190685ceb1313cfad6320ee4f",
+      "sourceSha256": "39a7d54ef7c97dd4e46e198a639c51e23c7ff5e6c079807cd7593fd64177b201"
+    },
+    {
+      "path": "app/motors/platform/Showroom/c12.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/modules/modules.py",
+      "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
+      "sha256": "8b43577927d74f22200405dbdfee867680906cee7d8ff2cc6bb203a99ff627bf",
+      "sourceSha256": "39a7d54ef7c97dd4e46e198a639c51e23c7ff5e6c079807cd7593fd64177b201"
+    },
+    {
+      "path": "app/motors/platform/Showroom/c13.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/modules/modules.py",
+      "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
+      "sha256": "f3314d8095dc28b9647a360f286cfeb137bd74b77a0eb310912c56500f65c0e2",
+      "sourceSha256": "39a7d54ef7c97dd4e46e198a639c51e23c7ff5e6c079807cd7593fd64177b201"
+    },
+    {
+      "path": "app/motors/platform/Showroom/c14.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/modules/modules.py",
+      "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
+      "sha256": "b9c5bf091560a9322326ad6876238627fe65e0ec9724e7dfa5d7aa9dd470ae58",
+      "sourceSha256": "39a7d54ef7c97dd4e46e198a639c51e23c7ff5e6c079807cd7593fd64177b201"
+    },
+    {
+      "path": "app/motors/platform/Showroom/c15.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/modules/modules.py",
+      "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
+      "sha256": "2344c3ead008361c2277739039ae546b5fbecd89b2306f39bb26a8acb3998a81",
+      "sourceSha256": "39a7d54ef7c97dd4e46e198a639c51e23c7ff5e6c079807cd7593fd64177b201"
+    },
+    {
+      "path": "app/motors/platform/Showroom/c16.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/modules/modules.py",
+      "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
+      "sha256": "10f1e7d1bb3d018e814b77b3a91ec9d202386d8c7ed968a8dae240d2c655540d",
+      "sourceSha256": "39a7d54ef7c97dd4e46e198a639c51e23c7ff5e6c079807cd7593fd64177b201"
+    },
+    {
+      "path": "app/motors/platform/Showroom/c17.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/modules/modules.py",
+      "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
+      "sha256": "d71e14979a7688536f503c29b7262d39e8cb170711e0aef49cd3d969a00d3a93",
+      "sourceSha256": "39a7d54ef7c97dd4e46e198a639c51e23c7ff5e6c079807cd7593fd64177b201"
+    },
+    {
+      "path": "app/motors/platform/Showroom/c18.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/modules/modules.py",
+      "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
+      "sha256": "921c3c7076745a30050bc5f15e35490fb5bcfed0cf92053885e4694caec1be10",
+      "sourceSha256": "39a7d54ef7c97dd4e46e198a639c51e23c7ff5e6c079807cd7593fd64177b201"
+    },
+    {
+      "path": "app/motors/platform/Showroom/c19.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/modules/modules.py",
+      "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
+      "sha256": "969d82e34c626769b60397e705d9ad1e48851aed4eabc5f1467bc7fe4bf04649",
+      "sourceSha256": "39a7d54ef7c97dd4e46e198a639c51e23c7ff5e6c079807cd7593fd64177b201"
+    },
+    {
+      "path": "app/motors/platform/Showroom/c20.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/modules/modules.py",
+      "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
+      "sha256": "ade3a5fce1a3980e35d201d1bcdd7afa60327b68ebbd02b13e124ad45457f83a",
+      "sourceSha256": "39a7d54ef7c97dd4e46e198a639c51e23c7ff5e6c079807cd7593fd64177b201"
+    },
+    {
+      "path": "app/motors/platform/Showroom/c21.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/modules/modules.py",
+      "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
+      "sha256": "47c271467b59eea2db820e03427531f272b80fd40a730fc0d3ce62e369ec5457",
+      "sourceSha256": "39a7d54ef7c97dd4e46e198a639c51e23c7ff5e6c079807cd7593fd64177b201"
+    },
+    {
+      "path": "app/motors/platform/Showroom/c22.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/modules/modules.py",
+      "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
+      "sha256": "da24a46203f85192f75c6a111723a2610dc1fa7bffd769b4c05c726f2d900a47",
+      "sourceSha256": "39a7d54ef7c97dd4e46e198a639c51e23c7ff5e6c079807cd7593fd64177b201"
+    },
+    {
+      "path": "app/motors/platform/Showroom/c23.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/modules/modules.py",
+      "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
+      "sha256": "0c9a413ea30b3abad924955a281004cfc57eff0f3ee9f3fb3c93c63876a86bf0",
+      "sourceSha256": "39a7d54ef7c97dd4e46e198a639c51e23c7ff5e6c079807cd7593fd64177b201"
+    },
+    {
+      "path": "app/motors/platform/Showroom/c24.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/modules/modules.py",
+      "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
+      "sha256": "1ba2733a8921210998223bbb7581d9440516115198baa4f9639f8f181ab7a0c2",
+      "sourceSha256": "39a7d54ef7c97dd4e46e198a639c51e23c7ff5e6c079807cd7593fd64177b201"
+    },
+    {
+      "path": "app/motors/platform/Showroom/hardware.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/modules/modules.py",
+      "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
+      "sha256": "2f539c6d176a8ba6bcbb267c07e922a5b2cbe1c67d48371812a7b3e70ff6028e",
+      "sourceSha256": "39a7d54ef7c97dd4e46e198a639c51e23c7ff5e6c079807cd7593fd64177b201"
+    },
+    {
+      "path": "app/motors/platform/Showroom/legend00.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/modules/modules.py",
+      "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
+      "sha256": "5267a86ea6aeea1ae956ef1d19e212f44cba814aa215b5f393536625ab7b876f",
+      "sourceSha256": "39a7d54ef7c97dd4e46e198a639c51e23c7ff5e6c079807cd7593fd64177b201"
+    },
+    {
+      "path": "app/motors/platform/Showroom/legend01.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/modules/modules.py",
+      "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
+      "sha256": "293179d02787c5539292c8c98589917da408badff5d540705b3ffd5de55195bb",
+      "sourceSha256": "39a7d54ef7c97dd4e46e198a639c51e23c7ff5e6c079807cd7593fd64177b201"
+    },
+    {
+      "path": "app/motors/platform/Showroom/legend02.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/modules/modules.py",
+      "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
+      "sha256": "16c4c64da4b38545eb67e9a9e5aa98611bb8dc713052c322a9157c658063ee60",
+      "sourceSha256": "39a7d54ef7c97dd4e46e198a639c51e23c7ff5e6c079807cd7593fd64177b201"
+    },
+    {
+      "path": "app/motors/platform/Showroom/legend03.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/modules/modules.py",
+      "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
+      "sha256": "3522872ae400a79c324d95d278f6a7cd1152bcba7dff39389853d723563a3a56",
+      "sourceSha256": "39a7d54ef7c97dd4e46e198a639c51e23c7ff5e6c079807cd7593fd64177b201"
+    },
+    {
+      "path": "app/motors/platform/Showroom/legend04.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/modules/modules.py",
+      "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
+      "sha256": "0796ba3d6936f3daf28b7b29c566bd0fb8dc9cc3856d706eee437ca3b3e61bc8",
+      "sourceSha256": "39a7d54ef7c97dd4e46e198a639c51e23c7ff5e6c079807cd7593fd64177b201"
+    },
+    {
+      "path": "app/motors/platform/Showroom/legend05.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/modules/modules.py",
+      "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
+      "sha256": "2b7dc83fa92a735939b7009a9c7fe3cad9edef1ab068f251a6435dddce06f904",
+      "sourceSha256": "39a7d54ef7c97dd4e46e198a639c51e23c7ff5e6c079807cd7593fd64177b201"
+    },
+    {
+      "path": "app/motors/platform/Showroom/legend06.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/modules/modules.py",
+      "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
+      "sha256": "752312775897f37ae1e3dd354c2f118857d718a695630eefcb291f2086a75037",
+      "sourceSha256": "39a7d54ef7c97dd4e46e198a639c51e23c7ff5e6c079807cd7593fd64177b201"
+    },
+    {
+      "path": "app/motors/platform/Showroom/legend07.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/modules/modules.py",
+      "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
+      "sha256": "95d6d3963d2d65ecbf136e1b4a212147fe489a19857c989dcd3d0cd60e05826c",
+      "sourceSha256": "39a7d54ef7c97dd4e46e198a639c51e23c7ff5e6c079807cd7593fd64177b201"
+    },
+    {
+      "path": "app/motors/platform/Showroom/legend08.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/modules/modules.py",
+      "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
+      "sha256": "e25e18a5230f6000db5070bcfef74f2d186ac6b6dd094e522b0032dced67502f",
+      "sourceSha256": "39a7d54ef7c97dd4e46e198a639c51e23c7ff5e6c079807cd7593fd64177b201"
+    },
+    {
+      "path": "app/motors/platform/Showroom/legend09.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/modules/modules.py",
+      "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
+      "sha256": "a6409a271bbcc71f362dcf6628e72d0b2faa7b94dbcef3957e6ea527742272a3",
+      "sourceSha256": "39a7d54ef7c97dd4e46e198a639c51e23c7ff5e6c079807cd7593fd64177b201"
+    },
+    {
+      "path": "app/motors/platform/Showroom/legend10.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/modules/modules.py",
+      "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
+      "sha256": "2e43b0592beee0d9fbaac077d32cf238f0bfb91c93206b103bd1df2093ef66bf",
+      "sourceSha256": "39a7d54ef7c97dd4e46e198a639c51e23c7ff5e6c079807cd7593fd64177b201"
+    },
+    {
+      "path": "app/motors/platform/Showroom/legend11.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/modules/modules.py",
+      "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
+      "sha256": "7cac7914b1e675c3a9c29e54f713cd49f8e706c3f4671462ecb92264f8249aaf",
+      "sourceSha256": "39a7d54ef7c97dd4e46e198a639c51e23c7ff5e6c079807cd7593fd64177b201"
+    },
+    {
+      "path": "app/motors/platform/Showroom/legend12.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/modules/modules.py",
+      "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
+      "sha256": "e14108ae15191431c863f5ceedeee464165b658946f9986af314f12b1437450d",
+      "sourceSha256": "39a7d54ef7c97dd4e46e198a639c51e23c7ff5e6c079807cd7593fd64177b201"
+    },
+    {
+      "path": "app/motors/platform/Showroom/legend13.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/modules/modules.py",
+      "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
+      "sha256": "88a0f8121fbc38cfc8c7993e5e0c193b055bd4618e9c80f6296d31b961273671",
+      "sourceSha256": "39a7d54ef7c97dd4e46e198a639c51e23c7ff5e6c079807cd7593fd64177b201"
+    },
+    {
+      "path": "app/motors/platform/Showroom/legend14.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/modules/modules.py",
+      "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
+      "sha256": "74cda5bb2c91f4e745411fc142900777f7d4cba428d599c6f362fe4ff8e48d65",
+      "sourceSha256": "39a7d54ef7c97dd4e46e198a639c51e23c7ff5e6c079807cd7593fd64177b201"
+    },
+    {
+      "path": "app/motors/platform/Showroom/legend15.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/modules/modules.py",
+      "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
+      "sha256": "34690311b3a51276408221e8442b67e359942b715ce144da7a11dd5748c85840",
+      "sourceSha256": "39a7d54ef7c97dd4e46e198a639c51e23c7ff5e6c079807cd7593fd64177b201"
+    },
+    {
+      "path": "app/motors/platform/Showroom/n1.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/modules/modules.py",
+      "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
+      "sha256": "0e56b3311df4ec26ff2c7ebd360556602a3a890e0854ac00e9a3207c084a4408",
+      "sourceSha256": "39a7d54ef7c97dd4e46e198a639c51e23c7ff5e6c079807cd7593fd64177b201"
+    },
+    {
+      "path": "app/motors/platform/Showroom/n2.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/modules/modules.py",
+      "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
+      "sha256": "7cac824976235a82ba0990f073a6f91d0468a793d78c8ae18b563886bb4ab80b",
+      "sourceSha256": "39a7d54ef7c97dd4e46e198a639c51e23c7ff5e6c079807cd7593fd64177b201"
+    },
+    {
+      "path": "app/motors/platform/Showroom/n3.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/modules/modules.py",
+      "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
+      "sha256": "c4149cd3d8e6008b3cbc72b68bf98e7a7d7e53ceb1b63fb0f86dd14a4e20a6ee",
+      "sourceSha256": "39a7d54ef7c97dd4e46e198a639c51e23c7ff5e6c079807cd7593fd64177b201"
+    },
+    {
+      "path": "app/motors/platform/Showroom/r01.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/modules/modules.py",
+      "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
+      "sha256": "0e8135051de1599ac1a7a084f31c7e240db495936a5de2ad2f31b05f5eef4310",
+      "sourceSha256": "39a7d54ef7c97dd4e46e198a639c51e23c7ff5e6c079807cd7593fd64177b201"
+    },
+    {
+      "path": "app/motors/platform/Showroom/r02.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/modules/modules.py",
+      "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
+      "sha256": "591ffad82a898f53f35cc1581a3829bffdeb0b1dd01a8737417c44ed7b0c65d4",
+      "sourceSha256": "39a7d54ef7c97dd4e46e198a639c51e23c7ff5e6c079807cd7593fd64177b201"
+    },
+    {
+      "path": "app/motors/platform/Showroom/r03.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/modules/modules.py",
+      "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
+      "sha256": "0b3069d456b7afe444792e4c3efa0dd99c074901a297f1d61c2cdd5a79ecb561",
+      "sourceSha256": "39a7d54ef7c97dd4e46e198a639c51e23c7ff5e6c079807cd7593fd64177b201"
+    },
+    {
+      "path": "app/motors/platform/Showroom/season0.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/modules/modules.py",
+      "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
+      "sha256": "88d6dd3f48ed2b1b142a877646e5cc3bc83e9aa2856a3004e1fc473084ba3c59",
+      "sourceSha256": "39a7d54ef7c97dd4e46e198a639c51e23c7ff5e6c079807cd7593fd64177b201"
+    },
+    {
+      "path": "app/motors/platform/Showroom/season1.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/modules/modules.py",
+      "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
+      "sha256": "0341f14905e0f6445c2c35abee46141398d4346f763885b99c0791a9cc739c7e",
+      "sourceSha256": "39a7d54ef7c97dd4e46e198a639c51e23c7ff5e6c079807cd7593fd64177b201"
+    },
+    {
+      "path": "app/motors/platform/Showroom/season2.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/modules/modules.py",
+      "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
+      "sha256": "77f3b56fdc2ad09cddf01069245c8c34ddd0dc58e4481ffae2fcc56b18e513b6",
+      "sourceSha256": "39a7d54ef7c97dd4e46e198a639c51e23c7ff5e6c079807cd7593fd64177b201"
+    },
+    {
+      "path": "app/motors/platform/Showroom/story0.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/modules/modules.py",
+      "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
+      "sha256": "4e436d6ceb43dab029b4e18577f09117207894da49f5539478e9b0de56f0e25b",
+      "sourceSha256": "39a7d54ef7c97dd4e46e198a639c51e23c7ff5e6c079807cd7593fd64177b201"
+    },
+    {
+      "path": "app/motors/platform/Showroom/story1.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/modules/modules.py",
+      "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
+      "sha256": "9cd0417222e9f182f3087cf0066ca973701acc35206d852c11760d7ab31c47a2",
+      "sourceSha256": "39a7d54ef7c97dd4e46e198a639c51e23c7ff5e6c079807cd7593fd64177b201"
+    },
+    {
+      "path": "app/motors/platform/Showroom/story2.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/modules/modules.py",
+      "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
+      "sha256": "ac462526857390e99327f88db7556e90bf4fd8e5809193dcceb7fcd77e8aac60",
+      "sourceSha256": "39a7d54ef7c97dd4e46e198a639c51e23c7ff5e6c079807cd7593fd64177b201"
+    },
+    {
+      "path": "app/motors/platform/Showroom/story3.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/modules/modules.py",
+      "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
+      "sha256": "91bab90436dec15aa5707319d19d4750a16933eb5d1bd8d25f4e84a3a24e729f",
+      "sourceSha256": "39a7d54ef7c97dd4e46e198a639c51e23c7ff5e6c079807cd7593fd64177b201"
+    },
+    {
+      "path": "app/motors/platform/Showroom/story4.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/modules/modules.py",
+      "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
+      "sha256": "8fcbe0d440fa91d81a2030d83106e4f1651c278c5138f3af6a9454b937d0617b",
+      "sourceSha256": "39a7d54ef7c97dd4e46e198a639c51e23c7ff5e6c079807cd7593fd64177b201"
+    },
+    {
+      "path": "app/motors/platform/Showroom/w01.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/modules/modules.py",
+      "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
+      "sha256": "30dd2cd01244494cbbdcfcfef740fb8026a890a0c292d1c3ba042fe9f77be69a",
+      "sourceSha256": "39a7d54ef7c97dd4e46e198a639c51e23c7ff5e6c079807cd7593fd64177b201"
+    },
+    {
+      "path": "app/motors/platform/Showroom/w02.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/modules/modules.py",
+      "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
+      "sha256": "1a77c7b457ff1af359ced2f7cf2a3601bca15018a724954c58c67e089c32b485",
+      "sourceSha256": "39a7d54ef7c97dd4e46e198a639c51e23c7ff5e6c079807cd7593fd64177b201"
+    },
+    {
+      "path": "app/motors/platform/Showroom/w03.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/modules/modules.py",
+      "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
+      "sha256": "87ddb26f3dd7d95248372e8982331eeda2042d4cdb34b478bb8206d168bac9df",
+      "sourceSha256": "39a7d54ef7c97dd4e46e198a639c51e23c7ff5e6c079807cd7593fd64177b201"
+    },
+    {
+      "path": "app/motors/platform/Showroom/w04.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/modules/modules.py",
+      "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
+      "sha256": "98a4d26c0eca41bd1fd4c83011cce2d2366a2d70b5de47ee80cd6308f07dd1ad",
+      "sourceSha256": "39a7d54ef7c97dd4e46e198a639c51e23c7ff5e6c079807cd7593fd64177b201"
+    },
+    {
+      "path": "app/motors/platform/Showroom/w05.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/modules/modules.py",
+      "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
+      "sha256": "9f165a9248712f88c3c4fb7d8f4542883eefc8c09055a118da56b35f1500e62d",
+      "sourceSha256": "39a7d54ef7c97dd4e46e198a639c51e23c7ff5e6c079807cd7593fd64177b201"
+    },
+    {
+      "path": "app/motors/platform/Showroom/w06.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/modules/modules.py",
+      "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
+      "sha256": "04ab5106e667bfdaf811290d64a235ff2fb86b3f071bda4b6ebad93d99e62cdc",
+      "sourceSha256": "39a7d54ef7c97dd4e46e198a639c51e23c7ff5e6c079807cd7593fd64177b201"
+    },
+    {
+      "path": "app/motors/platform/Showroom/w07.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/modules/modules.py",
+      "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
+      "sha256": "e83a79caa4fe849299779ad94f2bb21cb5d33b7427bef2b1268966df19170b07",
+      "sourceSha256": "39a7d54ef7c97dd4e46e198a639c51e23c7ff5e6c079807cd7593fd64177b201"
+    },
+    {
+      "path": "app/motors/platform/Showroom/w08.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/modules/modules.py",
+      "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
+      "sha256": "301789b47905f5c5f44d6024fd400d69ee50c07a49c2464bc5a59d9bdba65b33",
+      "sourceSha256": "39a7d54ef7c97dd4e46e198a639c51e23c7ff5e6c079807cd7593fd64177b201"
+    },
+    {
+      "path": "app/motors/platform/Showroom/w09.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/modules/modules.py",
+      "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
+      "sha256": "cfa2c1d8c37559ee0de549c35ff68d76b79f8381d674852f30561cf5d5050794",
+      "sourceSha256": "39a7d54ef7c97dd4e46e198a639c51e23c7ff5e6c079807cd7593fd64177b201"
+    },
+    {
+      "path": "app/motors/platform/Showroom/w10.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/modules/modules.py",
+      "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
+      "sha256": "f6bec8252cb60c5bdc47838a67dfe59413d4eb949478e586af8e270d04241bc9",
+      "sourceSha256": "39a7d54ef7c97dd4e46e198a639c51e23c7ff5e6c079807cd7593fd64177b201"
+    },
+    {
+      "path": "app/motors/platform/Showroom/w11.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/modules/modules.py",
+      "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
+      "sha256": "4945217e442ae36a03ff6cf4d2dd402c0039da0be0e87f25c2a3128befaed3c0",
+      "sourceSha256": "39a7d54ef7c97dd4e46e198a639c51e23c7ff5e6c079807cd7593fd64177b201"
+    },
+    {
+      "path": "app/motors/platform/Showroom/w12.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/modules/modules.py",
+      "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
+      "sha256": "cc01c222889532e35d0beee2feb3ea1934ee0c758266aae52269cc487866b738",
+      "sourceSha256": "39a7d54ef7c97dd4e46e198a639c51e23c7ff5e6c079807cd7593fd64177b201"
+    },
+    {
+      "path": "app/motors/platform/Showroom/w13.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/modules/modules.py",
+      "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
+      "sha256": "75ace98941ebc6504c101e99b417a005a93532de36ab55f5ddd4a154c3e6462a",
+      "sourceSha256": "39a7d54ef7c97dd4e46e198a639c51e23c7ff5e6c079807cd7593fd64177b201"
+    },
+    {
+      "path": "app/motors/platform/Showroom/w14.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/modules/modules.py",
+      "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
+      "sha256": "a5e4c4bc1cbf0e5a9fa3b7632dedcd701bfe12aba9f61fbcebb8257adada58d8",
+      "sourceSha256": "39a7d54ef7c97dd4e46e198a639c51e23c7ff5e6c079807cd7593fd64177b201"
+    },
+    {
+      "path": "app/motors/platform/Showroom/w15.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/modules/modules.py",
+      "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
+      "sha256": "bccbd88b985134d69572cddafe7c14450450c348d17739c71123e5fd4c0f7811",
+      "sourceSha256": "39a7d54ef7c97dd4e46e198a639c51e23c7ff5e6c079807cd7593fd64177b201"
+    },
+    {
+      "path": "app/motors/platform/Showroom/w16.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/modules/modules.py",
+      "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
+      "sha256": "05592530faf7991b84fa6fcc1a953b2e723ea90a32fd68f5dcee1c40641b8557",
+      "sourceSha256": "39a7d54ef7c97dd4e46e198a639c51e23c7ff5e6c079807cd7593fd64177b201"
+    },
+    {
+      "path": "app/motors/platform/Showroom/w17.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/modules/modules.py",
+      "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
+      "sha256": "357e145eaa59adf9e3b7cce0f2af46f79d2026df7d2703e587f7731257ad8ef6",
+      "sourceSha256": "39a7d54ef7c97dd4e46e198a639c51e23c7ff5e6c079807cd7593fd64177b201"
+    },
+    {
+      "path": "app/motors/platform/Showroom/w18.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/modules/modules.py",
+      "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
+      "sha256": "453d4e15d304e0869f87ad3a8f462fda956fbfb0e7a245a7b12f87172f621cd8",
+      "sourceSha256": "39a7d54ef7c97dd4e46e198a639c51e23c7ff5e6c079807cd7593fd64177b201"
+    },
+    {
+      "path": "app/motors/platform/Showroom/w19.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/modules/modules.py",
+      "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
+      "sha256": "1823d522fd9b967e3e2646fc6a335be7bc607c0fd27ed48da92db6cbc4468c94",
+      "sourceSha256": "39a7d54ef7c97dd4e46e198a639c51e23c7ff5e6c079807cd7593fd64177b201"
+    },
+    {
+      "path": "app/motors/platform/Showroom/w20.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/modules/modules.py",
+      "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
+      "sha256": "22c0398823747efa9f1f92ec87272f538a23785f4bdc6717f869e2399b08bc29",
+      "sourceSha256": "39a7d54ef7c97dd4e46e198a639c51e23c7ff5e6c079807cd7593fd64177b201"
+    },
+    {
+      "path": "app/motors/platform/Showroom/w21.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/modules/modules.py",
+      "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
+      "sha256": "9df3cefd8b75ad2fce0fb9cbfb1bbfe4ac1ccb45f4b8e45922caffeebacf4e22",
+      "sourceSha256": "39a7d54ef7c97dd4e46e198a639c51e23c7ff5e6c079807cd7593fd64177b201"
+    },
+    {
+      "path": "app/motors/platform/Showroom/w22.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/modules/modules.py",
+      "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
+      "sha256": "1292734dfb38c3516116108d011ef401596c3bc3efa0debe77e377e3c8b00f0d",
+      "sourceSha256": "39a7d54ef7c97dd4e46e198a639c51e23c7ff5e6c079807cd7593fd64177b201"
+    },
+    {
+      "path": "app/motors/platform/Showroom/w23.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/modules/modules.py",
+      "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
+      "sha256": "dda6e1645f590efb4f2d8d40de20e071ab792609ac09a3e71f667e8415cd0b86",
+      "sourceSha256": "39a7d54ef7c97dd4e46e198a639c51e23c7ff5e6c079807cd7593fd64177b201"
+    },
+    {
+      "path": "app/motors/platform/Showroom/w24.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/modules/modules.py",
+      "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
+      "sha256": "0aaa4686879f0671b7e63e93eacd7e2c74db821f426872b29298b7a1a5a76261",
+      "sourceSha256": "39a7d54ef7c97dd4e46e198a639c51e23c7ff5e6c079807cd7593fd64177b201"
+    },
+    {
+      "path": "app/motors/platform/Showroom/zero.glb",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/modules/modules.py",
+      "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
+      "sha256": "1797276442e11ddaf64eb31d8e00480be83b691895ef6480fe268116d0296bbd",
+      "sourceSha256": "39a7d54ef7c97dd4e46e198a639c51e23c7ff5e6c079807cd7593fd64177b201"
+    },
+    {
+      "path": "app/data/response.bin",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/modules/response.cu",
+      "rebuild": "Compile the CUDA integration table as in docs/MODULES.md",
+      "sha256": "a68e20dad90cc8a081dac0f8465b70b72c6802d7e0f04b10a0951a316426d8be",
+      "sourceSha256": "bcfac19e739ad616e075c40ea83ac0127d3e56f6f4ebcef15b83ab9b0e41eb4d"
+    },
+    {
+      "path": "app/data/modules.json",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "source": "tools/modules/modules.py",
+      "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
+      "sha256": "f69623da790f897cf7a62fae49c748ca1660ece4603a6c6512100e99935017af",
+      "sourceSha256": "39a7d54ef7c97dd4e46e198a639c51e23c7ff5e6c079807cd7593fd64177b201"
     }
   ],
   "styles": {
@@ -237,76 +3531,95 @@
     "author": "Nightline Rush / mars-tw",
     "source": "tools/catalog.mjs",
     "rebuild": "node tools/catalog.mjs",
-    "sourceSha256": "fed10167f32900e5320a33ce179cec330f08c134c6df5e2a99888819e7ec4fb2",
+    "sourceSha256": "6bc15056b277b33f3311c6c7145f0202f74df3d50a019ae497bef36e08d25b6c",
     "cars": {
-      "c01": "a3feb436f45eb21c300ba2cd6eeb668364e73727be6855affa2f93977f811659",
-      "c02": "dcacf5649ba990d3478e1f6518c28f291e0866dcb7afdbf0fa1a2e1a1b3116ca",
-      "c03": "a46cf308e6f08043335e075169f4228a529bc558ada7d4e713fb9798d464e074",
-      "c04": "8c6abae4eaba5480aff7fd099f8aa7d2e3fa99a89ff6e79863f9e99fedd67ec8",
-      "c05": "0dd935738e1d77aa1fdd9ac92f9d9d6f36c51771807350c98b96946393a52e2d",
-      "c06": "d588bc2491afa16b414bec4d294c4c317c9a175ebee94b82d443f89c9cfa3537",
-      "c07": "ad8f07f9e4bab653ca7d2c32df720b5396b74bf9829957b2d31723bc3a34e54a",
-      "c08": "549f3f6706b4d5f751950a7db2ca5cfeb6a1bfad5892742c8a53643279d569f0",
-      "c09": "9892c01a3958607ba79a1c4999e5e1919eaede2b391cd1d1a922e6f530f94863",
-      "c10": "109eab9876e3e7bb96e2e1211d22cafe78a05db3a25a1fc743d2a93222cdfe44",
-      "c11": "b6e559f97a66c9277e56bb424bd42f63aa1aedeb7ef91e01161d85106a5992eb",
-      "c12": "7320798aa1061bf23bc6105814712cd0ca0f3ded5fb38a66403059596b0a6692",
-      "c13": "dc666f3b572ab274cbcbe93e7e86df545c7d6c6a90363a5854c0534024c06782",
-      "c14": "9657aec83ad36a864c49410031e52079102bc0bbfd52c9ecf25c851047c64826",
-      "c15": "202c20f6c532396dc4cfd05a42f6bc0ec7aae1f3975945d1204925b06cc54e9e",
-      "c16": "005a1389ff966cfbba15b0995999aa9126dec907eeb6a7e448339cd76b6c436f",
-      "c17": "5f8bc58b45061e6036173d8c9324e06e4131949a2655e3c3e6e573098375f711",
-      "c18": "0b54297e3167521ce5970d568be42dccec50941ab84b0534c2f0ddfc8c564ffd",
-      "c19": "9b6ac4ae30580b3f598a40162095f5c8726c8b90bdaaaab5712fa780f3749fbf",
-      "c20": "061fe4534149e9f6a61693107ac01416f43d3741d3b25491776a32c69820eb58",
-      "c21": "e958d42ad1e5e3d8c289570bd7e21e7fd1a9d87d10435bae29c0cbb772a4787d",
-      "c22": "6886e5308f47857949b06001ec10309f68e4dd1ba3e360a9d3984c555ed39e26",
-      "c23": "e289149f72bd8f6e228db63a696022a94978d9d6a536258da1e944afadc7a774",
-      "c24": "d1c8efd9551c245d09fd7deb768ffd652d3f0e626efcdf8905a6671c3739f113",
-      "n1": "c8ead46da42d2f4286696f0e1044fb46dfe64185adff0f2224a5faf8954858d8",
-      "n2": "b7400fa243a28408565c42ec3b168c6b84891cdd6f0f5df95966e1fd2c241b23",
-      "n3": "c68cfc8dd9cbf9e5d60abdc5bd88b8c03d0bcbe73d6196874005177022fbd501",
-      "story0": "6014b14f9ece62368d411dca68f87cb20ae7a311d7b962abc255af0c573fd895",
-      "story1": "94c3a6a7c4da30975266ab42781e787321b1c1747f6c815de52849652f334a99",
-      "story2": "ae37b06816a8abf924f2c84e98345a327bc704258cacdbdce855ad2425dfce6b",
-      "story3": "e8e2b832e7dd3d2e70a7791581761272957febaeac7fce9351edee67e77db65d",
-      "story4": "aeea86c3246b410b71e2f80124c246894110c22ceb127e18057014bd05690630",
-      "boss1": "9cb1ae50c26f57bd88c4cab8a9ed155f9a494cf0b77443a53dab125c1ab4ab75",
-      "boss2": "4807533efd22b529c7c42cdda130c958a334dfed7dd88427f47c5e16807d64ff",
-      "boss3": "1988a5b765ad2b846810172d779da7be00ceb48c179337fb3d9f9acb71323581",
-      "boss4": "a5aed4987d16a8c0b4fd6787aa95a544aa1777b281aa769b1aa1c4db02beeaf6",
-      "boss5": "bfaee5a5281d5d0e77b68124021bcdb36c6c6d23e2daa2072763284f506910ce",
-      "zero": "031e1ee0b24afc1a63c0e89fe2a56450c7a9acb9750fb0f5628830bab59e17ad",
-      "w01": "3686aeba5cb1d11526d1c0e05057ee7e00c8cba271d5d677a01933deea38970d",
-      "w02": "8286c31659a61f88af2b4e15318e5b234f31a700e94e5d3adc12cc2fdd9b5933",
-      "w03": "fa206f4832456ee5ce02cbd4019e7fe005b3dc2fe63f350184e3ac0d59fbd88a",
-      "w04": "66743d62f1013506fb13bbff4a88220bd22a1cbcdca3387480f759ab7199baf4",
-      "w05": "fd9605ff0ce50c4e5a6d7e267b85ef42761a58b8f57e2675961e6401cbbf1237",
-      "w06": "5f16e02d8fd50ab128e93c6aa7b690d88eefcb353741e022b7b240da97748921",
-      "w07": "80a545b199b51eb34cf3760010b15bcb08ff200244be92c66c3bdfa085fc6d2f",
-      "w08": "88e33becc91e13fda505809b7622cd87a6a20516f49415bde62598163bcf5dd3",
-      "w09": "5af8a5d5c694c6558b463b9db60e327d3c8c16ad5609416e782967cc81a167e6",
-      "w10": "8c92ac124e5942a40d9e841738cb3a173aba1504372feddb56af31eb988dab41",
-      "w11": "04b0cfe667b1858d438521df09d5e33a07a617f3839d5201d283f0ca58ce857e",
-      "w12": "d00327727707357e484fee7fbaaebd9ab24a934b9f002dbfb030a98be72b9e39",
-      "w13": "f08b070bc801930ea3f811490d4401e397defa1172f6146320d1b930f4ec8c4f",
-      "w14": "47334899d42be7aa2288cb9e54bc98fe29247c6f114ce1e830a47543b9274ce0",
-      "w15": "36ed4635358a31e02640ede743b89e4447cf26307c511f29384c84b3c2d07c97",
-      "w16": "690f0b7130ac6f2d4055ca97b06bf823673e0edbd8d3d899e3e70fad96d2d7ea",
-      "w17": "613f83374231d1551b6910c8eb02e67fb6ec4d77c62f92b0ea6f3c1d68c9d7b5",
-      "w18": "44d1ba381ea6444553101d1abab502191eac698784434e17c3be5d365d72e828",
-      "w19": "00f47ac7eb1930d95cc4e0cf71b465570392159ed927e5354a407594e42a0603",
-      "w20": "f461830305f57a3c2b369144ac79a82bd60bdce89250cee3f88feb819a2b932c",
-      "w21": "3f35a52a94e1bc924c463495d83cf4819f4f136305dc83e8ac35340fae65dbf8",
-      "w22": "0006fa7347f35067f85c4ce9c24b7f03fbc4eeafbf5550c3bcbffeedb72a3355",
-      "w23": "a798fbddf682c44a2b38c6d710f4c6f1cb54322b11cccffec6fa5323a3735ae7",
-      "w24": "388923d9a1e48fa014495579069739aade19ad62ea049a90d838d991d584c2c7",
-      "season0": "c8791d3bee404aeb341267fd873520111f1afd11eacc1137cb0d3a7ad5b2252c",
-      "season1": "7824459c50486610081262aa9c731365c61db99d6bf288e5d67e6cbc0d0cb7a1",
-      "season2": "8dafd3f493753c345b781a64712f6c68f14d397aba744c7defd8bdbaefccdec1",
-      "r01": "97aee8a7df71bff9bccf37a297dbfb031348cd8d6090b2904ea5cb0f81e310a0",
-      "r02": "699ea56f302aae56c930aef9447e49ad3991fb5185ba0b03b06d689096efe45d",
-      "r03": "0db5cc3f3bb1d0ea85e92bd65c65f8961ef6d230d131767487af2928ed79b514"
+      "c01": "0f3299926d6977e90232337bdfe899e31118faaebb42d617585ea4ee72b59822",
+      "c02": "45898be9b989d42d988560d63c9579322c014bdf86fc0e84726e7ba6ef61570f",
+      "c03": "674286d2986020c05a0a47b0d0d0c8623a28a4150e8207a81d566eab152fc4d7",
+      "c04": "dda8c76007149dd5330bd365651054bb8ef4e9d9f8e7e3f386eada3ad8af7ac4",
+      "c05": "e9e760601dfe509305c10f1ca530fa243fb8b8e8d3d2f5b163437ca36ede2ded",
+      "c06": "3f03dbdea1f8eee6ee67128d2bea96ae833c670428ed7e146ce597022344f256",
+      "c07": "32a8c2203341af23725461d987990adc954129058282c02b977ab784fd9d8e39",
+      "c08": "c36b89050505e9fa7640f73cc25eb4de49848fde78a486d458d0c76a7f06c986",
+      "c09": "024457e255e08ccd3eab5a9e34838932fa983029de2876f42ac0bffc39897bad",
+      "c10": "e5d39a56ebd6dcc333b79af1bd946e533b2f646876cd7e5cf185ed83faa061bd",
+      "c11": "b6e699341181dbf56089384b3b37f49fc10b18a539bd595166e834e932f57672",
+      "c12": "b0aae9474e753b83079fe4d6cc487f0c83fc021275fbcf2776290afee6631a60",
+      "c13": "541f2d054e0670d0f405e095f581202e0bcb54f01c55e81eb29637a403c4d043",
+      "c14": "cdf25e9dc291e7860b840703817590e84f9a3df4840424ebd6f9cc1dcfd4a098",
+      "c15": "fb78d2497155a7b3b61d3f6cb6b9e62e10f44560113d9df101e2b847d16d9897",
+      "c16": "bc17869d366eb37ec40693bc46a1cb53f7db74a0c3a2b0a0239fc94688747f09",
+      "c17": "a35a09620e708ee4c79889608291646ea1c30ce569bac60ec1408b167b689b54",
+      "c18": "5f4280740bd99bdb41e465f5d1932a17de64897663426231e955995db7cfb5e0",
+      "c19": "36acd495053f7c0b666b09e278acef65986250d50e88defb9a2fdaf4479279c0",
+      "c20": "757b6f28ddb6488ab1609b55e6c6c3d350486505d17e12e2e1c83cee95fbae81",
+      "c21": "b47e3e0330f577a907d112f37f9dbb815a01dd1453e58809aeaf1e78ac567be9",
+      "c22": "2252a74646cb2c6ed000223a629131e0b12a14009d15885be4706be3cc65ffe7",
+      "c23": "fd02f5603f474352d9fa83587cf439be814cce4c0a10a8b2beb01693f6f0940f",
+      "c24": "d5adaed0f3e55314b94c0a2a6e20a4ca72dfd3ab77783e44982024c9624e1fe6",
+      "n1": "937ee7fb1287852fe147d86902bd4387c1d86262415add2d650002bdb4f8bede",
+      "n2": "169cf305376e678d9e56658657312a4fb48616223328214beffd30b46242c42b",
+      "n3": "7d689a4f960be98e3b68046cd203cd0a87785c380161a46e42c18dc07bec32fb",
+      "story0": "2961aa36ffea6201ab8da506614b6f53818e9f20dbbbc8780baa0000b0c272d3",
+      "story1": "a61537d7f70ce63c2d63ad417e3ce977069af5b788587d2e0c042ef9863b7851",
+      "story2": "612d68a6fa688d2c4c38a8619e972063f93382aec5c01597cfb9d6997a212bc8",
+      "story3": "6be1297b64bbf73771d5432a9a31a3cafc049b54864e28c309e382a6adccc3e7",
+      "story4": "56efa2c9ff10c8052be29525e5852cb236a1e9d0f2d1891bf7fcc1c6f574f502",
+      "boss1": "46a6d616a7da3df3fb004fc9caacbedd082483a6ef920f6d8b7ff912a422debc",
+      "boss2": "802e0ec47b38fcafa9d74caf43a076efd498da1ecdfa75bb8414a883dcdf1fd2",
+      "boss3": "15719cfecb647657f090aefff57226e6f25c680ab06ec8294cfd072a8690953c",
+      "boss4": "f76f81475ba5c6a7e88f13ad9013274294953e9acb9d7ef06b4b43375ffe0022",
+      "boss5": "47b6594b25be3bb57e58b61f19f0371f1c014303ba59565d12eb035f45a73113",
+      "zero": "58e779e27859700db66fa0a4f6fa9764a2222a844d9f70a577b6aed128c7b614",
+      "w01": "265a663f465cf05afcef787f84a2380a8d4e4c5f02742f00211ccfb88a6a3a17",
+      "w02": "bdffdb990ca30461d04381a01cf070865c6be8130697694acc897260d5e575d2",
+      "w03": "5e621f69fe9b725591a7664974bb4301244b024d07ac404e5b4b0ffce4fa057a",
+      "w04": "9260e8465448a993973e035298985992e135bcf4a49ff0ce5a4e762e812481f1",
+      "w05": "2f3f1446e152ac825999d96b7b5ac9558298a1e6d6d0d8275dc34c2a5d53a7ad",
+      "w06": "cb4552a1a89255b5e10fd41042ecf8903469276d9467b4b387fd1ccebd724a8d",
+      "w07": "5a73e1870547159be63c812cf8719e003b40627bdc8de55707f6739652fb6759",
+      "w08": "33e3ec01d651bb0ae73d51ab96b28be526234eafba7906692c5ef280cf9da219",
+      "w09": "22db9664f84baa7667b9b7e0af7ff757a42c8952c8644ed9f22713681ceb5b99",
+      "w10": "256941891f3cf47eb792fd6404c55265db0a5928656188c6d8a2c6e4f86fea45",
+      "w11": "eb9fe9ca0caecb2fce58461132572255603fb80382bc52815dacde3126d5aa11",
+      "w12": "ae4d5dfde73e4a8170cf82718037dd9d79ec64d2e2a7b42f9fd8591b5f582c0b",
+      "w13": "9453a3701c5a0b168c268a64c68c87a52672eaec1bed15f8291cca867df9c35f",
+      "w14": "98fe8e331b24a9093771342210d658df812c0382b9d6dc5edd949ce7dde749ce",
+      "w15": "0d06d72eb86577f76793fe2f3fd826de370d934ec9f56c6d218272c8cbed0b86",
+      "w16": "80a08a363cc9b1154598de5654fb45b07e3af6df9dd004f6a4eb7a977b1be6c1",
+      "w17": "5e9fba60e75abca103c0fa7b80df4dd79190d467cb775bca1ad9ee0c34bb881a",
+      "w18": "684453b29b0fc036b9f28b6f923bcdd63453253e4b05d6dec5e0f8b53d5c306a",
+      "w19": "f6cd60a7b473ccaa754282019f47c7957d86deb40bbd288e29330ace2cf1aaaf",
+      "w20": "08f25ee5f838848271e2713233bdeaa16cb8da2e94af3c3e0ccd8adaf811aca5",
+      "w21": "be924522122d1cc0db655932e8b16c2316d67d57b0609cbaab7b1e4fde1661c3",
+      "w22": "fb95a7a6ca94f261d8baee7880a00a76cc6a0fee8094d2d66aafe552848c0401",
+      "w23": "6a9e1db8598baa687e57cc1f10e285287a82744505521a72e5171d5adfa944b0",
+      "w24": "74023956cf6581f95020864cae1dd96a5f3d3f6055f205a86aaf700d66bab967",
+      "season0": "ae1203e77154eba0eae3f4d90d373b1f38cc1f2e0267f686c41361d2b5f2543d",
+      "season1": "198f05f22db268c30807bf4f20b0c3045bbea62f25738ccdb27ecd18503822ba",
+      "season2": "95a8c1f71f81cdaccfa9c1ca6830cbf9b6f18350c5fb3da4ac0cc332f5134d9d",
+      "r01": "fb4d05290e1d89372d9a5e2b1f78a117a8a90655a36760d53d693353709da1cb",
+      "r02": "3ac8cc2120612191187783af81d5afaf07dfa9424893b6593eb703867216bb45",
+      "r03": "fbc373fd7b1aedb36190850b85f3a00c69cba9aea9028a579ee7878baca6db1e",
+      "ace01": "b14c09ee28fc1ee87a68dd3013c4a32ec0c083ba07c43e7cc36e983851837794",
+      "ace02": "0a4968343abfb907936d9a646ed820492c4dbf0abe2f66acc2a3429cfe1ddb9d",
+      "ace03": "b4cfb7f029b5821683d281ea541c5123319f28d644bd7be83df778ea57f12ddb",
+      "legend00": "8bcd2201b3d7ad0811520e6f583bcea6e6aab9585e517cedaeda4eff4acc120c",
+      "legend01": "26c2b7c2e36d8712beed956d40de68f54a061c25d69c330aa58bcdf5ecffdcd0",
+      "legend02": "55d4f02316151e735a49ffa320a198c113207d24bd267595f69b5eed93ee5226",
+      "legend03": "65d1353a2ed4ae2e4590934a96e973133f45dd5d5c6d6581b38abae53404c713",
+      "legend04": "29268341597d0d83ed8eed9a97a593b7ee3054e7e0183cde91f0556ff49810b5",
+      "legend05": "070abdeec846c5fbc26d3af81d799292503bd1a504979662ab5723edc0e7f80e",
+      "legend06": "877762f20a73ee00306c06f8fdcc3c8d8d2614f163a9d5fffef317cc6a5a7905",
+      "legend07": "d0b56fc2a7047a89d89fb59ad6856aa210dff39746cf0bb2f5489d7a399f0246",
+      "legend08": "c7acf57fca4aff4e0246e72c6a18fbbad83ccff84b77bd9917983c3678987b69",
+      "legend09": "5f22542cc74cf42e3d9b8129483eaec5e8bc2e821658ce64d1bb1b1e549a3eb9",
+      "legend10": "33393af1275b4022d3b02902c53ea01142ada588b52fa20a8d758de9f6e98173",
+      "legend11": "280b01908a89cd673c40adb697830fd916a0afd0bfa01f255fb7ea2a4761120c",
+      "legend12": "82df091487e184e02f2a96231c137846c722239655f2c90dfb1ba056b111c331",
+      "legend13": "f54fb9b35651afe68a933b218c3ab34a0aca1e415ed82d8f3d6bfdcb3527308e",
+      "legend14": "dea3661f6c8b978e0182850a2c80f89b3ec5b512ae8331022c141fd56ccf75d8",
+      "legend15": "94333ebddf562fa7c15aa66c31b717a4963464c3773dcd482d926e2bf520da39"
     },
     "decals": {
       "d01": "e470ac13921ce95ce540ee991ff221445126e831b7ff5836b6cc7a516ab8e84d",
@@ -382,5 +3695,10 @@
       "d71": "4fdb46519927c76c49ae9e13363d5344ab2e311e36cfd4dc85aad30bb4759a1e",
       "d72": "23bf0c75a26a6e934d68d7ac51b7bdf349a211ed1f3d6d9d74ab2a68817874de"
     }
+  },
+  "coachwork": {
+    "source": "skins/source/coachwork.json",
+    "builder": "tools/coachwork.py",
+    "sourceSha256": "a73f88bddeb4c33aeca25b30b03c91017f3a0af1166ce8830600f9fa0c493362"
   }
 }

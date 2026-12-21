@@ -39,7 +39,7 @@ func _ready():
 
 static func race_cue(track:int,mission:Dictionary)->int:
 	if track==8||mission.get("kind","")=="apex"||mission.get("id","")=="m80":return XUAN
-	return PASS if track in [1,4,7,9,10] else PORT
+	return PASS if track in [1,4,7,9,10,13] else PORT
 
 func play_cue(id:int,competition=false,preview=false):
 	if id<0||id>=FILES.size():return

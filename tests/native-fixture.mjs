@@ -27,5 +27,6 @@ const attempt=N.deviceAction(session.data,{op:'start',id:'tour11',motion:3,tour:
 r.deviceRun=attempt.payload
 r.tourStart={...N.start({mid:'tour11',track:9,grid:[{spec:attempt.payload.out.spec}]}),you:0}
 writeFileSync(process.argv[3]||'.cache/frames7.json',JSON.stringify(r))
-const routes=Array.from({length:12},(_,track)=>N.start({mid:'play0',track,grid:[{spec:N.car()}]}).cfg)
+function careerRouteCount(){return session.payload.series===1?15:12}
+const routes=Array.from({length:careerRouteCount()},(_,track)=>N.start({mid:'play0',track,grid:[{spec:N.car()}]}).cfg)
 writeFileSync(join(dirname(process.argv[3]||'.cache/frames7.json'),'sections.json'),JSON.stringify(routes))

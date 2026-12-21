@@ -1,4 +1,1085 @@
 {
+ "stories": {
+  "roster": [
+   {
+    "act": 0,
+    "person": 0,
+    "key": "legend00",
+    "code": "19",
+    "title": [
+     "複寫的簽名",
+     "Carbon signature"
+    ],
+    "style": [
+     "提早點煞",
+     "Early braking"
+    ],
+    "tip": [
+     "先點煞車再切彎心，出彎才補氮氣。",
+     "Brakes early, clips the apex, boosts on exit."
+    ],
+    "ids": [
+     "d001",
+     "d002",
+     "d003",
+     "d004"
+    ],
+    "need": 0
+   },
+   {
+    "act": 0,
+    "person": 1,
+    "key": "legend01",
+    "code": "86",
+    "title": [
+     "二手車的主人",
+     "Second owner"
+    ],
+    "style": [
+     "長甩尾",
+     "Long slide"
+    ],
+    "tip": [
+     "從外側提早起甩，拉長出彎角度。",
+     "Starts wide and holds a long slide."
+    ],
+    "ids": [
+     "d011",
+     "d012",
+     "d013",
+     "d014"
+    ],
+    "need": 0
+   },
+   {
+    "act": 0,
+    "person": 2,
+    "key": "legend02",
+    "code": "23",
+    "title": [
+     "晚到的約定",
+     "Overdue"
+    ],
+    "style": [
+     "晚煞搶彎",
+     "Late apex"
+    ],
+    "tip": [
+     "壓到彎前才收油，走內線搶先反打。",
+     "Lifts late and countersteers on the inside."
+    ],
+    "ids": [
+     "d021",
+     "d022",
+     "d023",
+     "d024"
+    ],
+    "need": 0
+   },
+   {
+    "act": 0,
+    "person": 3,
+    "key": "legend03",
+    "code": "42",
+    "title": [
+     "第三輛車",
+     "Third car"
+    ],
+    "style": [
+     "雨線抓地",
+     "Wet line"
+    ],
+    "tip": [
+     "雨天避開內線積水，提早回正。",
+     "Avoids a wet apex and straightens early."
+    ],
+    "ids": [
+     "d031",
+     "d032",
+     "d033",
+     "d034"
+    ],
+    "need": 0
+   },
+   {
+    "act": 1,
+    "person": 4,
+    "key": "legend04",
+    "code": "08",
+    "title": [
+     "第二段加速",
+     "Second wind"
+    ],
+    "style": [
+     "起步突圍",
+     "Launch"
+    ],
+    "tip": [
+     "起跑就用第一段氮氣，長直線再開第二段。",
+     "Boosts off the grid and again on long straights."
+    ],
+    "ids": [
+     "d041",
+     "d042",
+     "d043",
+     "d044"
+    ],
+    "need": 2
+   },
+   {
+    "act": 1,
+    "person": 5,
+    "key": "legend05",
+    "code": "50",
+    "title": [
+     "祖父的五十號",
+     "Number fifty"
+    ],
+    "style": [
+     "平順弧線",
+     "Smooth arc"
+    ],
+    "tip": [
+     "走中線，提前收油，少用甩尾。",
+     "Centers the car, lifts early and limits slip."
+    ],
+    "ids": [
+     "d051",
+     "d052",
+     "d053",
+     "d054"
+    ],
+    "need": 2
+   },
+   {
+    "act": 1,
+    "person": 6,
+    "key": "legend06",
+    "code": "77",
+    "title": [
+     "兩份報告",
+     "Two reports"
+    ],
+    "style": [
+     "分段計時",
+     "Split time"
+    ],
+    "tip": [
+     "照固定路段間隔短噴，入彎立刻收油。",
+     "Fires measured pulses at fixed distance intervals."
+    ],
+    "ids": [
+     "d061",
+     "d062",
+     "d063",
+     "d064"
+    ],
+    "need": 2
+   },
+   {
+    "act": 1,
+    "person": 7,
+    "key": "legend07",
+    "code": "33",
+    "title": [
+     "風裡的路書",
+     "Wind notes"
+    ],
+    "style": [
+     "預讀連彎",
+     "Look ahead"
+    ],
+    "tip": [
+     "看得遠，從第一個彎就替下一彎留位置。",
+     "Sets up the next corner before leaving the first."
+    ],
+    "ids": [
+     "d071",
+     "d072",
+     "d073",
+     "d074"
+    ],
+    "need": 2
+   },
+   {
+    "act": 2,
+    "person": 8,
+    "key": "legend08",
+    "code": "90",
+    "title": [
+     "無字合約",
+     "Blank contract"
+    ],
+    "style": [
+     "尾流追擊",
+     "Slipstream"
+    ],
+    "tip": [
+     "壓低風阻跟車，蓄滿尾流後切出加速。",
+     "Follows in the draft, then pulls out to boost."
+    ],
+    "ids": [
+     "d081",
+     "d082",
+     "d083",
+     "d084"
+    ],
+    "need": 5
+   },
+   {
+    "act": 2,
+    "person": 9,
+    "key": "legend09",
+    "code": "28",
+    "title": [
+     "獎盃的去處",
+     "Custodian"
+    ],
+    "style": [
+     "後段衝刺",
+     "Closer"
+    ],
+    "tip": [
+     "前半段節省氮氣，把直線留到最後。",
+     "Saves the bottle for the last stretch."
+    ],
+    "ids": [
+     "d091",
+     "d092",
+     "d093",
+     "d094"
+    ],
+    "need": 5
+   },
+   {
+    "act": 2,
+    "person": 10,
+    "key": "legend10",
+    "code": "05",
+    "title": [
+     "原封退回",
+     "Return to sender"
+    ],
+    "style": [
+     "高速外拋",
+     "Wide sweep"
+    ],
+    "tip": [
+     "帶著速度走寬弧線，在長直線拉開距離。",
+     "Carries wide arcs into long straight runs."
+    ],
+    "ids": [
+     "d101",
+     "d102",
+     "d103",
+     "d104"
+    ],
+    "need": 5
+   },
+   {
+    "act": 2,
+    "person": 11,
+    "key": "legend11",
+    "code": "11",
+    "title": [
+     "黃旗那一側",
+     "Yellow flag"
+    ],
+    "style": [
+     "短甩反打",
+     "Snap drift"
+    ],
+    "tip": [
+     "彎心前短甩，轉向反打後再踩油門。",
+     "Slides briefly and counters before the apex."
+    ],
+    "ids": [
+     "d111",
+     "d112",
+     "d113",
+     "d114"
+    ],
+    "need": 5
+   },
+   {
+    "act": 3,
+    "person": 12,
+    "key": "legend12",
+    "code": "66",
+    "title": [
+     "焦黑的圖紙",
+     "Scorched plans"
+    ],
+    "style": [
+     "換檔補壓",
+     "Shift boost"
+    ],
+    "tip": [
+     "換檔後立刻補氮氣，減少動力空檔。",
+     "Adds boost as the next gear engages."
+    ],
+    "ids": [
+     "d121",
+     "d122",
+     "d123",
+     "d124"
+    ],
+    "need": 8
+   },
+   {
+    "act": 3,
+    "person": 13,
+    "key": "legend13",
+    "code": "13",
+    "title": [
+     "消失的九秒",
+     "Missing seconds"
+    ],
+    "style": [
+     "無聲換線",
+     "Late switch"
+    ],
+    "tip": [
+     "入彎守外側，接近出口才突然換線。",
+     "Stays outside before a late change of line."
+    ],
+    "ids": [
+     "d131",
+     "d132",
+     "d133",
+     "d134"
+    ],
+    "need": 8
+   },
+   {
+    "act": 3,
+    "person": 14,
+    "key": "legend14",
+    "code": "07",
+    "title": [
+     "合約的背面",
+     "Other side"
+    ],
+    "style": [
+     "守住內線",
+     "Inside guard"
+    ],
+    "tip": [
+     "後車靠近就守彎心，直線才讓出空間。",
+     "Defends the inside under pressure."
+    ],
+    "ids": [
+     "d141",
+     "d142",
+     "d143",
+     "d144"
+    ],
+    "need": 8
+   },
+   {
+    "act": 3,
+    "person": 15,
+    "key": "legend15",
+    "code": "000",
+    "title": [
+     "零號的證詞",
+     "Testimony 000"
+    ],
+    "style": [
+     "交替攻勢",
+     "Alternating attack"
+    ],
+    "tip": [
+     "長彎持續甩尾，短彎壓內線，最後一段全力衝刺。",
+     "Slides through sweepers, cuts short turns, attacks late."
+    ],
+    "ids": [
+     "d151",
+     "d152",
+     "d153",
+     "d154"
+    ],
+    "need": 8
+   }
+  ],
+  "acts": [
+   [
+    "起跑線的目擊者",
+    "Witnesses"
+   ],
+   [
+    "維修站的證物",
+    "Workshop files"
+   ],
+   [
+    "合約裡的名字",
+    "Signatories"
+   ],
+   [
+    "黑峰的證詞",
+    "Testimony"
+   ]
+  ]
+ },
+ "league": {
+  "palette": [
+   "",
+   "fc421e",
+   "0bcfb9",
+   "377cff",
+   "ecf5ff",
+   "ffb31d",
+   "b64cff",
+   "27293a",
+   "c5144c",
+   "96e531"
+  ],
+  "trims": [
+   "f5f9ff",
+   "151e32",
+   "092552",
+   "ffc052",
+   "e43448",
+   "273248",
+   "59eaff",
+   "fed15a",
+   "ffd9a8",
+   "102022"
+  ],
+  "classes": [
+   {
+    "ch": 12,
+    "seed": 12402,
+    "person": 1,
+    "car": "ace01",
+    "name": "Breakwater RS",
+    "model": "r01",
+    "tier": 2,
+    "pi": 532,
+    "stats": [
+     86,
+     92,
+     89,
+     88,
+     94,
+     86
+    ],
+    "parts": [
+     1,
+     2,
+     1,
+     1,
+     2
+    ],
+    "place": [
+     "澎湖・風弦跨海橋",
+     "Penghu / Cable Strait"
+    ],
+    "title": [
+     "潮汐刻度",
+     "Tide Lines"
+    ],
+    "rivals": [
+     1,
+     2,
+     4,
+     6,
+     9
+    ],
+    "qualifier": [
+     "林曜在橋面畫下兩條線。穿過第一座橋塔前，別急著把氮氣用完。",
+     "Yao marks two lines on the bridge. Save some nitro for the long straight beyond the first tower."
+    ],
+    "final": [
+     "林曜把出彎的路線交給你。這次他守內線，你得在橋尾前找到超車的空間。",
+     "Yao shares his exit line, then takes the inside. Find a way past him before the last span."
+    ],
+    "ids": [
+     "heat0",
+     "crown0"
+    ],
+    "bends": [
+     [
+      164,
+      180,
+      0,
+      0.5585053606381855
+     ],
+     [
+      426,
+      144,
+      0.5585053606381855,
+      -1.0821041362364843
+     ],
+     [
+      596,
+      168,
+      -0.5235987755982988,
+      1.3788101090755203
+     ],
+     [
+      954,
+      155,
+      0.8552113334772214,
+      -0.7504915783575616
+     ],
+     [
+      1170,
+      149,
+      0.10471975511965978,
+      -0.9599310885968813
+     ],
+     [
+      1399,
+      164,
+      -0.8552113334772214,
+      0.8552113334772214
+     ],
+     [
+      1727,
+      180,
+      0,
+      0.5585053606381855
+     ],
+     [
+      1989,
+      144,
+      0.5585053606381855,
+      -1.0821041362364843
+     ],
+     [
+      2159,
+      168,
+      -0.5235987755982988,
+      1.3788101090755203
+     ],
+     [
+      2517,
+      155,
+      0.8552113334772214,
+      -0.7504915783575616
+     ],
+     [
+      2733,
+      149,
+      0.10471975511965978,
+      -0.9599310885968813
+     ],
+     [
+      2962,
+      164,
+      -0.8552113334772214,
+      0.8552113334772214
+     ],
+     [
+      3290,
+      180,
+      0,
+      0.5585053606381855
+     ],
+     [
+      3552,
+      144,
+      0.5585053606381855,
+      -1.0821041362364843
+     ],
+     [
+      3722,
+      168,
+      -0.5235987755982988,
+      1.3788101090755203
+     ],
+     [
+      4080,
+      155,
+      0.8552113334772214,
+      -0.7504915783575616
+     ],
+     [
+      4296,
+      149,
+      0.10471975511965978,
+      -0.9599310885968813
+     ],
+     [
+      4525,
+      164,
+      -0.8552113334772214,
+      0.8552113334772214
+     ],
+     [
+      4853,
+      180,
+      0,
+      0.5585053606381855
+     ],
+     [
+      5115,
+      144,
+      0.5585053606381855,
+      -1.0821041362364843
+     ],
+     [
+      5285,
+      168,
+      -0.5235987755982988,
+      1.3788101090755203
+     ]
+    ]
+   },
+   {
+    "ch": 13,
+    "seed": 13807,
+    "person": 3,
+    "car": "ace02",
+    "name": "Hinomori 4R",
+    "model": "r02",
+    "tier": 3,
+    "pi": 703,
+    "stats": [
+     86,
+     93,
+     101,
+     106,
+     102,
+     82
+    ],
+    "parts": [
+     3,
+     1,
+     2,
+     2,
+     3
+    ],
+    "place": [
+     "阿里山・雲杉林道",
+     "Alishan / Cedar Run"
+    ],
+    "title": [
+     "霧中的節拍",
+     "Cadence in Mist"
+    ],
+    "rivals": [
+     3,
+     5,
+     7,
+     11,
+     0
+    ],
+    "qualifier": [
+     "星野凜請你跟著山路的反光柱練反打。兩座岩洞之間有一組連續彎。",
+     "Rin reads the reflectors to time her countersteer. Watch for the linked turns between tunnels."
+    ],
+    "final": [
+     "雨水從岩壁滲出。凜的四驅車很早就能加速，壓住第一個彎的速度，搶第二個彎的出口。",
+     "Water seeps across the road. Brake early into the first turn to beat Rin’s all-wheel drive on the next exit."
+    ],
+    "ids": [
+     "heat1",
+     "crown1"
+    ],
+    "bends": [
+     [
+      70,
+      133,
+      0,
+      1.0821041362364843
+     ],
+     [
+      227,
+      126,
+      1.0821041362364843,
+      -1.5707963267948966
+     ],
+     [
+      377,
+      125,
+      -0.4886921905584123,
+      0.9599310885968813
+     ],
+     [
+      556,
+      155,
+      0.47123889803846897,
+      -1.7278759594743862
+     ],
+     [
+      739,
+      168,
+      -1.2566370614359172,
+      2.007128639793479
+     ],
+     [
+      985,
+      122,
+      0.7504915783575618,
+      -0.8028514559173916
+     ],
+     [
+      1133,
+      118,
+      -0.05235987755982989,
+      0.05235987755982989
+     ],
+     [
+      1321,
+      133,
+      0,
+      1.0821041362364843
+     ],
+     [
+      1478,
+      126,
+      1.0821041362364843,
+      -1.5707963267948966
+     ],
+     [
+      1628,
+      125,
+      -0.4886921905584123,
+      0.9599310885968813
+     ],
+     [
+      1807,
+      155,
+      0.47123889803846897,
+      -1.7278759594743862
+     ],
+     [
+      1990,
+      168,
+      -1.2566370614359172,
+      2.007128639793479
+     ],
+     [
+      2236,
+      122,
+      0.7504915783575618,
+      -0.8028514559173916
+     ],
+     [
+      2384,
+      118,
+      -0.05235987755982989,
+      0.05235987755982989
+     ],
+     [
+      2572,
+      133,
+      0,
+      1.0821041362364843
+     ],
+     [
+      2729,
+      126,
+      1.0821041362364843,
+      -1.5707963267948966
+     ],
+     [
+      2879,
+      125,
+      -0.4886921905584123,
+      0.9599310885968813
+     ],
+     [
+      3058,
+      155,
+      0.47123889803846897,
+      -1.7278759594743862
+     ],
+     [
+      3241,
+      168,
+      -1.2566370614359172,
+      2.007128639793479
+     ],
+     [
+      3487,
+      122,
+      0.7504915783575618,
+      -0.8028514559173916
+     ],
+     [
+      3635,
+      118,
+      -0.05235987755982989,
+      0.05235987755982989
+     ],
+     [
+      3823,
+      133,
+      0,
+      1.0821041362364843
+     ],
+     [
+      3980,
+      126,
+      1.0821041362364843,
+      -1.5707963267948966
+     ],
+     [
+      4130,
+      125,
+      -0.4886921905584123,
+      0.9599310885968813
+     ],
+     [
+      4309,
+      155,
+      0.47123889803846897,
+      -1.7278759594743862
+     ],
+     [
+      4492,
+      168,
+      -1.2566370614359172,
+      2.007128639793479
+     ],
+     [
+      4738,
+      122,
+      0.7504915783575618,
+      -0.8028514559173916
+     ],
+     [
+      4886,
+      118,
+      -0.05235987755982989,
+      0.05235987755982989
+     ],
+     [
+      5074,
+      133,
+      0,
+      1.0821041362364843
+     ],
+     [
+      5231,
+      126,
+      1.0821041362364843,
+      -1.5707963267948966
+     ],
+     [
+      5381,
+      125,
+      -0.4886921905584123,
+      0.9599310885968813
+     ]
+    ]
+   },
+   {
+    "ch": 14,
+    "seed": 14422,
+    "person": 14,
+    "car": "ace03",
+    "name": "Viper GT-X",
+    "model": "r03",
+    "tier": 4,
+    "pi": 903,
+    "stats": [
+     102,
+     99,
+     96,
+     91,
+     89,
+     106
+    ],
+    "parts": [
+     7,
+     3,
+     3,
+     2,
+     1
+    ],
+    "place": [
+     "台北・午夜環線",
+     "Taipei / Midnight Ring"
+    ],
+    "title": [
+     "最後一扇窗",
+     "Last Window"
+    ],
+    "rivals": [
+     14,
+     12,
+     10,
+     8,
+     13
+    ],
+    "qualifier": [
+     "Selena 將車隊的遙測資料藏進環線的計時站。跟住前車，進入高架前先取得前三名的有利位置。",
+     "Selena left the team telemetry at a timing gate. Draft the pack and move up before the viaduct."
+    ],
+    "final": [
+     "計時站記下最後一圈。Selena 說，誰先衝線，誰就帶著她親手調校的 GT-X 回車庫。",
+     "One last lap. Selena promises the first driver home the very GT-X she tuned for this circuit."
+    ],
+    "ids": [
+     "heat2",
+     "crown2"
+    ],
+    "bends": [
+     [
+      98,
+      155,
+      0,
+      0.9599310885968813
+     ],
+     [
+      309,
+      160,
+      0.9599310885968813,
+      -1.2915436464758039
+     ],
+     [
+      575,
+      135,
+      -0.33161255787892263,
+      -0.8726646259971647
+     ],
+     [
+      784,
+      153,
+      -1.2042771838760873,
+      1.6755160819145563
+     ],
+     [
+      966,
+      116,
+      0.47123889803846897,
+      0.6806784082777886
+     ],
+     [
+      1179,
+      174,
+      1.1519173063162575,
+      -1.3089969389957472
+     ],
+     [
+      1393,
+      146,
+      -0.15707963267948966,
+      0.15707963267948966
+     ],
+     [
+      1637,
+      155,
+      0,
+      0.9599310885968813
+     ],
+     [
+      1848,
+      160,
+      0.9599310885968813,
+      -1.2915436464758039
+     ],
+     [
+      2114,
+      135,
+      -0.33161255787892263,
+      -0.8726646259971647
+     ],
+     [
+      2323,
+      153,
+      -1.2042771838760873,
+      1.6755160819145563
+     ],
+     [
+      2505,
+      116,
+      0.47123889803846897,
+      0.6806784082777886
+     ],
+     [
+      2718,
+      174,
+      1.1519173063162575,
+      -1.3089969389957472
+     ],
+     [
+      2932,
+      146,
+      -0.15707963267948966,
+      0.15707963267948966
+     ],
+     [
+      3176,
+      155,
+      0,
+      0.9599310885968813
+     ],
+     [
+      3387,
+      160,
+      0.9599310885968813,
+      -1.2915436464758039
+     ],
+     [
+      3653,
+      135,
+      -0.33161255787892263,
+      -0.8726646259971647
+     ],
+     [
+      3862,
+      153,
+      -1.2042771838760873,
+      1.6755160819145563
+     ],
+     [
+      4044,
+      116,
+      0.47123889803846897,
+      0.6806784082777886
+     ],
+     [
+      4257,
+      174,
+      1.1519173063162575,
+      -1.3089969389957472
+     ],
+     [
+      4471,
+      146,
+      -0.15707963267948966,
+      0.15707963267948966
+     ],
+     [
+      4715,
+      155,
+      0,
+      0.9599310885968813
+     ],
+     [
+      4926,
+      160,
+      0.9599310885968813,
+      -1.2915436464758039
+     ],
+     [
+      5192,
+      135,
+      -0.33161255787892263,
+      -0.8726646259971647
+     ],
+     [
+      5401,
+      153,
+      -1.2042771838760873,
+      1.6755160819145563
+     ]
+    ]
+   }
+  ],
+  "slots": [
+   10,
+   4,
+   4,
+   3,
+   4
+  ]
+ },
  "teams": [
   [
    "赤弦",
@@ -61,6 +1142,30 @@
   [
    "高雄南港區",
    "Kaohsiung Docks"
+  ],
+  [
+   "澎湖・風弦跨海橋",
+   "Penghu / Cable Strait"
+  ],
+  [
+   "阿里山・雲杉林道",
+   "Alishan / Cedar Run"
+  ],
+  [
+   "台北・午夜環線",
+   "Taipei / Midnight Ring"
+  ],
+  [
+   "高雄・星港跨海橋",
+   "Kaohsiung · Starport"
+  ],
+  [
+   "花蓮・斷崖霧線",
+   "Hualien · Mistline"
+  ],
+  [
+   "大阪・環灣隧道",
+   "Osaka · Bayside"
   ]
  ],
  "slots": [
@@ -124,7 +1229,38 @@
     75,
     72,
     69
-   ]
+   ],
+   "livery": {
+    "panel": 5,
+    "row": 0,
+    "name": [
+     "風獵紅隼",
+     "Stooping Kestrel"
+    ],
+    "focus": [
+     0.42,
+     0.52
+    ]
+   },
+   "body": "c01",
+   "shell": {
+    "belt": 80,
+    "hood": 134,
+    "name": [
+     "流線雙門街跑",
+     "Street coupe"
+    ],
+    "shape": "coupe",
+    "base": 260,
+    "fore": 88,
+    "aft": 92,
+    "width": 188,
+    "height": 126,
+    "length": 440,
+    "head": "slash",
+    "tail": "twin",
+    "feature": "slots"
+   }
   },
   "c02": {
    "id": "c02",
@@ -141,7 +1277,38 @@
     72,
     75,
     78
-   ]
+   ],
+   "livery": {
+    "panel": 5,
+    "row": 1,
+    "name": [
+     "渦心龍捲",
+     "Cyclone Eye"
+    ],
+    "focus": [
+     0.5,
+     0.49
+    ]
+   },
+   "body": "c02",
+   "shell": {
+    "belt": 78,
+    "hood": 128,
+    "name": [
+     "短尾掀背斜窗",
+     "Compact liftback"
+    ],
+    "shape": "wedge",
+    "base": 244,
+    "fore": 81,
+    "aft": 83,
+    "width": 181,
+    "height": 127,
+    "length": 408,
+    "head": "pop",
+    "tail": "bar",
+    "feature": "slit"
+   }
   },
   "c03": {
    "id": "c03",
@@ -158,7 +1325,38 @@
     91,
     78,
     87
-   ]
+   ],
+   "livery": {
+    "panel": 5,
+    "row": 2,
+    "name": [
+     "墨武者",
+     "Ink Shogun"
+    ],
+    "focus": [
+     0.39,
+     0.52
+    ]
+   },
+   "body": "c03",
+   "shell": {
+    "belt": 78,
+    "hood": 158.5,
+    "name": [
+     "內收快背",
+     "Pinched fastback"
+    ],
+    "shape": "fast",
+    "base": 267,
+    "fore": 101,
+    "aft": 96,
+    "width": 193,
+    "height": 121,
+    "length": 464,
+    "head": "needle",
+    "tail": "ring",
+    "feature": "scoops"
+   }
   },
   "c04": {
    "id": "c04",
@@ -175,7 +1373,38 @@
     85,
     78,
     71
-   ]
+   ],
+   "livery": {
+    "panel": 5,
+    "row": 3,
+    "name": [
+     "月兔飛梭",
+     "Moon Hare"
+    ],
+    "focus": [
+     0.4,
+     0.47
+    ]
+   },
+   "body": "c04",
+   "shell": {
+    "belt": 88,
+    "hood": 110,
+    "name": [
+     "高頂拉力掀背",
+     "Tall sport hatch"
+    ],
+    "shape": "hatch",
+    "base": 252,
+    "fore": 82,
+    "aft": 62,
+    "width": 182,
+    "height": 141,
+    "length": 396,
+    "head": "split",
+    "tail": "claw",
+    "feature": "roof"
+   }
   },
   "c05": {
    "id": "c05",
@@ -192,7 +1421,38 @@
     82,
     81,
     80
-   ]
+   ],
+   "livery": {
+    "panel": 6,
+    "row": 0,
+    "name": [
+     "泰坦戰神",
+     "Titan's Helm"
+    ],
+    "focus": [
+     0.46,
+     0.52
+    ]
+   },
+   "body": "c05",
+   "shell": {
+    "belt": 84,
+    "hood": 170.5,
+    "name": [
+     "平頭長尾跑車",
+     "Long-deck muscle"
+    ],
+    "shape": "muscle",
+    "base": 281,
+    "fore": 92,
+    "aft": 106,
+    "width": 197,
+    "height": 130,
+    "length": 479,
+    "head": "quad",
+    "tail": "boomerang",
+    "feature": "ducts"
+   }
   },
   "c06": {
    "id": "c06",
@@ -209,7 +1469,38 @@
     76,
     81,
     86
-   ]
+   ],
+   "livery": {
+    "panel": 6,
+    "row": 1,
+    "name": [
+     "紫韻琴弦",
+     "Viola d'Oro"
+    ],
+    "focus": [
+     0.44,
+     0.5
+    ]
+   },
+   "body": "c06",
+   "shell": {
+    "belt": 77,
+    "hood": 131.5,
+    "name": [
+     "圓頂義式跑車",
+     "Round-top GT"
+    ],
+    "shape": "coupe",
+    "base": 259,
+    "fore": 96,
+    "aft": 85,
+    "width": 186,
+    "height": 129,
+    "length": 440,
+    "head": "oval",
+    "tail": "loop",
+    "feature": "gills"
+   }
   },
   "c07": {
    "id": "c07",
@@ -226,7 +1517,38 @@
     92,
     81,
     92
-   ]
+   ],
+   "livery": {
+    "panel": 6,
+    "row": 2,
+    "name": [
+     "翡翠獵螳",
+     "Jade Mantis"
+    ],
+    "focus": [
+     0.43,
+     0.45
+    ]
+   },
+   "body": "c07",
+   "shell": {
+    "belt": 70,
+    "hood": 111,
+    "name": [
+     "中置短艙",
+     "Midship sprint"
+    ],
+    "shape": "mid",
+    "base": 268,
+    "fore": 102,
+    "aft": 82,
+    "width": 198,
+    "height": 114,
+    "length": 452,
+    "head": "sabre",
+    "tail": "blade",
+    "feature": "engine"
+   }
   },
   "c08": {
    "id": "c08",
@@ -243,7 +1565,38 @@
     86,
     81,
     76
-   ]
+   ],
+   "livery": {
+    "panel": 6,
+    "row": 3,
+    "name": [
+     "銀冠聖殿",
+     "Silver Crown"
+    ],
+    "focus": [
+     0.5,
+     0.54
+    ]
+   },
+   "body": "c08",
+   "shell": {
+    "belt": 86,
+    "hood": 153,
+    "name": [
+     "行政長軸雙門",
+     "Executive hardtop"
+    ],
+    "shape": "saloon",
+    "base": 292,
+    "fore": 92,
+    "aft": 112,
+    "width": 195,
+    "height": 137,
+    "length": 496,
+    "head": "square",
+    "tail": "pillar",
+    "feature": "chrome"
+   }
   },
   "c09": {
    "id": "c09",
@@ -260,7 +1613,38 @@
     83,
     84,
     85
-   ]
+   ],
+   "livery": {
+    "panel": 7,
+    "row": 0,
+    "name": [
+     "狂鯊獵域",
+     "Mecha Shark"
+    ],
+    "focus": [
+     0.4,
+     0.49
+    ]
+   },
+   "body": "c09",
+   "shell": {
+    "belt": 70,
+    "hood": 126,
+    "name": [
+     "高腰楔背",
+     "Rising belt"
+    ],
+    "shape": "wedge",
+    "base": 282,
+    "fore": 106,
+    "aft": 95,
+    "width": 206,
+    "height": 112,
+    "length": 483,
+    "head": "fang",
+    "tail": "orbit",
+    "feature": "fins"
+   }
   },
   "c10": {
    "id": "c10",
@@ -277,7 +1661,38 @@
     95,
     95,
     95
-   ]
+   ],
+   "livery": {
+    "panel": 7,
+    "row": 1,
+    "name": [
+     "蒼穹天文儀",
+     "Orrery"
+    ],
+    "focus": [
+     0.5,
+     0.49
+    ]
+   },
+   "body": "c10",
+   "shell": {
+    "belt": 65,
+    "hood": 141.5,
+    "name": [
+     "水滴座艙",
+     "Teardrop canopy"
+    ],
+    "shape": "prototype",
+    "base": 285,
+    "fore": 102,
+    "aft": 101,
+    "width": 202,
+    "height": 112,
+    "length": 488,
+    "head": "stack",
+    "tail": "halo",
+    "feature": "arch"
+   }
   },
   "c11": {
    "id": "c11",
@@ -294,7 +1709,38 @@
     77,
     83,
     67
-   ]
+   ],
+   "livery": {
+    "panel": 7,
+    "row": 2,
+    "name": [
+     "心跳音浪",
+     "Backbeat"
+    ],
+    "focus": [
+     0.5,
+     0.51
+    ]
+   },
+   "body": "c11",
+   "shell": {
+    "belt": 84,
+    "hood": 100.5,
+    "name": [
+     "都會三門",
+     "City three-door"
+    ],
+    "shape": "kamm",
+    "base": 235,
+    "fore": 76,
+    "aft": 58,
+    "width": 176,
+    "height": 139,
+    "length": 369,
+    "head": "round",
+    "tail": "tower",
+    "feature": "rail"
+   }
   },
   "c12": {
    "id": "c12",
@@ -311,7 +1757,38 @@
     71,
     83,
     73
-   ]
+   ],
+   "livery": {
+    "panel": 7,
+    "row": 3,
+    "name": [
+     "金蝶蘭",
+     "Golden Orchid"
+    ],
+    "focus": [
+     0.49,
+     0.51
+    ]
+   },
+   "body": "c12",
+   "shell": {
+    "belt": 76,
+    "hood": 118.5,
+    "name": [
+     "開篷小跑",
+     "Compact spider"
+    ],
+    "shape": "barchetta",
+    "base": 229,
+    "fore": 74,
+    "aft": 79,
+    "width": 177,
+    "height": 115,
+    "length": 382,
+    "head": "oval",
+    "tail": "twin",
+    "feature": "humps"
+   }
   },
   "c13": {
    "id": "c13",
@@ -328,7 +1805,38 @@
     65,
     83,
     79
-   ]
+   ],
+   "livery": {
+    "panel": 8,
+    "row": 0,
+    "name": [
+     "矢量飛鏢",
+     "Arrowhead"
+    ],
+    "focus": [
+     0.43,
+     0.51
+    ]
+   },
+   "body": "c13",
+   "shell": {
+    "belt": 81,
+    "hood": 128,
+    "name": [
+     "折角房車",
+     "Angular saloon"
+    ],
+    "shape": "box",
+    "base": 262,
+    "fore": 89,
+    "aft": 90,
+    "width": 182,
+    "height": 136,
+    "length": 441,
+    "head": "rect",
+    "tail": "bar",
+    "feature": "slit"
+   }
   },
   "c14": {
    "id": "c14",
@@ -345,7 +1853,38 @@
     81,
     83,
     85
-   ]
+   ],
+   "livery": {
+    "panel": 8,
+    "row": 1,
+    "name": [
+     "回聲海豚",
+     "Echo Sound"
+    ],
+    "focus": [
+     0.41,
+     0.49
+    ]
+   },
+   "body": "c14",
+   "shell": {
+    "belt": 83,
+    "hood": 83,
+    "name": [
+     "單弧小掀背",
+     "Arc hatch"
+    ],
+    "shape": "arc",
+    "base": 248,
+    "fore": 72,
+    "aft": 67,
+    "width": 179,
+    "height": 137,
+    "length": 387,
+    "head": "bar",
+    "tail": "loop",
+    "feature": "roof"
+   }
   },
   "c15": {
    "id": "c15",
@@ -362,7 +1901,38 @@
     78,
     86,
     72
-   ]
+   ],
+   "livery": {
+    "panel": 8,
+    "row": 2,
+    "name": [
+     "黑瑪瑙聖甲",
+     "Onyx Scarab"
+    ],
+    "focus": [
+     0.45,
+     0.5
+    ]
+   },
+   "body": "c15",
+   "shell": {
+    "belt": 81,
+    "hood": 190,
+    "name": [
+     "暗影長前艙",
+     "Shadow coupe"
+    ],
+    "shape": "longnose",
+    "base": 262,
+    "fore": 107,
+    "aft": 75,
+    "width": 187,
+    "height": 127,
+    "length": 444,
+    "head": "pop",
+    "tail": "ring",
+    "feature": "slots"
+   }
   },
   "c16": {
    "id": "c16",
@@ -379,7 +1949,38 @@
     72,
     86,
     78
-   ]
+   ],
+   "livery": {
+    "panel": 8,
+    "row": 3,
+    "name": [
+     "高嶺山羊",
+     "Alpine Ibex"
+    ],
+    "focus": [
+     0.39,
+     0.46
+    ]
+   },
+   "body": "c16",
+   "shell": {
+    "belt": 81,
+    "hood": 125,
+    "name": [
+     "山徑獵跑",
+     "Alpine shooting brake"
+    ],
+    "shape": "brake",
+    "base": 246,
+    "fore": 85,
+    "aft": 84,
+    "width": 181,
+    "height": 133,
+    "length": 415,
+    "head": "sabre",
+    "tail": "arrow",
+    "feature": "rail"
+   }
   },
   "c17": {
    "id": "c17",
@@ -396,7 +1997,38 @@
     88,
     86,
     84
-   ]
+   ],
+   "livery": {
+    "panel": 9,
+    "row": 0,
+    "name": [
+     "雷帝戰鼓",
+     "Thunder Drum"
+    ],
+    "focus": [
+     0.48,
+     0.49
+    ]
+   },
+   "body": "c17",
+   "shell": {
+    "belt": 82,
+    "hood": 109.5,
+    "name": [
+     "渦流四門快背",
+     "Four-door fastback"
+    ],
+    "shape": "arc",
+    "base": 285,
+    "fore": 89,
+    "aft": 89,
+    "width": 190,
+    "height": 135,
+    "length": 463,
+    "head": "split",
+    "tail": "boomerang",
+    "feature": "ridge"
+   }
   },
   "c18": {
    "id": "c18",
@@ -413,7 +2045,38 @@
     82,
     86,
     68
-   ]
+   ],
+   "livery": {
+    "panel": 9,
+    "row": 1,
+    "name": [
+     "冬至日晷",
+     "Gilded Dial"
+    ],
+    "focus": [
+     0.5,
+     0.51
+    ]
+   },
+   "body": "c18",
+   "shell": {
+    "belt": 75,
+    "hood": 130,
+    "name": [
+     "復古小塔頂",
+     "Classic targa"
+    ],
+    "shape": "targa",
+    "base": 238,
+    "fore": 73,
+    "aft": 83,
+    "width": 183,
+    "height": 124,
+    "length": 394,
+    "head": "round",
+    "tail": "bar",
+    "feature": "hoop"
+   }
   },
   "c19": {
    "id": "c19",
@@ -430,7 +2093,38 @@
     79,
     89,
     77
-   ]
+   ],
+   "livery": {
+    "panel": 9,
+    "row": 2,
+    "name": [
+     "熔核火蠑",
+     "Fire Salamander"
+    ],
+    "focus": [
+     0.34,
+     0.47
+    ]
+   },
+   "body": "c19",
+   "shell": {
+    "belt": 80,
+    "hood": 114,
+    "name": [
+     "短軸寬體五門",
+     "Flared hot hatch"
+    ],
+    "shape": "hatch",
+    "base": 244,
+    "fore": 82,
+    "aft": 65,
+    "width": 189,
+    "height": 136,
+    "length": 391,
+    "head": "rhomb",
+    "tail": "cross",
+    "feature": "boxpod"
+   }
   },
   "c20": {
    "id": "c20",
@@ -447,7 +2141,38 @@
     91,
     78,
     87
-   ]
+   ],
+   "livery": {
+    "panel": 9,
+    "row": 3,
+    "name": [
+     "遠洋風帆",
+     "Red Spinnaker"
+    ],
+    "focus": [
+     0.44,
+     0.55
+    ]
+   },
+   "body": "c20",
+   "shell": {
+    "belt": 69,
+    "hood": 172.5,
+    "name": [
+     "長尾雙駝峰",
+     "Long-deck spider"
+    ],
+    "shape": "barchetta",
+    "base": 267,
+    "fore": 100,
+    "aft": 113,
+    "width": 193,
+    "height": 112,
+    "length": 480,
+    "head": "needle",
+    "tail": "halo",
+    "feature": "humps"
+   }
   },
   "c21": {
    "id": "c21",
@@ -464,7 +2189,38 @@
     85,
     78,
     71
-   ]
+   ],
+   "livery": {
+    "panel": 10,
+    "row": 0,
+    "name": [
+     "玫瑰火羽",
+     "Ember Quill"
+    ],
+    "focus": [
+     0.44,
+     0.5
+    ]
+   },
+   "body": "c21",
+   "shell": {
+    "belt": 76,
+    "hood": 102,
+    "name": [
+     "雙柱斜背",
+     "Twin pillar coupe"
+    ],
+    "shape": "bridge",
+    "base": 258,
+    "fore": 90,
+    "aft": 84,
+    "width": 194,
+    "height": 119,
+    "length": 432,
+    "head": "stack",
+    "tail": "grid",
+    "feature": "arch"
+   }
   },
   "c22": {
    "id": "c22",
@@ -481,7 +2237,38 @@
     79,
     78,
     77
-   ]
+   ],
+   "livery": {
+    "panel": 10,
+    "row": 1,
+    "name": [
+     "星野藍菊",
+     "Azure Aster"
+    ],
+    "focus": [
+     0.48,
+     0.49
+    ]
+   },
+   "body": "c22",
+   "shell": {
+    "belt": 88,
+    "hood": 118,
+    "name": [
+     "直背拉力旅行",
+     "Rally wagon"
+    ],
+    "shape": "estate",
+    "base": 270,
+    "fore": 91,
+    "aft": 101,
+    "width": 184,
+    "height": 143,
+    "length": 462,
+    "head": "pods",
+    "tail": "tower",
+    "feature": "snorkel"
+   }
   },
   "c23": {
    "id": "c23",
@@ -498,7 +2285,38 @@
     76,
     81,
     86
-   ]
+   ],
+   "livery": {
+    "panel": 10,
+    "row": 2,
+    "name": [
+     "北風之翼",
+     "North Wind"
+    ],
+    "focus": [
+     0.36,
+     0.53
+    ]
+   },
+   "body": "c23",
+   "shell": {
+    "belt": 77,
+    "hood": 197,
+    "name": [
+     "鯊鼻長艙",
+     "Sharknose GT"
+    ],
+    "shape": "longnose",
+    "base": 274,
+    "fore": 112,
+    "aft": 95,
+    "width": 198,
+    "height": 120,
+    "length": 481,
+    "head": "sabre",
+    "tail": "fang",
+    "feature": "gills"
+   }
   },
   "c24": {
    "id": "c24",
@@ -515,7 +2333,38 @@
     95,
     84,
     95
-   ]
+   ],
+   "livery": {
+    "panel": 10,
+    "row": 3,
+    "name": [
+     "深地鑽探",
+     "Core Drill"
+    ],
+    "focus": [
+     0.42,
+     0.51
+    ]
+   },
+   "body": "c24",
+   "shell": {
+    "belt": 60,
+    "hood": 124,
+    "name": [
+     "低鼻雙隧道",
+     "Underwing special"
+    ],
+    "shape": "crown",
+    "base": 288,
+    "fore": 107,
+    "aft": 83,
+    "width": 205,
+    "height": 103,
+    "length": 478,
+    "head": "crown",
+    "tail": "blade",
+    "feature": "spine"
+   }
   },
   "n1": {
    "id": "n1",
@@ -532,7 +2381,38 @@
     88,
     98,
     78
-   ]
+   ],
+   "livery": {
+    "panel": 17,
+    "row": 0,
+    "name": [
+     "夜鷹掠月",
+     "Nighthawk"
+    ],
+    "focus": [
+     0.5,
+     0.58
+    ]
+   },
+   "body": "n1",
+   "shell": {
+    "belt": 68,
+    "hood": 114,
+    "name": [
+     "夜鷹刀鋒雙拱",
+     "Night blade GT"
+    ],
+    "shape": "bridge",
+    "base": 292,
+    "fore": 107,
+    "aft": 99,
+    "width": 209,
+    "height": 111,
+    "length": 498,
+    "head": "needle",
+    "tail": "fang",
+    "feature": "arch"
+   }
   },
   "n2": {
    "id": "n2",
@@ -549,7 +2429,38 @@
     80,
     74,
     94
-   ]
+   ],
+   "livery": {
+    "panel": 17,
+    "row": 1,
+    "name": [
+     "十二缸獄焰",
+     "V12 Inferno"
+    ],
+    "focus": [
+     0.42,
+     0.53
+    ]
+   },
+   "body": "n2",
+   "shell": {
+    "belt": 78,
+    "hood": 216,
+    "name": [
+     "赤焰十二缸長鼻",
+     "Flame V12"
+    ],
+    "shape": "longnose",
+    "base": 302,
+    "fore": 114,
+    "aft": 105,
+    "width": 208,
+    "height": 119,
+    "length": 521,
+    "head": "fang",
+    "tail": "triple",
+    "feature": "blower"
+   }
   },
   "n3": {
    "id": "n3",
@@ -566,7 +2477,38 @@
     98,
     80,
     84
-   ]
+   ],
+   "livery": {
+    "panel": 17,
+    "row": 2,
+    "name": [
+     "雪境狼王",
+     "Snow Wolf"
+    ],
+    "focus": [
+     0.35,
+     0.41
+    ]
+   },
+   "body": "n3",
+   "shell": {
+    "belt": 86,
+    "hood": 98,
+    "name": [
+     "雪狼短鼻拉力",
+     "Snow rally special"
+    ],
+    "shape": "hatch",
+    "base": 264,
+    "fore": 83,
+    "aft": 71,
+    "width": 197,
+    "height": 139,
+    "length": 418,
+    "head": "pods",
+    "tail": "halo",
+    "feature": "snorkel"
+   }
   },
   "story0": {
    "id": "story0",
@@ -583,7 +2525,38 @@
     68,
     86,
     82
-   ]
+   ],
+   "livery": {
+    "panel": 17,
+    "row": 3,
+    "name": [
+     "港灣燈塔",
+     "Harbor Beacon"
+    ],
+    "focus": [
+     0.49,
+     0.44
+    ]
+   },
+   "body": "story0",
+   "shell": {
+    "belt": 79,
+    "hood": 129.5,
+    "name": [
+     "港灣雙圓燈",
+     "Harbor classic"
+    ],
+    "shape": "box",
+    "base": 247,
+    "fore": 77,
+    "aft": 95,
+    "width": 179,
+    "height": 131,
+    "length": 419,
+    "head": "quad",
+    "tail": "grid",
+    "feature": "chrome"
+   }
   },
   "story1": {
    "id": "story1",
@@ -600,7 +2573,38 @@
     89,
     89,
     89
-   ]
+   ],
+   "livery": {
+    "panel": 18,
+    "row": 0,
+    "name": [
+     "赤弦獵弓",
+     "Crimson Bow"
+    ],
+    "focus": [
+     0.41,
+     0.5
+    ]
+   },
+   "body": "story1",
+   "shell": {
+    "belt": 75,
+    "hood": 140.5,
+    "name": [
+     "赤弦斜窗",
+     "Crimson liftback"
+    ],
+    "shape": "fast",
+    "base": 255,
+    "fore": 93,
+    "aft": 94,
+    "width": 187,
+    "height": 121,
+    "length": 442,
+    "head": "pop",
+    "tail": "claw",
+    "feature": "blind"
+   }
   },
   "story2": {
    "id": "story2",
@@ -617,7 +2621,38 @@
     85,
     89,
     71
-   ]
+   ],
+   "livery": {
+    "panel": 18,
+    "row": 1,
+    "name": [
+     "雲端天馬",
+     "Cloud Pegasus"
+    ],
+    "focus": [
+     0.42,
+     0.43
+    ]
+   },
+   "body": "story2",
+   "shell": {
+    "belt": 77,
+    "hood": 102.5,
+    "name": [
+     "蒼穹弧頂",
+     "Skyline arc"
+    ],
+    "shape": "arc",
+    "base": 289,
+    "fore": 102,
+    "aft": 88,
+    "width": 194,
+    "height": 125,
+    "length": 479,
+    "head": "bar",
+    "tail": "arrow",
+    "feature": "fins"
+   }
   },
   "story3": {
    "id": "story3",
@@ -634,7 +2669,38 @@
     81,
     89,
     75
-   ]
+   ],
+   "livery": {
+    "panel": 18,
+    "row": 2,
+    "name": [
+     "聖光天使",
+     "Prism Halo"
+    ],
+    "focus": [
+     0.5,
+     0.49
+    ]
+   },
+   "body": "story3",
+   "shell": {
+    "belt": 71,
+    "hood": 127.5,
+    "name": [
+     "逆光敞頂",
+     "Solar spider"
+    ],
+    "shape": "barchetta",
+    "base": 243,
+    "fore": 87,
+    "aft": 76,
+    "width": 184,
+    "height": 111,
+    "length": 406,
+    "head": "round",
+    "tail": "twin",
+    "feature": "humps"
+   }
   },
   "story4": {
    "id": "story4",
@@ -651,7 +2717,38 @@
     83,
     95,
     85
-   ]
+   ],
+   "livery": {
+    "panel": 18,
+    "row": 3,
+    "name": [
+     "午夜鐘樓",
+     "Midnight Bell"
+    ],
+    "focus": [
+     0.5,
+     0.48
+    ]
+   },
+   "body": "story4",
+   "shell": {
+    "belt": 63,
+    "hood": 106,
+    "name": [
+     "午夜長尾",
+     "Midnight longtail"
+    ],
+    "shape": "mid",
+    "base": 286,
+    "fore": 108,
+    "aft": 115,
+    "width": 207,
+    "height": 108,
+    "length": 509,
+    "head": "stack",
+    "tail": "orbit",
+    "feature": "engine"
+   }
   },
   "boss1": {
    "id": "boss1",
@@ -668,7 +2765,38 @@
     79,
     84,
     89
-   ]
+   ],
+   "livery": {
+    "panel": 19,
+    "row": 0,
+    "name": [
+     "海皇三叉戟",
+     "Sea Trident"
+    ],
+    "focus": [
+     0.44,
+     0.51
+    ]
+   },
+   "body": "boss1",
+   "shell": {
+    "belt": 91,
+    "hood": 163.5,
+    "name": [
+     "王座方肩",
+     "Royal saloon"
+    ],
+    "shape": "box",
+    "base": 287,
+    "fore": 95,
+    "aft": 115,
+    "width": 207,
+    "height": 132,
+    "length": 497,
+    "head": "rect",
+    "tail": "pillar",
+    "feature": "box"
+   }
   },
   "boss2": {
    "id": "boss2",
@@ -685,7 +2813,38 @@
     77,
     84,
     91
-   ]
+   ],
+   "livery": {
+    "panel": 19,
+    "row": 1,
+    "name": [
+     "稻荷狐面",
+     "Inari Mask"
+    ],
+    "focus": [
+     0.46,
+     0.5
+    ]
+   },
+   "body": "boss2",
+   "shell": {
+    "belt": 82,
+    "hood": 93.5,
+    "name": [
+     "窄頂暴龜",
+     "Flareback"
+    ],
+    "shape": "kamm",
+    "base": 245,
+    "fore": 80,
+    "aft": 76,
+    "width": 202,
+    "height": 125,
+    "length": 401,
+    "head": "split",
+    "tail": "cross",
+    "feature": "boxpod"
+   }
   },
   "boss3": {
    "id": "boss3",
@@ -702,7 +2861,38 @@
     97,
     84,
     93
-   ]
+   ],
+   "livery": {
+    "panel": 19,
+    "row": 2,
+    "name": [
+     "魔焰鬼王",
+     "Oni Flame"
+    ],
+    "focus": [
+     0.41,
+     0.46
+    ]
+   },
+   "body": "boss3",
+   "shell": {
+    "belt": 69,
+    "hood": 134,
+    "name": [
+     "高腰紅線",
+     "Scarlet wedge"
+    ],
+    "shape": "mid",
+    "base": 272,
+    "fore": 110,
+    "aft": 92,
+    "width": 208,
+    "height": 109,
+    "length": 474,
+    "head": "sabre",
+    "tail": "arrow",
+    "feature": "engine"
+   }
   },
   "boss4": {
    "id": "boss4",
@@ -719,7 +2909,38 @@
     95,
     84,
     95
-   ]
+   ],
+   "livery": {
+    "panel": 19,
+    "row": 3,
+    "name": [
+     "虛空奇點",
+     "Singularity"
+    ],
+    "focus": [
+     0.49,
+     0.5
+    ]
+   },
+   "body": "boss4",
+   "shell": {
+    "belt": 78,
+    "hood": 129.5,
+    "name": [
+     "環形光幕",
+     "Halo coupe"
+    ],
+    "shape": "targa",
+    "base": 271,
+    "fore": 102,
+    "aft": 95,
+    "width": 199,
+    "height": 119,
+    "length": 468,
+    "head": "bar",
+    "tail": "orbit",
+    "feature": "hoop"
+   }
   },
   "boss5": {
    "id": "boss5",
@@ -736,7 +2957,38 @@
     93,
     84,
     97
-   ]
+   ],
+   "livery": {
+    "panel": 20,
+    "row": 0,
+    "name": [
+     "毒牙雙刃",
+     "Twin Fangs"
+    ],
+    "focus": [
+     0.38,
+     0.43
+    ]
+   },
+   "body": "boss5",
+   "shell": {
+    "belt": 80,
+    "hood": 198,
+    "name": [
+     "毒牙長翼",
+     "Fanged GT"
+    ],
+    "shape": "longnose",
+    "base": 284,
+    "fore": 109,
+    "aft": 105,
+    "width": 202,
+    "height": 115,
+    "length": 498,
+    "head": "fang",
+    "tail": "boomerang",
+    "feature": "slots"
+   }
   },
   "zero": {
    "id": "zero",
@@ -753,7 +3005,38 @@
     100,
     100,
     100
-   ]
+   ],
+   "livery": {
+    "panel": 20,
+    "row": 1,
+    "name": [
+     "玄金麒麟",
+     "Imperial Qilin"
+    ],
+    "focus": [
+     0.37,
+     0.49
+    ]
+   },
+   "body": "zero",
+   "shell": {
+    "belt": 64,
+    "hood": 147.5,
+    "name": [
+     "帝王脊背",
+     "Emperor spine"
+    ],
+    "shape": "prototype",
+    "base": 295,
+    "fore": 111,
+    "aft": 113,
+    "width": 212,
+    "height": 110,
+    "length": 519,
+    "head": "crown",
+    "tail": "crown",
+    "feature": "sail"
+   }
   },
   "w01": {
    "id": "w01",
@@ -772,7 +3055,38 @@
     89
    ],
    "week": 1,
-   "retired": false
+   "retired": false,
+   "livery": {
+    "panel": 11,
+    "row": 0,
+    "name": [
+     "櫻霧花魁",
+     "Sakura Mask"
+    ],
+    "focus": [
+     0.46,
+     0.49
+    ]
+   },
+   "body": "w01",
+   "shell": {
+    "belt": 73,
+    "hood": 118,
+    "name": [
+     "櫻霧翼橋",
+     "Blossom bridge"
+    ],
+    "shape": "bridge",
+    "base": 276,
+    "fore": 105,
+    "aft": 91,
+    "width": 202,
+    "height": 114,
+    "length": 472,
+    "head": "split",
+    "tail": "arrow",
+    "feature": "arch"
+   }
   },
   "w02": {
    "id": "w02",
@@ -791,7 +3105,38 @@
     81
    ],
    "week": 1,
-   "retired": false
+   "retired": false,
+   "livery": {
+    "panel": 11,
+    "row": 1,
+    "name": [
+     "花見紙傘",
+     "Paper Parasol"
+    ],
+    "focus": [
+     0.47,
+     0.47
+    ]
+   },
+   "body": "w02",
+   "shell": {
+    "belt": 71,
+    "hood": 156.5,
+    "name": [
+     "花見雙座",
+     "Petal twin"
+    ],
+    "shape": "barchetta",
+    "base": 251,
+    "fore": 98,
+    "aft": 88,
+    "width": 190,
+    "height": 108,
+    "length": 437,
+    "head": "round",
+    "tail": "loop",
+    "feature": "humps"
+   }
   },
   "w03": {
    "id": "w03",
@@ -810,7 +3155,38 @@
     95
    ],
    "week": 2,
-   "retired": false
+   "retired": false,
+   "livery": {
+    "panel": 11,
+    "row": 2,
+    "name": [
+     "月下海神",
+     "Moon Breaker"
+    ],
+    "focus": [
+     0.43,
+     0.55
+    ]
+   },
+   "body": "w03",
+   "shell": {
+    "belt": 72,
+    "hood": 124.5,
+    "name": [
+     "潮汐逆斜背",
+     "Tidal wedge"
+    ],
+    "shape": "wedge",
+    "base": 285,
+    "fore": 111,
+    "aft": 84,
+    "width": 208,
+    "height": 116,
+    "length": 480,
+    "head": "bar",
+    "tail": "grid",
+    "feature": "blind"
+   }
   },
   "w04": {
    "id": "w04",
@@ -829,7 +3205,38 @@
     77
    ],
    "week": 2,
-   "retired": false
+   "retired": false,
+   "livery": {
+    "panel": 11,
+    "row": 3,
+    "name": [
+     "珊瑚海馬",
+     "Coral Colt"
+    ],
+    "focus": [
+     0.45,
+     0.46
+    ]
+   },
+   "body": "w04",
+   "shell": {
+    "belt": 84,
+    "hood": 135.5,
+    "name": [
+     "海浪獵跑",
+     "Breakwater brake"
+    ],
+    "shape": "brake",
+    "base": 283,
+    "fore": 89,
+    "aft": 96,
+    "width": 197,
+    "height": 131,
+    "length": 468,
+    "head": "needle",
+    "tail": "pillar",
+    "feature": "rail"
+   }
   },
   "w05": {
    "id": "w05",
@@ -848,7 +3255,38 @@
     91
    ],
    "week": 3,
-   "retired": false
+   "retired": false,
+   "livery": {
+    "panel": 12,
+    "row": 0,
+    "name": [
+     "疾風游隼",
+     "Peregrine Rush"
+    ],
+    "focus": [
+     0.33,
+     0.6
+    ]
+   },
+   "body": "w05",
+   "shell": {
+    "belt": 64,
+    "hood": 118,
+    "name": [
+     "隼式窄艙",
+     "Falcon jet"
+    ],
+    "shape": "prototype",
+    "base": 298,
+    "fore": 107,
+    "aft": 88,
+    "width": 202,
+    "height": 106,
+    "length": 493,
+    "head": "sabre",
+    "tail": "halo",
+    "feature": "sail"
+   }
   },
   "w06": {
    "id": "w06",
@@ -867,7 +3305,38 @@
     83
    ],
    "week": 3,
-   "retired": false
+   "retired": false,
+   "livery": {
+    "panel": 12,
+    "row": 1,
+    "name": [
+     "春燕剪影",
+     "Twin Swallows"
+    ],
+    "focus": [
+     0.46,
+     0.5
+    ]
+   },
+   "body": "w06",
+   "shell": {
+    "belt": 73,
+    "hood": 122.5,
+    "name": [
+     "飛燕硬頂",
+     "Swallow targa"
+    ],
+    "shape": "targa",
+    "base": 265,
+    "fore": 105,
+    "aft": 98,
+    "width": 203,
+    "height": 112,
+    "length": 468,
+    "head": "rect",
+    "tail": "fang",
+    "feature": "hoop"
+   }
   },
   "w07": {
    "id": "w07",
@@ -886,7 +3355,38 @@
     97
    ],
    "week": 4,
-   "retired": false
+   "retired": false,
+   "livery": {
+    "panel": 12,
+    "row": 2,
+    "name": [
+     "霓都天橋",
+     "Neon Viaduct"
+    ],
+    "focus": [
+     0.49,
+     0.49
+    ]
+   },
+   "body": "w07",
+   "shell": {
+    "belt": 76,
+    "hood": 94,
+    "name": [
+     "霓虹一體艙",
+     "Lightwave arc"
+    ],
+    "shape": "arc",
+    "base": 304,
+    "fore": 96,
+    "aft": 96,
+    "width": 209,
+    "height": 127,
+    "length": 496,
+    "head": "bar",
+    "tail": "blade",
+    "feature": "ridge"
+   }
   },
   "w08": {
    "id": "w08",
@@ -905,7 +3405,38 @@
     79
    ],
    "week": 4,
-   "retired": false
+   "retired": false,
+   "livery": {
+    "panel": 12,
+    "row": 3,
+    "name": [
+     "電子綠豹",
+     "Circuit Cheetah"
+    ],
+    "focus": [
+     0.39,
+     0.47
+    ]
+   },
+   "body": "w08",
+   "shell": {
+    "belt": 85,
+    "hood": 116.5,
+    "name": [
+     "電光三廂",
+     "Electric notch"
+    ],
+    "shape": "saloon",
+    "base": 277,
+    "fore": 89,
+    "aft": 108,
+    "width": 193,
+    "height": 133,
+    "length": 474,
+    "head": "slash",
+    "tail": "orbit",
+    "feature": "chrome"
+   }
   },
   "w09": {
    "id": "w09",
@@ -924,7 +3455,38 @@
     93
    ],
    "week": 5,
-   "retired": false
+   "retired": false,
+   "livery": {
+    "panel": 13,
+    "row": 0,
+    "name": [
+     "彗核熔岩",
+     "Molten Comet"
+    ],
+    "focus": [
+     0.42,
+     0.5
+    ]
+   },
+   "body": "w09",
+   "shell": {
+    "belt": 62,
+    "hood": 122.5,
+    "name": [
+     "彗星脊鰭",
+     "Comet tail"
+    ],
+    "shape": "crown",
+    "base": 299,
+    "fore": 118,
+    "aft": 107,
+    "width": 213,
+    "height": 107,
+    "length": 524,
+    "head": "stack",
+    "tail": "crown",
+    "feature": "spine"
+   }
   },
   "w10": {
    "id": "w10",
@@ -943,7 +3505,38 @@
     89
    ],
    "week": 5,
-   "retired": false
+   "retired": false,
+   "livery": {
+    "panel": 13,
+    "row": 1,
+    "name": [
+     "流星銀梭",
+     "Silver Star"
+    ],
+    "focus": [
+     0.46,
+     0.51
+    ]
+   },
+   "body": "w10",
+   "shell": {
+    "belt": 76,
+    "hood": 216,
+    "name": [
+     "流星長鼻",
+     "Meteor nose"
+    ],
+    "shape": "longnose",
+    "base": 292,
+    "fore": 116,
+    "aft": 91,
+    "width": 198,
+    "height": 115,
+    "length": 499,
+    "head": "pop",
+    "tail": "twin",
+    "feature": "gills"
+   }
   },
   "w11": {
    "id": "w11",
@@ -962,7 +3555,38 @@
     93
    ],
    "week": 6,
-   "retired": false
+   "retired": false,
+   "livery": {
+    "panel": 13,
+    "row": 2,
+    "name": [
+     "深淵鮟鱇",
+     "Lure of the Deep"
+    ],
+    "focus": [
+     0.36,
+     0.47
+    ]
+   },
+   "body": "w11",
+   "shell": {
+    "belt": 66,
+    "hood": 111,
+    "name": [
+     "深淵側艙",
+     "Deep sidepod"
+    ],
+    "shape": "mid",
+    "base": 292,
+    "fore": 103,
+    "aft": 91,
+    "width": 211,
+    "height": 107,
+    "length": 486,
+    "head": "rhomb",
+    "tail": "blade",
+    "feature": "engine"
+   }
   },
   "w12": {
    "id": "w12",
@@ -981,7 +3605,38 @@
     85
    ],
    "week": 6,
-   "retired": false
+   "retired": false,
+   "livery": {
+    "panel": 13,
+    "row": 3,
+    "name": [
+     "幻海水母",
+     "Ghost Jelly"
+    ],
+    "focus": [
+     0.42,
+     0.49
+    ]
+   },
+   "body": "w12",
+   "shell": {
+    "belt": 82,
+    "hood": 113.5,
+    "name": [
+     "深潛短尾",
+     "Diver hatch"
+    ],
+    "shape": "kamm",
+    "base": 245,
+    "fore": 82,
+    "aft": 74,
+    "width": 196,
+    "height": 131,
+    "length": 401,
+    "head": "round",
+    "tail": "cross",
+    "feature": "boxpod"
+   }
   },
   "w13": {
    "id": "w13",
@@ -1000,7 +3655,38 @@
     77
    ],
    "week": 7,
-   "retired": false
+   "retired": false,
+   "livery": {
+    "panel": 14,
+    "row": 0,
+    "name": [
+     "極地長毛象",
+     "Ice Mammoth"
+    ],
+    "focus": [
+     0.41,
+     0.47
+    ]
+   },
+   "body": "w13",
+   "shell": {
+    "belt": 91,
+    "hood": 122.5,
+    "name": [
+     "冰川越野",
+     "Glacier raid"
+    ],
+    "shape": "estate",
+    "base": 277,
+    "fore": 88,
+    "aft": 92,
+    "width": 201,
+    "height": 150,
+    "length": 457,
+    "head": "pods",
+    "tail": "cross",
+    "feature": "rack"
+   }
   },
   "w14": {
    "id": "w14",
@@ -1019,7 +3705,38 @@
     91
    ],
    "week": 7,
-   "retired": false
+   "retired": false,
+   "livery": {
+    "panel": 14,
+    "row": 1,
+    "name": [
+     "霜雪雙刀",
+     "Frost Blades"
+    ],
+    "focus": [
+     0.5,
+     0.51
+    ]
+   },
+   "body": "w14",
+   "shell": {
+    "belt": 82,
+    "hood": 103.5,
+    "name": [
+     "霜刃拉力",
+     "Frost sprint"
+    ],
+    "shape": "hatch",
+    "base": 257,
+    "fore": 87,
+    "aft": 64,
+    "width": 192,
+    "height": 137,
+    "length": 408,
+    "head": "square",
+    "tail": "claw",
+    "feature": "snorkel"
+   }
   },
   "w15": {
    "id": "w15",
@@ -1038,7 +3755,38 @@
     95
    ],
    "week": 8,
-   "retired": true
+   "retired": true,
+   "livery": {
+    "panel": 14,
+    "row": 2,
+    "name": [
+     "黑曜渡鴉",
+     "Obsidian Raven"
+    ],
+    "focus": [
+     0.36,
+     0.46
+    ]
+   },
+   "body": "w15",
+   "shell": {
+    "belt": 84,
+    "hood": 181,
+    "name": [
+     "黑曜長軸",
+     "Obsidian muscle"
+    ],
+    "shape": "muscle",
+    "base": 302,
+    "fore": 99,
+    "aft": 104,
+    "width": 211,
+    "height": 125,
+    "length": 505,
+    "head": "rect",
+    "tail": "triple",
+    "feature": "blower"
+   }
   },
   "w16": {
    "id": "w16",
@@ -1057,7 +3805,38 @@
     87
    ],
    "week": 8,
-   "retired": false
+   "retired": false,
+   "livery": {
+    "panel": 14,
+    "row": 3,
+    "name": [
+     "地心岩柱",
+     "Basalt Spires"
+    ],
+    "focus": [
+     0.48,
+     0.5
+    ]
+   },
+   "body": "w16",
+   "shell": {
+    "belt": 81,
+    "hood": 139,
+    "name": [
+     "黑曜切背",
+     "Obsidian notch"
+    ],
+    "shape": "box",
+    "base": 262,
+    "fore": 85,
+    "aft": 93,
+    "width": 197,
+    "height": 129,
+    "length": 440,
+    "head": "quad",
+    "tail": "twin",
+    "feature": "box"
+   }
   },
   "w17": {
    "id": "w17",
@@ -1076,7 +3855,38 @@
     79
    ],
    "week": 9,
-   "retired": false
+   "retired": false,
+   "livery": {
+    "panel": 15,
+    "row": 0,
+    "name": [
+     "紅蓮錦鱗",
+     "Lotus Tide"
+    ],
+    "focus": [
+     0.49,
+     0.5
+    ]
+   },
+   "body": "w17",
+   "shell": {
+    "belt": 66,
+    "hood": 156,
+    "name": [
+     "蓮葉雙峰",
+     "Petal streamliner"
+    ],
+    "shape": "barchetta",
+    "base": 260,
+    "fore": 109,
+    "aft": 100,
+    "width": 194,
+    "height": 105,
+    "length": 469,
+    "head": "oval",
+    "tail": "boomerang",
+    "feature": "humps"
+   }
   },
   "w18": {
    "id": "w18",
@@ -1095,7 +3905,38 @@
     83
    ],
    "week": 9,
-   "retired": false
+   "retired": false,
+   "livery": {
+    "panel": 15,
+    "row": 1,
+    "name": [
+     "蜻蜓點水",
+     "Skimmer"
+    ],
+    "focus": [
+     0.43,
+     0.49
+    ]
+   },
+   "body": "w18",
+   "shell": {
+    "belt": 74,
+    "hood": 157,
+    "name": [
+     "蓮花斜背",
+     "Petal slope"
+    ],
+    "shape": "fast",
+    "base": 270,
+    "fore": 100,
+    "aft": 86,
+    "width": 196,
+    "height": 117,
+    "length": 456,
+    "head": "needle",
+    "tail": "blade",
+    "feature": "ducts"
+   }
   },
   "w19": {
    "id": "w19",
@@ -1114,7 +3955,38 @@
     97
    ],
    "week": 10,
-   "retired": false
+   "retired": false,
+   "livery": {
+    "panel": 15,
+    "row": 2,
+    "name": [
+     "海市蜃景",
+     "Golden Mirage"
+    ],
+    "focus": [
+     0.49,
+     0.46
+    ]
+   },
+   "body": "w19",
+   "shell": {
+    "belt": 65,
+    "hood": 116.5,
+    "name": [
+     "蜃景飛橋",
+     "Mirage channel"
+    ],
+    "shape": "bridge",
+    "base": 281,
+    "fore": 97,
+    "aft": 108,
+    "width": 207,
+    "height": 110,
+    "length": 486,
+    "head": "fang",
+    "tail": "bar",
+    "feature": "arch"
+   }
   },
   "w20": {
    "id": "w20",
@@ -1133,7 +4005,38 @@
     93
    ],
    "week": 10,
-   "retired": false
+   "retired": false,
+   "livery": {
+    "panel": 15,
+    "row": 3,
+    "name": [
+     "赤沙靈狐",
+     "Dune Fox"
+    ],
+    "focus": [
+     0.43,
+     0.52
+    ]
+   },
+   "body": "w20",
+   "shell": {
+    "belt": 75,
+    "hood": 142,
+    "name": [
+     "蜃樓敞頂",
+     "Mirage targa"
+    ],
+    "shape": "targa",
+    "base": 246,
+    "fore": 99,
+    "aft": 92,
+    "width": 187,
+    "height": 116,
+    "length": 437,
+    "head": "oval",
+    "tail": "halo",
+    "feature": "hoop"
+   }
   },
   "w21": {
    "id": "w21",
@@ -1152,7 +4055,38 @@
     85
    ],
    "week": 11,
-   "retired": false
+   "retired": false,
+   "livery": {
+    "panel": 16,
+    "row": 0,
+    "name": [
+     "北境麋鹿",
+     "Aurora Stag"
+    ],
+    "focus": [
+     0.46,
+     0.47
+    ]
+   },
+   "body": "w21",
+   "shell": {
+    "belt": 84,
+    "hood": 129,
+    "name": [
+     "極光旅行",
+     "Polar fast wagon"
+    ],
+    "shape": "brake",
+    "base": 288,
+    "fore": 95,
+    "aft": 99,
+    "width": 204,
+    "height": 128,
+    "length": 482,
+    "head": "split",
+    "tail": "tower",
+    "feature": "ridge"
+   }
   },
   "w22": {
    "id": "w22",
@@ -1171,7 +4105,38 @@
     89
    ],
    "week": 11,
-   "retired": false
+   "retired": false,
+   "livery": {
+    "panel": 16,
+    "row": 1,
+    "name": [
+     "極光白鯨",
+     "Polar Beluga"
+    ],
+    "focus": [
+     0.44,
+     0.46
+    ]
+   },
+   "body": "w22",
+   "shell": {
+    "belt": 83,
+    "hood": 162,
+    "name": [
+     "極光經典",
+     "Polar hardtop"
+    ],
+    "shape": "coupe",
+    "base": 272,
+    "fore": 94,
+    "aft": 103,
+    "width": 195,
+    "height": 121,
+    "length": 469,
+    "head": "pop",
+    "tail": "grid",
+    "feature": "slit"
+   }
   },
   "w23": {
    "id": "w23",
@@ -1190,7 +4155,38 @@
     81
    ],
    "week": 12,
-   "retired": true
+   "retired": true,
+   "livery": {
+    "panel": 16,
+    "row": 2,
+    "name": [
+     "蝕日火環",
+     "Ring of Fire"
+    ],
+    "focus": [
+     0.49,
+     0.47
+    ]
+   },
+   "body": "w23",
+   "shell": {
+    "belt": 61,
+    "hood": 153.5,
+    "name": [
+     "日蝕單座",
+     "Eclipse single"
+    ],
+    "shape": "prototype",
+    "base": 285,
+    "fore": 116,
+    "aft": 104,
+    "width": 207,
+    "height": 103,
+    "length": 505,
+    "head": "crown",
+    "tail": "fang",
+    "feature": "fins"
+   }
   },
   "w24": {
    "id": "w24",
@@ -1209,7 +4205,38 @@
     95
    ],
    "week": 12,
-   "retired": false
+   "retired": false,
+   "livery": {
+    "panel": 16,
+    "row": 3,
+    "name": [
+     "血月天狗",
+     "Blood Moon"
+    ],
+    "focus": [
+     0.42,
+     0.5
+    ]
+   },
+   "body": "w24",
+   "shell": {
+    "belt": 72,
+    "hood": 103.5,
+    "name": [
+     "日蝕長窗",
+     "Eclipse arc"
+    ],
+    "shape": "arc",
+    "base": 293,
+    "fore": 95,
+    "aft": 82,
+    "width": 201,
+    "height": 120,
+    "length": 470,
+    "head": "needle",
+    "tail": "orbit",
+    "feature": "ridge"
+   }
   },
   "season0": {
    "id": "season0",
@@ -1226,7 +4253,38 @@
     87,
     95,
     81
-   ]
+   ],
+   "livery": {
+    "panel": 20,
+    "row": 2,
+    "name": [
+     "夜幕蝙蝠",
+     "Harvest Moon"
+    ],
+    "focus": [
+     0.33,
+     0.53
+    ]
+   },
+   "body": "season0",
+   "shell": {
+    "belt": 84,
+    "hood": 152,
+    "name": [
+     "黑夜楔形房車",
+     "Nightfall notch"
+    ],
+    "shape": "saloon",
+    "base": 294,
+    "fore": 105,
+    "aft": 98,
+    "width": 203,
+    "height": 131,
+    "length": 497,
+    "head": "stack",
+    "tail": "boomerang",
+    "feature": "chrome"
+   }
   },
   "season1": {
    "id": "season1",
@@ -1243,7 +4301,38 @@
     77,
     95,
     91
-   ]
+   ],
+   "livery": {
+    "panel": 20,
+    "row": 3,
+    "name": [
+     "季風雨神",
+     "Storm God"
+    ],
+    "focus": [
+     0.44,
+     0.49
+    ]
+   },
+   "body": "season1",
+   "shell": {
+    "belt": 88,
+    "hood": 103,
+    "name": [
+     "季風泥地",
+     "Monsoon raid"
+    ],
+    "shape": "estate",
+    "base": 268,
+    "fore": 83,
+    "aft": 90,
+    "width": 198,
+    "height": 149,
+    "length": 441,
+    "head": "pods",
+    "tail": "grid",
+    "feature": "rail"
+   }
   },
   "season2": {
    "id": "season2",
@@ -1260,7 +4349,38 @@
     89,
     95,
     79
-   ]
+   ],
+   "livery": {
+    "panel": 21,
+    "row": 0,
+    "name": [
+     "太陽神鳥",
+     "Solar Falcon"
+    ],
+    "focus": [
+     0.42,
+     0.46
+    ]
+   },
+   "body": "season2",
+   "shell": {
+    "belt": 60,
+    "hood": 129.5,
+    "name": [
+     "太陽隧道",
+     "Solar tunnels"
+    ],
+    "shape": "crown",
+    "base": 287,
+    "fore": 114,
+    "aft": 107,
+    "width": 208,
+    "height": 105,
+    "length": 508,
+    "head": "rhomb",
+    "tail": "arrow",
+    "feature": "spine"
+   }
   },
   "r01": {
    "id": "r01",
@@ -1277,7 +4397,38 @@
     88,
     79,
     85
-   ]
+   ],
+   "livery": {
+    "panel": 21,
+    "row": 1,
+    "name": [
+     "破浪飛魚",
+     "Flying Fish"
+    ],
+    "focus": [
+     0.35,
+     0.45
+    ]
+   },
+   "body": "r01",
+   "shell": {
+    "belt": 78,
+    "hood": 119.5,
+    "name": [
+     "海岸掀背",
+     "Coastal hatchback"
+    ],
+    "shape": "fast",
+    "base": 265,
+    "fore": 85,
+    "aft": 92,
+    "width": 193,
+    "height": 122,
+    "length": 442,
+    "head": "slash",
+    "tail": "bar",
+    "feature": "blind"
+   }
   },
   "r02": {
    "id": "r02",
@@ -1294,7 +4445,38 @@
     102,
     101,
     78
-   ]
+   ],
+   "livery": {
+    "panel": 21,
+    "row": 2,
+    "name": [
+     "雪嶺朱雀",
+     "Snow Finch"
+    ],
+    "focus": [
+     0.37,
+     0.43
+    ]
+   },
+   "body": "r02",
+   "shell": {
+    "belt": 86,
+    "hood": 110.5,
+    "name": [
+     "雪隼高頂",
+     "Snow rally"
+    ],
+    "shape": "hatch",
+    "base": 261,
+    "fore": 82,
+    "aft": 70,
+    "width": 189,
+    "height": 139,
+    "length": 413,
+    "head": "pods",
+    "tail": "triple",
+    "feature": "roof"
+   }
   },
   "r03": {
    "id": "r03",
@@ -1311,7 +4493,1153 @@
     87,
     85,
     101
-   ]
+   ],
+   "livery": {
+    "panel": 21,
+    "row": 3,
+    "name": [
+     "港機鋼索",
+     "Steel Hook"
+    ],
+    "focus": [
+     0.36,
+     0.48
+    ]
+   },
+   "body": "r03",
+   "shell": {
+    "belt": 74,
+    "hood": 116,
+    "name": [
+     "港灣進氣中置",
+     "Dock midship"
+    ],
+    "shape": "mid",
+    "base": 282,
+    "fore": 108,
+    "aft": 99,
+    "width": 208,
+    "height": 113,
+    "length": 489,
+    "head": "sabre",
+    "tail": "claw",
+    "feature": "fins"
+   }
+  },
+  "ace01": {
+   "id": "ace01",
+   "name": "Breakwater RS",
+   "model": 33,
+   "body": "ace01",
+   "tier": 2,
+   "pi": 532,
+   "color": "fc421e",
+   "stats": [
+    86,
+    92,
+    89,
+    88,
+    94,
+    86
+   ],
+   "source": "signature",
+   "owner": 1,
+   "kit": [
+    1,
+    2,
+    1,
+    1,
+    2
+   ],
+   "number": 86,
+   "livery": {
+    "panel": 22,
+    "row": 0,
+    "name": [
+     "怒濤巨錨",
+     "Storm Anchor"
+    ],
+    "focus": [
+     0.46,
+     0.51
+    ]
+   },
+   "shell": {
+    "belt": 73,
+    "hood": 138,
+    "name": [
+     "海堤低頂快背",
+     "Sea wall coupe"
+    ],
+    "shape": "coupe",
+    "base": 254,
+    "fore": 92,
+    "aft": 87,
+    "width": 191,
+    "height": 118,
+    "length": 433,
+    "head": "pop",
+    "tail": "boomerang",
+    "feature": "ducts"
+   }
+  },
+  "ace02": {
+   "id": "ace02",
+   "name": "Hinomori 4R",
+   "model": 34,
+   "body": "ace02",
+   "tier": 3,
+   "pi": 703,
+   "color": "377cff",
+   "stats": [
+    86,
+    93,
+    101,
+    106,
+    102,
+    82
+   ],
+   "source": "signature",
+   "owner": 3,
+   "kit": [
+    3,
+    1,
+    2,
+    2,
+    3
+   ],
+   "number": 42,
+   "livery": {
+    "panel": 22,
+    "row": 1,
+    "name": [
+     "日森鹿影",
+     "Torii Moon"
+    ],
+    "focus": [
+     0.46,
+     0.49
+    ]
+   },
+   "shell": {
+    "belt": 85,
+    "hood": 112,
+    "name": [
+     "森道暴龜旅行",
+     "Forest estate"
+    ],
+    "shape": "brake",
+    "base": 272,
+    "fore": 85,
+    "aft": 79,
+    "width": 196,
+    "height": 142,
+    "length": 436,
+    "head": "rhomb",
+    "tail": "pillar",
+    "feature": "box"
+   }
+  },
+  "ace03": {
+   "id": "ace03",
+   "name": "Viper GT-X",
+   "model": 35,
+   "body": "ace03",
+   "tier": 4,
+   "pi": 903,
+   "color": "27293a",
+   "stats": [
+    102,
+    99,
+    96,
+    91,
+    89,
+    106
+   ],
+   "source": "signature",
+   "owner": 14,
+   "kit": [
+    7,
+    3,
+    3,
+    2,
+    1
+   ],
+   "number": 7,
+   "livery": {
+    "panel": 22,
+    "row": 2,
+    "name": [
+     "紫電蝮蛇",
+     "Amethyst Viper"
+    ],
+    "focus": [
+     0.38,
+     0.43
+    ]
+   },
+   "shell": {
+    "belt": 75,
+    "hood": 218.5,
+    "name": [
+     "毒蛇前中置",
+     "Ink front-mid"
+    ],
+    "shape": "longnose",
+    "base": 297,
+    "fore": 113,
+    "aft": 93,
+    "width": 211,
+    "height": 114,
+    "length": 503,
+    "head": "fang",
+    "tail": "halo",
+    "feature": "gills"
+   }
+  },
+  "legend00": {
+   "id": "legend00",
+   "name": "PIT 19 Relay",
+   "body": "legend00",
+   "color": "ceefe6",
+   "accent": "12616b",
+   "model": 36,
+   "tier": 3,
+   "source": "legend",
+   "owner": 0,
+   "kit": [
+    0,
+    2,
+    1,
+    2,
+    1
+   ],
+   "number": 19,
+   "mark": "PIT",
+   "pi": 702,
+   "stats": [
+    86,
+    93,
+    91,
+    104,
+    90,
+    90
+   ],
+   "livery": {
+    "panel": 0,
+    "row": 0,
+    "name": [
+     "白鷺逐潮",
+     "Egret Tide"
+    ],
+    "focus": [
+     0.47,
+     0.49
+    ]
+   },
+   "shell": {
+    "belt": 87,
+    "hood": 114.5,
+    "name": [
+     "PIT 工務獵跑",
+     "Service brake"
+    ],
+    "shape": "brake",
+    "base": 273,
+    "fore": 83,
+    "aft": 90,
+    "width": 191,
+    "height": 139,
+    "length": 446,
+    "head": "slash",
+    "tail": "tower",
+    "feature": "rail"
+   }
+  },
+  "legend01": {
+   "id": "legend01",
+   "name": "Sunbreak 86",
+   "body": "legend01",
+   "color": "ff572c",
+   "accent": "ffecb4",
+   "model": 37,
+   "tier": 3,
+   "source": "legend",
+   "owner": 1,
+   "kit": [
+    0,
+    1,
+    3,
+    2,
+    3
+   ],
+   "number": 86,
+   "mark": "SUN",
+   "pi": 741,
+   "stats": [
+    93,
+    92,
+    90,
+    94,
+    98,
+    89
+   ],
+   "livery": {
+    "panel": 0,
+    "row": 1,
+    "name": [
+     "赤隼",
+     "Red Falcon"
+    ],
+    "focus": [
+     0.47,
+     0.49
+    ]
+   },
+   "shell": {
+    "belt": 78,
+    "hood": 142.5,
+    "name": [
+     "折背斜窗雙門",
+     "Louvered liftback"
+    ],
+    "shape": "wedge",
+    "base": 249,
+    "fore": 91,
+    "aft": 88,
+    "width": 185,
+    "height": 124,
+    "length": 428,
+    "head": "pop",
+    "tail": "twin",
+    "feature": "blind"
+   }
+  },
+  "legend02": {
+   "id": "legend02",
+   "name": "Kuro 23 R",
+   "body": "legend02",
+   "color": "362f5f",
+   "accent": "fcb04a",
+   "model": 38,
+   "tier": 4,
+   "source": "legend",
+   "owner": 2,
+   "kit": [
+    0,
+    3,
+    2,
+    2,
+    2
+   ],
+   "number": 23,
+   "mark": "REN",
+   "pi": 864,
+   "stats": [
+    92,
+    91,
+    98,
+    93,
+    88,
+    96
+   ],
+   "livery": {
+    "panel": 0,
+    "row": 2,
+    "name": [
+     "金夜狼",
+     "Golden Wolf"
+    ],
+    "focus": [
+     0.47,
+     0.49
+    ]
+   },
+   "shell": {
+    "belt": 69,
+    "hood": 114.5,
+    "name": [
+     "雙拱飛橋中置",
+     "Twin flying bridge"
+    ],
+    "shape": "bridge",
+    "base": 271,
+    "fore": 102,
+    "aft": 82,
+    "width": 207,
+    "height": 113,
+    "length": 455,
+    "head": "sabre",
+    "tail": "halo",
+    "feature": "arch"
+   }
+  },
+  "legend03": {
+   "id": "legend03",
+   "name": "Mistwalker 42",
+   "body": "legend03",
+   "color": "8acfff",
+   "accent": "313c87",
+   "model": 39,
+   "tier": 3,
+   "source": "legend",
+   "owner": 3,
+   "kit": [
+    0,
+    2,
+    2,
+    2,
+    3
+   ],
+   "number": 42,
+   "mark": "LUNA",
+   "pi": 781,
+   "stats": [
+    91,
+    90,
+    96,
+    101,
+    87,
+    95
+   ],
+   "livery": {
+    "panel": 0,
+    "row": 3,
+    "name": [
+     "雪豹",
+     "Snow Leopard"
+    ],
+    "focus": [
+     0.47,
+     0.49
+    ]
+   },
+   "shell": {
+    "belt": 89,
+    "hood": 113.5,
+    "name": [
+     "拉力五門短尾",
+     "Blister rally hatch"
+    ],
+    "shape": "hatch",
+    "base": 255,
+    "fore": 80,
+    "aft": 59,
+    "width": 187,
+    "height": 145,
+    "length": 394,
+    "head": "pods",
+    "tail": "claw",
+    "feature": "snorkel"
+   }
+  },
+  "legend04": {
+   "id": "legend04",
+   "name": "Titan 08 Force",
+   "body": "legend04",
+   "color": "ed9b28",
+   "accent": "130f22",
+   "model": 40,
+   "tier": 4,
+   "source": "legend",
+   "owner": 4,
+   "kit": [
+    0,
+    3,
+    1,
+    2,
+    1
+   ],
+   "number": 8,
+   "mark": "COLE",
+   "pi": 908,
+   "stats": [
+    91,
+    99,
+    96,
+    92,
+    87,
+    95
+   ],
+   "livery": {
+    "panel": 1,
+    "row": 0,
+    "name": [
+     "銅角野牛",
+     "Bronze Bison"
+    ],
+    "focus": [
+     0.47,
+     0.49
+    ]
+   },
+   "shell": {
+    "belt": 86,
+    "hood": 182,
+    "name": [
+     "長鼻進氣美肌",
+     "Shaker muscle"
+    ],
+    "shape": "muscle",
+    "base": 288,
+    "fore": 97,
+    "aft": 109,
+    "width": 204,
+    "height": 128,
+    "length": 494,
+    "head": "quad",
+    "tail": "triple",
+    "feature": "blower"
+   }
+  },
+  "legend05": {
+   "id": "legend05",
+   "name": "Aria 50 Legno",
+   "body": "legend05",
+   "color": "b52248",
+   "accent": "ffe59b",
+   "model": 41,
+   "tier": 3,
+   "source": "legend",
+   "owner": 5,
+   "kit": [
+    0,
+    1,
+    1,
+    2,
+    2
+   ],
+   "number": 50,
+   "mark": "ROSSI",
+   "pi": 717,
+   "stats": [
+    90,
+    89,
+    104,
+    91,
+    94,
+    94
+   ],
+   "livery": {
+    "panel": 1,
+    "row": 1,
+    "name": [
+     "緋紅木蘭",
+     "Red Magnolia"
+    ],
+    "focus": [
+     0.47,
+     0.49
+    ]
+   },
+   "shell": {
+    "belt": 69,
+    "hood": 131.5,
+    "name": [
+     "雙駝峰敞篷",
+     "Twin-hump speedster"
+    ],
+    "shape": "barchetta",
+    "base": 237,
+    "fore": 82,
+    "aft": 88,
+    "width": 182,
+    "height": 109,
+    "length": 407,
+    "head": "oval",
+    "tail": "ring",
+    "feature": "humps"
+   }
+  },
+  "legend06": {
+   "id": "legend06",
+   "name": "Vector 77 Prüfer",
+   "body": "legend06",
+   "color": "d2e62c",
+   "accent": "232c41",
+   "model": 42,
+   "tier": 4,
+   "source": "legend",
+   "owner": 6,
+   "kit": [
+    0,
+    3,
+    2,
+    2,
+    3
+   ],
+   "number": 77,
+   "mark": "WEBER",
+   "pi": 876,
+   "stats": [
+    98,
+    96,
+    94,
+    90,
+    93,
+    93
+   ],
+   "livery": {
+    "panel": 1,
+    "row": 2,
+    "name": [
+     "機械黃蜂",
+     "Steel Hornet"
+    ],
+    "focus": [
+     0.47,
+     0.49
+    ]
+   },
+   "shell": {
+    "belt": 61,
+    "hood": 128,
+    "name": [
+     "封閉輪拱耐久原型",
+     "Endurance canopy"
+    ],
+    "shape": "prototype",
+    "base": 300,
+    "fore": 97,
+    "aft": 96,
+    "width": 211,
+    "height": 105,
+    "length": 493,
+    "head": "stack",
+    "tail": "blade",
+    "feature": "sail"
+   }
+  },
+  "legend07": {
+   "id": "legend07",
+   "name": "Gale 33 Scout",
+   "body": "legend07",
+   "color": "137d80",
+   "accent": "effbda",
+   "model": 43,
+   "tier": 3,
+   "source": "legend",
+   "owner": 7,
+   "kit": [
+    0,
+    2,
+    1,
+    2,
+    1
+   ],
+   "number": 33,
+   "mark": "REED",
+   "pi": 793,
+   "stats": [
+    88,
+    95,
+    93,
+    98,
+    92,
+    92
+   ],
+   "livery": {
+    "panel": 1,
+    "row": 3,
+    "name": [
+     "浪裡金鯉",
+     "Gold Koi"
+    ],
+    "focus": [
+     0.47,
+     0.49
+    ]
+   },
+   "shell": {
+    "belt": 94,
+    "hood": 112,
+    "name": [
+     "越野長頂旅行",
+     "Expedition wagon"
+    ],
+    "shape": "estate",
+    "base": 280,
+    "fore": 85,
+    "aft": 101,
+    "width": 193,
+    "height": 156,
+    "length": 466,
+    "head": "square",
+    "tail": "pillar",
+    "feature": "rack"
+   }
+  },
+  "legend08": {
+   "id": "legend08",
+   "name": "Havoc 90 Pulse",
+   "body": "legend08",
+   "color": "c839ff",
+   "accent": "032a3e",
+   "model": 44,
+   "tier": 4,
+   "source": "legend",
+   "owner": 8,
+   "kit": [
+    0,
+    1,
+    3,
+    2,
+    2
+   ],
+   "number": 90,
+   "mark": "HAVOC",
+   "pi": 920,
+   "stats": [
+    88,
+    95,
+    93,
+    97,
+    92,
+    101
+   ],
+   "livery": {
+    "panel": 2,
+    "row": 0,
+    "name": [
+     "霓虹黑豹",
+     "Neon Panther"
+    ],
+    "focus": [
+     0.47,
+     0.49
+    ]
+   },
+   "shell": {
+    "belt": 74,
+    "hood": 79,
+    "name": [
+     "單弧全景電跑",
+     "Monovolume arc"
+    ],
+    "shape": "arc",
+    "base": 296,
+    "fore": 89,
+    "aft": 79,
+    "width": 205,
+    "height": 121,
+    "length": 464,
+    "head": "bar",
+    "tail": "orbit",
+    "feature": "ridge"
+   }
+  },
+  "legend09": {
+   "id": "legend09",
+   "name": "Crown 28 Beacon",
+   "body": "legend09",
+   "color": "e8eff6",
+   "accent": "26508b",
+   "model": 45,
+   "tier": 3,
+   "source": "legend",
+   "owner": 9,
+   "kit": [
+    0,
+    3,
+    3,
+    2,
+    1
+   ],
+   "number": 28,
+   "mark": "VALE",
+   "pi": 765,
+   "stats": [
+    104,
+    94,
+    92,
+    96,
+    91,
+    91
+   ],
+   "livery": {
+    "panel": 2,
+    "row": 1,
+    "name": [
+     "冰羽雪鴞",
+     "Frost Owl"
+    ],
+    "focus": [
+     0.47,
+     0.49
+    ]
+   },
+   "shell": {
+    "belt": 89,
+    "hood": 139,
+    "name": [
+     "長軸四門禮賓跑車",
+     "Touring saloon"
+    ],
+    "shape": "saloon",
+    "base": 306,
+    "fore": 96,
+    "aft": 112,
+    "width": 198,
+    "height": 143,
+    "length": 514,
+    "head": "split",
+    "tail": "boomerang",
+    "feature": "chrome"
+   }
+  },
+  "legend10": {
+   "id": "legend10",
+   "name": "Regent 05 Vault",
+   "body": "legend10",
+   "color": "802b2b",
+   "accent": "ffbc49",
+   "model": 46,
+   "tier": 4,
+   "source": "legend",
+   "owner": 10,
+   "kit": [
+    0,
+    1,
+    3,
+    2,
+    1
+   ],
+   "number": 5,
+   "mark": "KING",
+   "pi": 888,
+   "stats": [
+    103,
+    93,
+    91,
+    95,
+    90,
+    98
+   ],
+   "livery": {
+    "panel": 2,
+    "row": 2,
+    "name": [
+     "王冠金獅",
+     "Crowned Lion"
+    ],
+    "focus": [
+     0.47,
+     0.49
+    ]
+   },
+   "shell": {
+    "belt": 86,
+    "hood": 141,
+    "name": [
+     "方肩寬體房車",
+     "Box-flare club racer"
+    ],
+    "shape": "box",
+    "base": 264,
+    "fore": 81,
+    "aft": 97,
+    "width": 201,
+    "height": 134,
+    "length": 442,
+    "head": "rect",
+    "tail": "grid",
+    "feature": "box"
+   }
+  },
+  "legend11": {
+   "id": "legend11",
+   "name": "Fox 11 Counter",
+   "body": "legend11",
+   "color": "713fdf",
+   "accent": "66eaff",
+   "model": 47,
+   "tier": 3,
+   "source": "legend",
+   "owner": 11,
+   "kit": [
+    0,
+    2,
+    1,
+    2,
+    3
+   ],
+   "number": 11,
+   "mark": "QUEEN",
+   "pi": 805,
+   "stats": [
+    93,
+    92,
+    98,
+    94,
+    98,
+    97
+   ],
+   "livery": {
+    "panel": 2,
+    "row": 3,
+    "name": [
+     "九尾白狐",
+     "Nine Tails"
+    ],
+    "focus": [
+     0.47,
+     0.49
+    ]
+   },
+   "shell": {
+    "belt": 83,
+    "hood": 104.5,
+    "name": [
+     "短軸中置寬拱",
+     "Midship pocket rocket"
+    ],
+    "shape": "kamm",
+    "base": 229,
+    "fore": 77,
+    "aft": 65,
+    "width": 194,
+    "height": 133,
+    "length": 371,
+    "head": "rhomb",
+    "tail": "cross",
+    "feature": "boxpod"
+   }
+  },
+  "legend12": {
+   "id": "legend12",
+   "name": "Ifrit 66 Switch",
+   "body": "legend12",
+   "color": "fc284d",
+   "accent": "262634",
+   "model": 48,
+   "tier": 4,
+   "source": "legend",
+   "owner": 12,
+   "kit": [
+    0,
+    3,
+    2,
+    2,
+    2
+   ],
+   "number": 66,
+   "mark": "DEVIL",
+   "pi": 932,
+   "stats": [
+    93,
+    101,
+    98,
+    94,
+    89,
+    97
+   ],
+   "livery": {
+    "panel": 3,
+    "row": 0,
+    "name": [
+     "焰羽鳳凰",
+     "Phoenix"
+    ],
+    "focus": [
+     0.47,
+     0.49
+    ]
+   },
+   "shell": {
+    "belt": 68,
+    "hood": 110.5,
+    "name": [
+     "透明機艙楔形超跑",
+     "Glass-engine wedge"
+    ],
+    "shape": "mid",
+    "base": 279,
+    "fore": 108,
+    "aft": 106,
+    "width": 210,
+    "height": 110,
+    "length": 493,
+    "head": "fang",
+    "tail": "arrow",
+    "feature": "engine"
+   }
+  },
+  "legend13": {
+   "id": "legend13",
+   "name": "Null 13 Echo",
+   "body": "legend13",
+   "color": "c6cdde",
+   "accent": "293348",
+   "model": 49,
+   "tier": 3,
+   "source": "legend",
+   "owner": 13,
+   "kit": [
+    0,
+    3,
+    2,
+    2,
+    1
+   ],
+   "number": 13,
+   "mark": "GHOST",
+   "pi": 777,
+   "stats": [
+    92,
+    91,
+    106,
+    93,
+    96,
+    96
+   ],
+   "livery": {
+    "panel": 3,
+    "row": 1,
+    "name": [
+     "雲海白魟",
+     "Cloud Manta"
+    ],
+    "focus": [
+     0.47,
+     0.49
+    ]
+   },
+   "shell": {
+    "belt": 76,
+    "hood": 120.5,
+    "name": [
+     "開頂防滾弓",
+     "Open targa"
+    ],
+    "shape": "targa",
+    "base": 247,
+    "fore": 83,
+    "aft": 98,
+    "width": 190,
+    "height": 121,
+    "length": 428,
+    "head": "round",
+    "tail": "loop",
+    "feature": "hoop"
+   }
+  },
+  "legend14": {
+   "id": "legend14",
+   "name": "Serpent 07 Ink",
+   "body": "legend14",
+   "color": "163a35",
+   "accent": "c7ff69",
+   "model": 50,
+   "tier": 4,
+   "source": "legend",
+   "owner": 14,
+   "kit": [
+    0,
+    2,
+    3,
+    2,
+    3
+   ],
+   "number": 7,
+   "mark": "VIPER",
+   "pi": 900,
+   "stats": [
+    91,
+    98,
+    96,
+    101,
+    95,
+    95
+   ],
+   "livery": {
+    "panel": 3,
+    "row": 2,
+    "name": [
+     "碧鱗翠蛇",
+     "Jade Snake"
+    ],
+    "focus": [
+     0.47,
+     0.49
+    ]
+   },
+   "shell": {
+    "belt": 79,
+    "hood": 207.5,
+    "name": [
+     "長鼻蛇背雙座",
+     "Viper longnose"
+    ],
+    "shape": "longnose",
+    "base": 289,
+    "fore": 111,
+    "aft": 94,
+    "width": 206,
+    "height": 116,
+    "length": 494,
+    "head": "needle",
+    "tail": "fang",
+    "feature": "gills"
+   }
+  },
+  "legend15": {
+   "id": "legend15",
+   "name": "X-00 AUREUS",
+   "body": "legend15",
+   "color": "161a24",
+   "accent": "ffc45d",
+   "model": 51,
+   "tier": 4,
+   "source": "legend",
+   "owner": 15,
+   "kit": [
+    0,
+    1,
+    3,
+    2,
+    2
+   ],
+   "number": 0,
+   "mark": "EMPEROR",
+   "pi": 978,
+   "stats": [
+    90,
+    97,
+    95,
+    91,
+    94,
+    103
+   ],
+   "livery": {
+    "panel": 3,
+    "row": 3,
+    "name": [
+     "御金龍",
+     "Golden Dragon"
+    ],
+    "focus": [
+     0.47,
+     0.49
+    ]
+   },
+   "shell": {
+    "belt": 59,
+    "hood": 132,
+    "name": [
+     "金冠單座雙隧道",
+     "Crown tunnel prototype"
+    ],
+    "shape": "crown",
+    "base": 304,
+    "fore": 115,
+    "aft": 98,
+    "width": 214,
+    "height": 108,
+    "length": 517,
+    "head": "crown",
+    "tail": "crown",
+    "feature": "spine"
+   }
   }
  },
  "missions": [
@@ -14920,6 +19248,3301 @@
    "prize": "r03",
    "bonus": 3500,
    "slot": 6
+  },
+  {
+   "id": "heat0",
+   "kind": "contract",
+   "stage": 0,
+   "person": 1,
+   "ch": 12,
+   "seed": 12402,
+   "goal": "podium",
+   "title": [
+    "潮汐刻度",
+    "Tide Lines"
+   ],
+   "story": [
+    "林曜在橋面畫下兩條線。穿過第一座橋塔前，別急著把氮氣用完。",
+    "Yao marks two lines on the bridge. Save some nitro for the long straight beyond the first tower."
+   ],
+   "skill": 62,
+   "miss": 13,
+   "team": -1,
+   "pi": 600,
+   "rivals": [
+    1,
+    2,
+    4,
+    6,
+    9
+   ],
+   "rain": false,
+   "length": 1580,
+   "requires": null,
+   "prize": null
+  },
+  {
+   "id": "crown0",
+   "kind": "contract",
+   "stage": 1,
+   "person": 1,
+   "ch": 12,
+   "seed": 12402,
+   "goal": "win",
+   "title": [
+    "林曜的約定",
+    "SUN / Final"
+   ],
+   "story": [
+    "林曜把出彎的路線交給你。這次他守內線，你得在橋尾前找到超車的空間。",
+    "Yao shares his exit line, then takes the inside. Find a way past him before the last span."
+   ],
+   "skill": 79,
+   "miss": 7,
+   "team": -1,
+   "pi": 600,
+   "rivals": [
+    1,
+    2,
+    4,
+    6,
+    9
+   ],
+   "rain": false,
+   "length": 2200,
+   "requires": "heat0",
+   "prize": "ace01"
+  },
+  {
+   "id": "heat1",
+   "kind": "contract",
+   "stage": 0,
+   "person": 3,
+   "ch": 13,
+   "seed": 13807,
+   "goal": "podium",
+   "title": [
+    "霧中的節拍",
+    "Cadence in Mist"
+   ],
+   "story": [
+    "星野凜請你跟著山路的反光柱練反打。兩座岩洞之間有一組連續彎。",
+    "Rin reads the reflectors to time her countersteer. Watch for the linked turns between tunnels."
+   ],
+   "skill": 62,
+   "miss": 13,
+   "team": -1,
+   "pi": 600,
+   "rivals": [
+    3,
+    5,
+    7,
+    11,
+    0
+   ],
+   "rain": true,
+   "length": 1580,
+   "requires": null,
+   "prize": null
+  },
+  {
+   "id": "crown1",
+   "kind": "contract",
+   "stage": 1,
+   "person": 3,
+   "ch": 13,
+   "seed": 13807,
+   "goal": "win",
+   "title": [
+    "星野凜的約定",
+    "LUNA / Final"
+   ],
+   "story": [
+    "雨水從岩壁滲出。凜的四驅車很早就能加速，壓住第一個彎的速度，搶第二個彎的出口。",
+    "Water seeps across the road. Brake early into the first turn to beat Rin’s all-wheel drive on the next exit."
+   ],
+   "skill": 79,
+   "miss": 7,
+   "team": -1,
+   "pi": 600,
+   "rivals": [
+    3,
+    5,
+    7,
+    11,
+    0
+   ],
+   "rain": true,
+   "length": 2200,
+   "requires": "heat1",
+   "prize": "ace02"
+  },
+  {
+   "id": "heat2",
+   "kind": "contract",
+   "stage": 0,
+   "person": 14,
+   "ch": 14,
+   "seed": 14422,
+   "goal": "podium",
+   "title": [
+    "最後一扇窗",
+    "Last Window"
+   ],
+   "story": [
+    "Selena 將車隊的遙測資料藏進環線的計時站。跟住前車，進入高架前先取得前三名的有利位置。",
+    "Selena left the team telemetry at a timing gate. Draft the pack and move up before the viaduct."
+   ],
+   "skill": 62,
+   "miss": 13,
+   "team": -1,
+   "pi": 600,
+   "rivals": [
+    14,
+    12,
+    10,
+    8,
+    13
+   ],
+   "rain": false,
+   "length": 1580,
+   "requires": null,
+   "prize": null
+  },
+  {
+   "id": "crown2",
+   "kind": "contract",
+   "stage": 1,
+   "person": 14,
+   "ch": 14,
+   "seed": 14422,
+   "goal": "win",
+   "title": [
+    "Selena的約定",
+    "VIPER / Final"
+   ],
+   "story": [
+    "計時站記下最後一圈。Selena 說，誰先衝線，誰就帶著她親手調校的 GT-X 回車庫。",
+    "One last lap. Selena promises the first driver home the very GT-X she tuned for this circuit."
+   ],
+   "skill": 79,
+   "miss": 7,
+   "team": -1,
+   "pi": 600,
+   "rivals": [
+    14,
+    12,
+    10,
+    8,
+    13
+   ],
+   "rain": false,
+   "length": 2200,
+   "requires": "heat2",
+   "prize": "ace03"
+  },
+  {
+   "id": "d001",
+   "person": 0,
+   "kind": "chronicle",
+   "ch": 0,
+   "seed": 1013,
+   "stage": 0,
+   "title": [
+    "漏油的千斤頂",
+    "Jack stand"
+   ],
+   "story": [
+    "許岑把二手車推上頂車機。「先繞港一趟，我得聽聽右前輪。」",
+    "Cen lifts your used car. “One run round the port. I need to hear that front wheel.”"
+   ],
+   "radio": [
+    "她從輪拱取出一截鉛封，上面打著三年前的日期。",
+    "She finds a dated seal in the wheel arch. Three years old."
+   ],
+   "goal": "finish",
+   "pi": 379,
+   "skill": 44,
+   "miss": 17,
+   "rivals": [
+    0,
+    3,
+    6,
+    9,
+    12
+   ],
+   "rain": false,
+   "team": -1,
+   "length": 1280,
+   "prize": null,
+   "bonus": 1100,
+   "requires": null
+  },
+  {
+   "id": "d002",
+   "person": 0,
+   "kind": "chronicle",
+   "ch": 9,
+   "seed": 3702,
+   "stage": 1,
+   "title": [
+    "第二本簿子",
+    "Carbon copy"
+   ],
+   "story": [
+    "副本上有三排數字。沿著她標出的檢查門跑，找出當年的維修站。",
+    "Three columns in her duplicate log point to the service checkpoints. Drive through them."
+   ],
+   "radio": [
+    "每一道門的時間都吻合，只有簽名那欄被挖掉。",
+    "Every timestamp fits. Only the signature has been cut out."
+   ],
+   "goal": "gate",
+   "pi": 484,
+   "skill": 54,
+   "miss": 13,
+   "rivals": [
+    0,
+    3,
+    6
+   ],
+   "rain": false,
+   "team": -1,
+   "length": 1580,
+   "prize": null,
+   "bonus": 1550,
+   "requires": "d001",
+   "challenge": {
+    "goal": "gate",
+    "marks": [
+     [
+      270,
+      0
+     ],
+     [
+      484,
+      3
+     ],
+     [
+      738,
+      0
+     ],
+     [
+      986,
+      3
+     ],
+     [
+      1210,
+      -3
+     ],
+     [
+      1450,
+      0
+     ]
+    ],
+    "radius": 2.9,
+    "speed": 150,
+    "target": 2,
+    "place": 0
+   }
+  },
+  {
+   "id": "d003",
+   "person": 0,
+   "kind": "chronicle",
+   "ch": 13,
+   "seed": 13807,
+   "stage": 2,
+   "title": [
+    "沒蓋的章",
+    "No clearance"
+   ],
+   "story": [
+    "她裝上新煞車，要求你在雨裡少碰護欄。「那晚我根本沒准車子上場。」",
+    "Cen tests new brakes in the rain. “I never cleared that car.” Keep it off the rails."
+   ],
+   "radio": [
+    "油污底下透出兩個字。停賽。",
+    "Under the grease a single order survives. Suspend."
+   ],
+   "goal": "clean",
+   "pi": 597,
+   "skill": 64,
+   "miss": 9,
+   "rivals": [
+    0,
+    3,
+    6,
+    9,
+    12
+   ],
+   "rain": true,
+   "team": -1,
+   "length": 1820,
+   "prize": null,
+   "bonus": 2150,
+   "requires": "d002"
+  },
+  {
+   "id": "d004",
+   "person": 0,
+   "kind": "chronicle",
+   "ch": 0,
+   "seed": 1154,
+   "stage": 3,
+   "title": [
+    "她的名字",
+    "Sign here"
+   ],
+   "story": [
+    "許岑把正本壓在工具箱下。「贏了我，我就親手把名字補上。」",
+    "Cen pins the original beneath her toolbox. “Beat me and I’ll sign it again.”"
+   ],
+   "radio": [
+    "她在停賽建議上簽名，把筆和車鑰匙一起塞給你。",
+    "Cen signs the suspension request and hands you the pen and her keys."
+   ],
+   "goal": "win",
+   "pi": 702,
+   "skill": 74,
+   "miss": 6,
+   "rivals": [
+    0
+   ],
+   "rain": false,
+   "team": -1,
+   "length": 2080,
+   "prize": "legend00",
+   "bonus": 3900,
+   "requires": "d003"
+  },
+  {
+   "id": "d011",
+   "person": 1,
+   "kind": "chronicle",
+   "ch": 12,
+   "seed": 12402,
+   "stage": 0,
+   "title": [
+    "後照鏡的標價",
+    "For sale"
+   ],
+   "story": [
+    "林曜還留著第一台二手車的售價牌。橋塔前亮一下氮氣，看看舊渦輪還撐不撐得住。",
+    "Yao kept the price tag from his first car. Try the old turbo with a burst of nitro before the tower."
+   ],
+   "radio": [
+    "紙牌背面有一串拆車場的零件編號。",
+    "A salvage yard part number sits on the back of the tag."
+   ],
+   "goal": "boost",
+   "pi": 400,
+   "skill": 44,
+   "miss": 17,
+   "rivals": [
+    1,
+    4,
+    7,
+    10,
+    13
+   ],
+   "rain": false,
+   "team": -1,
+   "length": 1336,
+   "prize": null,
+   "bonus": 1100,
+   "requires": null
+  },
+  {
+   "id": "d012",
+   "person": 1,
+   "kind": "chronicle",
+   "ch": 0,
+   "seed": 1091,
+   "stage": 1,
+   "title": [
+    "轉速表不說謊",
+    "Red needle"
+   ],
+   "story": [
+    "他拿著那組編號找到一具轉速表。跑過測速線，校對儀表的誤差。",
+    "He tracks down a tachometer. Run the speed traps to check how far the needle drifts."
+   ],
+   "radio": [
+    "時速過百後，指針始終慢了半拍。",
+    "Above a hundred, the needle always lags a beat."
+   ],
+   "goal": "speed",
+   "pi": 511,
+   "skill": 54,
+   "miss": 13,
+   "rivals": [
+    1,
+    4,
+    7
+   ],
+   "rain": false,
+   "team": -1,
+   "length": 1636,
+   "prize": null,
+   "bonus": 1550,
+   "requires": "d011",
+   "challenge": {
+    "goal": "speed",
+    "marks": [
+     [
+      270,
+      0
+     ],
+     [
+      484,
+      0
+     ],
+     [
+      738,
+      0
+     ],
+     [
+      986,
+      0
+     ],
+     [
+      1210,
+      0
+     ],
+     [
+      1450,
+      0
+     ]
+    ],
+    "radius": 2.9,
+    "speed": 150,
+    "target": 2,
+    "place": 0
+   }
+  },
+  {
+   "id": "d013",
+   "person": 1,
+   "kind": "chronicle",
+   "ch": 1,
+   "seed": 1138,
+   "stage": 2,
+   "title": [
+    "遲半拍的彎",
+    "Half a beat"
+   ],
+   "story": [
+    "林曜換上短齒比，在紫色路段用甩尾記住轉速，不再低頭看表。",
+    "Yao fits shorter gears. Drift the violet sectors and learn the revs by ear."
+   ],
+   "radio": [
+    "拆下來的表殼刻著黑峰試車組的縮寫。",
+    "The old dial bears the initials of the Apex test crew."
+   ],
+   "goal": "zone",
+   "pi": 630,
+   "skill": 64,
+   "miss": 9,
+   "rivals": [
+    1,
+    4,
+    7,
+    10,
+    13
+   ],
+   "rain": false,
+   "team": -1,
+   "length": 1876,
+   "prize": null,
+   "bonus": 2150,
+   "requires": "d012",
+   "challenge": {
+    "goal": "zone",
+    "marks": [
+     [
+      87,
+      182
+     ],
+     [
+      222,
+      368
+     ],
+     [
+      414,
+      522
+     ],
+     [
+      552,
+      636
+     ],
+     [
+      675,
+      818
+     ],
+     [
+      891,
+      1074
+     ],
+     [
+      1124,
+      1243
+     ],
+     [
+      1510,
+      1605
+     ],
+     [
+      1645,
+      1791
+     ]
+    ],
+    "radius": 2.9,
+    "speed": 155,
+    "target": 150,
+    "place": 0
+   }
+  },
+  {
+   "id": "d014",
+   "person": 1,
+   "kind": "chronicle",
+   "ch": 12,
+   "seed": 12402,
+   "stage": 3,
+   "title": [
+    "售價零元",
+    "No charge"
+   ],
+   "story": [
+    "他把標價牌掛回後照鏡。「最後一座橋塔前別鬆油，我可不讓。」",
+    "The tag goes back on the mirror. “Stay on it past the last tower. I won’t lift.”"
+   ],
+   "radio": [
+    "林曜在標價上畫了個零。「別賣，帶它去下一站。」",
+    "Yao crosses out the price. “Don’t sell it. Take it to the next stop.”"
+   ],
+   "goal": "win",
+   "pi": 741,
+   "skill": 74,
+   "miss": 6,
+   "rivals": [
+    1
+   ],
+   "rain": false,
+   "team": -1,
+   "length": 2136,
+   "prize": "legend01",
+   "bonus": 3900,
+   "requires": "d013"
+  },
+  {
+   "id": "d021",
+   "person": 2,
+   "kind": "chronicle",
+   "ch": 1,
+   "seed": 1075,
+   "stage": 0,
+   "title": [
+    "等了三年",
+    "Three winters"
+   ],
+   "story": [
+    "神谷蓮每年都來這條山路等一輛沒有出現的車。今晚他讓你先走。",
+    "Ren returns each winter to wait for a missing rival. Tonight he waves you through."
+   ],
+   "radio": [
+    "終點的木牌背後，還釘著另一人的起跑號碼。",
+    "A second start number is pinned behind the finish board."
+   ],
+   "goal": "finish",
+   "pi": 467,
+   "skill": 44,
+   "miss": 17,
+   "rivals": [
+    2,
+    5,
+    8,
+    11,
+    14
+   ],
+   "rain": false,
+   "team": -1,
+   "length": 1392,
+   "prize": null,
+   "bonus": 1100,
+   "requires": null
+  },
+  {
+   "id": "d022",
+   "person": 2,
+   "kind": "chronicle",
+   "ch": 10,
+   "seed": 7408,
+   "stage": 1,
+   "title": [
+    "空著的起跑格",
+    "Empty grid"
+   ],
+   "story": [
+    "依那張號碼卡背面的左右記號走。蓮說，他們以前總在霧裡這樣傳話。",
+    "Follow the marks on the card. This was how the pair used to signal in fog."
+   ],
+   "radio": [
+    "最後一個記號指向救援車道。",
+    "The last mark points to the rescue lane."
+   ],
+   "goal": "gate",
+   "pi": 596,
+   "skill": 54,
+   "miss": 13,
+   "rivals": [
+    2,
+    5,
+    8
+   ],
+   "rain": true,
+   "team": -1,
+   "length": 1692,
+   "prize": null,
+   "bonus": 1550,
+   "requires": "d021",
+   "challenge": {
+    "goal": "gate",
+    "marks": [
+     [
+      270,
+      0
+     ],
+     [
+      484,
+      3
+     ],
+     [
+      738,
+      -3
+     ],
+     [
+      986,
+      0
+     ],
+     [
+      1210,
+      -3
+     ],
+     [
+      1450,
+      0
+     ]
+    ],
+    "radius": 2.9,
+    "speed": 150,
+    "target": 2,
+    "place": 0
+   }
+  },
+  {
+   "id": "d023",
+   "person": 2,
+   "kind": "chronicle",
+   "ch": 13,
+   "seed": 13807,
+   "stage": 2,
+   "title": [
+    "讓出一條線",
+    "Leave a lane"
+   ],
+   "story": [
+    "五名車手在林道排開。蓮退到外側，留出當天沒人肯讓的路。",
+    "Five drivers line up among the cedars. Ren leaves the lane no one yielded that day."
+   ],
+   "radio": [
+    "收音機傳來老對手的聲音。「今天換我在終點等你。」",
+    "His old rival calls. “My turn to wait at the finish.”"
+   ],
+   "goal": "podium",
+   "pi": 734,
+   "skill": 64,
+   "miss": 9,
+   "rivals": [
+    2,
+    5,
+    8,
+    11,
+    14
+   ],
+   "rain": true,
+   "team": -1,
+   "length": 1932,
+   "prize": null,
+   "bonus": 2150,
+   "requires": "d022"
+  },
+  {
+   "id": "d024",
+   "person": 2,
+   "kind": "chronicle",
+   "ch": 1,
+   "seed": 1216,
+   "stage": 3,
+   "title": [
+    "晚到的對手",
+    "Right on time"
+   ],
+   "story": [
+    "蓮裝回當年拆下的尾翼。「你替他把這一場跑完。」",
+    "Ren bolts his old wing back on. “Finish his race for him.”"
+   ],
+   "radio": [
+    "兩人在終點交換安全帽。蓮把車停到你那一側。",
+    "They trade helmets at the line. Ren parks his car in your bay."
+   ],
+   "goal": "win",
+   "pi": 864,
+   "skill": 74,
+   "miss": 6,
+   "rivals": [
+    2
+   ],
+   "rain": false,
+   "team": -1,
+   "length": 2192,
+   "prize": "legend02",
+   "bonus": 3900,
+   "requires": "d023"
+  },
+  {
+   "id": "d031",
+   "person": 3,
+   "kind": "chronicle",
+   "ch": 10,
+   "seed": 7408,
+   "stage": 0,
+   "title": [
+    "濕掉的秒表",
+    "Frozen hands"
+   ],
+   "story": [
+    "星野凜把濕透的計時卡攤在暖風口。紙還沒乾，先穩穩跑完雪嶺。",
+    "Rin dries a timing card over the heater. Keep the car steady on the snowy pass."
+   ],
+   "radio": [
+    "原本黏在一起的兩張紙慢慢分開。",
+    "Two sheets peel apart."
+   ],
+   "goal": "clean",
+   "pi": 422,
+   "skill": 44,
+   "miss": 17,
+   "rivals": [
+    3,
+    6,
+    9,
+    12,
+    15
+   ],
+   "rain": true,
+   "team": -1,
+   "length": 1448,
+   "prize": null,
+   "bonus": 1100,
+   "requires": null
+  },
+  {
+   "id": "d032",
+   "person": 3,
+   "kind": "chronicle",
+   "ch": 5,
+   "seed": 1153,
+   "stage": 1,
+   "title": [
+    "兩種輪胎聲",
+    "Second set"
+   ],
+   "story": [
+    "兩張卡只差九秒。凜要你通過霧灣的測速線，算出追車的速度。",
+    "The slips are nine seconds apart. Rin needs speed readings to reconstruct the pursuit."
+   ],
+   "radio": [
+    "後車根本追不上。錄音裡有第三輛車。",
+    "The second car was too slow. There was a third car on the tape."
+   ],
+   "goal": "speed",
+   "pi": 539,
+   "skill": 54,
+   "miss": 13,
+   "rivals": [
+    3,
+    6,
+    9
+   ],
+   "rain": true,
+   "team": -1,
+   "length": 1748,
+   "prize": null,
+   "bonus": 1550,
+   "requires": "d031",
+   "challenge": {
+    "goal": "speed",
+    "marks": [
+     [
+      270,
+      0
+     ],
+     [
+      484,
+      0
+     ],
+     [
+      738,
+      0
+     ],
+     [
+      986,
+      0
+     ],
+     [
+      1210,
+      0
+     ],
+     [
+      1450,
+      0
+     ],
+     [
+      1660,
+      0
+     ]
+    ],
+    "radius": 2.9,
+    "speed": 150,
+    "target": 2,
+    "place": 0
+   }
+  },
+  {
+   "id": "d033",
+   "person": 3,
+   "kind": "chronicle",
+   "ch": 13,
+   "seed": 13807,
+   "stage": 2,
+   "title": [
+    "雪水下坡",
+    "Meltwater"
+   ],
+   "story": [
+    "凜換上雨胎。沿紫色彎道甩尾，重現錄音裡那聲短促的輪胎尖叫。",
+    "Rin fits wet tires. Drift the marked hairpins to recreate the short squeal on the tape."
+   ],
+   "radio": [
+    "聲音來自維修車。凜認出父親的喇叭。",
+    "It was a service car. Rin recognizes her father’s horn."
+   ],
+   "goal": "zone",
+   "pi": 664,
+   "skill": 64,
+   "miss": 9,
+   "rivals": [
+    3,
+    6,
+    9,
+    12,
+    15
+   ],
+   "rain": true,
+   "team": -1,
+   "length": 1988,
+   "prize": null,
+   "bonus": 2150,
+   "requires": "d032",
+   "challenge": {
+    "goal": "zone",
+    "marks": [
+     [
+      77,
+      196
+     ],
+     [
+      234,
+      346
+     ],
+     [
+      384,
+      495
+     ],
+     [
+      563,
+      704
+     ],
+     [
+      746,
+      900
+     ],
+     [
+      992,
+      1100
+     ],
+     [
+      1328,
+      1447
+     ],
+     [
+      1485,
+      1597
+     ],
+     [
+      1635,
+      1746
+     ],
+     [
+      1814,
+      1955
+     ]
+    ],
+    "radius": 2.9,
+    "speed": 155,
+    "target": 150,
+    "place": 0
+   }
+  },
+  {
+   "id": "d034",
+   "person": 3,
+   "kind": "chronicle",
+   "ch": 10,
+   "seed": 7408,
+   "stage": 3,
+   "title": [
+    "報平安",
+    "Home safe"
+   ],
+   "story": [
+    "凜第一次請父親到場計時。搶在她的四驅車前衝線，替這次重跑留下紀錄。",
+    "Her father holds the clock for the first time. Beat her all-wheel-drive car to the line."
+   ],
+   "radio": [
+    "卡片背面多了一行字。「兩名車手，平安抵達。」",
+    "Her father writes on the back. “Both drivers home safe.”"
+   ],
+   "goal": "win",
+   "pi": 781,
+   "skill": 74,
+   "miss": 6,
+   "rivals": [
+    3
+   ],
+   "rain": true,
+   "team": -1,
+   "length": 2248,
+   "prize": "legend03",
+   "bonus": 3900,
+   "requires": "d033"
+  },
+  {
+   "id": "d041",
+   "person": 4,
+   "kind": "chronicle",
+   "ch": 2,
+   "seed": 1137,
+   "stage": 0,
+   "title": [
+    "弟弟的起跑燈",
+    "Green light"
+   ],
+   "story": [
+    "Ethan 在車頂裝了一顆舊燈泡。弟弟當年就是盯著這盞燈贏了他。",
+    "Ethan wires a lamp to the roof. His brother beat him off this very light."
+   ],
+   "radio": [
+    "燈一亮，他早了兩秒把氮氣用完。",
+    "The lamp flashes. Ethan empties the bottle two seconds too early."
+   ],
+   "goal": "boost",
+   "pi": 490,
+   "skill": 48,
+   "miss": 17,
+   "rivals": [
+    4,
+    7,
+    10,
+    13,
+    0
+   ],
+   "rain": false,
+   "team": -1,
+   "length": 1280,
+   "prize": null,
+   "bonus": 1100,
+   "requires": null
+  },
+  {
+   "id": "d042",
+   "person": 4,
+   "kind": "chronicle",
+   "ch": 6,
+   "seed": 1184,
+   "stage": 1,
+   "title": [
+    "第二口氣",
+    "Second wind"
+   ],
+   "story": [
+    "他改用兩段增壓。把氮氣分開使用，連續通過港區測速點。",
+    "Ethan tries a two-stage boost. Split your nitro across the harbor traps."
+   ],
+   "radio": [
+    "第二段速度終於高過弟弟留下的數字。",
+    "His second split finally beats his brother’s mark."
+   ],
+   "goal": "speed",
+   "pi": 627,
+   "skill": 58,
+   "miss": 13,
+   "rivals": [
+    4,
+    7,
+    10
+   ],
+   "rain": false,
+   "team": -1,
+   "length": 1580,
+   "prize": null,
+   "bonus": 1550,
+   "requires": "d041",
+   "challenge": {
+    "goal": "speed",
+    "marks": [
+     [
+      270,
+      0
+     ],
+     [
+      484,
+      0
+     ],
+     [
+      738,
+      0
+     ],
+     [
+      986,
+      0
+     ],
+     [
+      1210,
+      0
+     ],
+     [
+      1450,
+      0
+     ]
+    ],
+    "radius": 2.9,
+    "speed": 155,
+    "target": 2,
+    "place": 0
+   }
+  },
+  {
+   "id": "d043",
+   "person": 4,
+   "kind": "chronicle",
+   "ch": 12,
+   "seed": 12402,
+   "stage": 2,
+   "title": [
+    "空白的一欄",
+    "Missing split"
+   ],
+   "story": [
+    "弟弟寄來一張空白成績單，請他這次別只看起跑。你們得從車群追上去。",
+    "A blank timing sheet arrives. His brother wants to see a comeback from the back of the pack."
+   ],
+   "radio": [
+    "Ethan 在終點等到最後一個人，才把時間填上。",
+    "Ethan waits for the last finisher before writing a time."
+   ],
+   "goal": "podium",
+   "pi": 772,
+   "skill": 68,
+   "miss": 9,
+   "rivals": [
+    4,
+    7,
+    10,
+    13,
+    0
+   ],
+   "rain": false,
+   "team": -1,
+   "length": 1820,
+   "prize": null,
+   "bonus": 2150,
+   "requires": "d042"
+  },
+  {
+   "id": "d044",
+   "person": 4,
+   "kind": "chronicle",
+   "ch": 2,
+   "seed": 1278,
+   "stage": 3,
+   "title": [
+    "借來的燈",
+    "Borrowed light"
+   ],
+   "story": [
+    "弟弟負責熄燈，Ethan 負責守住直線。這次要贏的是整場。",
+    "His brother works the lights. Ethan guards the straight. Win the whole race."
+   ],
+   "radio": [
+    "他把燈拆給弟弟，車留給你。「下回我從最後起跑。」",
+    "His brother gets the lamp. You get the car. “I’ll start last next time.”"
+   ],
+   "goal": "win",
+   "pi": 908,
+   "skill": 78,
+   "miss": 6,
+   "rivals": [
+    4
+   ],
+   "rain": false,
+   "team": -1,
+   "length": 2080,
+   "prize": "legend04",
+   "bonus": 3900,
+   "requires": "d043"
+  },
+  {
+   "id": "d051",
+   "person": 5,
+   "kind": "chronicle",
+   "ch": 3,
+   "seed": 1168,
+   "stage": 0,
+   "title": [
+    "胡桃木方向盤",
+    "Walnut wheel"
+   ],
+   "story": [
+    "Sofia 的祖父在方向盤內緣刻了幾道短線。跟著它們穿過白石城的拱門。",
+    "Sofia’s grandfather cut notches into a walnut steering wheel. Follow them through the city gates."
+   ],
+   "radio": [
+    "第一道刻痕對著他以前的修車廠。",
+    "The first notch lines up with his old workshop."
+   ],
+   "goal": "gate",
+   "pi": 387,
+   "skill": 48,
+   "miss": 17,
+   "rivals": [
+    5,
+    8,
+    11,
+    14,
+    1
+   ],
+   "rain": false,
+   "team": -1,
+   "length": 1336,
+   "prize": null,
+   "bonus": 1100,
+   "requires": null,
+   "challenge": {
+    "goal": "gate",
+    "marks": [
+     [
+      270,
+      -3
+     ],
+     [
+      484,
+      0
+     ],
+     [
+      738,
+      -3
+     ],
+     [
+      986,
+      0
+     ],
+     [
+      1210,
+      3
+     ]
+    ],
+    "radius": 2.9,
+    "speed": 150,
+    "target": 2,
+    "place": 0
+   }
+  },
+  {
+   "id": "d052",
+   "person": 5,
+   "kind": "chronicle",
+   "ch": 4,
+   "seed": 1215,
+   "stage": 1,
+   "title": [
+    "木頭記得",
+    "Muscle memory"
+   ],
+   "story": [
+    "方向機有一小段虛位。Sofia 要你用最少的修正跑完松林。",
+    "There’s play in the rack. Sofia wants a clean run through the pines with small corrections."
+   ],
+   "radio": [
+    "木圈下的鉛筆字寫著一個不曾上場的車號。",
+    "A race number never entered is penciled under the rim."
+   ],
+   "goal": "clean",
+   "pi": 495,
+   "skill": 58,
+   "miss": 13,
+   "rivals": [
+    5,
+    8,
+    11
+   ],
+   "rain": false,
+   "team": -1,
+   "length": 1636,
+   "prize": null,
+   "bonus": 1550,
+   "requires": "d051"
+  },
+  {
+   "id": "d053",
+   "person": 5,
+   "kind": "chronicle",
+   "ch": 5,
+   "seed": 1262,
+   "stage": 2,
+   "title": [
+    "未出賽的五十號",
+    "Number fifty"
+   ],
+   "story": [
+    "祖父為照顧家人退出比賽。Sofia 替他拿回五十號，請你陪她跑進前三。",
+    "Her grandfather withdrew to care for family. Sofia enters his number fifty and asks you to reach the podium."
+   ],
+   "radio": [
+    "她把五十號噴在兩側車門。",
+    "She paints fifty on both doors."
+   ],
+   "goal": "podium",
+   "pi": 609,
+   "skill": 68,
+   "miss": 9,
+   "rivals": [
+    5,
+    8,
+    11,
+    14,
+    1
+   ],
+   "rain": true,
+   "team": -1,
+   "length": 1876,
+   "prize": null,
+   "bonus": 2150,
+   "requires": "d052"
+  },
+  {
+   "id": "d054",
+   "person": 5,
+   "kind": "chronicle",
+   "ch": 3,
+   "seed": 1309,
+   "stage": 3,
+   "title": [
+    "最後一道刻痕",
+    "One more notch"
+   ],
+   "story": [
+    "那把木頭方向盤已經修好。祖父坐在看台第一排，看你們爭奪最後一道彎。",
+    "The walnut wheel is restored. Her grandfather takes the front row for your last corner."
+   ],
+   "radio": [
+    "祖父在方向盤上多刻了一道，記下你們今天的路線。",
+    "He cuts one more notch for the line you shared today."
+   ],
+   "goal": "win",
+   "pi": 717,
+   "skill": 78,
+   "miss": 6,
+   "rivals": [
+    5
+   ],
+   "rain": false,
+   "team": -1,
+   "length": 2136,
+   "prize": "legend05",
+   "bonus": 3900,
+   "requires": "d053"
+  },
+  {
+   "id": "d061",
+   "person": 6,
+   "kind": "chronicle",
+   "ch": 4,
+   "seed": 1199,
+   "stage": 0,
+   "title": [
+    "讀取失敗",
+    "Read error"
+   ],
+   "story": [
+    "Lukas 從手套箱找出一張彎曲的記憶卡。測試車還記得哪一圈？",
+    "Lukas finds a bent memory card. Which lap does the test car still remember?"
+   ],
+   "radio": [
+    "只剩一個檔名，時間剛好在停賽通知之前。",
+    "One filename survives, just before the suspension notice."
+   ],
+   "goal": "finish",
+   "pi": 473,
+   "skill": 48,
+   "miss": 17,
+   "rivals": [
+    6,
+    9,
+    12,
+    15,
+    2
+   ],
+   "rain": false,
+   "team": -1,
+   "length": 1392,
+   "prize": null,
+   "bonus": 1100,
+   "requires": null
+  },
+  {
+   "id": "d062",
+   "person": 6,
+   "kind": "chronicle",
+   "ch": 6,
+   "seed": 1246,
+   "stage": 1,
+   "title": [
+    "備份路徑",
+    "Mirror route"
+   ],
+   "story": [
+    "他把殘存座標投到閘門上。依序穿越，補回被刪掉的路線。",
+    "He maps the surviving coordinates to gates. Cross them to recover the erased route."
+   ],
+   "radio": [
+    "備份裡有兩份互相矛盾的煞車報告。",
+    "The backup contains two conflicting brake reports."
+   ],
+   "goal": "gate",
+   "pi": 604,
+   "skill": 58,
+   "miss": 13,
+   "rivals": [
+    6,
+    9,
+    12
+   ],
+   "rain": false,
+   "team": -1,
+   "length": 1692,
+   "prize": null,
+   "bonus": 1550,
+   "requires": "d061",
+   "challenge": {
+    "goal": "gate",
+    "marks": [
+     [
+      270,
+      -3
+     ],
+     [
+      484,
+      0
+     ],
+     [
+      738,
+      3
+     ],
+     [
+      986,
+      0
+     ],
+     [
+      1210,
+      3
+     ],
+     [
+      1450,
+      -3
+     ]
+    ],
+    "radius": 2.9,
+    "speed": 155,
+    "target": 2,
+    "place": 0
+   }
+  },
+  {
+   "id": "d063",
+   "person": 6,
+   "kind": "chronicle",
+   "ch": 7,
+   "seed": 1293,
+   "stage": 2,
+   "title": [
+    "校準日",
+    "Calibration"
+   ],
+   "story": [
+    "Lukas 把感應器換到車外。極光谷的測速器能替這兩份報告作證。",
+    "Lukas mounts a sensor outside the car. The valley speed traps can settle the dispute."
+   ],
+   "radio": [
+    "原始測試記錄了故障，送審版本卻寫正常。",
+    "The original recorded a fault. The submitted copy read clear."
+   ],
+   "goal": "speed",
+   "pi": 745,
+   "skill": 68,
+   "miss": 9,
+   "rivals": [
+    6,
+    9,
+    12,
+    15,
+    2
+   ],
+   "rain": false,
+   "team": -1,
+   "length": 1932,
+   "prize": null,
+   "bonus": 2150,
+   "requires": "d062",
+   "challenge": {
+    "goal": "speed",
+    "marks": [
+     [
+      270,
+      0
+     ],
+     [
+      484,
+      0
+     ],
+     [
+      738,
+      0
+     ],
+     [
+      986,
+      0
+     ],
+     [
+      1210,
+      0
+     ],
+     [
+      1450,
+      0
+     ],
+     [
+      1660,
+      0
+     ]
+    ],
+    "radius": 2.9,
+    "speed": 160,
+    "target": 3,
+    "place": 0
+   }
+  },
+  {
+   "id": "d064",
+   "person": 6,
+   "kind": "chronicle",
+   "ch": 4,
+   "seed": 1340,
+   "stage": 3,
+   "title": [
+    "唯讀副本",
+    "Read only"
+   ],
+   "story": [
+    "Lukas 把原檔鎖進兩台車的行車記錄器。先抵達的人把它交給許岑。",
+    "Both recorders carry the original. The first driver home delivers it to Cen."
+   ],
+   "radio": [
+    "他把檔案設成唯讀。「這次不會再有人改掉它。」",
+    "He seals the copy. “No one gets to change it this time.”"
+   ],
+   "goal": "win",
+   "pi": 876,
+   "skill": 78,
+   "miss": 6,
+   "rivals": [
+    6
+   ],
+   "rain": false,
+   "team": -1,
+   "length": 2192,
+   "prize": "legend06",
+   "bonus": 3900,
+   "requires": "d063"
+  },
+  {
+   "id": "d071",
+   "person": 7,
+   "kind": "chronicle",
+   "ch": 5,
+   "seed": 1230,
+   "stage": 0,
+   "title": [
+    "少了兩頁",
+    "Two pages short"
+   ],
+   "story": [
+    "Oliver 的領航筆記被海風吹散，剩下的頁碼正好對應路邊的燈。",
+    "The sea wind scattered Oliver’s notes. The surviving page numbers match the roadside lights."
+   ],
+   "radio": [
+    "他記起第一個口令是「慢左」。",
+    "He remembers the first call. “Slow left.”"
+   ],
+   "goal": "gate",
+   "pi": 428,
+   "skill": 48,
+   "miss": 17,
+   "rivals": [
+    7,
+    10,
+    13,
+    0,
+    3
+   ],
+   "rain": true,
+   "team": -1,
+   "length": 1448,
+   "prize": null,
+   "bonus": 1100,
+   "requires": null,
+   "challenge": {
+    "goal": "gate",
+    "marks": [
+     [
+      270,
+      -3
+     ],
+     [
+      484,
+      0
+     ],
+     [
+      738,
+      3
+     ],
+     [
+      986,
+      0
+     ],
+     [
+      1210,
+      3
+     ]
+    ],
+    "radius": 2.9,
+    "speed": 150,
+    "target": 2,
+    "place": 0
+   }
+  },
+  {
+   "id": "d072",
+   "person": 7,
+   "kind": "chronicle",
+   "ch": 9,
+   "seed": 3702,
+   "stage": 1,
+   "title": [
+    "只聽風聲",
+    "By ear"
+   ],
+   "story": [
+    "車載電台只剩雜音。他改用短促喇叭提示入彎，在標示區留下甩尾痕。",
+    "Radio static forces Oliver to signal by horn. Leave drift marks through the marked sectors."
+   ],
+   "radio": [
+    "輪胎的兩道黑線接上了斷掉的鉛筆線。",
+    "Twin tire marks join the broken pencil line."
+   ],
+   "goal": "zone",
+   "pi": 547,
+   "skill": 58,
+   "miss": 13,
+   "rivals": [
+    7,
+    10,
+    13
+   ],
+   "rain": false,
+   "team": -1,
+   "length": 1748,
+   "prize": null,
+   "bonus": 1550,
+   "requires": "d071",
+   "challenge": {
+    "goal": "zone",
+    "marks": [
+     [
+      111,
+      221
+     ],
+     [
+      269,
+      422
+     ],
+     [
+      533,
+      664
+     ],
+     [
+      716,
+      824
+     ],
+     [
+      884,
+      1028
+     ],
+     [
+      1127,
+      1296
+     ],
+     [
+      1342,
+      1480
+     ],
+     [
+      1542,
+      1644
+     ]
+    ],
+    "radius": 2.9,
+    "speed": 155,
+    "target": 120,
+    "place": 0
+   }
+  },
+  {
+   "id": "d073",
+   "person": 7,
+   "kind": "chronicle",
+   "ch": 1,
+   "seed": 1324,
+   "stage": 2,
+   "title": [
+    "搭檔的筆跡",
+    "Other hand"
+   ],
+   "story": [
+    "找回的那頁是搭檔寫的。沿著筆記跑，盡量別碰護欄。",
+    "His co-driver wrote the loose page. Follow it with as little contact as possible."
+   ],
+   "radio": [
+    "紙背寫著「封路，救護車通過」。",
+    "A warning on the back reads “Road closed for ambulance.”"
+   ],
+   "goal": "clean",
+   "pi": 674,
+   "skill": 68,
+   "miss": 9,
+   "rivals": [
+    7,
+    10,
+    13,
+    0,
+    3
+   ],
+   "rain": false,
+   "team": -1,
+   "length": 1988,
+   "prize": null,
+   "bonus": 2150,
+   "requires": "d072"
+  },
+  {
+   "id": "d074",
+   "person": 7,
+   "kind": "chronicle",
+   "ch": 5,
+   "seed": 1371,
+   "stage": 3,
+   "title": [
+    "兩個人的路書",
+    "Two signatures"
+   ],
+   "story": [
+    "Oliver 讓搭檔重新坐回副駕。兩人都在等你率先穿過霧線。",
+    "Oliver welcomes his co-driver back. Beat both of them through the fog."
+   ],
+   "radio": [
+    "他們各簽了半邊封面。新路書放在你剛贏的車裡。",
+    "They sign opposite corners of the new book and leave it in your car."
+   ],
+   "goal": "win",
+   "pi": 793,
+   "skill": 78,
+   "miss": 6,
+   "rivals": [
+    7
+   ],
+   "rain": true,
+   "team": -1,
+   "length": 2248,
+   "prize": "legend07",
+   "bonus": 3900,
+   "requires": "d073"
+  },
+  {
+   "id": "d081",
+   "person": 8,
+   "kind": "chronicle",
+   "ch": 6,
+   "seed": 1261,
+   "stage": 0,
+   "title": [
+    "遞來的筆",
+    "The pen"
+   ],
+   "story": [
+    "Maya 的冠軍合約只剩簽名。她用夾子把筆固定在儀表板，說要先試一次全增壓。",
+    "Maya clips a pen to the dash. One full boost before she signs the champion’s contract."
+   ],
+   "radio": [
+    "回來時筆已斷成兩截，合約仍是空白。",
+    "The pen snaps. The contract stays blank."
+   ],
+   "goal": "boost",
+   "pi": 497,
+   "skill": 52,
+   "miss": 17,
+   "rivals": [
+    8,
+    11,
+    14,
+    1,
+    4
+   ],
+   "rain": false,
+   "team": -1,
+   "length": 1280,
+   "prize": null,
+   "bonus": 1100,
+   "requires": null
+  },
+  {
+   "id": "d082",
+   "person": 8,
+   "kind": "chronicle",
+   "ch": 14,
+   "seed": 14422,
+   "stage": 1,
+   "title": [
+    "附帶條件",
+    "Fine print"
+   ],
+   "story": [
+    "贊助商只獎勵測速成績。Maya 要知道，車手為此得冒多大的險。",
+    "The sponsor pays for speed readings alone. Maya wants to see what it costs a driver."
+   ],
+   "radio": [
+    "小字規定，測速前不得因黃旗放慢。",
+    "The fine print forbids lifting for yellow flags."
+   ],
+   "goal": "speed",
+   "pi": 635,
+   "skill": 62,
+   "miss": 13,
+   "rivals": [
+    8,
+    11,
+    14
+   ],
+   "rain": false,
+   "team": -1,
+   "length": 1580,
+   "prize": null,
+   "bonus": 1550,
+   "requires": "d081",
+   "challenge": {
+    "goal": "speed",
+    "marks": [
+     [
+      270,
+      0
+     ],
+     [
+      484,
+      0
+     ],
+     [
+      738,
+      0
+     ],
+     [
+      986,
+      0
+     ],
+     [
+      1210,
+      0
+     ],
+     [
+      1450,
+      0
+     ]
+    ],
+    "radius": 2.9,
+    "speed": 160,
+    "target": 2,
+    "place": 0
+   }
+  },
+  {
+   "id": "d083",
+   "person": 8,
+   "kind": "chronicle",
+   "ch": 2,
+   "seed": 1355,
+   "stage": 2,
+   "title": [
+    "退出名單",
+    "Strike my name"
+   ],
+   "story": [
+    "她退出車隊，借了小車廠的底盤。和她一起從車群中搶上頒獎台。",
+    "Maya leaves the team and borrows a privateer chassis. Race for a podium beside her."
+   ],
+   "radio": [
+    "三間小車廠願意一起分攤賽費。",
+    "Three small workshops offer to share the entry fee."
+   ],
+   "goal": "podium",
+   "pi": 782,
+   "skill": 72,
+   "miss": 9,
+   "rivals": [
+    8,
+    11,
+    14,
+    1,
+    4
+   ],
+   "rain": false,
+   "team": -1,
+   "length": 1820,
+   "prize": null,
+   "bonus": 2150,
+   "requires": "d082"
+  },
+  {
+   "id": "d084",
+   "person": 8,
+   "kind": "chronicle",
+   "ch": 6,
+   "seed": 1402,
+   "stage": 3,
+   "title": [
+    "沒有商標的車",
+    "Blank panels"
+   ],
+   "story": [
+    "Maya 把所有廣告撕掉，只留下九十號。「贏下來，就能決定車門上寫什麼。」",
+    "Only a number remains on Maya’s doors. “Win, and you decide what goes on them.”"
+   ],
+   "radio": [
+    "車門內側寫滿了修車師傅的名字。",
+    "Inside the doors she has written every mechanic’s name."
+   ],
+   "goal": "win",
+   "pi": 920,
+   "skill": 82,
+   "miss": 6,
+   "rivals": [
+    8
+   ],
+   "rain": false,
+   "team": -1,
+   "length": 2080,
+   "prize": "legend08",
+   "bonus": 3900,
+   "requires": "d083"
+  },
+  {
+   "id": "d091",
+   "person": 9,
+   "kind": "chronicle",
+   "ch": 7,
+   "seed": 1292,
+   "stage": 0,
+   "title": [
+    "空手上台",
+    "Empty hands"
+   ],
+   "story": [
+    "Adrian 空手走上頒獎台的照片傳遍聯賽。他請你先跑進前三，再解釋原因。",
+    "Adrian stood empty-handed on the podium. Reach it and he’ll tell you why."
+   ],
+   "radio": [
+    "獎盃底下刻的是一整組救援隊的名字。",
+    "The trophy base names an entire rescue crew."
+   ],
+   "goal": "podium",
+   "pi": 413,
+   "skill": 52,
+   "miss": 17,
+   "rivals": [
+    9,
+    12,
+    15,
+    2,
+    5
+   ],
+   "rain": false,
+   "team": -1,
+   "length": 1336,
+   "prize": null,
+   "bonus": 1100,
+   "requires": null
+  },
+  {
+   "id": "d092",
+   "person": 9,
+   "kind": "chronicle",
+   "ch": 4,
+   "seed": 1339,
+   "stage": 1,
+   "title": [
+    "玻璃櫃",
+    "Glass case"
+   ],
+   "story": [
+    "車裡放著當年的獎盃。Adrian 請你選平穩的線，別把玻璃震碎。",
+    "The old trophy rides in a glass case. Adrian asks for the smoothest line home."
+   ],
+   "radio": [
+    "杯底有維修站的領物單，簽收人是 Viktor。",
+    "A collection slip underneath bears Viktor’s signature."
+   ],
+   "goal": "clean",
+   "pi": 528,
+   "skill": 62,
+   "miss": 13,
+   "rivals": [
+    9,
+    12,
+    15
+   ],
+   "rain": false,
+   "team": -1,
+   "length": 1636,
+   "prize": null,
+   "bonus": 1550,
+   "requires": "d091"
+  },
+  {
+   "id": "d093",
+   "person": 9,
+   "kind": "chronicle",
+   "ch": 5,
+   "seed": 1386,
+   "stage": 2,
+   "title": [
+    "送回原位",
+    "Return route"
+   ],
+   "story": [
+    "領物單的章戳連成一串站點。跟著路標走，把獎盃送回救援站。",
+    "Stamps on the slip trace a route. Take the trophy back through the gates."
+   ],
+   "radio": [
+    "救援隊留了一個空位，給那晚帶路的車。",
+    "There is an empty bay for the car that led them in."
+   ],
+   "goal": "gate",
+   "pi": 650,
+   "skill": 72,
+   "miss": 9,
+   "rivals": [
+    9,
+    12,
+    15,
+    2,
+    5
+   ],
+   "rain": true,
+   "team": -1,
+   "length": 1876,
+   "prize": null,
+   "bonus": 2150,
+   "requires": "d092",
+   "challenge": {
+    "goal": "gate",
+    "marks": [
+     [
+      270,
+      3
+     ],
+     [
+      484,
+      -3
+     ],
+     [
+      738,
+      0
+     ],
+     [
+      986,
+      -3
+     ],
+     [
+      1210,
+      0
+     ],
+     [
+      1450,
+      3
+     ],
+     [
+      1660,
+      0
+     ]
+    ],
+    "radius": 2.9,
+    "speed": 165,
+    "target": 3,
+    "place": 0
+   }
+  },
+  {
+   "id": "d094",
+   "person": 9,
+   "kind": "chronicle",
+   "ch": 7,
+   "seed": 1433,
+   "stage": 3,
+   "title": [
+    "空位的主人",
+    "Lead car"
+   ],
+   "story": [
+    "Adrian 開上那台領路車。「如果你能帶我跑完，我就放心交班了。」",
+    "Adrian takes the lead car out. “Show me you can bring us home.”"
+   ],
+   "radio": [
+    "獎盃留在救援站，領路車交給你。",
+    "The crew keeps the trophy. You take the lead car."
+   ],
+   "goal": "win",
+   "pi": 765,
+   "skill": 82,
+   "miss": 6,
+   "rivals": [
+    9
+   ],
+   "rain": false,
+   "team": -1,
+   "length": 2136,
+   "prize": "legend09",
+   "bonus": 3900,
+   "requires": "d093"
+  },
+  {
+   "id": "d101",
+   "person": 10,
+   "kind": "chronicle",
+   "ch": 8,
+   "seed": 1323,
+   "stage": 0,
+   "title": [
+    "退回的信封",
+    "Returned purse"
+   ],
+   "story": [
+    "Viktor 把獎金原封退回。跟著他繞過島上的舊維修區，查明收款人。",
+    "Viktor returns an unopened prize envelope. Follow him past the island pits to find the payee."
+   ],
+   "radio": [
+    "信封上印著一間不存在的測試公司。",
+    "The testing firm on the envelope never existed."
+   ],
+   "goal": "finish",
+   "pi": 480,
+   "skill": 52,
+   "miss": 17,
+   "rivals": [
+    10,
+    13,
+    0,
+    3,
+    6
+   ],
+   "rain": false,
+   "team": -1,
+   "length": 1392,
+   "prize": null,
+   "bonus": 1100,
+   "requires": null
+  },
+  {
+   "id": "d102",
+   "person": 10,
+   "kind": "chronicle",
+   "ch": 6,
+   "seed": 1370,
+   "stage": 1,
+   "title": [
+    "假公司的車隊",
+    "Paper fleet"
+   ],
+   "story": [
+    "發票上列的測試極速高得離譜。試著在港區測速點重現那晚的車況。",
+    "The invoice claims an impossible test speed. Take readings on the harbor straight."
+   ],
+   "radio": [
+    "發票記載時間，正好是賽道封閉的時段。",
+    "The invoice covers a period when the course was closed."
+   ],
+   "goal": "speed",
+   "pi": 613,
+   "skill": 62,
+   "miss": 13,
+   "rivals": [
+    10,
+    13,
+    0
+   ],
+   "rain": false,
+   "team": -1,
+   "length": 1692,
+   "prize": null,
+   "bonus": 1550,
+   "requires": "d101",
+   "challenge": {
+    "goal": "speed",
+    "marks": [
+     [
+      270,
+      0
+     ],
+     [
+      484,
+      0
+     ],
+     [
+      738,
+      0
+     ],
+     [
+      986,
+      0
+     ],
+     [
+      1210,
+      0
+     ],
+     [
+      1450,
+      0
+     ]
+    ],
+    "radius": 2.9,
+    "speed": 160,
+    "target": 2,
+    "place": 0
+   }
+  },
+  {
+   "id": "d103",
+   "person": 10,
+   "kind": "chronicle",
+   "ch": 14,
+   "seed": 14422,
+   "stage": 2,
+   "title": [
+    "金庫的主人",
+    "The vault"
+   ],
+   "story": [
+    "Viktor 把保險箱鑰匙掛在後視鏡。黑峰的車手要在市區把他攔下。",
+    "The vault key swings from his mirror. Apex drivers close in across the city. Reach the podium."
+   ],
+   "radio": [
+    "他把原始匯款單鎖進狹長的金屬盒。",
+    "He locks the original payment slip in a long tin case."
+   ],
+   "goal": "podium",
+   "pi": 755,
+   "skill": 72,
+   "miss": 9,
+   "rivals": [
+    10,
+    13,
+    0,
+    3,
+    6
+   ],
+   "rain": false,
+   "team": -1,
+   "length": 1932,
+   "prize": null,
+   "bonus": 2150,
+   "requires": "d102"
+  },
+  {
+   "id": "d104",
+   "person": 10,
+   "kind": "chronicle",
+   "ch": 8,
+   "seed": 1464,
+   "stage": 3,
+   "title": [
+    "當面點交",
+    "In person"
+   ],
+   "story": [
+    "他只信任能超過自己的人。守住最後一段直線，先一步到達交接點。",
+    "Viktor trusts only a driver who can pass him. Take the last straight and reach the handoff first."
+   ],
+   "radio": [
+    "盒子裡還有一張支票，抬頭已改成事故救援基金。",
+    "A replacement check in the case names the rescue fund."
+   ],
+   "goal": "win",
+   "pi": 888,
+   "skill": 82,
+   "miss": 6,
+   "rivals": [
+    10
+   ],
+   "rain": false,
+   "team": -1,
+   "length": 2192,
+   "prize": "legend10",
+   "bonus": 3900,
+   "requires": "d103"
+  },
+  {
+   "id": "d111",
+   "person": 11,
+   "kind": "chronicle",
+   "ch": 1,
+   "seed": 1354,
+   "stage": 0,
+   "title": [
+    "白線之外",
+    "Outside edge"
+   ],
+   "story": [
+    "Reina 回到第一次失控的髮夾彎。讓車尾滑出去，再跟她一起收回來。",
+    "Reina returns to the hairpin where she first spun. Swing the tail out and catch it with her."
+   ],
+   "radio": [
+    "她記得打滑前一刻，路邊有人舉著黃旗。",
+    "She remembers a yellow flag before the spin."
+   ],
+   "goal": "drift",
+   "pi": 435,
+   "skill": 52,
+   "miss": 17,
+   "rivals": [
+    11,
+    14,
+    1,
+    4,
+    7
+   ],
+   "rain": false,
+   "team": -1,
+   "length": 1448,
+   "prize": null,
+   "bonus": 1100,
+   "requires": null
+  },
+  {
+   "id": "d112",
+   "person": 11,
+   "kind": "chronicle",
+   "ch": 13,
+   "seed": 13807,
+   "stage": 1,
+   "title": [
+    "黃旗的位置",
+    "Flag posts"
+   ],
+   "story": [
+    "照著她的回憶，穿過林道上的旗站。她要從每個站位確認視線。",
+    "Trace the flag posts through the cedars. She wants the sightline from each one."
+   ],
+   "radio": [
+    "最後一站被新架的廣告牌擋住了。",
+    "The last post was hidden by a new billboard."
+   ],
+   "goal": "gate",
+   "pi": 555,
+   "skill": 62,
+   "miss": 13,
+   "rivals": [
+    11,
+    14,
+    1
+   ],
+   "rain": true,
+   "team": -1,
+   "length": 1748,
+   "prize": null,
+   "bonus": 1550,
+   "requires": "d111",
+   "challenge": {
+    "goal": "gate",
+    "marks": [
+     [
+      270,
+      -3
+     ],
+     [
+      484,
+      0
+     ],
+     [
+      738,
+      -3
+     ],
+     [
+      986,
+      0
+     ],
+     [
+      1210,
+      3
+     ],
+     [
+      1450,
+      0
+     ],
+     [
+      1660,
+      3
+     ]
+    ],
+    "radius": 2.9,
+    "speed": 160,
+    "target": 2,
+    "place": 0
+   }
+  },
+  {
+   "id": "d113",
+   "person": 11,
+   "kind": "chronicle",
+   "ch": 10,
+   "seed": 7408,
+   "stage": 2,
+   "title": [
+    "反手救車",
+    "Catch the tail"
+   ],
+   "story": [
+    "她拆下高尾翼換小翼，在雪嶺的甩尾區教你提早反打。",
+    "Reina tries a smaller wing. Catch the tail early in the snow drift zones."
+   ],
+   "radio": [
+    "舊廣告牌的安裝單上留著她的隊章。",
+    "The installation order carried her own team’s stamp."
+   ],
+   "goal": "zone",
+   "pi": 684,
+   "skill": 72,
+   "miss": 9,
+   "rivals": [
+    11,
+    14,
+    1,
+    4,
+    7
+   ],
+   "rain": true,
+   "team": -1,
+   "length": 1988,
+   "prize": null,
+   "bonus": 2150,
+   "requires": "d112",
+   "challenge": {
+    "goal": "zone",
+    "marks": [
+     [
+      73,
+      203
+     ],
+     [
+      235,
+      384
+     ],
+     [
+      423,
+      537
+     ],
+     [
+      579,
+      685
+     ],
+     [
+      726,
+      886
+     ],
+     [
+      925,
+      1060
+     ],
+     [
+      1090,
+      1174
+     ],
+     [
+      1207,
+      1330
+     ],
+     [
+      1585,
+      1715
+     ],
+     [
+      1747,
+      1896
+     ]
+    ],
+    "radius": 2.9,
+    "speed": 165,
+    "target": 150,
+    "place": 0
+   }
+  },
+  {
+   "id": "d114",
+   "person": 11,
+   "kind": "chronicle",
+   "ch": 1,
+   "seed": 1495,
+   "stage": 3,
+   "title": [
+    "看得見的旗",
+    "A clear flag"
+   ],
+   "story": [
+    "廣告牌拆了。Reina 戴好手套，邀你再跑一次當年的彎。",
+    "The billboard comes down. Reina pulls on her gloves for one more run."
+   ],
+   "radio": [
+    "她親手把黃旗交還旗手。「這次我看得見你了。」",
+    "She hands the flag back. “I can see you now.”"
+   ],
+   "goal": "win",
+   "pi": 805,
+   "skill": 82,
+   "miss": 6,
+   "rivals": [
+    11
+   ],
+   "rain": false,
+   "team": -1,
+   "length": 2248,
+   "prize": "legend11",
+   "bonus": 3900,
+   "requires": "d113"
+  },
+  {
+   "id": "d121",
+   "person": 12,
+   "kind": "chronicle",
+   "ch": 3,
+   "seed": 1385,
+   "stage": 0,
+   "title": [
+    "圖紙上的火痕",
+    "Scorched plans"
+   ],
+   "story": [
+    "Dante 帶來一張燒焦的齒輪圖。短暫開氮氣，聽換檔時有沒有異音。",
+    "Dante unfolds a scorched gear drawing. Boost briefly and listen through a shift."
+   ],
+   "radio": [
+    "焦痕蓋住了控制器的零件號。",
+    "The burn obscures the controller part number."
+   ],
+   "goal": "boost",
+   "pi": 503,
+   "skill": 56,
+   "miss": 17,
+   "rivals": [
+    12,
+    15,
+    2,
+    5,
+    8
+   ],
+   "rain": false,
+   "team": -1,
+   "length": 1280,
+   "prize": null,
+   "bonus": 1100,
+   "requires": null
+  },
+  {
+   "id": "d122",
+   "person": 12,
+   "kind": "chronicle",
+   "ch": 11,
+   "seed": 9690,
+   "stage": 1,
+   "title": [
+    "換錯的盒子",
+    "Wrong box"
+   ],
+   "story": [
+    "他用備品重裝測試車。通過吊臂下的測速線，讓新舊資料對得起來。",
+    "He reinstalls a spare controller. Take speed readings under the cranes to compare both units."
+   ],
+   "radio": [
+    "峰值對上了。當晚裝的是另一台車的控制器。",
+    "The peaks match. The original controller belonged to another car."
+   ],
+   "goal": "speed",
+   "pi": 643,
+   "skill": 66,
+   "miss": 13,
+   "rivals": [
+    12,
+    15,
+    2
+   ],
+   "rain": false,
+   "team": -1,
+   "length": 1580,
+   "prize": null,
+   "bonus": 1550,
+   "requires": "d121",
+   "challenge": {
+    "goal": "speed",
+    "marks": [
+     [
+      270,
+      0
+     ],
+     [
+      484,
+      0
+     ],
+     [
+      738,
+      0
+     ],
+     [
+      986,
+      0
+     ],
+     [
+      1210,
+      0
+     ],
+     [
+      1450,
+      0
+     ]
+    ],
+    "radius": 2.9,
+    "speed": 165,
+    "target": 2,
+    "place": 0
+   }
+  },
+  {
+   "id": "d123",
+   "person": 12,
+   "kind": "chronicle",
+   "ch": 12,
+   "seed": 12402,
+   "stage": 2,
+   "title": [
+    "手寫更換單",
+    "In his hand"
+   ],
+   "story": [
+    "Dante 承認自己換過盒子。沿著橋面跑一趟乾淨的測試，排除碰撞干擾。",
+    "Dante admits he swapped the box. Make a clean bridge run to rule out impact damage."
+   ],
+   "radio": [
+    "車子仍然失去一次換檔訊號。他在更換單上簽名。",
+    "A shift signal still drops out. He signs the service order."
+   ],
+   "goal": "clean",
+   "pi": 792,
+   "skill": 76,
+   "miss": 9,
+   "rivals": [
+    12,
+    15,
+    2,
+    5,
+    8
+   ],
+   "rain": false,
+   "team": -1,
+   "length": 1820,
+   "prize": null,
+   "bonus": 2150,
+   "requires": "d122"
+  },
+  {
+   "id": "d124",
+   "person": 12,
+   "kind": "chronicle",
+   "ch": 8,
+   "seed": 1526,
+   "stage": 3,
+   "title": [
+    "原件歸位",
+    "Restored"
+   ],
+   "story": [
+    "原控制器已經裝回車上。Dante 要你先到車庫，親自打開測試記錄。",
+    "The correct unit is back in. Beat Dante to the garage and open the log yourself."
+   ],
+   "radio": [
+    "圖紙背面有他的自白，旁邊是改良後的接線圖。",
+    "His confession and a revised wiring diagram share the back of the plan."
+   ],
+   "goal": "win",
+   "pi": 932,
+   "skill": 86,
+   "miss": 6,
+   "rivals": [
+    12
+   ],
+   "rain": false,
+   "team": -1,
+   "length": 2080,
+   "prize": "legend12",
+   "bonus": 3900,
+   "requires": "d123"
+  },
+  {
+   "id": "d131",
+   "person": 13,
+   "kind": "chronicle",
+   "ch": 8,
+   "seed": 1416,
+   "stage": 0,
+   "title": [
+    "無線電靜默",
+    "Radio silence"
+   ],
+   "story": [
+    "代號 Zero 的領航員摘下耳機。這一圈，他只讓你看尾燈。",
+    "The scout called Zero sets his headset down. Follow his taillights for a lap."
+   ],
+   "radio": [
+    "他在車窗畫出三道短線，一道長線。",
+    "He draws three short marks and one long mark on the glass."
+   ],
+   "goal": "finish",
+   "pi": 420,
+   "skill": 56,
+   "miss": 17,
+   "rivals": [
+    13,
+    0,
+    3,
+    6,
+    9
+   ],
+   "rain": false,
+   "team": -1,
+   "length": 1336,
+   "prize": null,
+   "bonus": 1100,
+   "requires": null
+  },
+  {
+   "id": "d132",
+   "person": 13,
+   "kind": "chronicle",
+   "ch": 5,
+   "seed": 1463,
+   "stage": 1,
+   "title": [
+    "燈號表",
+    "Flash code"
+   ],
+   "story": [
+    "短線代表側門，長線代表中門。依霧灣燈號重跑當天的疏散路線。",
+    "Short flashes mean side gates, long ones the center. Trace the evacuation route through Mist Bay."
+   ],
+   "radio": [
+    "燈號比指揮台的通知早了整整九秒。",
+    "The light signal led race control by nine seconds."
+   ],
+   "goal": "gate",
+   "pi": 536,
+   "skill": 66,
+   "miss": 13,
+   "rivals": [
+    13,
+    0,
+    3
+   ],
+   "rain": true,
+   "team": -1,
+   "length": 1636,
+   "prize": null,
+   "bonus": 1550,
+   "requires": "d131",
+   "challenge": {
+    "goal": "gate",
+    "marks": [
+     [
+      270,
+      -3
+     ],
+     [
+      484,
+      0
+     ],
+     [
+      738,
+      3
+     ],
+     [
+      986,
+      0
+     ],
+     [
+      1210,
+      3
+     ],
+     [
+      1450,
+      -3
+     ]
+    ],
+    "radius": 2.9,
+    "speed": 165,
+    "target": 2,
+    "place": 0
+   }
+  },
+  {
+   "id": "d133",
+   "person": 13,
+   "kind": "chronicle",
+   "ch": 7,
+   "seed": 1510,
+   "stage": 2,
+   "title": [
+    "沒有說出口",
+    "Unheard"
+   ],
+   "story": [
+    "Zero 說頻道當時被占用。保持車身穩定，讓車上的接收機重新掃描。",
+    "Zero says the channel was busy. Keep the receiver steady as it scans the valley."
+   ],
+   "radio": [
+    "耳機裡重複的是他自己的求救聲。",
+    "The headset plays back his own distress call."
+   ],
+   "goal": "clean",
+   "pi": 660,
+   "skill": 76,
+   "miss": 9,
+   "rivals": [
+    13,
+    0,
+    3,
+    6,
+    9
+   ],
+   "rain": false,
+   "team": -1,
+   "length": 1876,
+   "prize": null,
+   "bonus": 2150,
+   "requires": "d132"
+  },
+  {
+   "id": "d134",
+   "person": 13,
+   "kind": "chronicle",
+   "ch": 8,
+   "seed": 1557,
+   "stage": 3,
+   "title": [
+    "把頻道還給我",
+    "Clear channel"
+   ],
+   "story": [
+    "他接回耳機。「別把我和零號車手搞混。這次換你領航。」",
+    "He plugs back in. “I’m the scout, not driver 000. Lead this time.”"
+   ],
+   "radio": [
+    "衝線後，Zero 親口確認有人延遲轉發了警報。",
+    "At the finish Zero confirms that someone delayed the warning."
+   ],
+   "goal": "win",
+   "pi": 777,
+   "skill": 86,
+   "miss": 6,
+   "rivals": [
+    13
+   ],
+   "rain": false,
+   "team": -1,
+   "length": 2136,
+   "prize": "legend13",
+   "bonus": 3900,
+   "requires": "d133"
+  },
+  {
+   "id": "d141",
+   "person": 14,
+   "kind": "chronicle",
+   "ch": 14,
+   "seed": 14422,
+   "stage": 0,
+   "title": [
+    "空著的簽名欄",
+    "Unsigned"
+   ],
+   "story": [
+    "Selena 把那份合約丟到副駕座。擠進前三，才有機會翻到最後一頁。",
+    "Selena tosses the contract onto your passenger seat. Reach the podium to read its last page."
+   ],
+   "radio": [
+    "她的名字印好了，卻沒簽字。",
+    "Her name is printed. The signature is missing."
+   ],
+   "goal": "podium",
+   "pi": 486,
+   "skill": 56,
+   "miss": 17,
+   "rivals": [
+    14,
+    1,
+    4,
+    7,
+    10
+   ],
+   "rain": false,
+   "team": -1,
+   "length": 1392,
+   "prize": null,
+   "bonus": 1100,
+   "requires": null
+  },
+  {
+   "id": "d142",
+   "person": 14,
+   "kind": "chronicle",
+   "ch": 9,
+   "seed": 3702,
+   "stage": 1,
+   "title": [
+    "副本的去向",
+    "Follow the copy"
+   ],
+   "story": [
+    "她曾用合約換走備份。沿海岸的交接門，追查檔案最後落在誰手裡。",
+    "She once traded a contract for a backup. Follow its handoffs along the coast."
+   ],
+   "radio": [
+    "最後一張收據上有許岑的指紋。",
+    "Cen’s fingerprint is on the last receipt."
+   ],
+   "goal": "gate",
+   "pi": 621,
+   "skill": 66,
+   "miss": 13,
+   "rivals": [
+    14,
+    1,
+    4
+   ],
+   "rain": false,
+   "team": -1,
+   "length": 1692,
+   "prize": null,
+   "bonus": 1550,
+   "requires": "d141",
+   "challenge": {
+    "goal": "gate",
+    "marks": [
+     [
+      270,
+      0
+     ],
+     [
+      484,
+      3
+     ],
+     [
+      738,
+      0
+     ],
+     [
+      986,
+      3
+     ],
+     [
+      1210,
+      -3
+     ],
+     [
+      1450,
+      0
+     ]
+    ],
+    "radius": 2.9,
+    "speed": 165,
+    "target": 2,
+    "place": 0
+   }
+  },
+  {
+   "id": "d143",
+   "person": 14,
+   "kind": "chronicle",
+   "ch": 11,
+   "seed": 9690,
+   "stage": 2,
+   "title": [
+    "兩張收據",
+    "Twin receipts"
+   ],
+   "story": [
+    "Selena 讓兩台車相隔九秒通過吊臂。測速照會把交接過程拍下來。",
+    "Selena staggers two cars by nine seconds. Trigger the harbor cameras to reconstruct the drop."
+   ],
+   "radio": [
+    "影像證明她把另一份備份送回了車隊。",
+    "The images show she returned a second copy to the team."
+   ],
+   "goal": "speed",
+   "pi": 765,
+   "skill": 76,
+   "miss": 9,
+   "rivals": [
+    14,
+    1,
+    4,
+    7,
+    10
+   ],
+   "rain": false,
+   "team": -1,
+   "length": 1932,
+   "prize": null,
+   "bonus": 2150,
+   "requires": "d142",
+   "challenge": {
+    "goal": "speed",
+    "marks": [
+     [
+      270,
+      0
+     ],
+     [
+      484,
+      0
+     ],
+     [
+      738,
+      0
+     ],
+     [
+      986,
+      0
+     ],
+     [
+      1210,
+      0
+     ],
+     [
+      1450,
+      0
+     ],
+     [
+      1660,
+      0
+     ]
+    ],
+    "radius": 2.9,
+    "speed": 170,
+    "target": 3,
+    "place": 0
+   }
+  },
+  {
+   "id": "d144",
+   "person": 14,
+   "kind": "chronicle",
+   "ch": 14,
+   "seed": 14422,
+   "stage": 3,
+   "title": [
+    "撕掉的條款",
+    "Torn clause"
+   ],
+   "story": [
+    "她把封口條款劃掉，留下最後一條。「誰先衝線，誰就把合約公開。」",
+    "She crosses out the gag clause. “First across the line publishes the contract.”"
+   ],
+   "radio": [
+    "Selena 按下傳送。收件匣裡出現一封來自軒割的邀請。",
+    "Selena hits send. An invitation from Xuan arrives."
+   ],
+   "goal": "win",
+   "pi": 900,
+   "skill": 86,
+   "miss": 6,
+   "rivals": [
+    14
+   ],
+   "rain": false,
+   "team": -1,
+   "length": 2192,
+   "prize": "legend14",
+   "bonus": 3900,
+   "requires": "d143"
+  },
+  {
+   "id": "d151",
+   "person": 15,
+   "kind": "chronicle",
+   "ch": 8,
+   "seed": 1478,
+   "stage": 0,
+   "title": [
+    "金色頭盔",
+    "Gold helmet"
+   ],
+   "story": [
+    "軒割取出封存十年的頭盔。沿著舊賽道門，回到他第一次接手黑峰的那一晚。",
+    "Xuan opens the helmet case after ten years. Follow the old gates back to his first night in charge."
+   ],
+   "radio": [
+    "內襯縫著一枚金色腕錶的保養吊牌。",
+    "A service tag for a gold watch is sewn inside."
+   ],
+   "goal": "gate",
+   "pi": 528,
+   "skill": 61,
+   "miss": 17,
+   "rivals": [
+    15,
+    2,
+    5,
+    8,
+    11
+   ],
+   "rain": false,
+   "team": -1,
+   "length": 1448,
+   "prize": null,
+   "bonus": 1100,
+   "requires": null,
+   "challenge": {
+    "goal": "gate",
+    "marks": [
+     [
+      270,
+      0
+     ],
+     [
+      484,
+      3
+     ],
+     [
+      738,
+      0
+     ],
+     [
+      986,
+      3
+     ],
+     [
+      1210,
+      -3
+     ]
+    ],
+    "radius": 2.9,
+    "speed": 160,
+    "target": 2,
+    "place": 0
+   }
+  },
+  {
+   "id": "d152",
+   "person": 15,
+   "kind": "chronicle",
+   "ch": 1,
+   "seed": 1525,
+   "stage": 1,
+   "title": [
+    "早了半秒",
+    "Half a second"
+   ],
+   "story": [
+    "「第三個彎，你還是早踩了半秒。」他在甩尾區亮出當年偷看的遙測曲線。",
+    "“Still half a second early at turn three.” He shows the telemetry he secretly watched. Drift the marked bends."
+   ],
+   "radio": [
+    "曲線底下有一道紅字，許岑要求立刻停賽。",
+    "Beneath the trace is Cen’s order to stop racing."
+   ],
+   "goal": "zone",
+   "pi": 675,
+   "skill": 71,
+   "miss": 13,
+   "rivals": [
+    15,
+    2,
+    5
+   ],
+   "rain": false,
+   "team": -1,
+   "length": 1748,
+   "prize": null,
+   "bonus": 1550,
+   "requires": "d151",
+   "challenge": {
+    "goal": "zone",
+    "marks": [
+     [
+      81,
+      168
+     ],
+     [
+      206,
+      340
+     ],
+     [
+      383,
+      482
+     ],
+     [
+      511,
+      588
+     ],
+     [
+      625,
+      756
+     ],
+     [
+      825,
+      993
+     ],
+     [
+      1040,
+      1150
+     ],
+     [
+      1399,
+      1486
+     ],
+     [
+      1524,
+      1658
+     ]
+    ],
+    "radius": 2.9,
+    "speed": 165,
+    "target": 120,
+    "place": 0
+   }
+  },
+  {
+   "id": "d153",
+   "person": 15,
+   "kind": "chronicle",
+   "ch": 14,
+   "seed": 14422,
+   "stage": 2,
+   "title": [
+    "九秒的代價",
+    "Nine seconds"
+   ],
+   "story": [
+    "黑峰幹部堵住環線。軒割把指揮台錄音接進你的車裡，帶著它跑進前三名。",
+    "Apex officers close ranks on the ring. Take the race-control recording to the podium."
+   ],
+   "radio": [
+    "「那九秒是我扣住的。」錄音裡，軒割命令封存報告。",
+    "“I held it for nine seconds.” On tape Xuan orders the report sealed."
+   ],
+   "goal": "podium",
+   "pi": 831,
+   "skill": 81,
+   "miss": 9,
+   "rivals": [
+    15,
+    2,
+    5,
+    8,
+    11
+   ],
+   "rain": false,
+   "team": -1,
+   "length": 1988,
+   "prize": null,
+   "bonus": 2150,
+   "requires": "d152"
+  },
+  {
+   "id": "d154",
+   "person": 15,
+   "kind": "chronicle",
+   "ch": 8,
+   "seed": 1619,
+   "stage": 3,
+   "title": [
+    "零號的證詞",
+    "Testimony 000"
+   ],
+   "story": [
+    "軒割把腕錶放在起跑線。「我欠她一個公開的答案。贏過我，今晚由你發問。」",
+    "Xuan leaves the watch on the grid. “I owe her an answer in public. Beat me and ask it.”"
+   ],
+   "radio": [
+    "他摘下金盔，對著鏡頭還許岑清白。零號的黑金改裝車留在你的起跑格。",
+    "Xuan clears Cen’s name on camera. His black and gold 000 waits on your grid."
+   ],
+   "goal": "win",
+   "pi": 978,
+   "skill": 89,
+   "miss": 6,
+   "rivals": [
+    15
+   ],
+   "rain": false,
+   "team": -1,
+   "length": 2248,
+   "prize": "legend15",
+   "bonus": 3900,
+   "requires": "d153"
   }
  ],
  "weeks": [
@@ -15962,7 +23585,111 @@
     84,
     84,
     84
-   ]
+   ],
+   "kit": [
+    4,
+    2,
+    1,
+    0,
+    1
+   ],
+   "number": 19,
+   "career": {
+    "key": "legend00",
+    "forms": [
+     {
+      "kit": [
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "pi": 379,
+      "stats": [
+       77,
+       84,
+       82,
+       89,
+       81,
+       81
+      ],
+      "skill": 52,
+      "miss": 14
+     },
+     {
+      "kit": [
+       0,
+       0,
+       0,
+       1,
+       1
+      ],
+      "pi": 484,
+      "stats": [
+       80,
+       87,
+       85,
+       94,
+       84,
+       84
+      ],
+      "skill": 62,
+      "miss": 10
+     },
+     {
+      "kit": [
+       0,
+       2,
+       0,
+       2,
+       2
+      ],
+      "pi": 597,
+      "stats": [
+       83,
+       90,
+       88,
+       99,
+       87,
+       87
+      ],
+      "skill": 72,
+      "miss": 6
+     },
+     {
+      "kit": [
+       0,
+       2,
+       1,
+       2,
+       1
+      ],
+      "pi": 702,
+      "stats": [
+       86,
+       93,
+       91,
+       104,
+       90,
+       90
+      ],
+      "skill": 82,
+      "miss": 3
+     }
+    ],
+    "tactic": {
+     "line": -1.1,
+     "apex": 1.9,
+     "read": 0.46,
+     "slide": 0.016,
+     "brake": 0.01,
+     "burst": "exit",
+     "reserve": 22,
+     "favored": 3
+    },
+    "code": "19"
+   }
   },
   {
    "name": [
@@ -15979,7 +23706,112 @@
     84,
     90,
     84
-   ]
+   ],
+   "kit": [
+    1,
+    2,
+    1,
+    1,
+    2
+   ],
+   "number": 86,
+   "signature": "ace01",
+   "career": {
+    "key": "legend01",
+    "forms": [
+     {
+      "kit": [
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "pi": 400,
+      "stats": [
+       84,
+       83,
+       81,
+       85,
+       83,
+       80
+      ],
+      "skill": 52,
+      "miss": 14
+     },
+     {
+      "kit": [
+       0,
+       2,
+       0,
+       0,
+       1
+      ],
+      "pi": 511,
+      "stats": [
+       87,
+       86,
+       84,
+       88,
+       88,
+       83
+      ],
+      "skill": 62,
+      "miss": 10
+     },
+     {
+      "kit": [
+       0,
+       1,
+       1,
+       0,
+       2
+      ],
+      "pi": 630,
+      "stats": [
+       90,
+       89,
+       87,
+       91,
+       93,
+       86
+      ],
+      "skill": 72,
+      "miss": 6
+     },
+     {
+      "kit": [
+       0,
+       1,
+       3,
+       2,
+       3
+      ],
+      "pi": 741,
+      "stats": [
+       93,
+       92,
+       90,
+       94,
+       98,
+       89
+      ],
+      "skill": 82,
+      "miss": 3
+     }
+    ],
+    "tactic": {
+     "line": 0.8,
+     "apex": -1.6,
+     "read": 0.42,
+     "slide": 0.0034,
+     "brake": 0.022,
+     "burst": "exit",
+     "reserve": 12,
+     "favored": 4
+    },
+    "code": "86"
+   }
   },
   {
    "name": [
@@ -15996,7 +23828,111 @@
     84,
     84,
     84
-   ]
+   ],
+   "kit": [
+    7,
+    1,
+    2,
+    1,
+    3
+   ],
+   "number": 23,
+   "career": {
+    "key": "legend02",
+    "forms": [
+     {
+      "kit": [
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "pi": 467,
+      "stats": [
+       83,
+       82,
+       83,
+       84,
+       79,
+       87
+      ],
+      "skill": 52,
+      "miss": 14
+     },
+     {
+      "kit": [
+       0,
+       0,
+       0,
+       1,
+       1
+      ],
+      "pi": 596,
+      "stats": [
+       86,
+       85,
+       88,
+       87,
+       82,
+       90
+      ],
+      "skill": 62,
+      "miss": 10
+     },
+     {
+      "kit": [
+       0,
+       3,
+       0,
+       2,
+       2
+      ],
+      "pi": 734,
+      "stats": [
+       89,
+       88,
+       93,
+       90,
+       85,
+       93
+      ],
+      "skill": 72,
+      "miss": 6
+     },
+     {
+      "kit": [
+       0,
+       3,
+       2,
+       2,
+       2
+      ],
+      "pi": 864,
+      "stats": [
+       92,
+       91,
+       98,
+       93,
+       88,
+       96
+      ],
+      "skill": 82,
+      "miss": 3
+     }
+    ],
+    "tactic": {
+     "line": 1.4,
+     "apex": 2.8,
+     "read": 0.18,
+     "slide": 0.0062,
+     "brake": 0.017,
+     "burst": "pass",
+     "reserve": 14,
+     "favored": 2
+    },
+    "code": "23"
+   }
   },
   {
    "name": [
@@ -16013,7 +23949,112 @@
     90,
     84,
     84
-   ]
+   ],
+   "kit": [
+    3,
+    1,
+    2,
+    2,
+    3
+   ],
+   "number": 42,
+   "signature": "ace02",
+   "career": {
+    "key": "legend03",
+    "forms": [
+     {
+      "kit": [
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "pi": 422,
+      "stats": [
+       82,
+       81,
+       87,
+       86,
+       78,
+       86
+      ],
+      "skill": 52,
+      "miss": 14
+     },
+     {
+      "kit": [
+       0,
+       0,
+       0,
+       1,
+       1
+      ],
+      "pi": 539,
+      "stats": [
+       85,
+       84,
+       90,
+       91,
+       81,
+       89
+      ],
+      "skill": 62,
+      "miss": 10
+     },
+     {
+      "kit": [
+       0,
+       2,
+       0,
+       2,
+       2
+      ],
+      "pi": 664,
+      "stats": [
+       88,
+       87,
+       93,
+       96,
+       84,
+       92
+      ],
+      "skill": 72,
+      "miss": 6
+     },
+     {
+      "kit": [
+       0,
+       2,
+       2,
+       2,
+       3
+      ],
+      "pi": 781,
+      "stats": [
+       91,
+       90,
+       96,
+       101,
+       87,
+       95
+      ],
+      "skill": 82,
+      "miss": 3
+     }
+    ],
+    "tactic": {
+     "line": -1.2,
+     "apex": -2.6,
+     "read": 0.55,
+     "slide": 0.014,
+     "brake": 0.013,
+     "burst": "short",
+     "reserve": 27,
+     "favored": 3
+    },
+    "code": "42"
+   }
   },
   {
    "name": [
@@ -16030,7 +24071,111 @@
     84,
     84,
     84
-   ]
+   ],
+   "kit": [
+    5,
+    3,
+    0,
+    1,
+    2
+   ],
+   "number": 8,
+   "career": {
+    "key": "legend04",
+    "forms": [
+     {
+      "kit": [
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "pi": 490,
+      "stats": [
+       82,
+       84,
+       87,
+       83,
+       78,
+       86
+      ],
+      "skill": 56,
+      "miss": 14
+     },
+     {
+      "kit": [
+       0,
+       0,
+       2,
+       0,
+       1
+      ],
+      "pi": 627,
+      "stats": [
+       85,
+       89,
+       90,
+       86,
+       81,
+       89
+      ],
+      "skill": 66,
+      "miss": 10
+     },
+     {
+      "kit": [
+       0,
+       3,
+       1,
+       1,
+       3
+      ],
+      "pi": 772,
+      "stats": [
+       88,
+       94,
+       93,
+       89,
+       84,
+       92
+      ],
+      "skill": 76,
+      "miss": 6
+     },
+     {
+      "kit": [
+       0,
+       3,
+       1,
+       2,
+       1
+      ],
+      "pi": 908,
+      "stats": [
+       91,
+       99,
+       96,
+       92,
+       87,
+       95
+      ],
+      "skill": 86,
+      "miss": 3
+     }
+    ],
+    "tactic": {
+     "line": 2.1,
+     "apex": 0.5,
+     "read": 0.32,
+     "slide": 0.012,
+     "brake": 0.016,
+     "burst": "launch",
+     "reserve": 8,
+     "favored": 1
+    },
+    "code": "08"
+   }
   },
   {
    "name": [
@@ -16047,7 +24192,111 @@
     84,
     84,
     84
-   ]
+   ],
+   "kit": [
+    8,
+    2,
+    1,
+    0,
+    1
+   ],
+   "number": 50,
+   "career": {
+    "key": "legend05",
+    "forms": [
+     {
+      "kit": [
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "pi": 387,
+      "stats": [
+       81,
+       80,
+       89,
+       82,
+       85,
+       85
+      ],
+      "skill": 56,
+      "miss": 14
+     },
+     {
+      "kit": [
+       0,
+       0,
+       0,
+       1,
+       1
+      ],
+      "pi": 495,
+      "stats": [
+       84,
+       83,
+       94,
+       85,
+       88,
+       88
+      ],
+      "skill": 66,
+      "miss": 10
+     },
+     {
+      "kit": [
+       0,
+       1,
+       0,
+       2,
+       2
+      ],
+      "pi": 609,
+      "stats": [
+       87,
+       86,
+       99,
+       88,
+       91,
+       91
+      ],
+      "skill": 76,
+      "miss": 6
+     },
+     {
+      "kit": [
+       0,
+       1,
+       1,
+       2,
+       2
+      ],
+      "pi": 717,
+      "stats": [
+       90,
+       89,
+       104,
+       91,
+       94,
+       94
+      ],
+      "skill": 86,
+      "miss": 3
+     }
+    ],
+    "tactic": {
+     "line": 0.1,
+     "apex": 1.2,
+     "read": 0.58,
+     "slide": 0.025,
+     "brake": 0.009,
+     "burst": "cruise",
+     "reserve": 35,
+     "favored": 2
+    },
+    "code": "50"
+   }
   },
   {
    "name": [
@@ -16064,7 +24313,111 @@
     84,
     84,
     84
-   ]
+   ],
+   "kit": [
+    9,
+    3,
+    2,
+    1,
+    3
+   ],
+   "number": 77,
+   "career": {
+    "key": "legend06",
+    "forms": [
+     {
+      "kit": [
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "pi": 473,
+      "stats": [
+       83,
+       87,
+       85,
+       81,
+       84,
+       84
+      ],
+      "skill": 56,
+      "miss": 14
+     },
+     {
+      "kit": [
+       0,
+       0,
+       1,
+       0,
+       1
+      ],
+      "pi": 604,
+      "stats": [
+       88,
+       90,
+       88,
+       84,
+       87,
+       87
+      ],
+      "skill": 66,
+      "miss": 10
+     },
+     {
+      "kit": [
+       0,
+       3,
+       2,
+       1,
+       3
+      ],
+      "pi": 745,
+      "stats": [
+       93,
+       93,
+       91,
+       87,
+       90,
+       90
+      ],
+      "skill": 76,
+      "miss": 6
+     },
+     {
+      "kit": [
+       0,
+       3,
+       2,
+       2,
+       3
+      ],
+      "pi": 876,
+      "stats": [
+       98,
+       96,
+       94,
+       90,
+       93,
+       93
+      ],
+      "skill": 86,
+      "miss": 3
+     }
+    ],
+    "tactic": {
+     "line": -2,
+     "apex": 1.1,
+     "read": 0.4,
+     "slide": 0.011,
+     "brake": 0.012,
+     "burst": "split",
+     "reserve": 17,
+     "favored": 0
+    },
+    "code": "77"
+   }
   },
   {
    "name": [
@@ -16081,7 +24434,111 @@
     90,
     84,
     84
-   ]
+   ],
+   "kit": [
+    2,
+    1,
+    0,
+    2,
+    2
+   ],
+   "number": 33,
+   "career": {
+    "key": "legend07",
+    "forms": [
+     {
+      "kit": [
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "pi": 428,
+      "stats": [
+       79,
+       86,
+       84,
+       83,
+       83,
+       83
+      ],
+      "skill": 56,
+      "miss": 14
+     },
+     {
+      "kit": [
+       0,
+       0,
+       0,
+       1,
+       1
+      ],
+      "pi": 547,
+      "stats": [
+       82,
+       89,
+       87,
+       88,
+       86,
+       86
+      ],
+      "skill": 66,
+      "miss": 10
+     },
+     {
+      "kit": [
+       0,
+       2,
+       0,
+       2,
+       2
+      ],
+      "pi": 674,
+      "stats": [
+       85,
+       92,
+       90,
+       93,
+       89,
+       89
+      ],
+      "skill": 76,
+      "miss": 6
+     },
+     {
+      "kit": [
+       0,
+       2,
+       1,
+       2,
+       1
+      ],
+      "pi": 793,
+      "stats": [
+       88,
+       95,
+       93,
+       98,
+       92,
+       92
+      ],
+      "skill": 86,
+      "miss": 3
+     }
+    ],
+    "tactic": {
+     "line": 1.9,
+     "apex": -1.35,
+     "read": 0.71,
+     "slide": 0.0079,
+     "brake": 0.014,
+     "burst": "exit",
+     "reserve": 31,
+     "favored": 3
+    },
+    "code": "33"
+   }
   },
   {
    "name": [
@@ -16098,7 +24555,111 @@
     84,
     84,
     90
-   ]
+   ],
+   "kit": [
+    6,
+    3,
+    3,
+    2,
+    2
+   ],
+   "number": 90,
+   "career": {
+    "key": "legend08",
+    "forms": [
+     {
+      "kit": [
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "pi": 497,
+      "stats": [
+       79,
+       86,
+       84,
+       88,
+       83,
+       86
+      ],
+      "skill": 60,
+      "miss": 14
+     },
+     {
+      "kit": [
+       0,
+       0,
+       1,
+       0,
+       1
+      ],
+      "pi": 635,
+      "stats": [
+       82,
+       89,
+       87,
+       91,
+       86,
+       91
+      ],
+      "skill": 70,
+      "miss": 10
+     },
+     {
+      "kit": [
+       0,
+       1,
+       3,
+       1,
+       3
+      ],
+      "pi": 782,
+      "stats": [
+       85,
+       92,
+       90,
+       94,
+       89,
+       96
+      ],
+      "skill": 80,
+      "miss": 6
+     },
+     {
+      "kit": [
+       0,
+       1,
+       3,
+       2,
+       2
+      ],
+      "pi": 920,
+      "stats": [
+       88,
+       95,
+       93,
+       97,
+       92,
+       101
+      ],
+      "skill": 90,
+      "miss": 3
+     }
+    ],
+    "tactic": {
+     "line": -0.65,
+     "apex": 1.55,
+     "read": 0.33,
+     "slide": 0.0070999999999999995,
+     "brake": 0.015,
+     "burst": "draft",
+     "reserve": 10,
+     "favored": 5
+    },
+    "code": "90"
+   }
   },
   {
    "name": [
@@ -16115,7 +24676,111 @@
     84,
     84,
     84
-   ]
+   ],
+   "kit": [
+    4,
+    1,
+    2,
+    1,
+    1
+   ],
+   "number": 28,
+   "career": {
+    "key": "legend09",
+    "forms": [
+     {
+      "kit": [
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "pi": 413,
+      "stats": [
+       89,
+       85,
+       83,
+       87,
+       82,
+       82
+      ],
+      "skill": 60,
+      "miss": 14
+     },
+     {
+      "kit": [
+       0,
+       0,
+       1,
+       0,
+       1
+      ],
+      "pi": 528,
+      "stats": [
+       94,
+       88,
+       86,
+       90,
+       85,
+       85
+      ],
+      "skill": 70,
+      "miss": 10
+     },
+     {
+      "kit": [
+       0,
+       3,
+       3,
+       1,
+       3
+      ],
+      "pi": 650,
+      "stats": [
+       99,
+       91,
+       89,
+       93,
+       88,
+       88
+      ],
+      "skill": 80,
+      "miss": 6
+     },
+     {
+      "kit": [
+       0,
+       3,
+       3,
+       2,
+       1
+      ],
+      "pi": 765,
+      "stats": [
+       104,
+       94,
+       92,
+       96,
+       91,
+       91
+      ],
+      "skill": 90,
+      "miss": 3
+     }
+    ],
+    "tactic": {
+     "line": -2.7,
+     "apex": 1.95,
+     "read": 0.36,
+     "slide": 0.0094,
+     "brake": 0.016,
+     "burst": "finish",
+     "reserve": 4,
+     "favored": 0
+    },
+    "code": "28"
+   }
   },
   {
    "name": [
@@ -16132,7 +24797,111 @@
     84,
     84,
     84
-   ]
+   ],
+   "kit": [
+    1,
+    1,
+    3,
+    2,
+    3
+   ],
+   "number": 5,
+   "career": {
+    "key": "legend10",
+    "forms": [
+     {
+      "kit": [
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "pi": 480,
+      "stats": [
+       88,
+       84,
+       82,
+       86,
+       81,
+       89
+      ],
+      "skill": 60,
+      "miss": 14
+     },
+     {
+      "kit": [
+       0,
+       0,
+       1,
+       0,
+       1
+      ],
+      "pi": 613,
+      "stats": [
+       93,
+       87,
+       85,
+       89,
+       84,
+       92
+      ],
+      "skill": 70,
+      "miss": 10
+     },
+     {
+      "kit": [
+       0,
+       1,
+       3,
+       1,
+       3
+      ],
+      "pi": 755,
+      "stats": [
+       98,
+       90,
+       88,
+       92,
+       87,
+       95
+      ],
+      "skill": 80,
+      "miss": 6
+     },
+     {
+      "kit": [
+       0,
+       1,
+       3,
+       2,
+       1
+      ],
+      "pi": 888,
+      "stats": [
+       103,
+       93,
+       91,
+       95,
+       90,
+       98
+      ],
+      "skill": 90,
+      "miss": 3
+     }
+    ],
+    "tactic": {
+     "line": 2.7,
+     "apex": -1.95,
+     "read": 0.28,
+     "slide": 0.0116,
+     "brake": 0.02,
+     "burst": "long",
+     "reserve": 12,
+     "favored": 0
+    },
+    "code": "05"
+   }
   },
   {
    "name": [
@@ -16149,7 +24918,111 @@
     84,
     90,
     84
-   ]
+   ],
+   "kit": [
+    6,
+    2,
+    2,
+    1,
+    1
+   ],
+   "number": 11,
+   "career": {
+    "key": "legend11",
+    "forms": [
+     {
+      "kit": [
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "pi": 435,
+      "stats": [
+       84,
+       83,
+       89,
+       85,
+       83,
+       88
+      ],
+      "skill": 60,
+      "miss": 14
+     },
+     {
+      "kit": [
+       0,
+       3,
+       0,
+       0,
+       1
+      ],
+      "pi": 555,
+      "stats": [
+       87,
+       86,
+       92,
+       88,
+       88,
+       91
+      ],
+      "skill": 70,
+      "miss": 10
+     },
+     {
+      "kit": [
+       0,
+       2,
+       2,
+       0,
+       2
+      ],
+      "pi": 684,
+      "stats": [
+       90,
+       89,
+       95,
+       91,
+       93,
+       94
+      ],
+      "skill": 80,
+      "miss": 6
+     },
+     {
+      "kit": [
+       0,
+       2,
+       1,
+       2,
+       3
+      ],
+      "pi": 805,
+      "stats": [
+       93,
+       92,
+       98,
+       94,
+       98,
+       97
+      ],
+      "skill": 90,
+      "miss": 3
+     }
+    ],
+    "tactic": {
+     "line": -0.9,
+     "apex": 2.45,
+     "read": 0.35,
+     "slide": 0.0045,
+     "brake": 0.019,
+     "burst": "snap",
+     "reserve": 16,
+     "favored": 4
+    },
+    "code": "11"
+   }
   },
   {
    "name": [
@@ -16166,7 +25039,111 @@
     84,
     84,
     90
-   ]
+   ],
+   "kit": [
+    8,
+    3,
+    0,
+    2,
+    2
+   ],
+   "number": 66,
+   "career": {
+    "key": "legend12",
+    "forms": [
+     {
+      "kit": [
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "pi": 503,
+      "stats": [
+       84,
+       86,
+       89,
+       85,
+       80,
+       88
+      ],
+      "skill": 64,
+      "miss": 14
+     },
+     {
+      "kit": [
+       0,
+       0,
+       1,
+       0,
+       1
+      ],
+      "pi": 643,
+      "stats": [
+       87,
+       91,
+       92,
+       88,
+       83,
+       91
+      ],
+      "skill": 74,
+      "miss": 10
+     },
+     {
+      "kit": [
+       0,
+       3,
+       2,
+       1,
+       3
+      ],
+      "pi": 792,
+      "stats": [
+       90,
+       96,
+       95,
+       91,
+       86,
+       94
+      ],
+      "skill": 84,
+      "miss": 6
+     },
+     {
+      "kit": [
+       0,
+       3,
+       2,
+       2,
+       2
+      ],
+      "pi": 932,
+      "stats": [
+       93,
+       101,
+       98,
+       94,
+       89,
+       97
+      ],
+      "skill": 94,
+      "miss": 3
+     }
+    ],
+    "tactic": {
+     "line": -1.75,
+     "apex": 0.7,
+     "read": 0.24,
+     "slide": 0.0076,
+     "brake": 0.014,
+     "burst": "shift",
+     "reserve": 9,
+     "favored": 1
+    },
+    "code": "66"
+   }
   },
   {
    "name": [
@@ -16183,7 +25160,111 @@
     84,
     84,
     84
-   ]
+   ],
+   "kit": [
+    4,
+    3,
+    1,
+    1,
+    3
+   ],
+   "number": 13,
+   "career": {
+    "key": "legend13",
+    "forms": [
+     {
+      "kit": [
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "pi": 420,
+      "stats": [
+       83,
+       82,
+       91,
+       84,
+       87,
+       87
+      ],
+      "skill": 64,
+      "miss": 14
+     },
+     {
+      "kit": [
+       0,
+       0,
+       0,
+       1,
+       1
+      ],
+      "pi": 536,
+      "stats": [
+       86,
+       85,
+       96,
+       87,
+       90,
+       90
+      ],
+      "skill": 74,
+      "miss": 10
+     },
+     {
+      "kit": [
+       0,
+       3,
+       0,
+       2,
+       2
+      ],
+      "pi": 660,
+      "stats": [
+       89,
+       88,
+       101,
+       90,
+       93,
+       93
+      ],
+      "skill": 84,
+      "miss": 6
+     },
+     {
+      "kit": [
+       0,
+       3,
+       2,
+       2,
+       1
+      ],
+      "pi": 777,
+      "stats": [
+       92,
+       91,
+       106,
+       93,
+       96,
+       96
+      ],
+      "skill": 94,
+      "miss": 3
+     }
+    ],
+    "tactic": {
+     "line": 0.7,
+     "apex": -1.8,
+     "read": 0.3,
+     "slide": 0.0055,
+     "brake": 0.02,
+     "burst": "switch",
+     "reserve": 18,
+     "favored": 2
+    },
+    "code": "13"
+   }
   },
   {
    "name": [
@@ -16200,7 +25281,112 @@
     84,
     84,
     84
-   ]
+   ],
+   "kit": [
+    7,
+    3,
+    3,
+    2,
+    1
+   ],
+   "number": 7,
+   "signature": "ace03",
+   "career": {
+    "key": "legend14",
+    "forms": [
+     {
+      "kit": [
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "pi": 486,
+      "stats": [
+       82,
+       89,
+       87,
+       86,
+       86,
+       86
+      ],
+      "skill": 64,
+      "miss": 14
+     },
+     {
+      "kit": [
+       0,
+       0,
+       0,
+       1,
+       1
+      ],
+      "pi": 621,
+      "stats": [
+       85,
+       92,
+       90,
+       91,
+       89,
+       89
+      ],
+      "skill": 74,
+      "miss": 10
+     },
+     {
+      "kit": [
+       0,
+       2,
+       0,
+       2,
+       2
+      ],
+      "pi": 765,
+      "stats": [
+       88,
+       95,
+       93,
+       96,
+       92,
+       92
+      ],
+      "skill": 84,
+      "miss": 6
+     },
+     {
+      "kit": [
+       0,
+       2,
+       3,
+       2,
+       3
+      ],
+      "pi": 900,
+      "stats": [
+       91,
+       98,
+       96,
+       101,
+       95,
+       95
+      ],
+      "skill": 94,
+      "miss": 3
+     }
+    ],
+    "tactic": {
+     "line": 1.05,
+     "apex": 2.95,
+     "read": 0.38,
+     "slide": 0.0091,
+     "brake": 0.017,
+     "burst": "guard",
+     "reserve": 21,
+     "favored": 3
+    },
+    "code": "07"
+   }
   },
   {
    "name": [
@@ -16217,7 +25403,111 @@
     104,
     107,
     105
-   ]
+   ],
+   "kit": [
+    7,
+    1,
+    0,
+    2,
+    2
+   ],
+   "number": 0,
+   "career": {
+    "key": "legend15",
+    "forms": [
+     {
+      "kit": [
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "pi": 528,
+      "stats": [
+       81,
+       88,
+       86,
+       82,
+       85,
+       88
+      ],
+      "skill": 69,
+      "miss": 14
+     },
+     {
+      "kit": [
+       0,
+       0,
+       1,
+       0,
+       1
+      ],
+      "pi": 675,
+      "stats": [
+       84,
+       91,
+       89,
+       85,
+       88,
+       93
+      ],
+      "skill": 79,
+      "miss": 10
+     },
+     {
+      "kit": [
+       0,
+       1,
+       3,
+       1,
+       3
+      ],
+      "pi": 831,
+      "stats": [
+       87,
+       94,
+       92,
+       88,
+       91,
+       98
+      ],
+      "skill": 89,
+      "miss": 6
+     },
+     {
+      "kit": [
+       0,
+       1,
+       3,
+       2,
+       2
+      ],
+      "pi": 978,
+      "stats": [
+       90,
+       97,
+       95,
+       91,
+       94,
+       103
+      ],
+      "skill": 97,
+      "miss": 3
+     }
+    ],
+    "tactic": {
+     "line": 0.15,
+     "apex": 2.25,
+     "read": 0.5,
+     "slide": 0.0040999999999999995,
+     "brake": 0.019,
+     "burst": "emperor",
+     "reserve": 7,
+     "favored": 5
+    },
+    "code": "000"
+   }
   }
  ],
  "endings": [

@@ -1,0 +1,58 @@
+{
+  "file": "app/art/lacquer/panel22.png",
+  "author": "Nightline Rush / mars-tw",
+  "license": "CC-BY-SA-4.0",
+  "origin": "OpenAI image generation, original unedited PNG. No reference images.",
+  "layout": "Four flat 4:1 paintings, top to bottom. Each image region belongs to one car. A null id marks the gallery banner only. Center X and Y are fractions of the strip.",
+  "strips": [
+    {
+      "id": "ace01",
+      "name": [
+        "怒濤巨錨",
+        "Storm Anchor"
+      ],
+      "focus": [
+        0.46,
+        0.51
+      ]
+    },
+    {
+      "id": "ace02",
+      "name": [
+        "日森鹿影",
+        "Torii Moon"
+      ],
+      "focus": [
+        0.46,
+        0.49
+      ]
+    },
+    {
+      "id": "ace03",
+      "name": [
+        "紫電蝮蛇",
+        "Amethyst Viper"
+      ],
+      "focus": [
+        0.38,
+        0.43
+      ]
+    },
+    {
+      "id": null,
+      "name": [
+        "典藏封面",
+        "Finish Line"
+      ],
+      "focus": [
+        0.5,
+        0.5
+      ]
+    }
+  ],
+  "prompt": "Production albedo texture atlas for a premium arcade racing game. SQUARE canvas, highest detail, exactly FOUR independent super-wide illustrations in a vertical stack. Each of the FOUR full-bleed horizontal strips occupies exactly 25% of the canvas height and 100% width. NO space, lettering, dividers, lines between rows or margins. It is essential that each of the four designs stays entirely within its quarter. Paint only the flat racing vinyl art itself, NO vehicles, mockups, wheels, lettering, racing numbers, badges, logos, signatures or watermarks. Beautiful original illustrations with the craft of premium GT race liveries and Japanese airbrush, precise layered printmaking, dimensional modeling, metallic highlights and crisp tactile material details. Vary the illustration style, composition, outline and negative space on each strip. A clear large central iconic subject in each band with an immediately legible silhouette, razor-sharp contours, exquisite brushwork and intricate details. CENTER the main subject's eye, head or icon EXACTLY halfway across the canvas and halfway up its own strip, occupying the central quarter of the WIDTH and 78% of the HEIGHT of that strip. Keep important details clear of all strip boundaries. Dramatic motion facing LEFT, art flowing right. Sweep the spectacular secondary details sideways right out to the ends, fading organically into the specified colored paint at both ends. No generic decal shapes. Strictly four even strips top to bottom in this order:\n1. A massive silver naval anchor at an angle with navy rope, breaking through a giant white woodblock wave, big diagonal navy and ivory foam on a red-orange ground.\n2. An intricate torii gate glowing vermilion in the center of a midnight cedar forest on a winding mountain slope under a beam of pale moonlight, maple leaves sweeping across deep lapis blue.\n3. A striking violet-black viper head in 3/4 view in the center, open jaw and white fangs, piercing magenta eye and iridescent scales dissolving into electric violet streaks on dark graphite.\n4. A sculptural flowing length of black and ivory checkered racing flag on satin with a single neon yellow slash, fabric rippling left to right across a midnight charcoal ground, panoramic banner.",
+  "size": [
+    1254,
+    1254
+  ]
+}

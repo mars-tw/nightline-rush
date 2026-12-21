@@ -1,0 +1,633 @@
+{
+  "author": "Nightline Rush / mars-tw",
+  "license": "CC-BY-SA-4.0",
+  "shape": [
+    128,
+    96,
+    256
+  ],
+  "step": 0.023,
+  "channels": [
+    "linear cell index",
+    "ambient visibility U8",
+    "sky visibility U8"
+  ],
+  "raysPerSample": 4096,
+  "samples": 1615881,
+  "rays": 6618648576,
+  "kernel": "011d1674d98fb510447aa2e9ecef0be353a2672cb4ef8e7584d1422dccf76e7f",
+  "input": "84e3dc15800ffe3eb87315b678414c67d5a05b65951e52c6c86a7f81743321c6",
+  "result": "9f01e8bb703794a231358fc2eb16cdfc2246e5167b9faaf35f5ba7c46fe1829f",
+  "archive": "1ef4ee6b15291e27aa387ef1259ac652b997a5d4a95916497b0a9cec19467f29",
+  "cars": {
+    "ace01": {
+      "source": "1b7e20a28540097b2203a46f920fd82fa07f1afb9424959297d582ae68df5c8a",
+      "field": "8bc4bbc80e84ccf6b8af237ff5c05b23f188e11e40bce1468381c073b3c3b24d",
+      "cells": 17023,
+      "meanAmbient": 0.3622,
+      "meanSky": 0.41786
+    },
+    "ace02": {
+      "source": "d16f7e4373f5f9922704528cec82aa2e39422dc8fb8e7c76be0e9a6ab0382546",
+      "field": "889c01e3e347c26df561f4548f0185865c4551ee9edbb0d38bc6c44037cf1573",
+      "cells": 18282,
+      "meanAmbient": 0.37864,
+      "meanSky": 0.42748
+    },
+    "ace03": {
+      "source": "e2744123b54d57c1e06dfa5e713704815b5bf0bef89189efda89ca6c853396bd",
+      "field": "e2c753e4e9ec0fcba02791dabd5533580f11130c8f5e770889b34d5e5219713f",
+      "cells": 19543,
+      "meanAmbient": 0.36183,
+      "meanSky": 0.43153
+    },
+    "boss1": {
+      "source": "1c11c3ff55bd69c319283f9d3934e4504fc4a5749f1a5d8a6faaa3a76391517c",
+      "field": "c0dac7993fb04638a7649fa4c77b47891559fe89ee30f13464313cdd914bd385",
+      "cells": 18112,
+      "meanAmbient": 0.38755,
+      "meanSky": 0.43719
+    },
+    "boss2": {
+      "source": "0d1d67a4d6fa1e49f3fdd29fb1e3741c349da9345b5a767a5389d324fc1c11a1",
+      "field": "ebf4a0c84bcfe4ee6db567bb20f0bc5d4c4fa5032af5f533b8d402d7e33ede02",
+      "cells": 19102,
+      "meanAmbient": 0.3487,
+      "meanSky": 0.40406
+    },
+    "boss3": {
+      "source": "b79afe85c675571ee71b93f1a9cb9d8a04e76bbaa41435a3e2a8b98c6aea4add",
+      "field": "23732847f35236e0691d3a3dfc5ed493b3aab105d256fc01fb8dcfd27b0c17bf",
+      "cells": 19899,
+      "meanAmbient": 0.34486,
+      "meanSky": 0.40928
+    },
+    "boss4": {
+      "source": "8d852bd6b894edc2ddc0d28d548e7e7781af310c19fcb0958442c4fd49d9297d",
+      "field": "0a7f819602198ed06c91a9ad2441020948fd9fc6299c952935cf9a6abfe54211",
+      "cells": 17102,
+      "meanAmbient": 0.34512,
+      "meanSky": 0.39114
+    },
+    "boss5": {
+      "source": "b761f8b6d7c3110b758cd53f1863394c56a28fc5b01b2ebce0e36298958d72e8",
+      "field": "55776d8501a288e8e1f8a77e12f65c02baf5537a40734aadc840ba1dd7c3f459",
+      "cells": 19160,
+      "meanAmbient": 0.3631,
+      "meanSky": 0.43514
+    },
+    "c01": {
+      "source": "5664a2b1677183d55e34b60ab289499af3a7c5e08e708dbf3e75a17ff402330b",
+      "field": "11e8117d293fd8dcf4784ac8af93896ccc31e75863eb426d5c725529dec05b25",
+      "cells": 17758,
+      "meanAmbient": 0.37179,
+      "meanSky": 0.42867
+    },
+    "c02": {
+      "source": "19382ba17cfa1d9973efd1cf76d47b2eb515a7bf22c944e9b9ffee748b698ea0",
+      "field": "888d1796afcef63c27d5fc94b1adb5752f3787c2b21371b023b7802f5bc5c383",
+      "cells": 17644,
+      "meanAmbient": 0.3604,
+      "meanSky": 0.40734
+    },
+    "c03": {
+      "source": "4420bee7a1eda2f35367b3689ccc87157d266f009ad24f7b2c793d10ac6b7a0f",
+      "field": "e59b6d7cee88095d8a2970385d0adb558346734816ac29871aae7a455f506811",
+      "cells": 17488,
+      "meanAmbient": 0.36839,
+      "meanSky": 0.42481
+    },
+    "c04": {
+      "source": "1fbf5c32cd7eda54605a8ec309b1ee07cfce0dcd193833dfa15b4a0296472b1e",
+      "field": "f0c09480b56c6b9603c18653cdd071e0e08d8bbd8c60d23467617288a4c03941",
+      "cells": 18152,
+      "meanAmbient": 0.37404,
+      "meanSky": 0.42185
+    },
+    "c05": {
+      "source": "ba71af808b66c67c53cf950ebbbdcacfbb83bc2b0e6d927c24cd4ca38a9dfbbf",
+      "field": "9f8cbd75afa384cb3011ea8f0d2e5836eefac642dddeba4a374274b01b3653a6",
+      "cells": 17583,
+      "meanAmbient": 0.38002,
+      "meanSky": 0.42913
+    },
+    "c06": {
+      "source": "4ed920f6a3919525f9e6f18368d6fad96a7dfce13fb7e60c7b95870c3e753387",
+      "field": "32c8cfa29480d45bf58a005b05cbebf9e90c0e1748e5ebb05d518ff6e37e59f5",
+      "cells": 17194,
+      "meanAmbient": 0.36838,
+      "meanSky": 0.42214
+    },
+    "c07": {
+      "source": "70792540411f1c7cf9e27a92680e1556d98ee909700ba8e4f11d853bb2227a96",
+      "field": "7b3c900240d69b497e19a2f0366cb13dbc9b572605d3d01773b6dcc226ba3da7",
+      "cells": 19385,
+      "meanAmbient": 0.35019,
+      "meanSky": 0.41235
+    },
+    "c08": {
+      "source": "86866f748899583bf1bd65d15607f607c600a3aba743172d7467e04264143608",
+      "field": "7867cbaefa5e3aae8a5237f3ab897296d9463e8cd10ce165442c523679fef213",
+      "cells": 17626,
+      "meanAmbient": 0.38782,
+      "meanSky": 0.43495
+    },
+    "c09": {
+      "source": "a48ede705a15a0abf5b702994209e5e25e6816d8b163188cce754ae178cbd651",
+      "field": "17e3b8ef483a69fbdf96767a17079d7c84e2a22434d827bc87a58c2d1b50d789",
+      "cells": 20813,
+      "meanAmbient": 0.33586,
+      "meanSky": 0.40065
+    },
+    "c10": {
+      "source": "0b6f678eb75c45234a4aee919b214a481bec4ca591cf7e3f8be08afb7c944bc4",
+      "field": "4627e312174925b48e831895b286ab49fdf94a12ae240ad6acfaf7b412178a28",
+      "cells": 20347,
+      "meanAmbient": 0.33056,
+      "meanSky": 0.3966
+    },
+    "c11": {
+      "source": "1ab0a714e3852e0227a94fc2c1a0168fb7c348e186541f5d8715d38747ffb2de",
+      "field": "00bab7e65eacccaa491ffd1cc22218e48645ddbb70aa491ec40aef3167d62a51",
+      "cells": 17623,
+      "meanAmbient": 0.36506,
+      "meanSky": 0.40611
+    },
+    "c12": {
+      "source": "d9789bf0e24ebb64b7543367ee6a1ee92d9c2f27d6a005469216bb2e9c2121b3",
+      "field": "ac63219449f21ab98947ce4ae169e43bb54435cac63da61a87fdbe62c378a87f",
+      "cells": 16327,
+      "meanAmbient": 0.32542,
+      "meanSky": 0.37821
+    },
+    "c13": {
+      "source": "67a729184fb7c77bd638cca173bd1abda5515a54d8a8de9d837428d1765b66c7",
+      "field": "96804426460388eb1999bf25208f5eb7c0a44704d981b5de1093b2ec7d6f365d",
+      "cells": 17077,
+      "meanAmbient": 0.37524,
+      "meanSky": 0.41971
+    },
+    "c14": {
+      "source": "47136e737c8d35c8c58a6468afe42c626f308acd0fab5c032f280c7ce1de88ce",
+      "field": "928e7453b069ec8bbb45c512b4bfeb7d6cfaa79720cebdb764e1f5df2aee194f",
+      "cells": 17969,
+      "meanAmbient": 0.36001,
+      "meanSky": 0.40496
+    },
+    "c15": {
+      "source": "6f90cb7cce93435eaacd901c8d71063f8b4f692e5419b68ba64b7c0be4af5dcf",
+      "field": "0dcfd4b957181b695e9c2157c704d66a5bc2159d639389f833855a2dccddd363",
+      "cells": 18606,
+      "meanAmbient": 0.36156,
+      "meanSky": 0.41745
+    },
+    "c16": {
+      "source": "c7a3f1ced0fc746db99b7ed0e8783eb9dfda1ff94ac105e26965680209e40755",
+      "field": "7d6f62d1069ce0661391e707596d2703896f283b64d59ff1f2160570adf6c410",
+      "cells": 18025,
+      "meanAmbient": 0.37101,
+      "meanSky": 0.42118
+    },
+    "c17": {
+      "source": "dddbbdf296f8770b6402f3be313d9665a999ced12c24b822a68050ad7d64e76e",
+      "field": "76d375817696046283b0ad4455298dde6d286b8979da1174f3c6fd3c6e1c64aa",
+      "cells": 18509,
+      "meanAmbient": 0.37101,
+      "meanSky": 0.42117
+    },
+    "c18": {
+      "source": "549adb5f31e76eed0bdf14c0ee8deaee3130bf5a58b5b3f1c5865631b06cdd13",
+      "field": "8cdb1c557463da83325953e2b2b640dd1bb7aff4b2905675fcc9efe3fc5aea6a",
+      "cells": 16232,
+      "meanAmbient": 0.33072,
+      "meanSky": 0.36507
+    },
+    "c19": {
+      "source": "ec1117b30a2db21f649c271c295250e908f114513f96480707bfdabeeb692631",
+      "field": "e9c692277ff43ad8b59278ac43edeae6c13b7173a91bd8e5d27a57ec764f8cc3",
+      "cells": 19132,
+      "meanAmbient": 0.35926,
+      "meanSky": 0.40316
+    },
+    "c20": {
+      "source": "e5bf978d09d641b1f30e178024faf94487838aee132588fcb66fb22c05e6f309",
+      "field": "ba857b5bf583d4b21b8e7e70cbade45ddc3656cc31d296da02619c4ccd2b255d",
+      "cells": 16689,
+      "meanAmbient": 0.33249,
+      "meanSky": 0.38807
+    },
+    "c21": {
+      "source": "8979159de3920ae7af587ab187bfda618d56af19da2ac67c7c140293ce5391b6",
+      "field": "e45d498396f5f42c7c3b53a87bda63d8b77aa32285fd710b463f22dc1b587305",
+      "cells": 20784,
+      "meanAmbient": 0.34213,
+      "meanSky": 0.40246
+    },
+    "c22": {
+      "source": "72cc9adcc66d552467e90b2ad6f7db07c872593d7c5bd6fcc1ac667a4829a625",
+      "field": "e7efc9ba517a1a6b53a5644c6ed700444517c040619826d1e53dbc651bed6c36",
+      "cells": 18033,
+      "meanAmbient": 0.37489,
+      "meanSky": 0.4128
+    },
+    "c23": {
+      "source": "138d4de4d536ca6be2912b3c2fab1206cdfe05e14cdf56aaf5eeddc17164e9d2",
+      "field": "8d6e203c21a137843a9131f2a398af8711c12c954959ee9b78c9d226e4e39dd6",
+      "cells": 19250,
+      "meanAmbient": 0.35779,
+      "meanSky": 0.4225
+    },
+    "c24": {
+      "source": "fc4a59e8787a2a9f271e04a001967f4a86a8caad038bc94402ab203103c7e938",
+      "field": "b114b7be09ba4f76e887f2017fad6e93f901efd684aef21138fdd39b67fffef9",
+      "cells": 20381,
+      "meanAmbient": 0.31059,
+      "meanSky": 0.37613
+    },
+    "legend00": {
+      "source": "4d2ad0201878cdc4eaf6c26b36965c5e0075423d33653151b8242db4ee58fb05",
+      "field": "8be49c5054b35a5b5d63a347daae3c6fc4286dec49adc5a376b976209627b18c",
+      "cells": 18384,
+      "meanAmbient": 0.37633,
+      "meanSky": 0.4247
+    },
+    "legend01": {
+      "source": "8cc7f1909f79be39638490cf5d8ede16fbc2b8e2c15c147c66f41c9c0d6610bf",
+      "field": "75b58f03c9e6b4d542d5b15744ad7f6a6228c377a7f234345bebe5f11e2c2cf4",
+      "cells": 18673,
+      "meanAmbient": 0.34752,
+      "meanSky": 0.3949
+    },
+    "legend02": {
+      "source": "f517f18b3d02301053b3523b4a040d34811428293982bacecf3f1202e3bbc6d2",
+      "field": "ddfb2ce1134bdb18c29a8c13e91bd540cce57b71c0ffafbdfd78cf01183efe0b",
+      "cells": 20573,
+      "meanAmbient": 0.33856,
+      "meanSky": 0.40173
+    },
+    "legend03": {
+      "source": "47d9ba916432ad069b761f1b0914771b6062e7c7903279f6f84ba7b6e5011a46",
+      "field": "97c5a619bd713066dd49317247224cde19d4a60e434ea8bbe89e54c8de3f2b0a",
+      "cells": 18088,
+      "meanAmbient": 0.36982,
+      "meanSky": 0.40729
+    },
+    "legend04": {
+      "source": "980a1e488e29497889d0daa9554ea8204df5e508c70b7c73bc429aca8741d29c",
+      "field": "d369e421d12c578710db8c1cb3197ef27cdbbe52641f9afe4ddeb622430f913e",
+      "cells": 18340,
+      "meanAmbient": 0.37663,
+      "meanSky": 0.42966
+    },
+    "legend05": {
+      "source": "a97c15b477b009935f70285be1c11bef71d3fb26319afe4b31c9a75de793a6ac",
+      "field": "2fb204f8ebef25019265ab3ffc4112a9f2f7be5873f4579e9e1ff37c61687140",
+      "cells": 15892,
+      "meanAmbient": 0.32751,
+      "meanSky": 0.37894
+    },
+    "legend06": {
+      "source": "f14ee42c2bb5f541ef44a935d1cffbf5e7e7db07e1c62c58d4b2f612153e385b",
+      "field": "46d92f4e22b16a3410844b42c1fcb799f706473ad2df7ea8fff4b6097cd71405",
+      "cells": 20461,
+      "meanAmbient": 0.3103,
+      "meanSky": 0.37752
+    },
+    "legend07": {
+      "source": "19ff96e4700b16122da227b467923e4c8d4e110c67625125eaab6c7128556e78",
+      "field": "582caf49d3c5feaec33279a59e63fe4fc8bf172d7a7033ad0a28c89e024ae5df",
+      "cells": 19113,
+      "meanAmbient": 0.37768,
+      "meanSky": 0.40141
+    },
+    "legend08": {
+      "source": "dd0febad24440a69cec8924cf159b286576913b56ca9ceecfdd314de82425646",
+      "field": "49f326a735a82cf8b9eafe772b8af37bd7b9c3891f5b72366d67d74bde60df5a",
+      "cells": 18371,
+      "meanAmbient": 0.36279,
+      "meanSky": 0.41286
+    },
+    "legend09": {
+      "source": "c04187133084bbb87eb8db41525d685a76ccf2163ac6874ede45ea972642c7d8",
+      "field": "7f28096e74c1ab944cd056a21ab53f30f603d493872185afa0008fa185cc1fd4",
+      "cells": 18171,
+      "meanAmbient": 0.39425,
+      "meanSky": 0.44307
+    },
+    "legend10": {
+      "source": "1312bb0333769de32ece265c85c89efe54c50a6a8d3972fe26d60bd0afcd2777",
+      "field": "a5abf7cf1df772b04d71ea2278bec3831d03e8d58bbf444483dff5a22a219efc",
+      "cells": 18125,
+      "meanAmbient": 0.37935,
+      "meanSky": 0.42257
+    },
+    "legend11": {
+      "source": "d2c0bee9f5cee857a15f2bcdec9eaf9c4260a70946ce6b422f078cc3d219ec2e",
+      "field": "32ffc672d49cf1af04f90dc57ec862d7e5621a6c02c132518ca50f13bad65871",
+      "cells": 18867,
+      "meanAmbient": 0.35152,
+      "meanSky": 0.40134
+    },
+    "legend12": {
+      "source": "ea130a5443d40b1594de6df9600e8247a8adff4fdeb1e2b451c578b99ac5eec4",
+      "field": "0e81404863a47b07b9259e4d661c685592253c5f29321f5dc9b9dc81f5d6980a",
+      "cells": 19873,
+      "meanAmbient": 0.35093,
+      "meanSky": 0.41574
+    },
+    "legend13": {
+      "source": "9c26dff748004f003b216bf0a7b623ade0443b5950f5de2db6ac67986a16912a",
+      "field": "5e639bb0fce797350dfea05f5347676ebe8ec41a9db9da1e3d7ee67da3e64a1c",
+      "cells": 16524,
+      "meanAmbient": 0.33333,
+      "meanSky": 0.37053
+    },
+    "legend14": {
+      "source": "6ed52e40eb21b6a472b4649cff8a3503be7a3f872b0b0915c895cb383a0d52f7",
+      "field": "d391ad04e0b73927a12cda24360d8a0449148b920b847f077943998f21317a63",
+      "cells": 19508,
+      "meanAmbient": 0.36113,
+      "meanSky": 0.42989
+    },
+    "legend15": {
+      "source": "a4eca274ccf6985620a209bcb9727c36394c30082401547da35574744f2df916",
+      "field": "b75add88ef4f8759490ad2cb77af1878aec024f21fad769126808773cc1d3730",
+      "cells": 20977,
+      "meanAmbient": 0.31566,
+      "meanSky": 0.37941
+    },
+    "n1": {
+      "source": "fede1468510214804d10be0baf26a5717882d04fe27b68e68306d62aef6f798c",
+      "field": "0793cc4033b3a438cdaad376d67d74aad40a8d3cc5e1478b2ec87bba8e54e6e1",
+      "cells": 20466,
+      "meanAmbient": 0.34211,
+      "meanSky": 0.40781
+    },
+    "n2": {
+      "source": "6d1703779b0c36ede3169a1d6efc78beaeb986cd681f2b290633c1a5c555be05",
+      "field": "a4dcd7872477e14769f689c0f2e4265c57a3fa7456871dc2e8b21d65efcdddf6",
+      "cells": 19569,
+      "meanAmbient": 0.35872,
+      "meanSky": 0.42666
+    },
+    "n3": {
+      "source": "c577a1856de8371220d74437105a8689480e68701aa2bf8a402547e9a29aead5",
+      "field": "a95863fae0decaa4ffe985761390655699ce83670a4f03e41a1f7598322b5913",
+      "cells": 18146,
+      "meanAmbient": 0.37531,
+      "meanSky": 0.41779
+    },
+    "r01": {
+      "source": "9058ca6802539b80c527f2c99e7a6819e17a47d73ca751b82fceb40449b239e9",
+      "field": "01a9a2411b6a9ddf0ed43bbd4ccc44929407b1f4ccf47a4898d2e6f2de7e2dc0",
+      "cells": 18277,
+      "meanAmbient": 0.35963,
+      "meanSky": 0.41378
+    },
+    "r02": {
+      "source": "23192c33ef4f01b100fd7234a401468da4c12457de4eb8563ea63fb2358987df",
+      "field": "84cc0bae8e8911f6b73be9187f5cc999f2a60c54248e85948c4fbe55251667a8",
+      "cells": 17830,
+      "meanAmbient": 0.37636,
+      "meanSky": 0.41713
+    },
+    "r03": {
+      "source": "07b49500bbf27d07e2c8e106759e66a76e21cbb1bca1e6f4f2f22107f8901d8c",
+      "field": "5c54c3b64c2838b1ba99f58fe0568c538bc78cf08de36362eaeb001757cb7398",
+      "cells": 21098,
+      "meanAmbient": 0.34002,
+      "meanSky": 0.40292
+    },
+    "season0": {
+      "source": "a543fdf0567d22ed215616625fc67e27258192b26af6d5655c5326e2a62b6665",
+      "field": "9ce2813c17f7848f40619e7f950bbc1a234d4c0012a876e8537f7f5a65de0dd9",
+      "cells": 17883,
+      "meanAmbient": 0.38758,
+      "meanSky": 0.43962
+    },
+    "season1": {
+      "source": "163a55b78253ebb2bc743ab9f53a05a38a1a2377786a2572247b0855da9f4695",
+      "field": "859311ddb2236447dcb87fc317175a0c5acecfcfdef7e3899ee7af108378d066",
+      "cells": 18293,
+      "meanAmbient": 0.37812,
+      "meanSky": 0.41253
+    },
+    "season2": {
+      "source": "dde829413d8f3d3cd79bc4e8982a4654e0b05f6682d50b2144d5402d96049c20",
+      "field": "8395c1b423a1dae8ca395e09d998a48f0dd7c859338a3c6183f154dea3b71edc",
+      "cells": 20889,
+      "meanAmbient": 0.31457,
+      "meanSky": 0.38068
+    },
+    "story0": {
+      "source": "44b57f9c25caeed3d94057e5dcf96cf02fb9d40c44873b333e266c9f9a289d3a",
+      "field": "186f798b101c13b811f14f85af73713421db1be22bad419cf66c0ee914e65f08",
+      "cells": 17394,
+      "meanAmbient": 0.3674,
+      "meanSky": 0.41151
+    },
+    "story1": {
+      "source": "4d0b380b19471772f8d519c20ee3f7de462703003301cced63fce0bf8f8cc843",
+      "field": "5c449ba029c937180633660e3e2ab2df8b09a07e0da3f86ad4a6b8d7f0306dae",
+      "cells": 17625,
+      "meanAmbient": 0.35288,
+      "meanSky": 0.40766
+    },
+    "story2": {
+      "source": "a6fd5441b3109a62455ce3056ab1f9bf81fea320b4754ca2af3851e0d21f46c0",
+      "field": "c575bb4c5fed359d669af6b58f6c514677af0af3aac939443200cf8c3ff304fb",
+      "cells": 20357,
+      "meanAmbient": 0.34454,
+      "meanSky": 0.39931
+    },
+    "story3": {
+      "source": "a7d51fc606e897ed0b87e21fadab01f81721e0b7b872fd2cb4190e7415f688ca",
+      "field": "e7f3726c88b418b56c8fae36d4cb7123ff5b3f3794334839172cf80dcec13296",
+      "cells": 16274,
+      "meanAmbient": 0.32753,
+      "meanSky": 0.37524
+    },
+    "story4": {
+      "source": "d8c348c56dcc5c344f4fcf1cea0ebbd5e1eae5a7b2f6e3922534138aaf4047e3",
+      "field": "fe39eb48a9f85744d11ecaf43e1bfc63d2221d97d524ae3e494bfc488b986707",
+      "cells": 19867,
+      "meanAmbient": 0.33989,
+      "meanSky": 0.40711
+    },
+    "w01": {
+      "source": "d0a260b42658e12a1fb5ae72b2ae44ba288b35bdbc5f212de41392c3fe334793",
+      "field": "c2506625c4e73ed47439fcccd0087a129a84f230406cf91e3072d87c2c6cd8b2",
+      "cells": 21138,
+      "meanAmbient": 0.34313,
+      "meanSky": 0.4057
+    },
+    "w02": {
+      "source": "cb0f9306f1e3e8034dea457ba6f0930e3e16e8746333e3817453765dda5a4e61",
+      "field": "4acfe83a30be332e2a32e7e727de53bd6de8027d6f62b53d21a39687dc57f77f",
+      "cells": 16441,
+      "meanAmbient": 0.32732,
+      "meanSky": 0.3761
+    },
+    "w03": {
+      "source": "7e39e9653ae5d2cc7c03f3eae8887793d2662c0e117308222dfa2f825ae28f3f",
+      "field": "f742d7732db7ae4150f75bb711a8998b969384672e7d0dbfeab927708f9fd589",
+      "cells": 19403,
+      "meanAmbient": 0.34962,
+      "meanSky": 0.40875
+    },
+    "w04": {
+      "source": "0ffa0682707da349926862c78e52f970dbe38f27e4add89af72b558d437a38ab",
+      "field": "6e995587a570320fa6c407c8ada2e16beb3e7655be4214782da1f43b74b1ffd6",
+      "cells": 18309,
+      "meanAmbient": 0.37804,
+      "meanSky": 0.43292
+    },
+    "w05": {
+      "source": "439ab5d17dc89e29064388aa255be715ef88c4508b89f3e61a883c0692d5510d",
+      "field": "e94292b49c734d7a6bddc7121a10dd823a5719e2518a179d8e88d12e32897072",
+      "cells": 20572,
+      "meanAmbient": 0.31146,
+      "meanSky": 0.37382
+    },
+    "w06": {
+      "source": "1fff99153fa801248fabcf97b2368a31748e033a03bda558bc1aa3503a461061",
+      "field": "5910bcc3e7499bbd31898949c65350a1a4cf307760bf86d62ca69109bb8326eb",
+      "cells": 16463,
+      "meanAmbient": 0.33634,
+      "meanSky": 0.37964
+    },
+    "w07": {
+      "source": "17960226e2f8f6b7621cd6b215b639e590e135d1a9930622290274ff136098a4",
+      "field": "9b9c1506f70f596095ee2d26c7c0641266fcbd460c1c74bff77b341f724f5ef4",
+      "cells": 18167,
+      "meanAmbient": 0.37197,
+      "meanSky": 0.42438
+    },
+    "w08": {
+      "source": "8ca117279fbc5ec03e2a3b1542137083f3dbddb250747fca9becb571150b9364",
+      "field": "8606132e38344fc1507e1aea10e304455fbb98ca468fbe65fefbcf28a16bef88",
+      "cells": 17748,
+      "meanAmbient": 0.3841,
+      "meanSky": 0.43475
+    },
+    "w09": {
+      "source": "0139696c25758db8ea9102a878d86d7557af267bbddda1eacade5a75993e808a",
+      "field": "84c1dc9e918b96512c397d51d4c417aa5a535489d2ce2fa5bbeabf1da1306ce4",
+      "cells": 21087,
+      "meanAmbient": 0.31726,
+      "meanSky": 0.38381
+    },
+    "w10": {
+      "source": "f68b1c7e9fa4207bc06d98acc3925ee8e4b0b4d7c0d9c47eba6bdf9551e1bdad",
+      "field": "d13da4487e14250239f7bf97a3ad6a1a00d2ad5d07559bd286cc9485690d1b17",
+      "cells": 18894,
+      "meanAmbient": 0.35824,
+      "meanSky": 0.4193
+    },
+    "w11": {
+      "source": "5c00c8839c375397245d43c9eecb3a8e421ba833797cdfaa965ef218b69ab763",
+      "field": "8434d3fcd84c3b00648be12915549a8252a2fd84afa7c5498d914a4cf390a351",
+      "cells": 19903,
+      "meanAmbient": 0.34829,
+      "meanSky": 0.41729
+    },
+    "w12": {
+      "source": "50b2cbd1f28a33da77c3662e189df1506c183d68b174624f96f3d1e42caae048",
+      "field": "8e966b49d501f77056a0bc48ef93217336d5dbf098a55afe142a0c0bb03839b4",
+      "cells": 18770,
+      "meanAmbient": 0.35608,
+      "meanSky": 0.40137
+    },
+    "w13": {
+      "source": "cafb93bdfb73ce44b6cc04e7d8986e02fb8e7ccdd1ce111da9c92ce6b7da8e9a",
+      "field": "ca6e8463b8eab78c212d114f4ce4e4f3e81cea94b9fea64bf3f4dbaa531f70c5",
+      "cells": 18793,
+      "meanAmbient": 0.37176,
+      "meanSky": 0.39797
+    },
+    "w14": {
+      "source": "d261485448c68f77d33ee41ad37ab1be8cded7ca15d654f83528346e80e8e462",
+      "field": "3e7c150d2b4538e1904f22832a4407782a2fced355ea2196f313e93b719d0807",
+      "cells": 18028,
+      "meanAmbient": 0.3704,
+      "meanSky": 0.41271
+    },
+    "w15": {
+      "source": "ade76bdef361c138b7ae768245b8a59bf1dbe0b3d94bf71f768f66c4aa6ce160",
+      "field": "0caa6cfec793a5929057cfd7f4a8d0796ddd7dbfcac4953ea7a4c241ee926d44",
+      "cells": 18208,
+      "meanAmbient": 0.38047,
+      "meanSky": 0.43289
+    },
+    "w16": {
+      "source": "f3ebb0e01670e84a4d8e7840492a7dc7b87930cc446aa4e465378f2b86d431d7",
+      "field": "a5e1b92270627cbdff654a232af5c2ef87c50366f54c168af0b04903d8e0308a",
+      "cells": 17824,
+      "meanAmbient": 0.37488,
+      "meanSky": 0.4207
+    },
+    "w17": {
+      "source": "9d521f53a8f588925c76a52ace805a923271bd12afc58e4dace477ea7add9172",
+      "field": "02e7e7733d9b5ad6ae58aa41d11e91d52ca031fe60d5e66536425546a18fdf33",
+      "cells": 16225,
+      "meanAmbient": 0.32999,
+      "meanSky": 0.3879
+    },
+    "w18": {
+      "source": "2cd5cb6bfb4eea8baced96805d3ed01be2699ab8989873baeff81ecd964bd9c3",
+      "field": "c45d3b05448e2f568ed844324dc3afdb5562f43b277870d102682a1a390c8c42",
+      "cells": 17313,
+      "meanAmbient": 0.36288,
+      "meanSky": 0.42008
+    },
+    "w19": {
+      "source": "646d06c8a52a3d9770ae805122eb6e750e3d3fad5a98a71db3d69ae6ba7a1a56",
+      "field": "777ac9ce03110ea963f3764f59d64f6fa369f6e4fc9ec8843f0824d9c7704e12",
+      "cells": 20380,
+      "meanAmbient": 0.33825,
+      "meanSky": 0.40352
+    },
+    "w20": {
+      "source": "3888381630820d7f767b843e233f3b7da527e377123834dc5383436733dc582a",
+      "field": "df414705c3209bad521d0f89ca4ae0c2c59f178c315be81e8ad34d2c838c9849",
+      "cells": 16348,
+      "meanAmbient": 0.34086,
+      "meanSky": 0.38436
+    },
+    "w21": {
+      "source": "8a4d63ac07bf77da4023caaf9b7e4309afde3176cc89f35f97c14fa699ce2b92",
+      "field": "b94ae375d7094b262d4960431df5d5f293bf7b0aa5bf6d536b6eecea4dc4b5c1",
+      "cells": 18526,
+      "meanAmbient": 0.37448,
+      "meanSky": 0.43168
+    },
+    "w22": {
+      "source": "2bdc3d47f65487417828d3d8b158657bb4254b527b2127352bc604ef491fcb27",
+      "field": "4797b5fa7b4ad0bb57fbaad9c864c6351e30a26218d5d5fbd7ad266a712fe2bd",
+      "cells": 17279,
+      "meanAmbient": 0.37537,
+      "meanSky": 0.43086
+    },
+    "w23": {
+      "source": "c53fe1e8fc688def21b62230bb0bd602ceb0cd522155ff81e229b3707202b904",
+      "field": "2f1c523fc892b3d9d269bae03c15edcbdae54f7564e08922bf58fe5848d76ab1",
+      "cells": 20079,
+      "meanAmbient": 0.32656,
+      "meanSky": 0.3947
+    },
+    "w24": {
+      "source": "b43742c0333caf7ed3c9f94b30b65b09fdc0cdeed5530d1403f64b0ca2064c77",
+      "field": "82f5dd3253c57f448a956b731f38d7d162fa3e76ba332e87c92463104f706cad",
+      "cells": 18042,
+      "meanAmbient": 0.36447,
+      "meanSky": 0.41629
+    },
+    "zero": {
+      "source": "ecda543ecf0aaa2531e867a53b6610e9326ff5a48e7255af010a7d5f796b7c34",
+      "field": "e6e5f9d851286e3b215bf761500df7ec0e3d8d772580e1c95255e60b9fc1ab50",
+      "cells": 21183,
+      "meanAmbient": 0.32775,
+      "meanSky": 0.39
+    }
+  }
+}

@@ -1,4 +1,5 @@
 extends RefCounted
+const Coach=preload("res://motors/coach.gd")
 # Camera is a spring-mounted chase rig. It follows velocity and looks across the apex,
 # across the car's line of travel.
 var root:Node3D
@@ -33,6 +34,8 @@ var springs=[]
 var occlusion:ImmediateMesh
 var release=0.
 var rolling=0.
+var drift_pull=0.
+var exit_lens=0.
 
 func vessel(additive:bool):
 	var draw=MeshInstance3D.new()
@@ -80,7 +83,10 @@ func follow(cars,idx,dt,input,vehicles,tires):
 	kick*=exp(-dt*10.)
 	impact=lerpf(impact,float(me[17]),1.-exp(-dt*29.))
 	# Preserve the car's lateral momentum but cap the lens offset on the track edge.
-	var desired_pan=clampf(me[3]*.078+slip*.77,-1.32,1.32)
+	var drift_target=absf(slip)*smoothstep(12.,43.,v)
+	drift_pull=lerpf(drift_pull,drift_target,1.-exp(-dt*(10. if drift_target>drift_pull else 5.5)))
+	exit_lens=lerpf(exit_lens,1. if me[21]>0&&boost>.8 else 0.,1.-exp(-dt*12.))
+	var desired_pan=clampf(me[3]*.083+slip*.94,-1.48,1.48)
 	release=lerpf(release,1. if me[21]>0 else 0.,1.-exp(-dt*(16. if me[21]>0 else 6.)))
 	var bank=route.right(dist)
 	dash=lerpf(dash,boost,1.-exp(-dt*(13. if boost>dash else 5.2)))
@@ -89,21 +95,21 @@ func follow(cars,idx,dt,input,vehicles,tires):
 	boom=lerpf(boom,float(me[1]),1.-exp(-dt*6.4)) if init_done else float(me[1])
 	var yaw=route.heading(dist-1.)
 	# Aim the camera forward through the corner. Use unwrapped tangent angles.
-	var ahead=route.heading(dist+16.+ratio*13.)
+	var ahead=route.heading(dist+15.+ratio*16.+drift_pull*7.)
 	swing=lerpf(swing,clampf(ahead-yaw,-.48,.48),1.-exp(-dt*6.2))
 	var lateral=clampf(boom-me[1],-1.7,1.7)
-	var back=5.95-ratio*.18+dash*.34+absf(slip)*.33+release*.13
-	var lift=1.95-ratio*.28-dash*.11+absf(slip)*.19+acceleration*.002-release*.061
-	var flutter=ratio*ratio*(.004+dash*.011)
+	var back=5.64-ratio*.34+dash*.22+drift_pull*.37+release*.13
+	var lift=1.79-ratio*.27-dash*.09+drift_pull*.32+acceleration*.002-release*.042
+	var flutter=ratio*ratio*(.003+dash*.005)
 	var bump=sin(time*51.)*flutter+sin(time*79.)*impact*.085
-	var side=clampf(me[1]+lateral*.23-pan*.58-swing*1.48,-6.62,6.62)
+	var side=clampf(me[1]+lateral*.23-pan*.69-swing*1.64,-6.62,6.62)
 	var rig=route.loc(dist-back,side,lift+bump)
 	rig+=bank*(impact*.21*sin(64.*time)+kick*.045)
 	camera.position=rig
-	var look=route.loc(dist+6.7,me[1]*.91+me[3]*.048+swing*1.85,.51+ratio*.036-dash*.03)
+	var look=route.loc(dist+6.7,me[1]*.91+me[3]*.044+swing*(2.38+drift_pull*.64),.51+ratio*.036-dash*.03)
 	camera.look_at(look)
 	camera.rotate_object_local(Vector3.FORWARD,lean+impact*.028*sin(time*62.))
-	var f=53.5+ratio*10.4+dash*7.8+kick*1.6+absf(slip)*2.5+release*1.8
+	var f=minf(76.,52.8+ratio*12.4+dash*8.4+kick*.95+drift_pull*2.9+release*1.3+exit_lens*1.8)
 	camera.fov=lerpf(camera.fov,f,1.-exp(-dt*9.2)) if init_done else f
 	occlusion.clear_surfaces()
 	occlusion.surface_begin(Mesh.PRIMITIVE_TRIANGLES)
@@ -121,9 +127,20 @@ func follow(cars,idx,dt,input,vehicles,tires):
 		# A chasing rival behind our bumper must never pass through the chase lens.
 		if i!=idx&&gap< -2.5&&absf(k[1]-side)<1.92:c.visible=false
 		if !c.visible:continue
-		for paint in c.get_meta("coats",[]):
-			paint.set_shader_parameter("travel",d)
-			paint.set_shader_parameter("covered",1. if route.underground(d) else 0.)
+		var stop_lamp=c.get_meta("stop_lamp")
+		var braking=(input&12)!=0 if i==idx else k[2]<c.get_meta("last_pace",k[2])-dt*5.
+		c.set_meta("last_pace",k[2])
+		if stop_lamp:stop_lamp.set_shader_parameter("lamp",2.5 if braking else .72)
+		var covered=route.underground(d)
+		if covered!=c.get_meta("covered",false):
+			c.set_meta("covered",covered)
+			for paint in c.get_meta("coats",[]):paint.set_shader_parameter("covered",float(covered))
+		var clearcoat=c.get_meta("moving_paint")
+		if clearcoat:
+			clearcoat.set_shader_parameter("travel",d)
+			var water=route.wetness(d) if !covered else 0.
+			var hue=route.color.srgb_to_linear()
+			clearcoat.set_shader_parameter("light_bank",Vector4(hue.r,hue.g,hue.b,water))
 		if i!=idx:
 			var tag=c.get_node("RacerTag")
 			tag.visible=gap>2.45&&gap<72.0
@@ -177,16 +194,20 @@ func effects(k,car,inputs,dt,pack,player,vehicles):
 		if wheel_marks&&tyres[0].distance_to(wheel_marks[0])<8:
 			stripes.append([time,wheel_marks,tyres])
 		wheel_marks=tyres
-		if time-last_puff>.026:
+		if time-last_puff>.036:
 			for side in [-1,1]:
 				var patch=tyres[0 if side<0 else 1]
-				puffs.append([time,patch+Vector3.UP*.10,Vector3(0,1.16,0)+rear*.62+axle*(.85*side+rng.randf_range(-.5,.5)),rng.randf_range(.55,.93),.24+.51*skid])
+				puffs.append([time,patch+Vector3.UP*.10,Vector3(0,1.03-route.rainfall*.46,0)+rear*(.76+skid*1.24)+axle*(1.21*side+float(k[4])*1.53+rng.randf_range(-.5,.5)),rng.randf_range(.42,.76),.16+.39*skid])
 			last_puff=time
 	else:wheel_marks=[]  # Older stripes still own the previous tyre pair.
 	if absf(impact)>.29&&time-last_spark>.115:
 		last_spark=time
+		var contact=k[-1] if route.cfg.has("series") else 0.
+		var point=origin+rear*.83+axle*signf(impact)+Vector3.UP*.42
+		if absf(contact)>.66&&absf(contact)<1.25&&absf(impact)<.78:
+			point=origin+rear*signf(contact)*2.25+axle*signf(impact)*.45+Vector3.UP*.32
 		for i in 12:
-			sparks.append([time,origin+rear*1.0+axle*signf(impact)+Vector3.UP*.42,
+			sparks.append([time,point,
 				rear*rng.randf_range(3,17)+Vector3.UP*rng.randf_range(1,4)+axle*rng.randf_range(-2.,2.)])
 	while stripes.size()&&time-stripes[0][0]>2.6:stripes.pop_front()
 	while puffs.size()&&time-puffs[0][0]>.95:puffs.pop_front()
@@ -217,12 +238,15 @@ func effects(k,car,inputs,dt,pack,player,vehicles):
 	glow.clear_surfaces()
 	glow.surface_begin(Mesh.PRIMITIVE_TRIANGLES)
 	for side in [-1,1]:
-		var emitter=shell.to_global(Vector3(side*.574,.628,2.407))
-		var strength=.85 if brake else .28
+		var emitter=shell.to_global(car.get_meta("mounts")["LampL" if side<0 else "LampR"])
+		var strength=.89 if brake else .22
+		if brake&&k[2]>16:
+			var brake_tail=rear*minf(.88,k[2]*.010)+axle*k[4]*.49
+			soft(glow,emitter+brake_tail*.42,brake_tail*.61,up*.039,Color(1.,.023,.014,.37))
 		soft(glow,emitter,right*.59,up*.106,Color(1.,.033,.016,strength))
 		soft(glow,emitter,right*.86,up*.032,Color(1.,.13,.045,strength*.91))
 		if throttle>.01||kick>.15:
-			var tip=shell.to_global(Vector3(side*(.43 if car.get_meta("gt",false) else .61),.237,2.46))
+			var tip=shell.to_global(car.get_meta("mounts")["JetL" if side<0 else "JetR"])
 			var fire=maxf(throttle,kick*1.15)
 			var dir=rear*fire*(.87+.19*sin(76.*time+side))
 			var tint=Color("28ceff") if throttle>.1 else Color("ff9223")
@@ -234,10 +258,10 @@ func effects(k,car,inputs,dt,pack,player,vehicles):
 		var opponent=vehicles[i]
 		if i==player||!opponent.visible||pack[i][0]<d+1.||pack[i][0]>d+58.:continue
 		for side in [-1,1]:
-			var p=opponent.get_node("Suspension").to_global(Vector3(side*.59,.625,2.43))
+			var p=opponent.get_node("Suspension").to_global(opponent.get_meta("mounts")["LampL" if side<0 else "LampR"])
 			soft(glow,p,right*.58,up*.17,Color(1.,.028,.013,.51))
 			if pack[i][16]>.05:
-				var tip=opponent.get_node("Suspension").to_global(Vector3(side*(.43 if opponent.get_meta("gt",false) else .61),.244,2.44))
+				var tip=opponent.get_node("Suspension").to_global(opponent.get_meta("mounts")["JetL" if side<0 else "JetR"])
 				soft(glow,tip,right*.37,up*.26,Color(.046,.65,1.,.89))
 				quad(glow,tip+up*.089,tip-up*.089,tip+opponent.basis.z*.84,tip+opponent.basis.z*.84,Color(.5,.93,1.,.94),Color(.1,.45,1.,0.))
 	for spark in sparks:
@@ -288,13 +312,19 @@ func seat(c,k,i,tires,dt,hero):
 	body.position.y=st[0].y
 	st[2]=fposmod(st[2]+dt*k[2],100000.)
 	soft(occlusion,origin+up*.024,axis*1.75,forward*3.75,Color(.005,.006,.019,.98))
+	var loading=clampf(.43+absf(load)*5.+absf(pitch)*6.5,.1,.96)
+	var rubber=c.get_meta("tire_finish")
+	if rubber:rubber.set_shader_parameter("patch_length",Coach.contact_size(loading))
 	for j in 4:
 		var tire=tires[4*i+j]
 		var radius:float=tire.get_meta("rest").y*scale3.y
 		var patch:Vector3=patches[j]
 		var steering=clampf(-k[15]*.26+k[4]*.50,-.54,.54) if j<2 else 0.
-		tire.position=c.to_local(patch+up*(radius-.003))
-		tire.basis=Basis(Vector3.UP,steering)*Basis(Vector3.RIGHT,-st[2]/radius)
-		soft(occlusion,patch+up*.013,axis*.41,forward*.62,Color(.003,.005,.01,.98))
+		tire.position=c.to_local(patch+up*radius)
+		Coach.roll(tire,steering,-st[2]/radius)
+		var length=Coach.contact_size(loading+(1. if j<2 else -1.)*pitch*5.+(-1. if j%2==0 else 1.)*load*7.)
+		var along=forward.rotated(up,steering)
+		soft(occlusion,patch+up*.01,axis.rotated(up,steering)*(.224 if j<2 else .248),along*length*2.7,Color(.001,.002,.005,.99))
+		soft(occlusion,patch+up*.013,axis*.385,along*.548,Color(.003,.005,.01,.94))
 		soft(occlusion,patch+up*.022-axis*.55*signf(j%2-.5),axis*1.06,forward*1.8,Color(.003,.005,.01,.87))
 

@@ -37,8 +37,13 @@ export function betaGarage(result=''){
  const c=current(Date.now())
  return {type:'betaGarage',tickets:demo.wallet[3],pity:demo.pity[3],cars:demo.cars,targets:rotation(c).fleet,result}
 }
-export function betaCredit(){
- betaGarage()
+const completedAds=new Set()
+export function betaCredit(receipt){
+ const current=betaGarage()
+ if(receipt!==undefined){
+  if(typeof receipt!=='string'||!receipt||completedAds.has(receipt))return current
+  completedAds.add(receipt)
+ }
  demo.wallet[3]++
  return betaGarage('ticket')
 }
@@ -49,8 +54,8 @@ export function betaDraw(target){
  return betaGarage(draw(demo,{pool:3,count:1,target,week:c.cycle},c,Math.random)[0])
 }
 export function car(id='c01'){
- if(demo?.cars.includes(id)&&id!=='c01')return {...setup({...demo,car:id}),motion:3}
- return {id:'c01',motion:3,stats:C.cars.c01.stats,pi:231}
+ if(demo?.cars.includes(id)&&id!=='c01')return {...setup({...demo,car:id}),handling:20,motion:3,series:1,hull:1,era:'0'.repeat(16)}
+ return {id:'c01',handling:20,motion:3,series:1,hull:1,era:'0'.repeat(16),stats:C.cars.c01.stats,pi:231}
 }
 
 // A permanent device career is kept completely separate from Game Center and demo ads.

@@ -39,6 +39,11 @@ void fragment(){
  vec3 city=mix(vec3(.11,.21,.38),vec3(.19,.15,.08),step(0.,x));
  float sheen=(.25+freq*grain*1.2+scratches*.85+patches*.34)*(.57+wet*.71);
  tar+=sheen*city*lineAt(w,4.35+patches*.8,.06,2.2)*(.18+lamp*.65);
+ // Separate long water reflections from dry aggregate. Keep the lane paint unbroken.
+ float pool=wet*smoothstep(.29,.68,patches*.59+freq*.41);
+ float rivulet=abs(w-5.28+(scratches-.5)*.45+(grain-.5)*.36);
+ tar=mix(tar,tar*vec3(.55,.66,.79)+vec3(.014,.024,.047),pool*.75);
+ tar+=accent*pool*(.044+.46*lamp)*exp(-rivulet*1.93)*(.6+grain);
  float shine=exp(-abs(w-4.45+(patches-.52)*.85)*2.9);
  tar+=vec3(.36,.27,.19)*shine*(.15+.95*lamp)*sheen*(.46+wet)*(.4+grain);
  tar+=vec3(.036,.058,.098)*sheen*(.15+.72*wet)*(.34+scratches);

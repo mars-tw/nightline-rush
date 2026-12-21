@@ -91,6 +91,7 @@ const DRIVE_PREFS="user://drive.cfg"
 var mask=0
 var pad
 var sim_shots=false
+var meter=preload("res://frame_probe.gd").new()
 var shot_index=0
 var capture_pending=false
 var elapsed=0.0
@@ -98,6 +99,7 @@ var last_mask=-1
 var packet_age=0.0
 var replaying=false
 var screen_fx
+var studio_finish:ShaderMaterial
 var road_noise=AudioStreamPlayer.new()
 var tires_audio=AudioStreamPlayer.new()
 var scene_view:TextureRect
@@ -109,7 +111,11 @@ var reconnect=0
 var meta={}
 var pause_confirm=false
 var loop=preload("res://soundtrack.gd").new()
+var book=preload("res://driver_book.gd").new()
+var atlas=preload("res://body_atlas.gd").new()
+var design_demo=false
 var engine=AudioStreamPlayer.new()
+var contact_audio=AudioStreamPlayer.new()
 var prev_page=0
 var room_code=""
 var board=[]
@@ -118,6 +124,7 @@ var device_lab=false
 var prior_tickets=0
 var ad_poll=0
 var ad_loading=false
+var ad_playing=false
 const POLICY="https://example.invalid/privacy"
 var device_save=false
 var inbox_elapsed=0.
@@ -148,11 +155,12 @@ func _notification(what):
 				socket.send_text(JSON.stringify({"type":"key","seq":seq,"mask":0}))
 		mask=0;last_mask=-1
 	if what==NOTIFICATION_WM_CLOSE_REQUEST&&OS.get_name()=="Windows":
-		loop.stop();engine.stop();road_noise.stop();tires_audio.stop()
+		loop.stop();engine.stop();road_noise.stop();tires_audio.stop();contact_audio.stop()
 		if socket:socket.close()
 		await get_tree().create_timer(.10).timeout
 		get_tree().quit()
 func _ready():
+	book.init(self)
 	if OS.get_name()=="Windows":get_tree().auto_accept_quit=false
 	native_enabled=OS.get_name()=="iOS"
 	is_compatibility=RenderingServer.get_current_rendering_method()=="gl_compatibility"
@@ -189,6 +197,7 @@ func _ready():
 	req.request_completed.connect(received)
 	add_child(loop)
 	add_child(engine)
+	add_child(contact_audio)
 	add_child(road_noise)
 	add_child(tires_audio)
 	for x in OS.get_cmdline_user_args():
@@ -198,13 +207,14 @@ func _ready():
 		if x.begins_with("--view="):qa_mode=x.trim_prefix("--view=")
 		if x=="--qa":qa=true
 		if x=="--arcade":arcade_preview=true
+		if x=="--atlas"&&OS.get_name()=="Windows":design_demo=true
 		if x=="--tour":tour_preview=true
 		if x=="--spec":grid_preview=true
 		if x=="--exhibition"&&OS.get_name()!="iOS":exhibition=true
 		if x=="--showroom"&&OS.get_name()!="iOS":showroom=true
 		if x=="--en":lang=1
 	if OS.get_name()=="Windows"&&OS.get_executable_path().get_file().to_lower()=="nightlinerush-arcade.exe":arcade_preview=true
-	if OS.get_name()=="Windows"&&OS.get_executable_path().get_file().to_lower() in ["nightlinerush-tour.exe","nightlinerush-night.exe","nightlinerush-pro.exe","nightlinerush-sound.exe"]:tour_preview=true
+	if OS.get_name()=="Windows"&&OS.get_executable_path().get_file().to_lower() in ["nightlinerush-tour.exe","nightlinerush-night.exe","nightlinerush-pro.exe","nightlinerush-sound.exe","nightlinerush-rivals.exe","nightlinerush-chronicles.exe","nightlinerush-studio.exe","nightlinerush-paint.exe","nightlinerush-detail.exe","nightlinerush-modular.exe"]:tour_preview=true
 	lang=int(ProjectSettings.get_setting("nightline/language",lang))
 	if OS.get_name()=="iOS":lang=0 if OS.get_locale_language().begins_with("zh") else 1
 	if drive_config.load(DRIVE_PREFS)==OK:
@@ -250,8 +260,9 @@ func ensure_world():
 	world.library=C
 	vp=SubViewport.new()
 	vp.transparent_bg=true
+	studio_finish=ShaderMaterial.new()
+	studio_finish.shader=preload("res://motors/showroom.gdshader")
 	fit_camera()
-	vp.msaa_3d=Viewport.MSAA_DISABLED if is_compatibility||native_enabled else Viewport.MSAA_2X
 	vp.own_world_3d=true
 	vp.render_target_update_mode=SubViewport.UPDATE_DISABLED
 	add_child(vp)
@@ -285,6 +296,7 @@ func launch_preview():
 	if exhibition:args.append("--exhibition")
 	if showroom:args.append("--showroom")
 	if arcade_preview:args.append("--arcade")
+	if design_demo:args.append("--atlas")
 	if tour_preview:args.append("--tour")
 	var handle=OS.create_process("node.exe",args,false)
 	if handle<0:welcome();return
@@ -305,6 +317,13 @@ func fit_camera():
 	var ratio=clampf(area.x/maxf(area.y,1.),1.20,2.55)
 	var height=288. if is_compatibility else (720. if native_enabled else 900.)
 	if current!="race":ratio=16./9.
+	# Preserve subpixel garage shadows across the transparent composite.
+	# Leave the racing resolution and device antialiasing budget unchanged.
+	var inspect_car=current!="race"&&!is_compatibility
+	vp.use_hdr_2d=inspect_car
+	vp.msaa_3d=Viewport.MSAA_DISABLED if is_compatibility||native_enabled else (Viewport.MSAA_4X if inspect_car else Viewport.MSAA_2X)
+	if inspect_car:scene_view.material=studio_finish
+	elif scene_view.material==studio_finish:scene_view.material=null
 	var budget=height*height*16./9.
 	var actual=minf(height,sqrt(budget/ratio))
 	vp.size=Vector2i(roundi(ratio*actual),roundi(actual))
@@ -347,6 +366,21 @@ func setup_audio():
 		layer.data=wind if x==road_noise else rubber
 		x.stream=layer
 		x.volume_db=-60
+	# A single short body impact, separate from the engine, tire and music buses.
+	var thud=sample.duplicate()
+	var hit_bytes=PackedByteArray()
+	hit_bytes.resize(9260)
+	var rumble=0.
+	for n in 4630:
+		var t=n/22050.
+		var noise_sample=noise.randf_range(-1.,1.)
+		rumble=lerpf(rumble,noise_sample,.085)
+		var resonant=sin(TAU*(132.-t*268.)*t)*exp(-t*35.)*.59
+		var vibration=(rumble*1.8+sin(t*1065.)*.25)*exp(-t*24.)
+		hit_bytes.encode_s16(2*n,roundi(24500.*tanh(resonant+vibration+noise_sample*exp(-t*109.))))
+	thud.loop_mode=AudioStreamWAV.LOOP_DISABLED
+	thud.data=hit_bytes
+	contact_audio.stream=thud
 	sample.data=bytes
 	engine.stream=sample
 	engine.volume_db=-10
@@ -426,6 +460,7 @@ func toast(s):
 	if is_instance_valid(bar)&&v<=msg_serial:bar.queue_free()
 
 func clear(page,black_apex=false):
+	if page!="race":meter.clear()
 	if page not in ["wait","race","results"]:training=0;drill=null
 	load_cycle+=1
 	pad=null
@@ -441,12 +476,12 @@ func clear(page,black_apex=false):
 	buttons.clear()
 	if page!="race":
 		first_race_frame=false
-		engine.stop();road_noise.stop();tires_audio.stop()
+		engine.stop();road_noise.stop();tires_audio.stop();contact_audio.stop()
 		scene_view.material=null
-		show_world(page in ["home","garage","paint","arcade","tour_car","prize"])
+		show_world(page in ["home","garage","paint","arcade","tour_car","prize","bodykit","contracts","trophy","chapter","chapter_end","atlas"])
 		backdrop.texture=PORT
 		backdrop.modulate=Color.WHITE
-		if page not in ["home","garage","paint","arcade","apex","details","tour_car","prize"]:shade(Color("070d19f9"),Color("0a1225d8"))
+		if page not in ["home","garage","paint","arcade","apex","details","tour_car","prize","bodykit","contracts","trophy","chapter","chapter_end","atlas"]:shade(Color("070d19f9"),Color("0a1225d8"))
 
 func status(title,tab=0):
 	block(-1200,-500,4000,583,Color("080e1beb"))
@@ -468,6 +503,10 @@ func nav(tab):
 func send(a,cb):
 	if busy:return
 	a.tour=1
+	a.series=1
+	a.chronicle=1
+	a.hull=1
+	a.handling=20
 	if device_save:
 		inbox_elapsed=0.
 		next_call=cb
@@ -519,7 +558,7 @@ func practice():
 	await get_tree().process_frame
 	if epoch!=load_cycle:return
 	trace_stage("practice_request")
-	native({"op":"guest","car":beta_car if beta_active else "c01"})
+	native({"op":"guest","track":15 if meter.lab else track,"car":beta_car if beta_active else "c01"})
 	await get_tree().create_timer(18).timeout
 	if current=="preparing"&&load_cycle==epoch:
 		cancel_load()
@@ -541,6 +580,7 @@ func welcome():
 	if native_enabled:
 		btn(76,600,355,61,tr2("隱私權政策","Privacy policy"),func():OS.shell_open(POLICY))
 		btn(928,466,412,82,tr2("單場試駕","Practice offline"),practice)
+		btn(928,600,412,61,tr2("試駕  /  ","Drive  /  ")+l(C.places[track])+"   ›",cycle_practice,PANEL,20,AQUA)
 		btn(1210,83,134,67,tr2("EN","繁中"),language)
 	if beta_test:
 		btn(478,600,434,61,tr2("廣告抽車測試","Test ad & draw"),beta_open,GOLD)
@@ -585,7 +625,7 @@ func beta_view():
 	txt(108,386,1080,48,tr2("測試券 %d 張","Test tickets  %d")%beta_tickets,25,AQUA)
 	btn(1070,278,251,76,tr2("切換車款","Next target"),func():beta_target+=1;beta_view())
 	txt(78,471,1260,56,beta_message,23,WHITE)
-	btn(77,551,407,86,tr2("看測試廣告領券","Watch test ad"),beta_ad if !ad_loading else null,LIME if !ad_loading else PANEL)
+	btn(77,551,407,86,tr2("看測試廣告領券","Watch test ad"),beta_ad if !ad_loading&&!ad_playing else null,LIME if !ad_loading else PANEL)
 	btn(506,551,396,86,tr2("用 1 張券抽車","Draw with 1 ticket"),request_beta_draw.bind(id) if beta_tickets>0&&!beta_draw_busy else null,GOLD if beta_tickets>0 else PANEL)
 	if beta_return_pool:
 		txt(931,555,409,82,tr2("回首頁試駕測試車","Reopen from launch to drive"),18,HINT)
@@ -598,7 +638,7 @@ func request_beta_draw(id):
 	native({"op":"betaDraw","target":id})
 
 func beta_ad():
-	if ad_loading||!beta_test:return
+	if ad_loading||ad_playing||!beta_test:return
 	ad_loading=true
 	beta_message=tr2("正在載入示範廣告…","Loading the test ad…")
 	beta_view()
@@ -609,6 +649,10 @@ func beta_ad():
 		ad_loading=false
 		beta_message=tr2("連線逾時，請稍後再試。","Request timed out. Please retry.")
 		beta_view()
+
+func cycle_practice():
+	track=0 if track==17 else (track+1 if track>=15 else 15)
+	welcome()
 
 func language():
 	lang=1-lang
@@ -623,8 +667,11 @@ func boot():
 	print("NL_READY ",p.car," ",ctx.allowed.size())
 	var pending=tour_next()
 	if pending:region=int(pending.district)
-	if arcade_preview&&local:
-		if tour_preview:track=9
+	if design_demo&&local:
+		track=12
+		atlas.open(self,"c01",true)
+	elif arcade_preview&&local:
+		if tour_preview:track=12 if OS.get_cmdline_user_args().has("--rivals")&&ctx.has("series") else 9
 		arcade_menu()
 	elif showroom&&local:garage()
 	elif exhibition&&local:apex()
@@ -649,7 +696,7 @@ func change_demo(direction):
 	var i=posmod(p.cars.find(p.car)+direction,p.cars.size())
 	act({"op":"drive","id":p.cars[i]},arcade_menu)
 func next_course():
-	track=(track+1)%C.places.size()
+	track=(track+1)%track_count()
 	arcade_menu()
 func quick_sprint():
 	if busy:return
@@ -660,7 +707,7 @@ func quick_sprint():
 func arcade_menu():
 	in_sprint=false
 	clear("arcade")
-	world.garage(C.cars[p.car],active_paint(p.car),true)
+	world.garage(C.cars[p.car],active_paint(p.car),true,saved_kit(p.car),saved_film(p.car))
 	world.garage_angle=-.32
 	shade(Color("060a1600"),Color("060c1dfe"))
 	block(60,53,6,34,LIME)
@@ -678,8 +725,9 @@ func arcade_menu():
 	txt(909,450,433,43,tr2("自動油門，按住方向鍵和空白鍵甩尾。","Auto throttle. Hold a turn + SPACE."),20,WHITE)
 	txt(909,493,435,41,tr2("出彎放開空白鍵，再按 Shift 噴氮氣。","Release SPACE, then boost with Shift."),20,HINT)
 	btn(907,561,430,90,tr2("開始試駕     ENTER","Drive     ENTER"),quick_sprint,LIME,27)
+	if grid_preview&&ctx.has("series"):btn(603,661,244,70,tr2("車手挑戰賽","Rival keys"),contracts,GOLD,23)
 	if grid_preview:btn(332,661,253,70,tr2("彎道特訓","Corner school"),school,PANEL,23,AQUA)
-	btn(61,661,253,70,tr2("前往主選單","Main menu"),home)
+	btn(61,661,253,70,tr2("車身圖鑑","Car index") if design_demo else tr2("前往主選單","Main menu"),func():atlas.open(self,p.car,true) if design_demo else home())
 	txt(65,604,732,42,tr2("A / D  轉向       S  煞車       空白鍵  甩尾       Shift  氮氣","A / D   TURN        S   BRAKE        SPACE   DRIFT        SHIFT   NITRO"),23)
 func active_paint(id):
 	var z=p.paint.get(id,{})
@@ -687,7 +735,7 @@ func active_paint(id):
 func home():
 	in_sprint=false
 	clear("home")
-	world.garage(C.cars[p.car],active_paint(p.car))
+	world.garage(C.cars[p.car],active_paint(p.car),false,saved_kit(p.car),saved_film(p.car))
 	shade(Color("050a16ed"),Color("05091500"))
 	block(-1300,-300,4000,380,Color("060c18db"))
 	block(52,25,7,31,LIME)
@@ -697,6 +745,8 @@ func home():
 	btn(1155,15,97,50,tr2("EN","繁中"),language,PANEL,20)
 	btn(1266,15,120,50,tr2("設定","Settings"),settings,PANEL,20)
 	txt(63,133,580,39,"WORLD SERIES   /   S"+num(ctx.clock.season+1)+"     •     WEEK "+num(ctx.clock.w),26,LIME,true)
+	if ctx.has("chronicle"):btn(1064,281,302,74,tr2("車手列傳","Driver stories")+"    %02d/16"%book.total(),book.board,LIME,23)
+	if ctx.has("series"):btn(1064,192,302,73,tr2("車手挑戰賽  〉","Rival keys   ›"),contracts,GOLD,25)
 	btn(1064,107,302,66,tr2("每日與每週任務","Daily & weekly"),tasks,Color("0a1122e9"),22,AQUA)
 	txt(55,157,612,147,"NIGHTLINE",128,WHITE,true)
 	txt(55,261,487,141,"RUSH",132,LIME,true)
@@ -727,6 +777,22 @@ func settings():
 	btn(824,438,400,68,tr2("觸控設定與試按","Touch controls"),drive_settings,PANEL,24,AQUA)
 	btn(78,598,302,70,tr2("回首頁","Home"),home,LIME)
 	btn(450,598,350,70,tr2("配樂試聽與音量","Soundtrack"),music_room,PANEL,24,AQUA)
+	btn(824,598,400,70,tr2("六車效能紀錄","Six-car metrics")+("   ON" if meter.enabled else "   OFF"),func():meter.toggle();settings(),PANEL,21,AQUA)
+	if !meter.last_report.is_empty():
+		var r=meter.last_report
+		txt(78,697,1200,54,"%.1f FPS    /    P95 %.1f ms    /    >33 ms   %d    /    %d frames"%[r.fps,r.p95_ms,r.over_33ms,r.frames],23,LIME)
+
+func lab_readout():
+	var r=meter.last_report
+	if native_enabled:native({"op":"stop"})
+	clear("lab_report")
+	shade(Color("02060df5"),Color("040b15fa"))
+	txt(68,113,1310,70,"NIGHTLINE    /    06    /    "+str(r.platform),39,AQUA,true,1)
+	txt(68,223,1310,116,"%.2f FPS"%r.fps,84,LIME,true,1)
+	txt(68,386,1310,86,"P95    %.2f ms     /     MAX    %.2f ms"%[r.p95_ms,r.worst_ms],35,WHITE,false,1)
+	txt(68,492,1310,84,"%.2f s     /     %d frames     /     %d over 33.3 ms"%[r.seconds,r.frames,r.over_33ms],29,WHITE,false,1)
+	txt(68,596,1310,72,"6 cars    /    %d visible peak    /    %d draws    /    %d primitives"%[r.peak_visible,r.max_draws,r.max_primitives],23,HINT,false,1)
+
 func privacy():
 	clear("privacy");status(tr2("玩家隱私","Your privacy"),-1)
 	para(70,136,1240,252,tr2("登入 Game Center 後，我們會儲存車庫、進度和獎勵紀錄。你可以在設定中刪除玩家資料。觀看廣告是自願的。Google AdMob 會使用裝置識別碼、概略位置、互動與診斷資料提供非個人化廣告。獎勵無法轉讓或兌現。","Game Center sign-in saves your garage, progress and rewards online. Delete them in Settings. Ads are optional. Google AdMob uses device identifiers, coarse location, interactions and diagnostics for non-personalized ads. Rewards cannot be transferred or redeemed for cash."))
@@ -804,7 +870,7 @@ func races():
 	 ["02   DUEL",tr2("山道雙人賽","1 v 1") if !device_save else tr2("連線對決","Online duel"),func():details(missions.play1)],
 	 ["03   GRID",tr2("六人連線","Online grid"),func():details(missions.play2)],
 	 ["04   ARCADE",tr2("六人道具賽","Item race") if !device_save else tr2("單機道具賽","Offline items"),func():details(missions.play3)],
-	 ["05   STORIES",tr2("人物支線","Rivals"),func():listing("side")],
+	 ["05   STORIES",tr2("車手列傳","Driver stories") if ctx.has("chronicle") else tr2("人物支線","Rivals"),book.board],
 	 ["06   TUNING",tr2("技術挑戰","Skills"),func():listing("tech")],
 	 ["07   SEASON",tr2("本週活動","This week"),func():listing("event")],
 	 ["08   MISSIONS",tr2("每日與每週","Tasks"),tasks],
@@ -818,6 +884,9 @@ func races():
 		btn(x,y,318,150,"",list[i][2],Color("d5fa43") if i==0 else PANEL)
 		txt(x+24,y+15,280,44,list[i][0],24,INK if !i else HINT,true)
 		txt(x+24,y+64,281,55,list[i][1],30,INK if !i else WHITE)
+	if ctx.has("series"):
+		btn(55,625,1314,68,tr2("車手挑戰賽      /      三條新賽道，首勝拿車手限定車","RIVAL KEYS       /       Three new tracks, three signature cars"),contracts,GOLD,25)
+		return
 	txt(60,645,1310,46,tr2("本機生涯會自動存檔。要與真人對戰，請到設定切換至 Game Center。","Saved on this device. Switch to Game Center for live multiplayer.") if device_save else tr2("公開配對最多等 25 秒，空位由 AI 補上。單人練習可在首頁直接開始。","Public races fill remaining slots with AI after 25s. Practice starts immediately from Home."),20,HINT)
 func listing(kind,offset=0):
 	clear("list",kind=="special")
@@ -886,7 +955,7 @@ func details(v):
 	if mode=="car"&&m.stage==0:txt(65,482,831,43,tr2("完賽 %d / 3 次","Finishes %d / 3")%mini(3,p.wins.get(m.id,0)),23,AQUA)
 	if mode=="open":
 		if m.id=="play5":btn(828,475,275,62,tr2("彎道特訓","Corner school"),school,PANEL,23,AQUA)
-		if track>=9:route_card(C.tour[track-9],m,915,108,430,265)
+		if track>=9:route_card(C.league.classes[track-12] if track>=12 else C.tour[track-9],m,915,108,430,265)
 		btn(65,475,313,62,tr2("切換賽道","Next track"),func():track=(track+1)%track_count();details(m))
 		if ctx.has("specCup")&&m.id in ["play0","play5"]:
 			btn(399,475,400,62,tr2("切換至同級追逐","Switch to spec challenge") if m.id=="play0" else tr2("切換至自由練習","Switch to practice"),func():details(missions.play5 if m.id=="play0" else missions.play0),Color("24324b"),22,AQUA)
@@ -913,7 +982,7 @@ func car_page():
 	clear("garage")
 	var id=p.cars[current_car]
 	var car=C.cars[id]
-	world.garage(car,active_paint(id),true)
+	world.garage(car,active_paint(id),true,saved_kit(id),saved_film(id))
 	shade(Color("0a0e1810"),Color("090e1bde"))
 	status((tr2("試駕車庫","Showroom") if showroom else tr2("車庫","Garage"))+"     /     "+num(current_car+1)+"   ·   "+num(p.cars.size()),1)
 	block(855,110,528,560,Color("0a1121ef"))
@@ -930,6 +999,8 @@ func car_page():
 	btn(892,555,454,79,tr2("改裝配件","Tune parts") if id==p.car else tr2("設為出賽車輛","Select car"),tuning if id==p.car else func():act({"op":"drive","id":id},garage),LIME,26)
 	btn(57,572,146,76,"‹",func():current_car=posmod(current_car-1,p.cars.size());car_page(),PANEL,35)
 	btn(221,572,146,76,"›",func():current_car=(current_car+1)%p.cars.size();car_page(),PANEL,35)
+	if ctx.has("series"):btn(57,113,329,72,tr2("外觀改裝","Body workshop"),begin_kit.bind(id),GOLD,24)
+	btn(405,113,345,72,tr2("車身圖鑑","Car index")+"    /    87",func():atlas.open(self,id,design_demo),PANEL,23,AQUA)
 	btn(388,572,363,76,tr2("痛車貼紙","Livery studio"),paint_editor if p.car==id else null)
 	txt(61,652,688,44,tr2("展示模式，進度不存檔。左右拖曳旋轉車身。","Showroom. Progress is temporary. Drag to rotate.") if showroom else tr2("在車身上左右拖曳旋轉視角","Drag across the car to rotate"),19,HINT)
 func part_label(z):
@@ -971,7 +1042,7 @@ func paint_editor():
 	paint_page()
 func paint_page():
 	clear("paint")
-	world.garage(C.cars[p.car],editing,true)
+	world.garage(C.cars[p.car],editing,true,saved_kit(p.car),saved_film(p.car))
 	world.garage_angle=[3.65,-.82,3.15,0.0][editing.position]
 	world.camera.position=Vector3(5.8,6.4 if editing.position!=1 else 2.3,5.9)
 	world.camera.look_at(Vector3(1.6,.02,-1.63))
@@ -984,7 +1055,7 @@ func paint_page():
 		if i==0:v=l(C.decals[v].name)
 		if i==2:v=int(v)+1
 		if i==7:v=tr2("開","On") if v else tr2("關","Off")
-		if i==1:v=tr2("引擎蓋|車門|車頂|尾翼","Hood|Door|Roof|Wing").split("|")[v]
+		if i==1:v=tr2("引擎蓋|雙側車門|車頂|後艙蓋","Hood|Both doors|Roof|Deck").split("|")[v]
 		btn(875,108+62*i,510,54,labels[i]+"     "+str(v)+"     ›",func():
 			match i:
 				0:editing.decal=p.decals[(p.decals.find(editing.decal)+1)%p.decals.size()]
@@ -1147,6 +1218,8 @@ func stop_race():
 		return
 	packet={};mask=0
 	if training:school()
+	elif m.get("kind","")=="chronicle":book.open_stage(int(m.stage))
+	elif m.get("kind","")=="contract":contracts()
 	elif in_sprint:arcade_menu()
 	elif m.get("kind","")=="tour":tour_map()
 	else:races()
@@ -1173,6 +1246,7 @@ func handle_packet(data):
 				road_noise.play()
 				tires_audio.play()
 			build_hud()
+			meter.start(world.vehicles)
 			print("NL_RACE ",data.grid.size()," ",m.id)
 			trace_stage("grid_built")
 			if native_enabled:
@@ -1212,7 +1286,7 @@ func build_hud():
 	block(40,36,210,107,Color("081123de"))
 	block(40,36,5,107,LIME)
 	meta.place=txt(61,40,200,77,"1 / 6",53,WHITE,true)
-	txt(62,107,203,36,("%d LIVE   %d AI"%[packet.players,packet.grid.size()-packet.players]),20,AQUA,true)
+	txt(62,107,220,36,("AUTO  +  5 AI" if meter.lab else ("%d LIVE   %d AI"%[packet.players,packet.grid.size()-packet.players])),20,AQUA,true)
 	if m.id=="play5"&&!training:txt(46,369,302,43,"SPEC    /    PI 600",22,GOLD,true)
 	if m.id in ["play1","play2","play3"]&&!device_save:txt(46,369,366,45,tr2("正式排位","RANKED") if packet.ranked else tr2("休閒賽，不計排位","CASUAL   /   UNRANKED"),20,GOLD)
 	block(472,38,496,57,Color("081123be"))
@@ -1225,6 +1299,14 @@ func build_hud():
 		meta.lesson=txt(478,174,484,52,"",23,WHITE,false,1)
 	elif m.goal!="finish"&&!m.has("challenge"):txt(276,114,280,45,goal(m.goal),20,WHITE)
 	if world.ride:attach_navigation()
+	if m.kind=="chronicle":
+		var focus=C.npc[m.person]
+		var evolution=C.stories.roster[m.person]
+		meta.rival_gap=txt(42,404,308,39,"",22,AQUA)
+		txt(42,367,340,41,"#"+evolution.code+"   "+focus.alias+"   /   EVO "+book.ROMAN[m.stage],22,GOLD,true)
+	if packet.cfg.has("series"):
+		meta.hit=txt(448,231 if m.has("challenge")||training else 173,544,44,"",24,CORAL,false,1)
+		meta.hit_left=0.
 	meta.speed=txt(1125,23,165,89,"",76,WHITE,true,2)
 	if !world.ride:txt(1113,104,181,35,"KM / H",23,WHITE,true,2)
 	btn(1320,42,70,70,"×",stop_race,Color("10182eca"),32)
@@ -1264,20 +1346,32 @@ func controls(dt):
 func _input(e):
 	if e is InputEventKey&&e.pressed&&!e.echo:
 		if e.keycode==KEY_ESCAPE:
+			if current=="atlas":atlas.leave();return
 			if current in ["race","wait"]:stop_race()
+			elif current in ["chapter","chapter_end","atlas"]:book.board()
 			elif !p.is_empty():home()
-		if current=="arcade":
+		if current=="atlas":atlas.key(e.keycode)
+		elif current=="chapter":
+			if e.keycode==KEY_ENTER:book.race()
+			elif e.keycode in [KEY_LEFT,KEY_A]:book.open_stage(maxi(0,book.step-1))
+			elif e.keycode in [KEY_RIGHT,KEY_D]:book.open_stage(mini(3,book.step+1))
+		elif current=="arcade":
 			if e.keycode==KEY_ENTER:quick_sprint()
 			elif e.keycode in [KEY_LEFT,KEY_A]:change_demo(-1)
 			elif e.keycode in [KEY_RIGHT,KEY_D]:change_demo(1)
 			elif e.keycode==KEY_TAB:next_course()
+		elif current=="contracts":
+			if e.keycode in [KEY_LEFT,KEY_A]:select_contract(posmod(contract_index-1,3))
+			elif e.keycode in [KEY_RIGHT,KEY_D]:select_contract((contract_index+1)%3)
+			elif e.keycode==KEY_ENTER:enter_contract(int(p.wins.get(C.league.classes[contract_index].ids[0],0)>0))
 		elif current=="results"&&training&&e.keycode==KEY_ENTER:start_race(false)
 		elif current=="results"&&in_sprint&&e.keycode==KEY_ENTER:quick_sprint()
 		elif current=="home"&&e.keycode==KEY_ENTER:career()
 		elif current in ["details","tour_brief"]&&e.keycode==KEY_ENTER:start_race(false)
 		elif current=="tour"&&e.keycode==KEY_ENTER:select_stage()
 		elif current=="race"&&e.keycode==KEY_M&&meta.has("radar"):meta.radar.full=!meta.radar.full
-	if current in ["home","garage","paint","arcade","tour_car","prize"]:
+	if current in ["home","garage","paint","arcade","tour_car","prize","bodykit","contracts","trophy","chapter","chapter_end","atlas"]:
+		if current=="atlas"&&(atlas.showing_print||atlas.close_view):return
 		if e is InputEventMouseMotion&&e.button_mask==MOUSE_BUTTON_MASK_LEFT:world.garage_angle+=e.relative.x*.006
 		if e is InputEventScreenDrag:world.garage_angle+=e.relative.x*.006
 	if current not in ["race","drive_settings"]:return
@@ -1325,6 +1419,9 @@ func _process(dt):
 				reconnect+=1;connect_race()
 			else:stop_race();toast(tr2("連線中斷","Disconnected"))
 	if current!="race"||!snap.has("cars")||first_race_frame:return
+	if meter.armed&&countdown<=0.&&meter.tick(world.vehicles,Time.get_ticks_usec()):
+		meter.save()
+		if meter.lab:lab_readout();return
 	countdown-=dt
 	elapsed+=dt
 	packet_age+=dt
@@ -1334,6 +1431,9 @@ func _process(dt):
 		pad.contact(30,pad.stick+Vector2(-78 if seconds<.46 else (68 if seconds>3.4 else 0),0),true,true)
 		pad.contact(31,pad.brake,seconds>3.45&&seconds<5.55)
 		pad.contact(32,pad.nitro,seconds>.6&&seconds<2.6||seconds>6.)
+	if meter.lab&&pad:
+		# The measured session uses the same two-thumb controller as a human.
+		lab_driver(dt)
 	mask=controls(dt)
 	if sim_shots&&pad:sim_capture()
 	if elapsed>=.1||mask!=last_mask&&elapsed>=(.015 if pad else .042):
@@ -1359,6 +1459,26 @@ func render_race(dt):
 	world.drive(pos,player,dt,mask)
 	var car=pos[player]
 	if meta.has("radar"):update_navigation(car)
+	if meta.has("rival_gap")&&pos.size()>1:
+		var gap=car[0]-pos[1][0]
+		meta.rival_gap.text=tr2("並排","Side by side") if absf(gap)<1. else (tr2("領先 %d m","Ahead by %d m") if gap>0 else tr2("落後 %d m","Behind by %d m"))%roundi(absf(gap))
+		meta.rival_gap.modulate=WHITE if gap>=0 else Color("ff867b")
+	if meta.has("hit"):
+		var h=car[-1]
+		var impact_text=""
+		if absf(car[17])>.78:impact_text=tr2("撞上護欄","WALL")
+		elif absf(h)>=1.96:impact_text=tr2("側擦","SIDE CONTACT")
+		elif absf(absf(h)-1.)<.01:impact_text=tr2("追撞","FRONT CONTACT") if h<0 else tr2("遭到追撞","REAR CONTACT")
+		if !impact_text.is_empty():
+			if meta.hit_left<.24:
+				var side_hit=absf(h)>1.96
+				contact_audio.pitch_scale=1.36 if side_hit else .87
+				contact_audio.volume_db=-13. if side_hit else -8.
+				contact_audio.play()
+				if pad:pad.pulse(17 if side_hit else 29)
+			meta.hit.text=impact_text;meta.hit_left=.46
+		meta.hit_left=maxf(0.,meta.hit_left-dt)
+		meta.hit.modulate.a=minf(1.,meta.hit_left*6.)
 	if meta.has("lesson"):
 		drill.update(snap.tick,snap.cars[player])
 		meta.lesson.text="%02d / %02d     %s"%[drill.score,drill.bends.size(),drill.prompt(car,lang==1)]
@@ -1390,6 +1510,8 @@ func render_race(dt):
 		if car[4]!=0:meta.cue.text="DRIFT   %d M"%car[10]
 	if packet.cfg.items&&!pad:buttons[32].text=tr2("等待道具|衝刺|護盾|干擾|充能|抓地","Item|Sprint|Shield|Slow|Nitro|Grip").split("|")[int(car[6])]
 func results():
+	if m.get("kind","")=="chronicle":book.results();return
+	if m.get("kind","")=="contract":contract_result();return
 	if m.get("kind","")=="tour":tour_results(ctx.out);return
 	clear("results")
 	var z=ctx.out
@@ -1438,6 +1560,11 @@ func native_events():
 			device_lab=msg.get("lab",false)
 			if current=="welcome":
 				welcome()
+				if msg.get("frameProbe",false):
+					meter.lab=true
+					meter.enabled=true
+					practice()
+					return
 				if msg.get("capture",false):
 					await RenderingServer.frame_post_draw
 					await get_tree().process_frame
@@ -1478,7 +1605,8 @@ func native_events():
 		"adReady":
 			ad_loading=false
 			if beta_test:
-				if current=="beta"&&beta_active:
+				if current=="beta"&&beta_active&&!ad_playing:
+					ad_playing=true
 					beta_message=tr2("完整看完才會發券，提前關閉不扣券。","Watch to the end for a ticket. Closing early spends nothing.")
 					beta_view()
 					native({"op":"ad","intent":"testflight"})
@@ -1486,8 +1614,13 @@ func native_events():
 			if current=="ad_loading":act({"op":"adIntent"},present_reward)
 			elif current=="pool":show_pool()
 		"adDismissed":
+			ad_playing=false
 			loop.ad_pause(false)
+			if beta_active&&current=="beta":
+				if !msg.get("earned",true):beta_message=tr2("未完成觀看，測試券數量不變。","Ad not completed. No ticket was spent.")
+				beta_view()
 		"adUnavailable":
+			ad_playing=false
 			loop.ad_pause(false)
 			ad_loading=false
 			if current=="beta":
@@ -1623,7 +1756,7 @@ func run_movie():
 		if i%90==0:print("FILM ",i,"  ",pos[player][0]," m")
 		await get_tree().process_frame
 	print("FILM_END ",Engine.get_frames_drawn())
-	engine.stop();road_noise.stop();tires_audio.stop();loop.stop()
+	engine.stop();road_noise.stop();tires_audio.stop();contact_audio.stop();loop.stop()
 	get_tree().quit()
 
 
@@ -1644,7 +1777,9 @@ func sim_capture():
 
 # Three tapes, two parallel leads in each district, and a local first-clear archive.
 func track_count():
-	return C.places.size() if ctx.get("tourVersion",0)==1 else 9
+	if ctx.get("nightRoutes",0)==1:return C.places.size()
+	if ctx.get("series",0)==1:return 15
+	return 12 if ctx.get("tourVersion",0)==1 else 9
 func tour_wins():
 	var wins=0
 	for district in C.tour:
@@ -1756,7 +1891,7 @@ func tour_car():
 	var area=C.tour[region]
 	var car=C.cars[area.car]
 	var mine=p.cars.has(area.car)
-	world.garage(car,active_paint(area.car),true)
+	world.garage(car,active_paint(area.car),true,saved_kit(area.car),saved_film(area.car))
 	shade(Color("06122705"),Color("050b1aff"))
 	status(tr2("巡迴獎勵車","Tour prize car")+"   /   "+l(area.place),4)
 	block(875,119,508,545,Color("0c162af5"))
@@ -1958,3 +2093,172 @@ func set_music_level(level):
 	drive_config.set_value("audio","music",loop.level)
 	if drive_config.save(DRIVE_PREFS)!=OK:push_warning("Unable to save music volume")
 	music_room()
+
+# Signature builds are separate from stat-bearing equipment and applied per vehicle.
+var kit_car=""
+var kit_values=[]
+var kit_angle=-.76
+var kit_white=false
+var film_id=0
+var contract_index=0
+
+func factory_kit(id):
+	return C.cars[id].get("kit",[0,0,0,0,0]).duplicate()
+
+func saved_film(id):return int(p.get("films",{}).get(id,0))
+
+func saved_kit(id):
+	return p.get("bodykits",{}).get(id,factory_kit(id)).duplicate()
+
+func begin_kit(id):
+	if !p.cars.has(id)||!ctx.has("series"):return
+	kit_car=id
+	kit_white=false
+	kit_values=saved_kit(id)
+	film_id=saved_film(id)
+	kit_angle=-.73
+	kit_page()
+
+func edit_slot(i,delta):
+	kit_angle=world.garage_angle
+	if i==5:
+		film_id=posmod(film_id+delta,6)
+		kit_angle=-.71
+		kit_page()
+		return
+	if i==2:kit_angle=-.33
+	elif i==1||i==3:kit_angle=-.99
+	elif i==4:kit_angle=2.64
+	kit_values[i]=posmod(int(kit_values[i])+delta,int(C.league.slots[i]))
+	kit_page()
+
+func exit_kit():
+	current_car=p.cars.find(kit_car)
+	car_page()
+
+func save_kit():
+	if busy:return
+	act({"op":"bodykit","id":kit_car,"kit":kit_values.duplicate(),"film":film_id},func():
+		exit_kit()
+		toast(tr2("已儲存這台車的外觀。","Build saved to this car.")))
+
+func kit_page():
+	clear("bodykit")
+	var fitting=C.cars[kit_car].duplicate()
+	fitting.clay=kit_white
+	world.garage(fitting,{} if kit_white else active_paint(kit_car),true,kit_values,film_id)
+	world.garage_angle=kit_angle
+	shade(Color("040b1514"),Color("060d19ce"))
+	status(tr2("外觀改裝","Body workshop"),-1)
+	txt(61,114,712,45,"NR    /    CUSTOM     +     "+num(p.cars.find(kit_car)+1),26,LIME,true)
+	txt(58,141,759,86,namecar(kit_car),44,WHITE)
+	txt(61,581,705,46,tr2("拖曳旋轉車身。外觀改裝不影響性能。","Drag to rotate. Cosmetic parts preserve performance."),21,HINT)
+	btn(60,649,241,78,tr2("取消","Cancel"),exit_kit)
+	btn(319,649,245,78,tr2("還原原廠","Factory"),func():kit_values=factory_kit(kit_car);film_id=0;kit_page(),PANEL,24,AQUA)
+	btn(581,649,213,78,tr2("看實色","Colour") if kit_white else tr2("看白模","Clay"),func():kit_angle=world.garage_angle;kit_white=!kit_white;kit_page(),AQUA if kit_white else PANEL,24,INK if kit_white else AQUA)
+	block(821,106,566,652,Color("081221f5"))
+	block(821,106,566,5,AQUA)
+	var names=tr2("車漆|輪圈|尾翼|下空力套件|賽車拉線|車身彩繪","Paint|Wheels|Wing|Aero|Graphics|Wrap").split("|")
+	var choices=[
+		tr2("原廠色|熔岩橘|海水綠|鈷藍|珍珠白|琥珀金|極光紫|曜石黑|櫻桃紅|螢光綠","Factory|Ember|Lagoon|Cobalt|Pearl|Amber|Ultraviolet|Obsidian|Cherry|Lime"),
+		tr2("原廠|鍛造五爪|白金雙肋|燻黑渦扇","Factory|Bronze 5|Twin 8|Turbofan"),
+		tr2("原廠|低尾鴨翼|單層競技翼|雙層高尾翼","Factory|Ducktail|Club wing|Double GT"),
+		tr2("原廠|側裙與前鏟|尾擴散器與風刀","Factory|Street lip|Diffuser kit"),
+		tr2("原廠|單線|雙線|側肩拉線","Factory|Single|Twin|Shoulders"),
+		l(C.cars[kit_car].livery.name)+tr2("|墨潮|閃電|花枝|銀鱗|純色","|Breaker|Voltage|Plum bloom|Silver scale|Solid")]
+	for i in 6:
+		var y=118+i*86
+		var v=int(kit_values[i]) if i<5 else film_id
+		btn(843,y,86,82,"‹",edit_slot.bind(i,-1),PANEL,39)
+		btn(1279,y,86,82,"›",edit_slot.bind(i,1),PANEL,39)
+		txt(938,y,333,32,names[i]+"    "+str(v+1)+" / "+str(int(C.league.slots[i]) if i<5 else 6),19,HINT,false,1)
+		txt(938,y+30,333,46,choices[i].split("|")[v],26,WHITE,false,1)
+		if i==0:block(965,y+78,276,5,Color(C.league.palette[v] if v else C.cars[kit_car].color))
+	btn(847,642,512,86,tr2("儲存外觀","Save build"),save_kit,LIME,28)
+
+func select_contract(i):
+	contract_index=i
+	contracts()
+
+func enter_contract(stage):
+	if busy:return
+	var entry=C.league.classes[contract_index]
+	var id=entry.ids[stage]
+	if !ctx.allowed.has(id):return
+	in_sprint=false;room_code="";track=int(entry.ch)
+	m=missions[id]
+	start_race(false)
+
+func contracts():
+	if !ctx.has("series"):races();return
+	in_sprint=false
+	clear("contracts")
+	var a=C.league.classes[contract_index]
+	var car=C.cars[a.car]
+	var driver=C.npc[a.person]
+	var heat=p.wins.get(a.ids[0],0)>0
+	var won=p.cars.has(a.car)
+	world.garage(car,{},true)
+	world.garage_angle=-.59
+	shade(Color("030d170a"),Color("060d19eb"))
+	status(tr2("車手挑戰賽","Rival keys"),2)
+	for i in 3:
+		var entry=C.league.classes[i]
+		var driver_name=l(C.npc[entry.person].name)
+		btn(56+265*i,116,248,70,driver_name,select_contract.bind(i),LIME if contract_index==i else PANEL,23)
+	txt(58,195,753,51,"#%02d     /     %s     +     PI   600"%[int(driver.number),driver.alias],28,AQUA,true)
+	txt(55,235,791,75,car.name,46,WHITE)
+	txt(60,615,747,64,tr2("已收藏這台限定車","Signature car collected") if won else tr2("全場統一 PI 600。決賽首勝直接拿車。","Equal PI 600. Win the final to claim this car."),25,GOLD)
+	block(855,114,529,572,Color("071425f2"))
+	block(855,114,529,4,GOLD)
+	txt(880,130,485,51,l(a.place),27)
+	route_card(a,missions[a.ids[1]],879,189,480,155)
+	para(883,355,472,115,l(a.final if heat else a.qualifier),22,HINT)
+	btn(877,475,484,79,tr2("資格賽    /    前三名","Qualifier   /   Top 3")+("    ✓" if heat else ""),enter_contract.bind(0),PANEL if heat else LIME,24)
+	var label=tr2("決賽    /    奪冠","Final   /   Win") if heat else tr2("決賽    /    先過資格賽","Final   /   Qualify first")
+	btn(877,571,484,82,label+("    ✓" if won else ""),enter_contract.bind(1) if heat else null,GOLD if heat else PANEL,24)
+
+func contract_result():
+	var r=ctx.out
+	var a=C.league.classes[int(m.ch)-12]
+	contract_index=int(m.ch)-12
+	clear("trophy")
+	world.garage(C.cars[a.car],{},true)
+	world.garage_angle=-.62
+	shade(Color("02091314"),Color("030a16eb"))
+	status(l(m.title),2)
+	block(839,141,531,516,Color("081426f2"))
+	block(839,141,531,5,LIME if r.ok else CORAL)
+	txt(862,158,482,93,"P%d    /    %.3f S"%[int(r.place),r.time],53,LIME if r.ok else WHITE,true)
+	txt(864,257,480,59,C.cars[a.car].name,29,WHITE)
+	var earned=r.get("unlock","")==a.car
+	var message=tr2("再跑一趟，調整進彎的路線。","Try a different entry line.") if !r.ok else tr2("通過資格賽，決賽已開放。","Qualified. The final is open.") if m.stage==0 else tr2("車手限定車已入庫！","The car is yours!") if earned else tr2("再度奪冠，限定車已收藏。","Victory. Car already collected.")
+	para(864,324,474,87,message,24,GOLD)
+	txt(864,413,474,46,"+ %d CR      /      %d M DRIFT"%[r.gold,r.drift],25,AQUA,true)
+	if earned:
+		btn(865,490,479,72,tr2("開上這台車","Drive this car"),func():act({"op":"drive","id":a.car},garage),LIME)
+	elif r.ok&&m.stage==0:
+		btn(865,490,479,72,tr2("進決賽","Enter final"),enter_contract.bind(1),LIME)
+	else:btn(865,490,479,72,tr2("再跑一次","Retry"),enter_contract.bind(int(m.stage)),LIME)
+	btn(865,572,479,65,tr2("查看其他車手","Other rivals"),contracts)
+
+# Dedicated probe only. Input synthesis stops at the control surface, never writes physics.
+func lab_driver(_dt):
+	var row=snap.cars[player]
+	var d=float(row[0])
+	var v=float(row[2])
+	var x=float(row[1])
+	var side=float(row[3])
+	var curve=world.ride.route.curve(d+v*.16)
+	var pulse_turn=clampf(curve*v*v*.021,-.79,.79)
+	var line=clampf(curve*104.,-1.4,1.4)
+	var steer=clampf(pulse_turn+(line-x)*.23-side*.066,-1.,1.)
+	var sweep=absf(curve)>.004&&v>25.&&absf(x)<4.7
+	if sweep&&steer*curve>0.:steer=signf(curve)*maxf(.45,absf(steer))
+	var boost=(!sweep&&v>1.&&absf(curve)<.0039&&row[5]>5.&&d<32.)||(!sweep&&row[24]>.17)||row[21]>0.
+	if !pad.fingers.has(41):pad.contact(41,pad.stick,true)
+	pad.contact(41,pad.stick+Vector2(steer*86.,0.),true,true)
+	var button=pad.brake if sweep else pad.nitro
+	if sweep||boost:
+		pad.contact(42,button,true,pad.fingers.has(42))
+	elif pad.fingers.has(42):pad.contact(42,button,false)

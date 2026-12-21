@@ -63,3 +63,4 @@ func exercise():
 	print("TOUR_UI_OK ",game.tour_wins()," victories, ",game.tour_stars()," stars")
 	await create_timer(.2).timeout
 	quit(0 if game.tour_wins()==12 else 1)
+

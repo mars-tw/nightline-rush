@@ -125,54 +125,50 @@ func shadow(root,r,length,offset,opacity):
 	n.position=Vector3(0,offset,0)
 	var m=ShaderMaterial.new()
 	var sh=Shader.new()
-	sh.code="shader_type spatial; render_mode unshaded,cull_disabled,depth_draw_never; uniform float opacity=1.0; void fragment(){ vec2 v=abs(UV-vec2(0.5))*2.0; ALBEDO=vec3(0.002,0.003,0.01); ALPHA=opacity*(1.0-smoothstep(0.23,1.0,length(pow(v,vec2(2.0))))); }"
+	sh.code="shader_type spatial; render_mode unshaded,cull_disabled,depth_draw_never; uniform float opacity=1.0; void fragment(){ vec2 v=abs(UV-vec2(0.5))*2.0; ALBEDO=vec3(0.002,0.003,0.01); float d=dot(v*v,v*v); ALPHA=opacity*exp(-3.7*d)*max(0.,1.-d); }"
 	m.shader=sh
 	m.set_shader_parameter("opacity",opacity)
 	n.material_override=m
 	root.add_child(n)
 
 const Coach=preload("res://motors/coach.gd")
-func build_car(c:Dictionary,high=false,paint={}):
+func build_car(c:Dictionary,high=false,paint={},fit=[],number=-1):
+	var chosen=fit if fit is Array&&fit.size()==5 else c.get("kit",[0,0,0,0,0])
+	var mods=[]
+	for i in 5:
+		mods.append(clampi(int(chosen[i]),0,int(library.league.slots[i])-1))
+	c=c.duplicate()
+	c.fit=mods
+	if number>=0:c.number=number
+	c.spray=library.league.palette[mods[0]]
+	c.contrast=library.league.trims[mods[0]]
 	var root=Coach.assemble(c,high,is_garage,tires)
 	car_root.add_child(root)
 	var gt=int(c.tier)>=4||c.source=="rival"
-	var w=.943 if gt else .90
-	var roof=1.287 if !gt else (1.135 if c.id=="zero" else 1.175)
+	var mounts=root.get_meta("mounts")
 	root.set_meta("gt",gt)
 	if !is_garage&&course:
 		for finish in root.get_meta("coats",[]):
 			finish.set_shader_parameter("studio",course.vista.panorama)
 			finish.set_shader_parameter("horizon",course.vista.params)
 			finish.set_shader_parameter("air",course.vista.mist)
-	if is_garage||!ride:
-		shadow(root,3.38,6.15,.018,.89)
-		if high:shadow(root,2.72,5.64,.03,.87)
-	if !paint.is_empty():
+	if !is_garage&&!ride:
+		shadow(root,c.shell.width*.0148,c.shell.length*.0125,.015,.65)
+		if high:shadow(root,c.shell.width*.0113,c.shell.length*.0103,.023,.81)
+	if !paint.is_empty()&&!c.get("clay",false)&&!c.get("primer",false):
 		var v=library.decals.get(paint.decal,{})
 		if v:
-			var badge=Node3D.new()
-			root.add_child(badge)
-			var loc=int(paint.position)
-			badge.position=[Vector3(paint.x*.3,.668 if gt else .73,-1.46),Vector3(w+.035,.51,paint.x*.5),Vector3(paint.x*.3,roof+.06,.21),Vector3(paint.x*.3,.84 if gt else .90,1.82)][loc]
-			badge.rotation.z=-PI*.5 if loc==1 else 0.0
-			badge.rotate_object_local(Vector3.UP,deg_to_rad(paint.angle))
-			badge.scale=Vector3(-1 if paint.mirror else 1,1,1)*paint.scale
-			var sticker=Sprite3D.new()
-			sticker.texture=ART
-			sticker.hframes=4
-			sticker.vframes=3
-			sticker.frame=int(v.theme)
-			sticker.pixel_size=[.0022,.00125,.00185,.001][loc]
-			sticker.rotation.x=-PI/2
-			if loc==0:sticker.rotation.z=PI
-			sticker.modulate=Color.WHITE.lerp(Color(v.color),.05*v.shape)
-			sticker.modulate.a=paint.alpha
-			sticker.position.y=.027
-			badge.add_child(sticker)
-			var col=Color(v.color);col.a=paint.alpha
-			for i in 2+int(v.shape):
-				var blade=box(badge,Vector3((i-1)*.082,.006,.24),Vector3(.052,.012,.26+.099*sin(i+v.theme)),col,true)
-				blade.rotation.y=-.35
+			var area=int(paint.position)
+			var mat=root.get_meta("moving_paint")
+			var anchor:Vector3=[mounts.Bonnet,mounts.Door,mounts.Canopy,mounts.Trunk][area]
+			anchor+=Vector3(0,0,paint.x*c.shell.base*.00175) if area==1 else Vector3(paint.x*c.shell.width*.00147,0,0)
+			var rad=deg_to_rad(paint.angle)
+			var size=[.76,.56,.66,.36][area]*paint.scale
+			mat.set_shader_parameter("badge_map",ART)
+			mat.set_shader_parameter("badge_center",Vector4(anchor.x,anchor.y,anchor.z,float(area+1)))
+			mat.set_shader_parameter("badge_layout",Vector4(cos(rad),sin(rad),(-1. if paint.mirror else 1.)/size,1.21/size))
+			mat.set_shader_parameter("badge_tile",Vector4(int(v.theme)%4,floorf(float(v.theme)/4.),paint.alpha,c.shell.belt*.01))
+			mat.set_shader_parameter("badge_tint",Color.WHITE.lerp(Color(v.color),.05*v.shape))
 	if !is_garage&&ride:
 		var shell=Node3D.new()
 		shell.name="Suspension"
@@ -186,14 +182,40 @@ func build_car(c:Dictionary,high=false,paint={}):
 		root.set_meta("dimensions",root.scale)
 	return root
 
-func garage(c,paint={},zoom=false):
+func garage(c,paint={},zoom=false,fit=[],wrap_id=0):
+	c=c.duplicate()
+	c.film=wrap_id
 	clear()
 	is_garage=true
-	hero=build_car(c,true,paint)
-	camera.fov=34.5 if !zoom else 40
+	hero=build_car(c,true,paint,fit)
+	camera.fov=(34.5 if !zoom else 40)+maxf(0.,float(c.shell.length)-461.)*.045
 	camera.position=cam_base
 	camera.look_at(Vector3(-1.43,.757,1.415) if !zoom else Vector3(1.28,.39,-1.28))
-	shadow(hero,4.55,7.6,.003,.33)
+	var plan=c.shell
+	var coat=hero.get_meta("coats").filter(func(m):return m.get_shader_parameter("enamel")==1.)
+	var tint=Color(c.color) if coat.is_empty() else coat[0].get_shader_parameter("pigment")
+	for reverse in [false,true]:
+		if reverse&&RenderingServer.get_current_rendering_method()=="gl_compatibility":continue
+		var floor_pass=MeshInstance3D.new()
+		var finish=ShaderMaterial.new()
+		finish.shader=preload("res://motors/polished_floor.gdshader")
+		finish.set_shader_parameter("mirror_pass",reverse)
+		if reverse:
+			floor_pass.mesh=hero.get_meta("reflection_mesh")
+			floor_pass.scale=Vector3(1.,-.78,1.)
+			finish.render_priority=-4
+			finish.set_shader_parameter("body_color",tint)
+		else:
+			var surface=PlaneMesh.new()
+			surface.size=Vector2(plan.width*.01+3.,plan.length*.01+3.)
+			floor_pass.mesh=surface
+			finish.render_priority=-3
+			finish.set_shader_parameter("contact_map",Coach.response())
+			finish.set_shader_parameter("footprint",Vector4(plan.width*.005,plan.base*.005,plan.fore*.01,plan.aft*.01))
+			finish.set_shader_parameter("half_track",Vector2(absf(tires[0].position.x),absf(tires[2].position.x)))
+		floor_pass.material_override=finish
+		floor_pass.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		hero.add_child(floor_pass)
 	garage_angle=.07
 	hero.rotation.y=garage_angle
 
@@ -303,22 +325,24 @@ func race(data):
 	else:build_track()
 	for i in data.grid.size():
 		var info=data.grid[i]
-		var car=build_car(library.cars[info.id],i==int(data.you),info.get("paint",{}))
+		var entry=library.cars[info.id].duplicate()
+		entry.film=info.get("film",0)
+		var car=build_car(entry,i==int(data.you),info.get("paint",{}),info.get("kit",[]),int(info.get("number",-1)))
 		vehicles.append(car)
 		if i!=int(data.you):
 			var tag=Label3D.new()
-			tag.text=("AI   " if !info.h else "")+info.alias
+			tag.text=("#"+str(library.stories.roster[info.npc].code)+"   " if info.get("lead",false) else ("AI   " if !info.h else ""))+info.alias
 			tag.font=load("res://art/Speed.ttf")
 			tag.font_size=32
 			tag.name="RacerTag"
-			tag.modulate=Color("fcda83") if !info.h else Color("bafd41")
+			tag.modulate=Color("f5ff63") if info.get("lead",false) else (Color("fcda83") if !info.h else Color("bafd41"))
 			tag.position.y=2.15
 			tag.billboard=BaseMaterial3D.BILLBOARD_ENABLED
 			tag.pixel_size=.011
 			car.add_child(tag)
 		elif !ride:
 			for side in [-1,1]:
-				accel_fx.append(box(car,Vector3(side*(.37 if library.cars[info.id].tier>=4 else .61),.23,2.82),Vector3(.095,.055,.94),Color("48eaff"),true))
+				accel_fx.append(box(car,car.get_meta("mounts")["JetL" if side<0 else "JetR"]+Vector3.BACK*.46,Vector3(.095,.055,.94),Color("48eaff"),true))
 	camera.fov=68
 	drive(data.initial.cars,int(data.you),1,0)
 
@@ -344,8 +368,11 @@ func drive(cars,idx,dt,inputs):
 			tag.pixel_size=clampf((gap+6.0)*.001,.004,.021)
 		for j in 4:
 			var tire=tires[4*i+j]
-			tire.rotation.x-=dt*k[2]/.353
-			if j<2:tire.rotation.y=clampf(-k[3]*.025,-.27,.27)
+			var phase=fposmod(tire.get_meta("phase",0.)-dt*k[2]/.355,TAU)
+			tire.set_meta("phase",phase)
+			Coach.roll(tire,clampf(-k[3]*.025,-.27,.27) if j<2 else 0.,phase)
+		var stop_lamp=c.get_meta("stop_lamp")
+		if stop_lamp:stop_lamp.set_shader_parameter("lamp",2.5 if i==idx&&inputs&12 else .72)
 	var me=cars[idx]
 	var boost=(inputs&16&&me[5]>2)||me[8]>0
 	for fx in accel_fx:fx.visible=boost

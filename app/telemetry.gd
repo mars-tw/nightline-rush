@@ -16,6 +16,9 @@ var was_sliding=false
 var mobile=false
 var english=false
 var countdown=0.
+var rain=0.
+var sweep=0.
+var circuit=-1
 
 func _ready():
 	mouse_filter=MOUSE_FILTER_IGNORE
@@ -23,6 +26,9 @@ func _ready():
 
 func display(k,input,dt,ride,eta):
 	car=k;bits=input;boost=ride.dash;clock+=dt;countdown=eta
+	rain=ride.route.rainfall
+	circuit=int(ride.route.cfg.track)
+	sweep=ride.drift_pull
 	var slide=absf(car[4])>.18
 	if slide&&!was_sliding:drift_start=car[10]
 	was_sliding=slide
@@ -41,7 +47,21 @@ func word(x,y,t,s,c,font=FAST):
 func _draw():
 	if car.is_empty():return
 	var velocity=clampf((car[2]-32.)/43.,0.,1.)
-	var power=velocity*.47+boost*.66
+	var power=minf(1.,velocity*.41+boost*.61+.31*sweep)
+	if rain>.12:
+		# Thin rain stays outside the central sight line. No particle scene or extra render pass.
+		for i in int(78*rain):
+			var seed_x=fposmod(float(i)*.618034,1.)
+			var phase=fposmod(i*.31416+clock*(1.41+seed_x*.9+velocity*.83),1.)
+			var dx=(seed_x-.5)*1750.
+			var h=phase*880.-40.
+			if absf(dx)<260.&&h>243.&&h<687.:continue
+			var drop=Vector2(720.+dx+turn*68.,h)
+			draw_line(drop,drop+Vector2(dx*.027*velocity-turn*9.,10.+14.*velocity),Color(.73,.86,1.,.14*rain),1.45)
+	if circuit>=15&&countdown<=0.:
+		plate(974,156,284,35,INK,7)
+		var weather=("RAIN" if rain>.51 else "DAMP" if rain>.10 else "CLEAR")
+		word(993,181,["STARPORT","MISTLINE","BAYSIDE"][circuit-15]+"   /   "+weather,18,ICE)
 	if power>.03:
 		for i in range(42):
 			var q=fposmod(i*.618033,1.)

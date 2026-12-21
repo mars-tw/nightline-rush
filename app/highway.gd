@@ -18,6 +18,10 @@ var section= -48
 var stream_nodes=[]
 var current_section:Node3D
 var compact=false
+var rainfall=0.
+var moisture=0.
+var storm_profile=[]
+var night=false
 var surface=SurfaceTool.new()
 var signmat:ShaderMaterial
 var vista
@@ -30,10 +34,13 @@ const SKY=preload("res://art/harbor.png")
 
 func init(data):
 	cfg=data
+	storm_profile=cfg.get("storm",[])
+	night=!storm_profile.is_empty()
 	rng.seed=int(cfg.seed)
-	color=[Color("38edee"),Color("ff537c"),Color("ffc244"),Color("fb7945"),Color("a9f451"),Color("86d9ff"),Color("bfa5ff"),Color("51ffd0"),Color("ffb936"),Color("35edd8"),Color("a5bcff"),Color("ff9258")][int(cfg.track)]
+	color=[Color("38edee"),Color("ff537c"),Color("ffc244"),Color("fb7945"),Color("a9f451"),Color("86d9ff"),Color("bfa5ff"),Color("51ffd0"),Color("ffb936"),Color("35edd8"),Color("a5bcff"),Color("ff9258"),Color("41dfff"),Color("fdab59"),Color("ff4699"),Color("25e1e9"),Color("ff983b"),Color("fa467d")][int(cfg.track)]
 	led=Color("ff5337") if int(cfg.track)%3!=1 else Color("44edfd")
 	metro=555.0 if int(cfg.track) in [0,2,3,6] else 180.0
+	if int(cfg.track)==17:metro=730.
 	var p=Vector3(0,0,offset)
 	for k in range(0,int(ceil((cfg.length+offset+530)/step))+1):
 		var d=k*step-offset
@@ -49,6 +56,12 @@ func init(data):
 		if int(cfg.track) in [1,4,7,8,10]:y*=1.69
 		if int(cfg.track)==9:y+=4.8*sin(d/148.)
 		if int(cfg.track)==11:y*=.45
+		if int(cfg.track)==12:y=3.1*sin(d/130.)+.63*sin(d/46.)
+		if int(cfg.track)==13:y=1.44*y+6.*sin(d/137.)
+		if int(cfg.track)==14:y=y*.68+2.42*sin(d/104.)
+		if int(cfg.track)==15:y=6.8*sin((d-64.)/144.)+.72*sin(d/42.)
+		if int(cfg.track)==16:y=7.3*sin(d/138.)+2.9*sin(d/48.)+.91*sin(d/19.)
+		if int(cfg.track)==17:y=2.8*cos((d+17.)/87.)+1.1*sin(d/35.)
 		p.y=y
 		positions.append(p)
 		rights.append(Vector3(cos(yaw),-bank,sin(yaw)).normalized())
@@ -74,7 +87,7 @@ func curve(d:float):
 func loc(d:float,x:float,h:float=0.0):
 	return center(d)+right(d)*x+Vector3.UP*h
 func underground(d:float):
-	if int(cfg.track)>=9:return false
+	if int(cfg.track)>=9&&int(cfg.track) not in [13,17]:return false
 	var v=fposmod(d+metro,820.0)
 	return v>=56&&v<232
 
@@ -122,10 +135,12 @@ func tarmac():
 		uniform vec3 accent : source_color;
 		uniform sampler2D atlas:source_color,filter_linear_mipmap;
 		uniform vec2 driver;
+		uniform float wet;
 		void fragment(){
 			float w=abs(UV.x);
 			float d=UV.y;
 			vec3 base=vec3(.038,.052,.08)+.018*vec3(sin(d*.34));
+			base+=wet*accent*exp(-abs(w-5.4)*1.5)*(.13+.1*cos(d*.3));
 			float stripe=max(1.-smoothstep(.055,.1,abs(w-6.4)),(1.-smoothstep(.055,.1,abs(w-2.26)))*step(mod(d,10.),4.));
 			base=mix(base,vec3(.67,.77,.83),stripe);
 			base=mix(base,mix(vec3(.86,.09,.02),accent,step(2.,mod(d,4.))),step(6.8,w));
@@ -140,7 +155,7 @@ func tarmac():
 	mat.set_shader_parameter("grit",tex)
 	mat.set_shader_parameter("atlas",vista.materials)
 	mat.set_shader_parameter("haze",vista.mist)
-	mat.set_shader_parameter("open_air",float(cfg.track>=9))
+	mat.set_shader_parameter("open_air",float(cfg.track>=9&&int(cfg.track) not in [13,17]))
 	mat.set_shader_parameter("accent",color)
 	mat.set_shader_parameter("wet",1.0 if cfg.wet else .23)
 	mat.set_shader_parameter("subway",metro)
@@ -308,7 +323,18 @@ func challenge_marks(d,test):
 		var name="GATE" if test.goal=="gate" else ("DRIFT" if test.goal=="zone" else "%d KM/H"%int(test.speed))
 		text_sign(at_d-.25,middle,4.76,name,.011,tint)
 
+func wetness(d:float):
+	if !night:return 1. if cfg.wet else 0.
+	var a=storm_profile
+	var t=clampf(minf((d-a[0])/a[1],(a[0]+a[1]+a[2]+a[3]-d)/a[3]),0.,1.)
+	return .09+.91*t*t*(3.-2.*t)
+
 func update(car: Array,inputs:int):
+	moisture=wetness(car[0])
+	rainfall=moisture if night&&!underground(car[0]) else 0.
+	if night:
+		mat.set_shader_parameter("wet",moisture)
+		sky.material_override.set_shader_parameter("shower",rainfall)
 	extend(car[0]+(214 if compact else 350))
 	while stream_nodes.size()&&stream_nodes[0][0]<car[0]-90:
 		var old=stream_nodes.pop_front()
@@ -316,7 +342,7 @@ func update(car: Array,inputs:int):
 	sky.global_position=Vector3(center(car[0]).x,0,center(car[0]).z)
 	mat.set_shader_parameter("driver",Vector2(car[1],car[0]))
 	mat.set_shader_parameter("gas",car[16])
-	mat.set_shader_parameter("brake",1. if inputs&4 else 0.)
+	mat.set_shader_parameter("brake",1. if inputs&12 else 0.)
 
 
 # Sample the same diagonal as the indexed road ribbon, including changing camber.

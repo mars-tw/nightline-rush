@@ -9,7 +9,7 @@ test('skin gate rejects unlisted exports, missing originals, silent changes, and
  const spec=JSON.parse(readFileSync('skins/manifest.json','utf8'))
  const run=()=>spawnSync(process.execPath,['tools/check-skins.mjs'],{cwd:root,encoding:'utf8'}).status
  try{
-  for(const f of new Set(['tools/check-skins.mjs','tools/catalog.mjs','app/data/catalog.json','skins/manifest.json','LICENSES/CC-BY-SA-4.0.txt',...spec.files.flatMap(x=>[x.path,x.source])])){
+  for(const f of new Set(['tools/check-skins.mjs','tools/catalog.mjs',spec.coachwork.source,'app/data/catalog.json','skins/manifest.json','LICENSES/CC-BY-SA-4.0.txt',...spec.files.flatMap(x=>[x.path,x.source])])){
    mkdirSync(dirname(join(root,f)),{recursive:true});copyFileSync(f,join(root,f))
   }
   assert.equal(run(),0)

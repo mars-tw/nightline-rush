@@ -1,9 +1,12 @@
 import {design,dynamics,integrate,pilot,extraFrame} from './arcade.mjs'
+import fleet from '../app/data/catalog.json' with {type:'json'}
 // Fixed 20 Hz. Coordinates are distance down a ribbon and signed lane offset in metres.
 const clamp=(n,l,h)=>Math.min(h,Math.max(l,n))
 export function rules(m,track=m.ch){
+ if(!Number.isInteger(track)||track<0||track>=fleet.places.length)throw Error('unknown circuit')
  const seed=m.seed
- return {length:m.length,track,...(m.id==='play5'?{specRace:true}:{}),seed:track>=9&&!m.challenge?[3702,7408,9690][track-9]:seed,wet:m.rain||track===10,...(m.challenge?{challenge:m.challenge}:{}),items:m.id==='play3',a:30+track*2,b:8+(seed%6),f:89+(seed%23),g:39+(track%4)*4,phase:seed%12}
+ const storm=[[76,169,264,258],[0,117,426,206],[354,212,400,312]][track-15]
+ return {length:m.length,track,...(storm?{storm,handling:20}:{}),...(m.id==='play5'?{specRace:true}:{}),seed:track>=9&&!m.challenge?[3702,7408,9690,12402,13807,14422,15043,16024,17093][track-9]:seed,wet:!!m.rain||track===10||track===13||!!storm,...(m.challenge?{challenge:m.challenge}:{}),items:m.id==='play3',a:30+track*2,b:8+(seed%6),f:89+(seed%23),g:39+(track%4)*4,phase:seed%12}
 }
 export function bend(q,d){
  return -q.a/Math.pow(q.f,2)*Math.sin(d/q.f+q.phase)-q.b/Math.pow(q.g,2)*Math.sin(d/q.g)
@@ -12,10 +15,74 @@ export function makeRace(m,humans,npcs,track){
  const motion=humans[0]?.motion||1,arcade=motion===2||motion===3
  if(!humans.every(x=>(x.motion||1)===motion))throw Error('mixed motion')
  const cfg=arcade?design(rules(m,track)):rules(m,track),grid=humans.map((o,i)=>({...o,h:true,slot:i}))
+ const series=motion===3&&humans[0].series===1
+ if(!humans.every(x=>(x.series===1)===series))throw Error('mixed series')
+ if(series)cfg.series=1
+ if(humans.some(o=>o.handling===20)){
+  if(!humans.every(o=>o.handling===20))throw Error('mixed handling')
+  cfg.handling=20
+ }
+ const hull=humans[0].hull===1
+ if(!humans.every(o=>(o.hull===1)===hull)||hull&&!series)throw Error('mixed body revision')
+ const era=humans[0].era
+ const episode=m.kind==='chronicle'
+ if(era!==undefined&&(!series||!/^[0-4]{16}$/.test(era)||!humans.every(x=>x.era===era))||era===undefined&&humans.some(o=>o.era!==undefined))throw Error('mixed chapter')
+ if(episode){
+  cfg.person=m.person;cfg.chapter=m.stage
+  for(const h of grid){h.pi=m.pi;h.stats=[89,91,91,94,93,91]}
+ }
+ if(m.kind==='contract'){
+  cfg.contract=true
+  grid.forEach(o=>{o.pi=600;o.stats=[87,91,90,91,91,90]})
+ }
  for(const i of m.rivals.slice(0,1+m.rivals.length-humans.length)){
   const n=npcs[i]
   const pi=m.pi-(grid.length-1)*4
-  grid.push({h:false,slot:grid.length,alias:n.alias,style:n.style,id:n.car,npc:i,pi,skill:m.skill,miss:m.miss,stats:n.stats.slice()})
+  const spec={h:false,slot:grid.length,alias:n.alias,style:n.style,id:n.car,npc:i,pi,skill:m.skill,miss:m.miss,stats:n.stats.slice()}
+  if(series){
+   const captain=i===m.person&&cfg.contract
+   spec.kit=n.kit.slice()
+   spec.number=n.number
+   if(captain||n.signature&&[12,13,14].includes(cfg.track))spec.id=n.signature
+   else if(i!==15){
+    // Keep the team colors. Change wheels, lip and race markings to suit the road.
+    spec.kit[1]=1+(i+cfg.track)%3
+    spec.kit[2]=cfg.wet?2:n.kit[2]
+    spec.kit[4]=1+(cfg.track+i*2)%3
+   }
+   if(captain){
+    spec.pi=600
+    spec.skill=Math.min(96,m.skill+12);spec.miss=3
+    spec.stats=[87,91,90,91,91,90]
+    const bias={drift:4,rain:3,block:2}[n.style]??0
+    spec.stats[bias]+=6;spec.stats[(bias+3)%6]-=6
+   }
+  }
+  if(era!==undefined||episode){
+   const lead=episode&&m.person===i
+   const form=lead?m.stage:Math.min(3,Number(era?.[i]||0))
+   const data=n.career
+   const stage=data.forms[form]
+   if(!cfg.contract&&(lead||form>0||m.kind==='main'||m.kind==='apex')){
+    spec.id=data.key
+    spec.kit=stage.kit.slice()
+    spec.number=n.number
+    spec.evolution=form
+   }
+   if(!lead&&['main','apex'].includes(m.kind)){
+    // Stay at the course PI. Progressively emphasize the driver's specialty.
+    const focus=data.tactic.favored
+    spec.stats[focus]+=form*2
+    spec.stats[(focus+3)%6]-=form
+   }
+   if(lead){
+    spec.pi=stage.pi;spec.stats=stage.stats.slice()
+    spec.skill=stage.skill;spec.miss=stage.miss
+    spec.lead=true
+   }
+   spec.tactics=data.tactic
+  }
+  grid.push(spec)
  }
  if(cfg.specRace){
   if(!arcade)throw Error('spec race requires an arcade client')
@@ -23,8 +90,21 @@ export function makeRace(m,humans,npcs,track){
    o.pi=600;o.stats=[87,91,90,91,91,90];o.style=o.h?'driver':['driver','brake','drift','speed','line','all'][o.slot]
   }
  }
+ if(hull){
+  cfg.hull=1
+  for(const o of grid){
+   const p=fleet.cars[o.id]?.shell
+   if(!p)throw Error('missing vehicle')
+   // Use measured bumper stations and track width, independent of optional wings.
+   o.dimensions={nose:(p.base*.5+p.fore+8)/100,tail:(p.base*.5+p.aft+9)/100,half:p.width/200}
+  }
+ }
  if(motion===3)cfg.arcade=3
  const cars=grid.map((o,i)=>({...(arcade?dynamics():{}),i,d:-((Math.floor((grid.length-1-i)/2))*6),x:i%2?2:-2,v:0,side:0,slip:0,n:70,boost:0,drift:0,hits:0,lock:0,t:0,thrust:0,shield:0,slow:0,item:0,pick:0}))
+ if(hull)for(const k of cars){
+  Object.assign(k,grid[k.i].dimensions)
+  k.edge=Math.min(6.42,7.43-1.035*k.half)
+ }
  if(cfg.challenge)for(const k of cars)Object.assign(k,{score:0,checkpoint:0,lastCheck:0,feedback:0})
  return {cfg,grid,cars,tick:0}
 }
@@ -60,6 +140,7 @@ export function scoreStep(test,k,oldD,oldX,oldV,oldDrift){
 }
 export function step(s,inputs=[]){
  const {cfg:q,cars,grid}=s;s.tick++
+ if(q.series)for(const k of cars){k.oldD=k.d;k.oldX=k.x;k.bump=(k.bump||0)*.75}
  for(const k of cars){
   if(k.t)continue
   const o=grid[k.i],ai=!o.h||inputs[k.i]?.auto
@@ -117,6 +198,7 @@ export function step(s,inputs=[]){
   k.d+=k.v/20
   if(k.d>=q.length)k.t=(s.tick-(k.d-q.length)/Math.max(.01,k.v/20))/20
  }
+ if(q.series){s.touching??=new Set();resolveContacts(cars,s.touching);return}
  for(let i=0;i<cars.length;i++)for(const b of cars.slice(i+1)){
   const a=cars[i]
   if(a.t||b.t||Math.abs(a.d-b.d)>=4.35||Math.abs(a.x-b.x)>=1.95)continue
@@ -138,7 +220,7 @@ export function result(s,i){
  return {place:list.indexOf(k)+1,humanPlace:list.filter(c=>s.grid[c.i].h).indexOf(k)+1,time:+k.t.toFixed(3),drift:Math.floor(k.drift),hits:k.hits,boost:k.boost,track:s.cfg.track,car:s.grid[i].id,...(s.cfg.challenge?{score:Math.floor(k.score)}:{})}
 }
 export function frame(s){
- return {type:'state',tick:s.tick,order:order(s).map(k=>k.i),cars:s.cars.map(k=>[k.d,k.x,k.v,k.side,k.slip,k.n,k.item,k.shield,k.thrust,k.slow,k.drift,k.hits,k.boost,k.t,...(s.cfg.arcade?extraFrame(k):[]),...(s.cfg.challenge?[Math.floor(k.score),k.checkpoint,k.lastCheck,k.feedback]:[])].map(x=>Math.round(x*100)/100))}
+ return {type:'state',tick:s.tick,order:order(s).map(k=>k.i),cars:s.cars.map(k=>[k.d,k.x,k.v,k.side,k.slip,k.n,k.item,k.shield,k.thrust,k.slow,k.drift,k.hits,k.boost,k.t,...(s.cfg.arcade?extraFrame(k):[]),...(s.cfg.challenge?[Math.floor(k.score),k.checkpoint,k.lastCheck,k.feedback]:[]),...(s.cfg.series?[k.bump||0]:[])].map(x=>Math.round(x*100)/100))}
 }
 export function decode(input){const mask=Number.isInteger(input)?input:0
  return {steer:((mask&1?-1:0)+(mask&2?1:0))*(1-((mask>>6)&3)*.25),brake:!!(mask&4),drift:!!(mask&8),nitro:!!(mask&16),use:!!(mask&32)}}
@@ -153,4 +235,75 @@ export function replay(state,run,idx=0){
   }
  }
  throw Error('unfinished')
+}
+
+// Swept lane-space hulls over one fixed tick. Only versioned grids use this response.
+// Impact codes: +1 pushed in the rear, -1 hit the car ahead, +/-2 side contact.
+function resolveContacts(cars,touching){
+ for(let i=0;i<cars.length;i++)for(let j=i+1;j<cars.length;j++){
+  const a=cars[i],b=cars[j]
+  if(a.t||b.t)continue
+  const z0=a.oldD-b.oldD,x0=a.oldX-b.oldX,z=a.d-b.d,x=a.x-b.x
+  const length=a.half?(z0>=0?a.tail+b.nose:b.tail+a.nose):4.36
+  const width=(a.half?1.014*(a.half+b.half):1.96)+Math.min(.33,.33*Math.abs(a.angle-b.angle))
+  const pair=i*8+j
+  if(Math.abs(z0)>length+.72||Math.abs(x0)>width+.46)touching.delete(pair)
+  let enter=0,leave=1,longitudinal=Math.abs(z)/length>=Math.abs(x)/width
+  for(const [before,after,size,long]of [[z0,z,length,true],[x0,x,width,false]]){
+   const delta=after-before
+   if(Math.abs(delta)<1e-6){if(Math.abs(before)>=size)leave=-1;continue}
+   const start=(-Math.sign(delta)*size-before)/delta,stop=(Math.sign(delta)*size-before)/delta
+   if(start>enter){enter=start;longitudinal=long}
+   leave=Math.min(leave,stop)
+  }
+  if(leave<enter||leave<0||enter>1)continue
+  const side=x0<0?-1:x0>0?1:x<0?-1:1
+  // Wall clearance is finite. Give blocked displacement to the other car.
+  const separate=(left,right,overlap)=>{
+   const room=(right.edge??6.42)-right.x
+   const move=Math.min(left.x+(left.edge??6.42),Math.max(overlap*.5,overlap-room))
+   left.x-=move;right.x+=Math.min(room,overlap-move)
+  }
+  const ready=!touching.has(pair)&&!a.contact&&!b.contact
+  touching.add(pair)
+  if(longitudinal){
+   const [front,back]=z0>=0?[a,b]:[b,a]
+   const closing=Math.max(0,back.v-front.v)
+   const gap=length-(front.d-back.d)
+   if(gap>0){
+    // Never award forward distance from a bump.
+    back.d=Math.max(back.oldD,Math.min(back.d,front.d-length))
+   }
+   if(closing>.05){
+    const reduction=Math.min(back.v,ready?.68*closing+.3:closing)
+    if(!back.shield)back.v-=reduction
+    if(ready&&!front.shield)front.v=Math.min(125,front.v+Math.min(2.2,.21*closing))
+   }
+   if(ready&&closing>1.2){
+    const force=clamp(.20+closing*.03,.22,.73)
+    if(!back.shield){back.bump=-1;back.hits++;back.impact=-force;back.slip*=.72}
+    if(!front.shield){front.bump=1;front.impact=force*.67}
+    a.contact=b.contact=9
+   }
+  }else{
+   const overlap=Math.max(0,width-side*x)
+   if(side<0)separate(a,b,overlap)
+   else separate(b,a,overlap)
+   const closing=Math.max(0,(b.side-a.side)*side)
+   const impulse=.57*closing
+   if(!a.shield)a.side+=side*impulse
+   if(!b.shield)b.side-=side*impulse
+   if(ready&&closing>.35){
+    const force=clamp(.16+closing*.048,.19,.68)
+    for(const [k,sign]of [[a,-side],[b,side]])if(!k.shield){
+     k.bump=2*sign;k.impact=force*sign;k.v*=1-force*.043
+    }
+    if(Math.abs(a.oldD-b.oldD)>1.2){
+     const rear=a.oldD<b.oldD?a:b
+     if(!rear.shield)rear.hits++
+    }else for(const k of [a,b])if(!k.shield)k.hits++
+    a.contact=b.contact=7
+   }
+  }
+ }
 }

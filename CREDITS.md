@@ -9,3 +9,10 @@
 - 第十一版的[四首配樂](docs/MUSIC.md)由 Google Gemini 的 Lyria 純音樂模式生成，未剪輯的 MP3 在 app/music。專案享有且能授權的權利採 CC BY-SA 4.0，署名 Nightline Rush / mars-tw。純 AI 生成的部分不主張排他權。
 - 桌面連線服務使用 ws，授權見 node_modules/ws/LICENSE。其餘開發工具與版本記載於 package-lock.json。
 - iOS 專案透過 Swift Package Manager 參照 Google Mobile Ads 與 UMP。正式發行前須完成適用的 SDK 聲明及使用條件核對。
+- 第十三版加入三位車手的限定改裝、可換式輪圈與空力套件，造型由 Nightline Rush / mars-tw 製作。可編輯的幾何原檔在 tools/coachwork.py，車手配置在 tools/rivals.mjs。新賽道沿用原有全景與材質。可授權的造型採 CC BY-SA 4.0。
+- 第十四版車手列傳新增 16 組限定改裝車，沿用原有六種基礎車身。Nightline Rush / mars-tw 製作的可授權造型採 CC BY-SA 4.0。改裝與配色資料在 tools/chronicles.mjs，幾何原檔在 tools/coachwork.py。
+- [第十五版](docs/COACHWORK.md) 的 87 種車身由 Nightline Rush / mars-tw 製作，車身原檔為 skins/source/coachwork.json 和 tools/coachwork.py。16 款車手彩繪與 4 款通用彩繪使用 OpenAI 內建圖像生成工具，工具未提供可驗證的模型版本。原始 PNG 在 app/art/lacquer，構圖和生成說明在 skins/source/panel0.json 至 panel4.json。可授權造型採 CC BY-SA 4.0，署名 Nightline Rush / mars-tw。
+- [第十六版彩繪](docs/PAINT.md) 新增 71 幅車身插畫與一幅圖鑑用方格旗，由 OpenAI 內建圖像生成工具產生，工具未提供可驗證的模型版本。Nightline Rush / mars-tw 製作車款配置、材質及遊戲實作。PNG 原檔在 app/art/lacquer/panel5.png 至 panel22.png，構圖說明、車款與對位資料在 skins/source 同名 JSON。可授權的造型採 CC BY-SA 4.0。
+- [第十七版](docs/DETAIL.md) 的輪胎、輪圈、燈具、卡鉗與車漆效果由 Nightline Rush / mars-tw 製作。幾何原檔在 tools/coachwork.py，材質原檔在 app/motors。沿用既有 87 幅原廠彩繪。可授權的新增造型採 CC BY-SA 4.0。
+- [車輛素材庫 18](docs/FLEET.md) 由 Nightline Rush / mars-tw 製作，沿用原創車身、輪組與彩繪。GPUtw.ai 提供雲端算力，環境遮光使用自製 CUDA 程式，預覽使用 Blender Cycles 算圖。幾何、遮光與可授權插畫採 CC BY-SA 4.0，程式採 AGPL-3.0-only。
+- [第十九版模組工坊](docs/MODULES.md) 的白模、選配定位、車漆與接地查表由 Nightline Rush / mars-tw 製作，使用 GPUtw.ai 的 NVIDIA RTX 5090 與 Blender Cycles。製作程式和可編輯配置位於 tools/modules、app/data/modules.json 和 skins/source。白模與可授權預覽採 CC BY-SA 4.0，程式採 AGPL-3.0-only。

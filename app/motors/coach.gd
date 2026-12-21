@@ -1,35 +1,103 @@
 extends RefCounted
-const LOW={"gt":"gt_run","street":"street_run"}
+const LOCATORS=["Plate","Script","Door","Number","Canopy","Bonnet","Trunk","LampL","LampR","JetL","JetR"]
+const HUBS=["FrontL","FrontR","RearL","RearR"]
 const PAINT=preload("res://motors/lacquer.gdshader")
 const FONT=preload("res://art/Speed.ttf")
 
 static var compat_shader:Shader
+static var finish_map:ImageTexture
+static var footprints:PackedByteArray
+static func response():
+	if !finish_map:
+		footprints=FileAccess.get_file_as_bytes("res://data/response.bin")
+		assert(footprints.size()==65536)
+		finish_map=ImageTexture.create_from_image(Image.create_from_data(128,128,false,Image.FORMAT_RGBA8,footprints))
+	return finish_map
+
+static func contact_size(load_fraction:float)->float:
+	if footprints.is_empty():response()
+	var k=clampi(roundi(127.*load_fraction),0,127)
+	return footprints[4*k+3]*.001
 const ALLOY={
 	"black":["03050a",.05,.1],"tire":["101115",.09,.05],"disc":["424b55",.46,.77],
 	"carbon":["171b26",.46,.68],"trim":["0e121b",.24,.14],"glass":["091525",.83,.4],
 	"brushed":["77828c",.63,.88],"mirror":["ccd7e4",.97,.90],"line":["dedddb",.61,.21],
-	"brake":["921314",.36,.48],"led":["ff1426",.28,.12,2.2],"day":["d4f8ff",.38,.3,1.8],
+	"brake":["721022",.48,.31],"led":["ff0b1d",.53,.17,.72],"day":["9ad3fd",.64,.2,1.22],
+	"drl":["9dcfff",.52,.29,.72],"cherry":["85091c",.65,.26],"optic":["243958",.9,.45],
+	"reflector":["9caabd",.9,.93],"lens":["0b1724",.71,.31],
+	"caliper":["da2011",.5,.45],"milled":["bbc6d4",.82,.94],"barrel":["262934",.36,.68],
+	"emboss":["595d63",.20,.08],"bead":["22252b",.18,.12],"groove":["05070a",.1,.08],
 	"signal":["ff7e09",.19,.15,.94],"tow":["fe190d",.44,.3]
 }
+const PART={"tire":1,"bead":1,"disc":2,"rim":3,"milled":4,"barrel":5,"caliper":6,"groove":7,"optic":8,"lens":9,"reflector":10,"cherry":11,"led":12,"day":13,"drl":14,"emboss":15,"rolling":16}
+
+static func wheel_style(c):
+	if c.get("primer",false):return 0
+	var option=int(c.get("fit",[0,0])[1])
+	if option!=0:return option
+	match str(c.shell.shape):
+		"prototype","crown","bridge","mid","longnose":return 4
+		"hatch","brake","estate","kamm","box":return 5
+		"arc","barchetta","wedge","targa":return 6
+		"saloon","muscle","fast":return 7
+		_:return 0
+
+static func roll(hub,steering,angle):
+	# The tyre and rotor spin. The opposed pistons stay upright, turning only with the knuckle.
+	hub.basis=Basis(Vector3.UP,steering)*Basis(Vector3.RIGHT,angle)
+	hub.get_node("Upright").basis=Basis(Vector3.RIGHT,-angle)
+
+static func film_on(out,c):
+	if c.get("primer",false)||c.get("clay",false)||c.get("film",0)==5:return
+	var slot=int(c.get("film",0))
+	var custom=slot==0
+	var panel=int(c.livery.panel) if custom else 4
+	var row=int(c.livery.row) if custom else slot-1
+	if custom&&panel>=5:
+		var focus=c.livery.focus
+		out.set_shader_parameter("registration",Vector2(focus[0],focus[1]))
+	var body=c.shell
+	out.set_shader_parameter("artwork",load("res://art/lacquer/panel%d.png"%panel))
+	out.set_shader_parameter("panels",Vector4(body.width*.005,body.belt*.01,body.base*.01,row))
+	var strength=1. if custom else .9
+	out.set_shader_parameter("ink_settings",Vector4(strength,1. if custom else 0.,body.fore*.01,body.hood*.01))
+
 static func coat(key:String,c:Dictionary,studio:bool):
+	var batch=key=="rolling"
 	var model=int(c.model)
 	var boss=c.id=="zero"
 	var gt=int(c.tier)>=4||c.source=="rival"
 	var vals=ALLOY.get(key,["344155",.64,.7])
+	if key=="rolling":key="rim"
 	if key=="paint":
 		vals=["171922" if boss else ("ff411a" if c.id=="c01" else c.color),.92,.36]
 	elif key=="accent":
 		vals=["efb447" if boss else (["f1efe3","94f5ef","fa2944","ffbf34","f6fa63","161d27"][model%6] if gt else "202331"),.65,.75]
-	elif key=="rim":vals=["d39848" if boss else ["9c734b","c3cfdd","555d68","ad8465"][model%4],.71,.84]
+	elif key=="rim":vals=["c99448" if boss else ["b78f5b","919eac","595e69","a88154"][model%4],.74,.87]
+	elif key=="caliper":vals=["ef991b" if boss||c.shell.shape in ["prototype","crown","bridge"] else ("2472c5" if c.shell.shape in ["estate","saloon"] else "e32513"),.57,.4]
 	if c.source=="tour":
 		if key=="accent":vals=[{"r01":"15304d","r02":"3672ce","r03":"ffe975"}[c.id],.73,.62]
 		if key=="rim":vals=[{"r01":"c8eaff","r02":"e3aa42","r03":"363c56"}[c.id],.89,.81]
+	if c.source=="legend"&&key=="accent":vals=[c.accent,.76,.63]
+	var mods=c.get("fit",[0,0,0,0,0])
+	if mods[0]>0:
+		if key=="paint":vals=[c.spray,.94,.42]
+		if key=="accent":vals=[c.contrast,.76,.66]
+	if key=="rim"&&mods[1]>0:vals=[["","d29647","e4ecff","384359"][mods[1]],.85,.88]
+	if c.get("primer",false):
+		if key=="paint":vals=["adb6c2",.78,.52]
+		if key=="accent"||key=="rim":vals=["5d6877",.68,.58]
+		if key in ["signal","tow","line"]:vals=["505961",.47,.24]
+	if c.get("clay",false):vals=["c5c8ca",.18,.02]
 	var out=ShaderMaterial.new()
 	if RenderingServer.get_current_rendering_method()=="gl_compatibility":
 		if !compat_shader:
 			compat_shader=Shader.new()
 			compat_shader.code="""shader_type spatial;
 			render_mode unshaded,cull_disabled;
+			#include "res://motors/film.gdshaderinc"
+			varying vec3 fitpos;
+			void vertex(){fitpos=VERTEX;}
 			uniform vec3 pigment : source_color;
 			uniform float lamp;
 			uniform vec3 horizon=vec3(.55,.5,3.8);
@@ -43,15 +111,21 @@ static func coat(key:String,c:Dictionary,studio:bool):
 				float u=horizon.y+atan(r.x,-r.z)/horizon.z;
 				vec3 env=texture(studio,vec2(1.-abs(mod(u,2.)-1.),clamp(horizon.x-.58*r.y,.01,.98))).rgb;
 				vec3 light=vec3(.36,.41,.51)*(.43+max(0.,n.y));
-				ALBEDO=pigment*(light+.09+lamp)+(env*.55+vec3(.13,.21,.32)*rim*rim)*gloss*gloss;
+				ALBEDO=marked_paint(wrap_ink(pigment,fitpos),fitpos)*(light+.09+lamp)+(env*.55+vec3(.13,.21,.32)*rim*rim)*gloss*gloss;
 			}"""
 		out.shader=compat_shader
+		if key=="paint":film_on(out,c)
 		out.set_shader_parameter("studio",load("res://art/garage.png" if studio else "res://art/harbor.png"))
 		out.set_shader_parameter("gloss",vals[1])
 		out.set_shader_parameter("pigment",Color(vals[0]))
 		out.set_shader_parameter("lamp",vals[3] if vals.size()>3 else 0.)
 		return out
 	out.shader=PAINT
+	out.set_shader_parameter("part",16 if batch else int(PART.get(key,0)))
+	out.set_shader_parameter("clay",bool(c.get("clay",false)))
+	if key=="paint":out.set_shader_parameter("brdf",response())
+	if batch:out.set_shader_parameter("caliper_color",Color("ef991b" if boss||c.shell.shape in ["prototype","crown","bridge"] else ("2472c5" if c.shell.shape in ["estate","saloon"] else "e32513")))
+	if key=="paint":film_on(out,c)
 	out.set_shader_parameter("enamel",1.0 if key=="paint" else 0.0)
 	out.set_shader_parameter("pigment",Color(vals[0]))
 	out.set_shader_parameter("studio",load("res://art/garage.png" if studio else "res://art/harbor.png"))
@@ -68,7 +142,8 @@ static func mark(root,caption,xyz,angles,sz,col):
 	n.font=FONT
 	n.text=caption
 	n.font_size=86
-	n.outline_size=0
+	n.outline_size=5 if sz>.002 else 1
+	n.outline_modulate=Color("050917")
 	n.pixel_size=sz
 	n.modulate=col
 	n.position=xyz
@@ -79,39 +154,88 @@ static func mark(root,caption,xyz,angles,sz,col):
 	root.add_child(n)
 
 static func assemble(c:Dictionary,high:bool,studio:bool,tires:Array):
-	var special=c.id=="zero"
+	var special=c.id in ["zero","legend15"]
 	var gt=int(c.tier)>=4||c.source=="rival"
-	var model="apex" if special else ("gt" if gt else "street")
-	if c.source=="tour":model=c.id
-	if !special&&!studio&&(!high||RenderingServer.get_current_rendering_method()=="gl_compatibility"):model=LOW.get(model,model+"_run")
-	var src=load("res://motors/"+model+".glb")
-	var root=src.instantiate()
-	root.set_meta("base_scene",src)
+	var neutral=c.get("primer",false)
+	var reduced=!studio
+	var tier="Race" if reduced else "Showroom"
+	var root=load("res://motors/platform/"+tier+"/"+c.id+".glb").instantiate()
+	root.set_meta("shell",c.id)
+	root.set_meta("road_mesh",reduced)
+	root.set_meta("platform",tier)
+	if studio:
+		# Reuse the visible mesh. Never retain both levels just to draw a reflection.
+		root.set_meta("reflection_mesh",root.get_node("Coachwork").mesh)
+	var labels={}
+	for id in LOCATORS:
+		var point=root.get_node(id)
+		labels[id]=point.position
+		point.free()
+	labels.DoorL=Vector3(-labels.Door.x,labels.Door.y,labels.Door.z)
+	root.set_meta("mounts",labels)
+	var kit=c.get("fit",[0,0,0,0,0])
+	if neutral:kit=[0,0,0,0,0]
+	root.set_meta("fit",kit)
+	if !neutral:
+		var parts=load("res://motors/platform/Parts/"+c.id+".glb").instantiate()
+		for prefix in ["Wing","Aero","Stripe"]:
+			var slot=int(kit[{"Wing":2,"Aero":3,"Stripe":4}[prefix]])
+			if slot==0&&prefix!="Wing":continue
+			var part=parts.get_node(prefix+str(slot))
+			part.owner=null
+			parts.remove_child(part)
+			root.add_child(part)
+		parts.free()
+	var hardware=load("res://motors/platform/"+tier+"/hardware.glb").instantiate()
+	var style=wheel_style(c)
+	root.set_meta("wheel_style",style)
+	var spoke=hardware.get_node("Rim"+str(style))
+	spoke.owner=null
+	hardware.remove_child(spoke)
+	for nm in HUBS:
+		var socket=root.get_node(nm)
+		var origin=socket.position
+		socket.free()
+		var hub=hardware.get_node(nm)
+		hub.owner=null
+		hardware.remove_child(hub)
+		hub.position=origin
+		root.add_child(hub)
+		tires.append(hub)
+		var disk=spoke.duplicate(0) if nm!="RearR" else spoke
+		disk.rotation.y=PI if nm.ends_with("L") else 0.
+		hub.add_child(disk)
+		var knuckle=Node3D.new()
+		knuckle.name="Upright"
+		hub.add_child(knuckle)
+		var caliper=hardware.get_node("Caliper").duplicate(0)
+		caliper.scale=Vector3(-1. if nm.ends_with("L") else 1.,1.,1. if nm.begins_with("Front") else -1.)
+		if nm.begins_with("Rear"):caliper.scale*=Vector3(1.,.91,.91)
+		knuckle.add_child(caliper)
+	hardware.free()
 	var dict={}
 	for node in root.find_children("*","MeshInstance3D",true,false):
+		if studio:node.lod_bias=3.
 		for i in node.mesh.get_surface_count():
 			var key=node.mesh.surface_get_material(i).resource_name
 			if !dict.has(key):dict[key]=coat(key,c,studio)
 			node.set_surface_override_material(i,dict[key])
 	root.set_meta("coats",dict.values())
-	for nm in ["FrontL","FrontR","RearL","RearR"]:
-		tires.append(root.find_child(nm,true,false))
-	var m=int(c.model)
-	var code="000" if special else str(m+1).pad_zeros(2)
+	root.set_meta("moving_paint",dict.get("paint"))
+	root.set_meta("tire_finish",dict.get("rolling"))
+	root.set_meta("stop_lamp",dict.get("led"))
+	if neutral||c.get("clay",false):return root
+	var code="000" if special else str(int(c.get("number",int(c.model)+1))).pad_zeros(2)
 	if c.source=="tour":code={"r01":"31","r02":"42","r03":"07"}[c.id]
-	if high||gt:
-		mark(root,"0 0 0" if special else ("TW    "+code if c.source=="tour" else "N R   "+code),Vector3(0,.425,2.396 if gt else 2.346),Vector3.ZERO,.00156,Color("f1c16b") if special else Color("e5f1ff"))
-		mark(root,"E M P E R O R" if special else ("N I G H T L I N E" if gt else "K E S T R E L" if c.id=="c01" else "N I G H T L I N E"),Vector3(0, .502 if gt else .612,2.402 if gt else 2.326),Vector3.ZERO,.00065,Color("d7e2ef"))
-		if gt:
+	if high||gt||c.has("number"):
+		mark(root,("NR   "+code if !special else "0 0 0"),labels.Plate,Vector3.ZERO,.00139,Color("f1c16b") if special else Color("e5f1ff"))
+		if c.shell.feature!="rack"&&c.shell.tail not in ["crown","orbit"]:
+			var title=c.get("mark","EMPEROR" if special else c.name.split(" ")[0].to_upper())
+			if !title.is_valid_identifier():title="NIGHTLINE"
+			mark(root,title,labels.Script,Vector3.ZERO,.00064,Color(c.get("accent","cbd9e7")))
+		if gt||c.has("number"):
 			for side in [-1,1]:
-				mark(root,code,Vector3(side*.967,.546,-.247),Vector3(0,side*PI/2,0),.00465,Color("ffcf6e") if special else Color.WHITE)
-				mark(root,"BLACK   APEX" if special else "NR   WORKS",Vector3(side*.972,.339,-.24),Vector3(0,side*PI/2,0),.00111,Color.WHITE)
-			mark(root,"BLACK   APEX" if special else "NIGHTLINE    GT",Vector3(0,1.251,2.039),Vector3(-PI/2-.14,0,0),.00236,Color("ffdf97") if special else Color.WHITE)
-			for side in [-1,1]:
-				mark(root,"P R O",Vector3(side*.994,.633,.27),Vector3(0,side*PI/2,0),.00106,Color("ffce69"))
-				mark(root,"A V I A      /      A E R O",Vector3(side*.98,.265,.084),Vector3(0,side*PI/2,0),.00103,Color("eeefff"))
-		else:
-			for side in [-1,1]:
-				mark(root,"N R    /    T U N E D",Vector3(side*.943,.256,-.508),Vector3(0,side*PI/2,0),.00122,Color("e9eef9"))
-	root.scale=Vector3(1.0+((m%3)-1)*.012,1.0+((m%5)-2)*.009,1.+((m%4)-1.5)*.013)
+				var p=labels.Number
+				p.x*=side
+				mark(root,code,p,Vector3(0,side*PI/2,0),.00236,Color("ffcf6e") if special else Color.WHITE)
 	return root

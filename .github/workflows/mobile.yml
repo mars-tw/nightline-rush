@@ -2,6 +2,10 @@ name: Mobile playability
 on:
   workflow_dispatch:
     inputs:
+      launch_only:
+        description: "Check launch and reopen without the beta UI using public placeholder services"
+        type: boolean
+        default: false
       devices:
         description: "Simulator selection"
         type: choice
@@ -21,6 +25,7 @@ jobs:
     env:
       DEVELOPER_DIR: /Applications/Xcode_26.3.app/Contents/Developer
       KIND: ${{ matrix.device }}
+      LAUNCH_ONLY: ${{ inputs.launch_only }}
       GODOT: 4.7.2-stable
       NIGHTLINE_API: https://example.invalid
     steps:
@@ -74,8 +79,13 @@ jobs:
           mkdir -p release/ios
           "$engine" --headless --path app --editor --import > "$RUNNER_TEMP/import.log"
           "$engine" --headless --path app --export-release iOS ../release/ios/NightlineRush.xcodeproj
-          node tools/native.mjs release/ios --testflight
-          node tools/verify-export.mjs release/ios --testflight
+          if [[ "$LAUNCH_ONLY" == true ]]; then
+            node tools/native.mjs release/ios
+            node tools/verify-export.mjs release/ios
+          else
+            node tools/native.mjs release/ios --testflight
+            node tools/verify-export.mjs release/ios --testflight
+          fi
           cd release/ios
           xcodebuild -version
           xcodebuild -project NightlineRush.xcodeproj -scheme NightlineRush -configuration Release -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath "$RUNNER_TEMP/DD" CODE_SIGNING_ALLOWED=NO ARCHS=x86_64 EXCLUDED_ARCHS=arm64 ONLY_ACTIVE_ARCH=NO build > "$RUNNER_TEMP/xcode.log" 2>&1 || {
@@ -107,6 +117,23 @@ jobs:
           bundle=org.example.nightlinerush
           data=$(xcrun simctl get_app_container "$id" "$bundle" data)
           sleep 12
+          if [[ "$LAUNCH_ONLY" == true ]]; then
+            for phase in "" "-reopen"; do
+              log="$PWD/$KIND$phase.log"
+              shot="$PWD/screen/$KIND$phase.png"
+              xcrun simctl launch --stdout="$log" --stderr="$log.err" "$id" "$bundle" --rendering-method gl_compatibility --rendering-driver opengl3
+              ready=false
+              for n in {1..20}; do
+                sleep 8
+                xcrun simctl io "$id" screenshot "$shot"
+                if [[ "$(stat -f %z "$shot")" -gt 500000 ]]; then ready=true; break; fi
+              done
+              grep -ihE 'NL_STAGE|Godot Engine|SCRIPT ERROR' "$log" "$log.err" | cut -c1-140 | tail -10 || true
+              xcrun simctl terminate "$id" "$bundle"
+              [[ "$ready" == true ]]
+            done
+            exit 0
+          fi
           xcrun simctl launch --stdout="$PWD/out.log" --stderr="$PWD/err.log" "$id" "$bundle" --rendering-method gl_compatibility --rendering-driver opengl3 -- --capture-sprint
           for n in {1..300}; do
             if [[ -f "$data/Documents/race-4.png" ]]; then break; fi

@@ -5,7 +5,7 @@ permissions:
 jobs:
   check:
     if: github.event.repository.private == false && startsWith(github.ref, 'refs/heads/qa/rain-20')
-    runs-on: macos-26
+    runs-on: macos-26-intel
     timeout-minutes: 23
     env:
       GODOT: 4.7.2-stable

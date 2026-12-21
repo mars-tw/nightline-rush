@@ -194,6 +194,42 @@
       "rebuild": "Original raster master plus editable generation and UV recipe. Run node tools/catalog.mjs, then import in Godot.",
       "sha256": "70cfeaf72ba81bc0c3e1c4a82d6ee2a14de0914a779aead09b5a13ced3720c6e",
       "sourceSha256": "ebe9ab3805438750d57772cca728b6eff3fa740aa69d105fceb10fd93b2579fe"
+    },
+    {
+      "path": "app/music/blue_hour_shift.mp3",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw (licensable rights only). AI music generated with Gemini / Lyria.",
+      "source": "skins/source/soundtrack.json",
+      "rebuild": "Use the unchanged MP3 as the master. See the settings and prompt for Blue Hour Shift and docs/MUSIC.md. Regeneration varies.",
+      "sha256": "3bdf386b4a98dd9ea0cefc610cb5b784ab5ccc0ab02a1b074b17730fa928ecb8",
+      "sourceSha256": "06a20eb27255b51c0c88d3d911e9266e05a59e4709db4a9b9de8772fc441bcf1"
+    },
+    {
+      "path": "app/music/last_lap_surge.mp3",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw (licensable rights only). AI music generated with Gemini / Lyria.",
+      "source": "skins/source/soundtrack.json",
+      "rebuild": "Use the unchanged MP3 as the master. See the settings and prompt for Last Lap Surge and docs/MUSIC.md. Regeneration varies.",
+      "sha256": "dfef2bbdf6af1fac8aa40b7c97b2dde4fcfae8777d800272517c255da0d5c351",
+      "sourceSha256": "06a20eb27255b51c0c88d3d911e9266e05a59e4709db4a9b9de8772fc441bcf1"
+    },
+    {
+      "path": "app/music/apex_pursuit.mp3",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw (licensable rights only). AI music generated with Gemini / Lyria.",
+      "source": "skins/source/soundtrack.json",
+      "rebuild": "Use the unchanged MP3 as the master. See the settings and prompt for Apex Pursuit and docs/MUSIC.md. Regeneration varies.",
+      "sha256": "4edb292fb6419f2e252182870ff10a7e3bdc78d9822d1bfb5c9de59931ea0e2f",
+      "sourceSha256": "06a20eb27255b51c0c88d3d911e9266e05a59e4709db4a9b9de8772fc441bcf1"
+    },
+    {
+      "path": "app/music/calculating_the_apex.mp3",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw (licensable rights only). AI music generated with Gemini / Lyria.",
+      "source": "skins/source/soundtrack.json",
+      "rebuild": "Use the unchanged MP3 as the master. See the settings and prompt for Calculating The Apex and docs/MUSIC.md. Regeneration varies.",
+      "sha256": "7de006b7dc9accecc1aae26b245ca17ed6c81337377b94c78b5abd2432ec4008",
+      "sourceSha256": "06a20eb27255b51c0c88d3d911e9266e05a59e4709db4a9b9de8772fc441bcf1"
     }
   ],
   "styles": {

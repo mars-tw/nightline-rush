@@ -60,9 +60,14 @@ func exercise():
 	incoming({"type":"adReady"})
 	var ad=await next_command("ad")
 	check(ad.get("intent")=="testflight"&&client.beta_tickets==0,"no wallet credit until callback")
+	check(client.loop.ad_visible&&client.loop.engines[client.loop.foreground].stream_paused,"ad pauses soundtrack")
 	incoming(fixture.credit)
 	for i in 3:await process_frame
 	check(client.beta_tickets==1,"one ticket after callback")
+	check(client.loop.ad_visible,"reward does not unmute an open ad")
+	incoming({"type":"adDismissed"})
+	for i in 3:await process_frame
+	check(!client.loop.ad_visible,"soundtrack resumes on dismissal")
 	await shot("credited")
 	client.request_beta_draw(fixture.target)
 	await next_command("betaDraw")

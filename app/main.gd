@@ -108,7 +108,7 @@ var seq=0
 var reconnect=0
 var meta={}
 var pause_confirm=false
-var loop=AudioStreamPlayer.new()
+var loop=preload("res://soundtrack.gd").new()
 var engine=AudioStreamPlayer.new()
 var prev_page=0
 var room_code=""
@@ -136,6 +136,8 @@ func namecar(id):
 	var s=C.cars[id].name
 	return s if !lang else s.replace("赤焰 ","Blaze ").replace("夜鷹 ","Night ").replace("雪狼 ","Wolf ")
 func _notification(what):
+	if what in [NOTIFICATION_APPLICATION_PAUSED,NOTIFICATION_APPLICATION_RESUMED]&&is_instance_valid(loop):
+		loop.app_pause(what==NOTIFICATION_APPLICATION_PAUSED)
 	if what in [NOTIFICATION_APPLICATION_FOCUS_OUT,NOTIFICATION_APPLICATION_PAUSED]:
 		active_touches.clear()
 		if is_instance_valid(pad):pad.reset()
@@ -202,7 +204,7 @@ func _ready():
 		if x=="--showroom"&&OS.get_name()!="iOS":showroom=true
 		if x=="--en":lang=1
 	if OS.get_name()=="Windows"&&OS.get_executable_path().get_file().to_lower()=="nightlinerush-arcade.exe":arcade_preview=true
-	if OS.get_name()=="Windows"&&OS.get_executable_path().get_file().to_lower() in ["nightlinerush-tour.exe","nightlinerush-night.exe","nightlinerush-pro.exe"]:tour_preview=true
+	if OS.get_name()=="Windows"&&OS.get_executable_path().get_file().to_lower() in ["nightlinerush-tour.exe","nightlinerush-night.exe","nightlinerush-pro.exe","nightlinerush-sound.exe"]:tour_preview=true
 	lang=int(ProjectSettings.get_setting("nightline/language",lang))
 	if OS.get_name()=="iOS":lang=0 if OS.get_locale_language().begins_with("zh") else 1
 	if drive_config.load(DRIVE_PREFS)==OK:
@@ -210,6 +212,8 @@ func _ready():
 			var saved=drive_config.get_value("touch",option,preferences[option])
 			if typeof(saved)==typeof(preferences[option]):
 				preferences[option]=saved if saved is bool else clampi(saved,0,2)
+	var music_level=drive_config.get_value("audio","music",3)
+	loop.set_level(music_level if music_level is int else 3)
 	if FileAccess.file_exists("user://lang.txt"):lang=int(FileAccess.get_file_as_string("user://lang.txt"))%2
 	local=url.begins_with("http://127.0.0.1:")
 	if native_enabled:
@@ -346,27 +350,7 @@ func setup_audio():
 	sample.data=bytes
 	engine.stream=sample
 	engine.volume_db=-10
-	var bgm=AudioStreamWAV.new()
-	bgm.mix_rate=22050
-	bgm.format=AudioStreamWAV.FORMAT_16_BITS
-	bgm.loop_mode=AudioStreamWAV.LOOP_FORWARD
-	bgm.loop_end=22050*8
-	var track_bytes=PackedByteArray()
-	track_bytes.resize(22050*16)
-	for i in 22050*8:
-		var t=i/22050.0
-		var k=int(t*4)
-		var j=fmod(t,.25)
-		var bass=[55,55,44,49][int(t/2)]
-		var arp=[4,6,8,9,12,8,6,4][k%8]
-		var v=sin(TAU*bass*t)*.31+sin(TAU*bass*arp*j)*exp(-j*13)*.16
-		if k%2==0:v+=sin(TAU*(50+70*exp(-j*16))*j)*exp(-j*15)*.63
-		if k%4==2:v+=sin(543421*j+sin(j*3814)*6)*exp(-j*22)*.25
-		track_bytes.encode_s16(i*2,int(v*15800))
-	bgm.data=track_bytes
-	loop.stream=bgm
-	loop.volume_db=-18
-	loop.play()
+	if current!="race":loop.play_cue(loop.GARAGE)
 
 func style(bg,outline=Color.TRANSPARENT):
 	var s=StyleBoxFlat.new()
@@ -441,11 +425,15 @@ func toast(s):
 	await get_tree().create_timer(3).timeout
 	if is_instance_valid(bar)&&v<=msg_serial:bar.queue_free()
 
-func clear(page):
+func clear(page,black_apex=false):
 	if page not in ["wait","race","results"]:training=0;drill=null
 	load_cycle+=1
 	pad=null
 	current=page
+	if page=="race":
+		loop.play_cue(loop.race_cue(int(packet.cfg.track),m),true)
+	elif page!="soundtrack"&&(audio_ready||scene_ready):
+		loop.play_cue(loop.XUAN if black_apex||page in ["apex","board"] else loop.GARAGE)
 	for n in ui.get_children():
 		ui.remove_child(n)
 		n.queue_free()
@@ -738,6 +726,7 @@ func settings():
 	if native_enabled:btn(450,438,350,68,tr2("切換車庫","Switch garage"),switch_account)
 	btn(824,438,400,68,tr2("觸控設定與試按","Touch controls"),drive_settings,PANEL,24,AQUA)
 	btn(78,598,302,70,tr2("回首頁","Home"),home,LIME)
+	btn(450,598,350,70,tr2("配樂試聽與音量","Soundtrack"),music_room,PANEL,24,AQUA)
 func privacy():
 	clear("privacy");status(tr2("玩家隱私","Your privacy"),-1)
 	para(70,136,1240,252,tr2("登入 Game Center 後，我們會儲存車庫、進度和獎勵紀錄。你可以在設定中刪除玩家資料。觀看廣告是自願的。Google AdMob 會使用裝置識別碼、概略位置、互動與診斷資料提供非個人化廣告。獎勵無法轉讓或兌現。","Game Center sign-in saves your garage, progress and rewards online. Delete them in Settings. Ads are optional. Google AdMob uses device identifiers, coarse location, interactions and diagnostics for non-personalized ads. Rewards cannot be transferred or redeemed for cash."))
@@ -772,7 +761,7 @@ func career():
 	elif p.cursor>=82:apex()
 	else:details(story_now())
 func choice(kind):
-	clear("choice")
+	clear("choice",kind in ["end","decision","legacy"])
 	status(tr2("合約與決定","Contracts & choices"),2)
 	var options=[]
 	var caption=""
@@ -831,7 +820,7 @@ func races():
 		txt(x+24,y+64,281,55,list[i][1],30,INK if !i else WHITE)
 	txt(60,645,1310,46,tr2("本機生涯會自動存檔。要與真人對戰，請到設定切換至 Game Center。","Saved on this device. Switch to Game Center for live multiplayer.") if device_save else tr2("公開配對最多等 25 秒，空位由 AI 補上。單人練習可在首頁直接開始。","Public races fill remaining slots with AI after 25s. Practice starts immediately from Home."),20,HINT)
 func listing(kind,offset=0):
-	clear("list")
+	clear("list",kind=="special")
 	mode=kind
 	status({"special":tr2("黑峰特別賽","Black Apex events"),"side":tr2("人物支線","Rivals"),"tech":tr2("技術挑戰","Skills"),"event":l(ctx.week.theme)+"     /     "+str(int(p.season.points))+" PT","car":tr2("特殊車任務","Mastery")}[kind],2)
 	var list=C.missions.filter(func(v):return v.kind==kind&&ctx.allowed.has(v.id))
@@ -877,7 +866,7 @@ func details(v):
 		confirm(tr2("真人連線需要 Game Center。要回到登入畫面嗎？本機車庫會保留。","Online races use Game Center. Return to sign-in? Your device career will stay here."),switch_account,races)
 		return
 	if v.is_empty():races();return
-	clear("details")
+	clear("details",v.kind=="apex"||v.id=="m80"||v.kind=="special")
 	m=v;mode=m.kind
 	if mode=="apex"||m.id=="m80":
 		if !ZERO:ZERO=load("res://art/xuan.png")
@@ -1134,7 +1123,7 @@ func start_race(loan):
 	reconnect=0;seq=0
 	act({"op":"start","id":m.id,"loan":loan,"track":track,"code":room_code,"motion":3,"tour":1},connect_race)
 func connect_race():
-	clear("wait")
+	clear("wait",m.kind in ["apex","special"]||m.id=="m80")
 	txt(73,135,1170,94,l(m.title),45,LIME)
 	waiting=txt(76,268,1240,83,tr2("正在連接賽道…","Joining the grid…"),30)
 	btn(76,520,355,73,tr2("取消配對","Cancel"),stop_race)
@@ -1381,6 +1370,7 @@ func render_race(dt):
 	meta.bar.size.x=clampf(car[0]/packet.cfg.length*504,1,504)
 	if world.ride:
 		meta.gauge.display(car,mask,dt,world.ride,countdown)
+		loop.driving(car[23],bool(mask&4)&&car[2]>10,car[18],car[17],dt)
 		var power=world.ride.dash
 		screen_fx.set_shader_parameter("speed",clampf((car[2]-17.)/51.,0.,1.))
 		screen_fx.set_shader_parameter("boost",power)
@@ -1432,6 +1422,7 @@ func native(a):
 		send({"op":"report"},func():toast(tr2("已收到廣告回報。","Report received.")))
 		return
 	if !native_enabled:toast(tr2("本機試玩未連上廣告服務。","No ad service in preview."));return
+	if a.op=="ad":loop.ad_pause(true)
 	var file=FileAccess.open("user://nightline_req.tmp",FileAccess.WRITE)
 	file.store_string(JSON.stringify(a));file.close()
 	DirAccess.rename_absolute("user://nightline_req.tmp","user://nightline_req.json")
@@ -1494,7 +1485,10 @@ func native_events():
 				return
 			if current=="ad_loading":act({"op":"adIntent"},present_reward)
 			elif current=="pool":show_pool()
+		"adDismissed":
+			loop.ad_pause(false)
 		"adUnavailable":
+			loop.ad_pause(false)
 			ad_loading=false
 			if current=="beta":
 				beta_message=tr2("示範廣告暫時無法播放，請稍後再試。","Test ad unavailable. Please try again.")
@@ -1935,3 +1929,32 @@ func begin_drill(which):
 	training=which
 	start_race(false)
 
+
+func music_room():
+	clear("soundtrack")
+	status(tr2("配樂試聽與音量","Soundtrack"),-1)
+	var uses=[tr2("選車與改裝","Garage"),tr2("山道與海崖","Mountain passes"),tr2("港區與市街","Port & city"),tr2("軒割與黑峰島","Xuan & Black Apex")]
+	for i in 4:
+		var x=76+i%2*651
+		var y=128+floori(i/2.)*137
+		var active=i==loop.selected
+		btn(x,y,620,116,"",preview_music.bind(i),Color("143340") if active else PANEL)
+		block(x,y,5,116,LIME if active else Color("385066"))
+		txt(x+27,y+14,561,48,num(i+1)+"    "+loop.NAMES[i],32,LIME if active else WHITE,true)
+		txt(x+27,y+63,376,40,uses[i],22,HINT)
+		if active:txt(x+399,y+63,190,40,tr2("播放中","Playing") if audio_on&&loop.level>0 else tr2("靜音","Muted"),21,AQUA,false,2)
+	txt(76,411,1300,60,tr2("配樂音量","Music volume")+"      "+tr2("比賽時自動降低音量，保留引擎與輪胎聲。","Music dips for the engine and tires."),24,WHITE)
+	for i in 5:
+		btn(76+i*255,492,235,71,str(25*i)+"%" if i else tr2("關閉","Off"),set_music_level.bind(i),LIME if i==loop.level else PANEL,25)
+	btn(76,623,290,76,tr2("回設定","Settings"),settings,LIME)
+	txt(390,632,936,55,tr2("配樂由 Google Gemini 的 Lyria 生成。","Music generated with Lyria in Google Gemini.") if audio_on else tr2("遊戲已靜音，請先在設定開啟音效與音樂。","Audio muted. Enable audio in Settings."),22,HINT)
+
+func preview_music(id):
+	loop.play_cue(id,false,true)
+	music_room()
+
+func set_music_level(level):
+	loop.set_level(level)
+	drive_config.set_value("audio","music",loop.level)
+	if drive_config.save(DRIVE_PREFS)!=OK:push_warning("Unable to save music volume")
+	music_room()

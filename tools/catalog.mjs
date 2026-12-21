@@ -136,6 +136,8 @@ import {rivals} from './rivals.mjs'
 const league=rivals(places,missions,cars,npc)
 import {chronicles} from './chronicles.mjs'
 const stories=chronicles(cars,npc,missions)
+// New circuits append only. Save files and records retain every older index.
+places.push(['高雄・星港跨海橋','Kaohsiung · Starport'],['花蓮・斷崖霧線','Hualien · Mistline'],['大阪・環灣隧道','Osaka · Bayside'])
 const blueprints=JSON.parse(readFileSync(new URL('../skins/source/coachwork.json',import.meta.url))).cars
 if(Object.keys(blueprints).length!==Object.keys(cars).length)throw Error('missing body profiles')
 // The physical atlas layout is editable in the source files. Never assign wraps by catalogue order.

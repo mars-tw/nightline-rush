@@ -48,3 +48,4 @@ export function tourData(places,missions){
   return {place,tag,color,car,seed,intro,payoff,ids,ch,bends:route.bends}
  })
 }
+

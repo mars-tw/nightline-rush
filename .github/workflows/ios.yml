@@ -6,12 +6,13 @@ on:
         description: Build target
         type: choice
         default: lab
-        options: [lab, retail]
+        options: [lab, retail, smoke20]
 permissions:
   contents: read
+  actions: read
 jobs:
   check:
-    if: github.event.repository.private == false && startsWith(github.ref, 'refs/heads/qa/rain-20')
+    if: inputs.target != 'smoke20' && github.event.repository.private == false && startsWith(github.ref, 'refs/heads/qa/rain-20')
     runs-on: macos-26-intel
     timeout-minutes: 38
     env:
@@ -124,6 +125,7 @@ jobs:
               print(device,choices[0]['name'],runtime['version'])
               (d/device).write_text(choices[0]['identifier'])
           PY
+          xcrun swiftc "$GITHUB_WORKSPACE/tools/rain20/menu.swift" -o "$RUNNER_TEMP/hasMenu"
           for k in phone tablet; do
             id="$(xcrun simctl create Nightline-$k-Run "$(<"$RUNNER_TEMP/$k")" "$(<"$RUNNER_TEMP/runtime")")"
             xcrun simctl boot "$id"
@@ -139,7 +141,7 @@ jobs:
                 xcrun simctl io "$id" screenshot "$out"
                 size="$(stat -f %z "$out")"
                 echo "$k$phase image size $size"
-                if [[ "$size" -gt 500000 ]]; then good=1; break; fi
+                if "$RUNNER_TEMP/hasMenu" "$out"; then good=1; break; fi
               done
               grep -ihE 'failed|error|renderer|godot engine|NL_STAGE' "$log" "$log.err" | cut -c1-180 | tail -10 || true
               xcrun simctl terminate "$id" org.example.nightlinerush
@@ -153,5 +155,145 @@ jobs:
         if: always() && inputs.target == 'retail'
         with:
           name: retail20-launch
+          retention-days: 1
+          path: release/ios/proof/
+
+  relaunch:
+    strategy:
+      fail-fast: false
+      matrix:
+        device: [phone, tablet]
+    if: inputs.target == 'smoke20' && github.event.repository.private == false && startsWith(github.ref, 'refs/heads/qa/rain-20')
+    runs-on: macos-26-intel
+    timeout-minutes: 38
+    env:
+      TARGET: retail
+      DEVICE: ${{ matrix.device }}
+      NIGHTLINE_DISPOSABLE: '1'
+      GODOT: 4.7.2-stable
+      WRANGLER_SEND_METRICS: 'false'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Prepare verified game pack
+        run: |
+          set -euo pipefail
+          npm ci --no-audit --no-fund
+          node tools/catalog.mjs
+          node tools/check-skins.mjs
+          if [[ "$TARGET" == retail ]]; then
+            python3 -B tools/rain20/store.py stage
+            node --check ios/engine.mjs
+          else
+            python3 -B tools/rain20/lab.py stage
+          fi
+      - uses: actions/download-artifact@v4
+        with:
+          name: rain20-retail-unsigned
+          run-id: 50820155343
+          github-token: ${{ github.token }}
+          path: original
+      - name: Install official Godot and templates
+        run: |
+          set -euxo pipefail
+          cd "$RUNNER_TEMP"
+          for file in "Godot_v${GODOT}_macos.universal.zip" "Godot_v${GODOT}_export_templates.tpz" SHA512-SUMS.txt; do
+            curl -fLsS --retry 2 -O "https://github.com/godotengine/godot/releases/download/${GODOT}/$file"
+          done
+          awk '$2=="Godot_v4.7.2-stable_macos.universal.zip" || $2=="Godot_v4.7.2-stable_export_templates.tpz"' SHA512-SUMS.txt > subset.txt
+          test "$(wc -l < subset.txt)" -eq 2
+          shasum -a 512 --check subset.txt
+          unzip -q "Godot_v${GODOT}_macos.universal.zip"
+          dest="$HOME/Library/Application Support/Godot/export_templates/4.7.2.stable"
+          mkdir -p "$dest"
+          unzip -qj "Godot_v${GODOT}_export_templates.tpz" templates/ios.zip templates/version.txt -d "$dest"
+      - name: Export game
+        run: |
+          set -euo pipefail
+          engine="$RUNNER_TEMP/Godot.app/Contents/MacOS/Godot"
+          mkdir -p release/ios
+          # Only the native scaffolding is needed. Install the original verified game data below.
+          mv app "$RUNNER_TEMP/full"
+          mkdir -p app/art
+          cp "$RUNNER_TEMP/full/"{project.godot,export_presets.cfg,main.tscn} app/
+          cp "$RUNNER_TEMP/full/art/icon.png" app/art/
+          printf 'extends Node\n' > app/main.gd
+          "$engine" --headless --path app --editor --import > "$RUNNER_TEMP/import.log" 2>&1 || { tail -40 "$RUNNER_TEMP/import.log"; exit 1; }
+          "$engine" --headless --path app --export-release iOS ../release/ios/NightlineRush.xcodeproj > "$RUNNER_TEMP/export.log" 2>&1 || { tail -50 "$RUNNER_TEMP/export.log"; exit 1; }
+          if grep -E 'SCRIPT ERROR|Parse Error|SHADER ERROR' "$RUNNER_TEMP/export.log" "$RUNNER_TEMP/import.log"; then exit 1; fi
+          mv app "$RUNNER_TEMP/scaffold"
+          mv "$RUNNER_TEMP/full" app
+          (cd original && shasum -a 256 -c unsigned.sha256)
+          unzip -p original/unsigned.zip Payload/NightlineRush.app/NightlineRush.pck > release/ios/NightlineRush.pck
+          cp original/retail-pack.sha256 release/ios/
+          (cd release/ios && shasum -a 256 -c retail-pack.sha256)
+          echo 'fc5c1d9dc94b0204a05452bf16400653714331bf933bae8b3ec5f28ab75f4248  release/ios/NightlineRush.pck' | shasum -a 256 -c -
+          node tools/native.mjs
+          if [[ "$TARGET" == retail ]]; then
+            python3 -B tools/rain20/store.py finish
+          else
+            python3 -B tools/rain20/lab.py bridge
+          fi
+      - name: Compile simulator against the exact same game pack
+        if: inputs.target == 'smoke20'
+        run: |
+          set -euo pipefail
+          cd release/ios
+          mkdir -p proof
+          cp retail-pack.sha256 proof/
+          xcodebuild -project NightlineRush.xcodeproj -scheme NightlineRush -configuration Release -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath "$RUNNER_TEMP/derived" CODE_SIGNING_ALLOWED=NO ONLY_ACTIVE_ARCH=NO ARCHS=x86_64 EXCLUDED_ARCHS=arm64 build > "$RUNNER_TEMP/sim.log" 2>&1 || {
+            grep -iE 'error:|failed|fatal' "$RUNNER_TEMP/sim.log" | cut -c1-180 | tail -15
+            exit 1
+          }
+          app="$RUNNER_TEMP/derived/Build/Products/Release-iphonesimulator/NightlineRush.app"
+          cmp NightlineRush.pck "$app/NightlineRush.pck"
+          plutil -insert GADApplicationIdentifier -string 'ca-app-pub-3940256099942544~1458002511' "$app/Info.plist"
+          xcrun simctl list --json > "$RUNNER_TEMP/list.json"
+          python3 - <<'PY'
+          import json,os,pathlib
+          d=pathlib.Path(os.environ['RUNNER_TEMP'])
+          info=json.loads((d/'list.json').read_text())
+          runtime=max((x for x in info['runtimes'] if x['isAvailable'] and 'SimRuntime.iOS-' in x['identifier']),key=lambda x:tuple(map(int,x['version'].split('.'))))
+          (d/'runtime').write_text(runtime['identifier'])
+          for device,term in [('phone','iPhone 16 Pro Max'),('tablet','iPad Pro 13-inch (M4)')]:
+              choices=[x for x in info['devicetypes'] if term in x['name']]
+              if not choices:choices=[x for x in info['devicetypes'] if x['name'].startswith('iPad Pro 13' if device=='tablet' else 'iPhone 16 Pro Max')]
+              print(device,choices[0]['name'],runtime['version'])
+              (d/device).write_text(choices[0]['identifier'])
+          PY
+          xcrun swiftc "$GITHUB_WORKSPACE/tools/rain20/menu.swift" -o "$RUNNER_TEMP/hasMenu"
+          for k in "$DEVICE"; do
+            id="$(xcrun simctl create Nightline-$k-Run "$(<"$RUNNER_TEMP/$k")" "$(<"$RUNNER_TEMP/runtime")")"
+            xcrun simctl boot "$id"
+            xcrun simctl bootstatus "$id" -b >"$RUNNER_TEMP/boot-$k.log"
+            xcrun simctl install "$id" "$app"
+            for phase in "" "-reopen"; do
+              log="$RUNNER_TEMP/$k$phase.log"
+              out="proof/$k$phase.png"
+              xcrun simctl launch --stdout="$log" --stderr="$log.err" "$id" org.example.nightlinerush --rendering-method gl_compatibility --rendering-driver opengl3
+              good=0
+              for n in 1 2 3 4 5 6; do
+                sleep 14
+                xcrun simctl io "$id" screenshot "$out"
+                size="$(stat -f %z "$out")"
+                echo "$k$phase image size $size"
+                if "$RUNNER_TEMP/hasMenu" "$out"; then good=1; break; fi
+              done
+              grep -ihE 'failed|error|renderer|godot engine|NL_STAGE' "$log" "$log.err" | cut -c1-180 | tail -10 || true
+              xcrun simctl terminate "$id" org.example.nightlinerush
+              test "$good" = 1
+              shasum -a 256 "$out" >> proof/scenes.sha256
+            done
+            xcrun simctl shutdown "$id"
+            xcrun simctl delete "$id"
+          done
+      - uses: actions/upload-artifact@v4
+        if: always() && inputs.target == 'smoke20'
+        with:
+          name: retail20-${{ matrix.device }}
           retention-days: 1
           path: release/ios/proof/

@@ -26,12 +26,12 @@ jobs:
           python3 -B tools/rain20/lab.py stage
       - name: Install official Godot and templates
         run: |
-          set -euo pipefail
+          set -euxo pipefail
           cd "$RUNNER_TEMP"
           for file in "Godot_v${GODOT}_macos.universal.zip" "Godot_v${GODOT}_export_templates.tpz" SHA512-SUMS.txt; do
             curl -fLsS --retry 2 -O "https://github.com/godotengine/godot/releases/download/${GODOT}/$file"
           done
-          grep -E 'macos.universal.zip$|export_templates.tpz$' SHA512-SUMS.txt > subset.txt
+          awk '$2=="Godot_v4.7.2-stable_macos.universal.zip" || $2=="Godot_v4.7.2-stable_export_templates.tpz"' SHA512-SUMS.txt > subset.txt
           test "$(wc -l < subset.txt)" -eq 2
           shasum -a 512 --check subset.txt
           unzip -q "Godot_v${GODOT}_macos.universal.zip"

@@ -6,13 +6,13 @@ on:
         description: Build target
         type: choice
         default: lab
-        options: [lab, retail, smoke20]
+        options: [lab, retail, smoke20, phone20, tablet20]
 permissions:
   contents: read
   actions: read
 jobs:
   check:
-    if: inputs.target != 'smoke20' && github.event.repository.private == false && startsWith(github.ref, 'refs/heads/qa/rain-20')
+    if: (inputs.target == 'lab' || inputs.target == 'retail') && github.event.repository.private == false && startsWith(github.ref, 'refs/heads/qa/rain-20')
     runs-on: macos-26-intel
     timeout-minutes: 38
     env:
@@ -44,7 +44,7 @@ jobs:
           set -euxo pipefail
           cd "$RUNNER_TEMP"
           for file in "Godot_v${GODOT}_macos.universal.zip" "Godot_v${GODOT}_export_templates.tpz" SHA512-SUMS.txt; do
-            curl -fLsS --retry 2 -O "https://github.com/godotengine/godot/releases/download/${GODOT}/$file"
+            curl -fLsS --retry 4 --retry-all-errors -O "https://github.com/godotengine/godot/releases/download/${GODOT}/$file"
           done
           awk '$2=="Godot_v4.7.2-stable_macos.universal.zip" || $2=="Godot_v4.7.2-stable_export_templates.tpz"' SHA512-SUMS.txt > subset.txt
           test "$(wc -l < subset.txt)" -eq 2
@@ -162,8 +162,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        device: [phone, tablet]
-    if: inputs.target == 'smoke20' && github.event.repository.private == false && startsWith(github.ref, 'refs/heads/qa/rain-20')
+        device: ${{ fromJSON(inputs.target == 'phone20' && '["phone"]' || inputs.target == 'tablet20' && '["tablet"]' || '["phone","tablet"]') }}
+    if: (inputs.target == 'smoke20' || inputs.target == 'phone20' || inputs.target == 'tablet20') && github.event.repository.private == false && startsWith(github.ref, 'refs/heads/qa/rain-20')
     runs-on: macos-26-intel
     timeout-minutes: 38
     env:
@@ -202,7 +202,7 @@ jobs:
           set -euxo pipefail
           cd "$RUNNER_TEMP"
           for file in "Godot_v${GODOT}_macos.universal.zip" "Godot_v${GODOT}_export_templates.tpz" SHA512-SUMS.txt; do
-            curl -fLsS --retry 2 -O "https://github.com/godotengine/godot/releases/download/${GODOT}/$file"
+            curl -fLsS --retry 4 --retry-all-errors -O "https://github.com/godotengine/godot/releases/download/${GODOT}/$file"
           done
           awk '$2=="Godot_v4.7.2-stable_macos.universal.zip" || $2=="Godot_v4.7.2-stable_export_templates.tpz"' SHA512-SUMS.txt > subset.txt
           test "$(wc -l < subset.txt)" -eq 2
@@ -239,7 +239,7 @@ jobs:
             python3 -B tools/rain20/lab.py bridge
           fi
       - name: Compile simulator against the exact same game pack
-        if: inputs.target == 'smoke20'
+        if: (inputs.target == 'smoke20' || inputs.target == 'phone20' || inputs.target == 'tablet20')
         run: |
           set -euo pipefail
           cd release/ios
@@ -292,7 +292,7 @@ jobs:
             xcrun simctl delete "$id"
           done
       - uses: actions/upload-artifact@v4
-        if: always() && inputs.target == 'smoke20'
+        if: always() && (inputs.target == 'smoke20' || inputs.target == 'phone20' || inputs.target == 'tablet20')
         with:
           name: retail20-${{ matrix.device }}
           retention-days: 1

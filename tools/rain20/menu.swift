@@ -9,6 +9,7 @@ var rgba=[UInt8](repeating:0,count:side*side*4)
 let bounds=CGRect(x:0,y:0,width:side,height:side)
 rgba.withUnsafeMutableBytes{ bytes in
   let ctx=CGContext(data:bytes.baseAddress,width:side,height:side,bitsPerComponent:8,bytesPerRow:4*side,space:CGColorSpaceCreateDeviceRGB(),bitmapInfo:CGImageAlphaInfo.premultipliedLast.rawValue)!
+  ctx.interpolationQuality = .none
   ctx.draw(image,in:bounds)
 }
 var lime=0,white=0,dark=0

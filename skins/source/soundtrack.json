@@ -1,0 +1,37 @@
+{
+  "origin": "Google Gemini Apps / Lyria, Create music, instrumental. Text only. No audio references or uploads.",
+  "generated": "2026-12-21",
+  "territory": "TW",
+  "scope": "CC BY-SA 4.0 applies only to copyright and related rights held and licensable by Nightline Rush / mars-tw. No exclusive rights are asserted in purely generated material. See docs/MUSIC.md.",
+  "masters": "Original MP3 downloads, unchanged. Prompts are reproducible settings, not a guarantee of identical output. No separate stems or native project were supplied.",
+  "tracks": [
+    {
+      "path": "app/music/blue_hour_shift.mp3",
+      "title": "Blue Hour Shift",
+      "genre": "節奏藍調",
+      "length": "標準",
+      "prompt": "Blue Hour Ignition. Original instrumental garage and car selection theme for an arcade racing game, 112 BPM. The city lights come on at a harbor in Taiwan. Start with a warm, syncopated fingerstyle bass line, a crisp broken beat, glassy Rhodes ninth chords and bright clean guitar harmonics. A memorable motif of three rising short notes and one long answering note. Soulful and effortlessly cool with a hint of anticipation. Fresh variations every eight bars, then return to the first groove. Pure instrumental only, no vocals or effects."
+    },
+    {
+      "path": "app/music/last_lap_surge.mp3",
+      "title": "Last Lap Surge",
+      "genre": "電子",
+      "length": "標準",
+      "prompt": "Switchback Signal. Instrumental melodic Eurobeat at 158 BPM for a mountain racing game, full song. Explosive first beat, tight running octave bass, fast live rock drum fills, sparkling saw-brass stabs answering an electric guitar. A catchy signature hook with three rising short notes and a long falling fourth. Evolve through an exciting second lap with a big uplifting chord change. Pure instrumental music, no voices or engine sounds."
+    },
+    {
+      "path": "app/music/apex_pursuit.mp3",
+      "title": "Apex Pursuit",
+      "genre": "電子",
+      "length": "標準",
+      "prompt": "Pier 07 — instrumental drum and bass for a fast arcade racing game. Racing through the neon lights of Kaohsiung harbor at night. Play a punchy rolling 172 BPM breakbeat, pulsing reese bass, an icy rising three-note metallic synth hook and staccato strings. A brief half-time break, then full-speed rhythms to the finish. Highly polished, bright and exhilarating, no vocals or sound effects."
+    },
+    {
+      "path": "app/music/calculating_the_apex.mp3",
+      "title": "Calculating The Apex",
+      "genre": "電影配樂",
+      "length": "簡短",
+      "prompt": "Black Apex. Short original instrumental theme for Xuan, the mysterious final rival of an arcade racing game. Cinematic electronic tension, 128 BPM. A solo low cello plays three clipped rising notes and an ominous long fourth note. A deep synth sequence and tightly controlled taiko drums gather power. Brass and string stabs enter like the taillights of a black GT race car lighting up. A sudden breath, then a dramatic final unison hit and a clean ending. Instrumental only. No vocals, chants, engine samples or dialogue."
+    }
+  ]
+}

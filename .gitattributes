@@ -3,5 +3,6 @@
 *.otf binary
 *.ttf binary
 *.glb binary
+*.mp3 binary
 *.blend binary
 *.cmd text eol=crlf

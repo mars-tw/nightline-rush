@@ -13,7 +13,7 @@ public func nightline_init() {
 // The two files live in this app's private Documents directory (Godot user://).
 // Write atomically and never overwrite an event that hasn't been consumed.
 private typealias Packet = [String: Any]
-private final class Nightline: NSObject, GKMatchDelegate {
+private final class Nightline: NSObject, GKMatchDelegate, FullScreenContentDelegate {
     static let shared = Nightline()
     let files = FileManager.default
     let folder = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)[0]
@@ -234,6 +234,7 @@ private final class Nightline: NSObject, GKMatchDelegate {
         }
         let receipt=UUID()
         lastBonus=receipt
+        ad.fullScreenContentDelegate = self
         ad.present(from:vc) { [weak self] in
             DispatchQueue.main.async {
                 guard let self=self,self.lastBonus==receipt else {return}
@@ -242,6 +243,14 @@ private final class Nightline: NSObject, GKMatchDelegate {
                 else { self.emit(["type":"reward","intent":intent]) }
             }
         }
+    }
+    func adDidDismissFullScreenContent(_ ad: FullScreenPresentingAd) {
+        currentAd = nil
+        emit(["type":"adDismissed"])
+    }
+    func ad(_ ad: FullScreenPresentingAd, didFailToPresentFullScreenContentWithError error: Error) {
+        currentAd = nil
+        emit(["type":"adUnavailable"])
     }
     func invoke(_ name:String,_ args:[Any])->Packet {
         guard let js=js, let result = js.objectForKeyedSubscript("NL")?.invokeMethod(name,withArguments:args),

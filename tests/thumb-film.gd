@@ -58,6 +58,8 @@ func snap(key):
 
 func run():
 	var args=OS.get_cmdline_user_args()
+	var soundtrack=args.has("--soundtrack")
+	var fps=30 if soundtrack else 60
 	dir=args[-1]
 	var clips=JSON.parse_string(FileAccess.get_file_as_string(dir+"/thumb-film.json"))
 	verify=args.has("--verify")
@@ -76,20 +78,33 @@ func run():
 		g.school()
 		await snap("school")
 	if !verify:print("THUMB_START ",Engine.get_frames_drawn())
+	if soundtrack:
+		g.loop.set_level(3)
+		g.music_room()
+		for j in 5*fps:await process_frame
+		clips=[clips[1],clips[2],clips[11]]
 	for i in (12 if verify else 3):
 		if !verify&&args.has("--coast-only")&&i!=0:continue
 		var c=clips[i]
 		g.ctx=c.profile;g.p=c.profile.p;g.track=c.track
 		g.m=g.missions[c.id]
 		g.training=1 if i==0 else (2 if i==2 else 0)
+		if soundtrack:g.training=0
 		g.handle_packet(c.packet)
+		if soundtrack:
+			print("CUE ",Engine.get_frames_drawn()," ",g.loop.NAMES[g.loop.selected])
+			for j in 3*fps:
+				g.countdown=3.-j/float(fps)
+				g.controls(1./fps)
+				g.render_race(1./fps)
+				await process_frame
 		var lessons=[]
 		for mode in [1,2]:lessons.append(load("res://corner_school.gd").new().start(mode,c.packet.cfg))
 		var prev=-1
-		var start=[0,42,24][i] if !verify else 0
-		var limit=c.frames.size()-1 if verify else start+200
-		for j in (limit if verify else limit*3):
-			var t=float(j) if verify else j/3.
+		var start=[0,42,24][i] if !verify&&!soundtrack else 0
+		var limit=c.frames.size()-1 if verify else start+(160 if soundtrack else 200)
+		for j in (limit if verify else limit*fps/20):
+			var t=float(j) if verify else j*20./fps
 			var n=floori(t)
 			var a=c.frames[n]
 			var b=c.frames[n+1]
@@ -102,7 +117,7 @@ func run():
 			for k in g.pos.size():
 				for col in [0,1,2,3,4,5,10,14,15,16,17,18,22,23,24]:
 					g.pos[k][col]=lerpf(a.cars[k][col],b.cars[k][col],t-n)
-			g.render_race(.05 if verify else 1./60)
+			g.render_race(.05 if verify else 1./fps)
 			contact()
 			if verify||n<start:continue
 			if args.has("--screens"):

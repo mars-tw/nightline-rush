@@ -1,10 +1,16 @@
 name: Nightline iOS validation
-on: workflow_dispatch
+on:
+  workflow_dispatch:
+    inputs:
+      kind:
+        type: choice
+        options: [device, gallery]
+        default: device
 permissions:
   contents: read
 jobs:
   check:
-    if: github.event.repository.private == false && startsWith(github.ref, 'refs/heads/qa/black-21')
+    if: inputs.kind == 'device' && github.event.repository.private == false && startsWith(github.ref, 'refs/heads/qa/black-21')
     runs-on: macos-26-intel
     timeout-minutes: 34
     env:
@@ -71,3 +77,38 @@ jobs:
           path: |
             release/ios/unsigned.zip
             release/ios/unsigned.sha256
+
+  gallery:
+    if: inputs.kind == 'gallery' && github.event.repository.private == false && github.ref == 'refs/heads/qa/black-21'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      WRANGLER_SEND_METRICS: 'false'
+      LIBGL_ALWAYS_SOFTWARE: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Render real UI scenes on a hosted software renderer
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y mesa-vulkan-drivers libvulkan1 xvfb xauth
+          npm ci --no-audit --no-fund
+          curl --retry 4 -fsSL -o "$RUNNER_TEMP/editor.zip" https://github.com/godotengine/godot/releases/download/4.7.2-stable/Godot_v4.7.2-stable_linux.x86_64.zip
+          echo "cadd3204e728a35d3f13adb7fd0d7902636b79f6b95c40c265eb73b6c35329e4  $RUNNER_TEMP/editor.zip" | sha256sum -c -
+          unzip -q "$RUNNER_TEMP/editor.zip" -d "$RUNNER_TEMP"
+          export GODOT_BIN="$RUNNER_TEMP/Godot_v4.7.2-stable_linux.x86_64"
+          "$GODOT_BIN" --headless --editor --path app --import > "$RUNNER_TEMP/import.log" 2>&1
+          xvfb-run -a -s '-screen 0 1600x1000x24' node tests/black21-shots.mjs 2>&1 | tee "$RUNNER_TEMP/gallery.log"
+          grep BP_GALLERY_OK "$RUNNER_TEMP/gallery.log"
+          if grep -E 'SCRIPT ERROR|SHADER ERROR' "$RUNNER_TEMP/gallery.log"; then exit 1; fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: black21-gallery
+          retention-days: 1
+          path: gallery/*.png

@@ -268,7 +268,7 @@ def generate(base,baked):
         print(detail,len(entries),sum(m[detail]['triangles']for m in entries.values()),'triangles',flush=True)
     total={k:sum(m[k]['uniqueBytes'] for m in entries.values())+(base/k/'hardware.bin').stat().st_size for k in ('Showroom','Race')}
     models=list(entries.values())
-    assert len(models)==87 and all(m['Race']['triangles']<m['Showroom']['triangles'] for m in models)
+    assert len(models)==len(C["cars"]) and all(m['Race']['triangles']<m['Showroom']['triangles'] for m in models)
     manifest=dict(title='Nightline Rush · 車輛素材庫',version=18,author='Nightline Rush / mars-tw',license='CC-BY-SA-4.0',ambientBake=bool(aod),bytesExcludingPaint=total,cars=models)
     (base/'library.json').write_text(json.dumps(manifest,indent=2,ensure_ascii=False)+'\n','utf8')
     print('shared paint sheets',len(list((base/'paint').glob('*.png'))),'file sizes',total,flush=True)

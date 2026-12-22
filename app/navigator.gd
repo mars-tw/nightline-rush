@@ -24,6 +24,7 @@ var course_z=Vector3.BACK
 var upcoming= -1
 var heading=0.
 var map_w=0.
+var out21=[]
 
 func bind(r,config_data,info=false):
 	route=r
@@ -132,8 +133,18 @@ func _draw():
 		for a in 4:
 			for b in 3:draw_rect(Rect2(end+Vector2(5*a-10,5*b-7),Vector2(5,5)),WHITE if (a+b)%2 else Color("14182a"))
 	if !preview&&cars:
+		if config.has("black21"):
+			var b=config.black21
+			var targets=b.barriers.duplicate()
+			if b.proof>0:targets.append([b.proof,2.3 if b.story==2 else -2.3])
+			if b.mode=="relay":targets.append([b.length*.5,0.])
+			for z in b.zones:targets.append([z,0.])
+			for m in targets:
+				if m[0]<d||(!full&&m[0]>d+200.):continue
+				var mark=project(m[0],m[1]*2.4 if !full else 0.)
+				marker(mark,4. if full else 5.,GOLD if m[0]==b.proof else MINT)
 		for i in cars.size():
-			if i==own:continue
+			if i==own||i in out21:continue
 			var car=cars[i]
 			if !full&&(car[0]<d-62||car[0]>d+260):continue
 			var p=project(car[0],car[1]*2.4 if !full else 0.)

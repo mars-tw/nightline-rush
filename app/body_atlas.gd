@@ -10,7 +10,7 @@ var view=0
 var temporary=false
 var groups=[]
 var last_id=""
-const CATEGORIES=[["legend"],["standard"],["rookie","story","rival","apex"],["weekly"],["season","tour","signature"]]
+const CATEGORIES=[["legend"],["standard"],["rookie","story","rival","apex"],["weekly"],["season","tour","signature","black21"]]
 const ANGLES=[-.88,0.,.95,PI*.5]
 const NIGHT=Color("061323e9")
 

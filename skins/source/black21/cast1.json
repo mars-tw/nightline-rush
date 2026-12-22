@@ -1,0 +1,19 @@
+{
+  "file": "app/art/black21/cast1.png",
+  "author": "Nightline Rush / mars-tw",
+  "license": "CC-BY-SA-4.0",
+  "origin": "Original GPT Image generation, Nightline 21",
+  "prompt": "Create a single square character expression sprite atlas for a premium original Taiwanese night racing visual novel. EXACTLY 16 painted head and shoulders bust portraits, regularly spaced edge-to-edge in a strict 4 by 4 matrix of 16 IDENTICAL SQUARE CELLS. No lines, gaps, border, letters, symbols, numbers or captions, solid very dark navy backgrounds. Each portrait fills its own quarter-width and quarter-height; no overlap. Faces centered with entire hair visible, shoulders at bottom of cell. Professional high fidelity cinematic adult anime concept art, crisp ink, sophisticated facial anatomy, subtle cel shading and painted highlights, dramatic blue rim light with warm bounce and distinct costume design. 4 different people total. EACH ROW IS THE SAME PERSON FOUR TIMES across with same hairstyle and clothing, different emotions. In every row column 1 calm thoughtful, column 2 cocky smirk, column 3 distressed and tense, column 4 smiling with relief. Distinct faces, adult motorsport professionals, no brands. From top to bottom: row 1 Black American man with very short cropped hair and a trimmed goatee, 37, tangerine racing suit. Row 2 Italian woman with long wavy chestnut hair, 34, burgundy racing suit. Row 3 German man, 40, sandy blond slicked hair, rectangular glasses and blue white overalls. Row 4 English man, 29, red tousled curls, freckles, emerald green brown jacket.",
+  "rows": [
+    4,
+    5,
+    6,
+    7
+  ],
+  "columns": [
+    "calm",
+    "challenge",
+    "alarm",
+    "relief"
+  ]
+}

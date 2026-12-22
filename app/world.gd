@@ -3,6 +3,7 @@ extends Node3D
 var library: Dictionary
 var camera: Camera3D
 var vehicles: Array=[]
+var finishes21={}
 var tires: Array=[]
 var cfg: Dictionary={}
 const Road=preload("res://highway.gd")
@@ -143,6 +144,16 @@ func build_car(c:Dictionary,high=false,paint={},fit=[],number=-1):
 	c.spray=library.league.palette[mods[0]]
 	c.contrast=library.league.trims[mods[0]]
 	var root=Coach.assemble(c,high,is_garage,tires)
+	var finish_id=int(c.get("finish21",finishes21.get(c.id,0)))
+	if c.source=="black21"&&finish_id!=0:
+		var paint21=root.get_meta("moving_paint")
+		if paint21:
+			var gold=finish_id<0
+			var tint=Color("10121c") if gold else Color.from_hsv(fposmod(.117*finish_id,.99),.82,.97)
+			paint21.set_shader_parameter("pigment",tint)
+			paint21.set_shader_parameter("metal",.96)
+			paint21.set_shader_parameter("gloss",.98)
+			paint21.set_shader_parameter("ink_settings",Vector4(.90 if gold else .64,1. if gold else .23,c.shell.fore*.01,c.shell.hood*.01))
 	car_root.add_child(root)
 	var gt=int(c.tier)>=4||c.source=="rival"
 	var mounts=root.get_meta("mounts")
@@ -327,6 +338,8 @@ func race(data):
 		var info=data.grid[i]
 		var entry=library.cars[info.id].duplicate()
 		entry.film=info.get("film",0)
+		if info.has("finish21"):entry.finish21=info.finish21
+		if info.get("police",false):entry.mark="PATROL";entry.film=5
 		var car=build_car(entry,i==int(data.you),info.get("paint",{}),info.get("kit",[]),int(info.get("number",-1)))
 		vehicles.append(car)
 		if i!=int(data.you):
@@ -336,6 +349,8 @@ func race(data):
 			tag.font_size=32
 			tag.name="RacerTag"
 			tag.modulate=Color("f5ff63") if info.get("lead",false) else (Color("fcda83") if !info.h else Color("bafd41"))
+			if info.get("ally",false):tag.modulate=Color("5af9ff")
+			if info.get("police",false):tag.modulate=Color("8fcaff")
 			tag.position.y=2.15
 			tag.billboard=BaseMaterial3D.BILLBOARD_ENABLED
 			tag.pixel_size=.011
@@ -386,3 +401,19 @@ func _process(dt):
 		scene_t+=dt
 		hero.rotation.y=garage_angle+.062*sin(scene_t*.59)
 
+
+func exchange21(details):
+	var car=library.cars[details.id].duplicate()
+	car.film=details.get("film",0)
+	car.finish21=details.get("finish21",0)
+	var old=vehicles[0]
+	var next=build_car(car,true,details.get("paint",{}),details.get("kit",[]))
+	var wheels=tires.slice(tires.size()-4)
+	tires.resize(tires.size()-4)
+	for j in 4:tires[j]=wheels[j]
+	next.transform=old.transform
+	vehicles[0]=next
+	old.visible=false
+	old.queue_free()
+	ride.wheel_marks=[]
+	ride.footprints[0]=[]

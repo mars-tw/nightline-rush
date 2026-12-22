@@ -11,7 +11,7 @@ function mesh(path){
  return {g,b}
 }
 test('fleet 18 bodies, per-vehicle sockets and interchangeable kit mounts',()=>{
- assert.equal(Object.keys(plans).length,87)
+ assert.equal(Object.keys(plans).length,95)
  for(const [id,c] of Object.entries(plans)){
   assert.equal(Object.keys(c.decalZones).length,5)
   assert.equal(c.decalZones.Door.origin[0],-c.decalZones.DoorL.origin[0])

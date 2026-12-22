@@ -71,7 +71,7 @@ export function deviceAction(snapshot,a,key,now){
   p.offline=true
   const c=current(now)
   const out=perform(p,a,c,now,false,{newKey:()=>key,rand:Math.random})
-  if(a.op==='start')out.transport='solo'
+  if(a.op==='start'||a.op==='bp'&&a.type==='start')out.transport='solo'
   return {data:JSON.stringify(p),payload:response(p,c,now,out)}
  }catch(err){
   const code=['locked','funds','tickets','rotation','expired','online','car','invalid'].includes(err.message)?err.message:'save'

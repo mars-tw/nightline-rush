@@ -138,12 +138,14 @@ import {chronicles} from './chronicles.mjs'
 const stories=chronicles(cars,npc,missions)
 // New circuits append only. Save files and records retain every older index.
 places.push(['高雄・星港跨海橋','Kaohsiung · Starport'],['花蓮・斷崖霧線','Hualien · Mistline'],['大阪・環灣隧道','Osaka · Bayside'])
+import {fleet21} from './black21/fleet.mjs'
+fleet21(cars)
 const blueprints=JSON.parse(readFileSync(new URL('../skins/source/coachwork.json',import.meta.url))).cars
 if(Object.keys(blueprints).length!==Object.keys(cars).length)throw Error('missing body profiles')
 // The physical atlas layout is editable in the source files. Never assign wraps by catalogue order.
 const originals=new Map()
 const claimed=new Set()
-for(let panel=0;panel<=22;panel++){
+for(let panel=0;panel<=24;panel++){
  if(panel===4)continue // four optional, recolourable workshop finishes
  const page=JSON.parse(readFileSync(new URL('../skins/source/panel'+panel+'.json',import.meta.url)))
  if(page.file!=='app/art/lacquer/panel'+panel+'.png'||page.strips?.length!==4)throw Error('Invalid sheet '+panel)
@@ -165,7 +167,8 @@ for(const c of Object.values(cars)){
  c.body=c.id
  c.shell={belt:plan.belt,hood:plan.base*.5+plan.fore+plan.windshield,name:plan.name,shape:plan.shape,base:plan.base,fore:plan.fore,aft:plan.aft,width:plan.width,height:plan.height,length:plan.base+plan.fore+plan.aft,head:plan.head,tail:plan.lamps,feature:plan.feature}
 }
-const data={stories,league,teams,places,slots,tiers,cars,missions,weeks,decals,npc,endings,tour,scenery}
+import {campaign} from './black21/story.mjs'
+const data={black21:campaign(),stories,league,teams,places,slots,tiers,cars,missions,weeks,decals,npc,endings,tour,scenery}
 writeFileSync(new URL('../app/data/catalog.json',import.meta.url),JSON.stringify(data,null,1)+'\n')
 console.log('missions',missions.length,'cars',Object.keys(cars).length)
 

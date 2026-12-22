@@ -95,7 +95,7 @@ export function createPreview(path=':memory:',now=Date.now,exhibition=false){
     room=lobby.find(r=>r.people.some(p=>p.user===id&&p.run.key===run.key))||lobby.find(r=>!r.sim)
     if(!room){
      room=new Room(run.mid,run.track,match&&run.mid!=='play3',(peer,result,n,ranked)=>{
-      const p=load(peer.user),t=now(),c=current(t),out=settle(p,peer.run.key,result,n,ranked,c)
+      const p=load(peer.user),t=now(),c=current(t),out=settle(p,peer.run.key,result,n,ranked,{...c,startTime:t})
       put(peer.user,p)
       if(peer.run.spec.series!==1&&signature(p.car)||!peer.run.spec.era&&C.cars[p.car]?.source==='legend')p.car='c01'
       return view(response(p,c,t,out),peer.run.spec.series===1,!!peer.run.spec.era)
@@ -115,7 +115,7 @@ if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url)){
  const args=process.argv.slice(2),dir=fileURLToPath(new URL('..',import.meta.url))
  const exhibition=args.includes('--atlas')?'atelier':args.includes('--arcade')?(args.includes('--tour')?'tour-demo':'arcade'):args.includes('--showroom')?'showroom':args.includes('--exhibition')
  const preview=createPreview(args.includes('--qa')||exhibition?':memory:':join(home,args.includes('--tour')?'tour.sqlite':'preview.sqlite'),Date.now,exhibition)
- const binary=join(dir,'release',args.includes('--modular')?'NightlineRush-Modular.exe':args.includes('--detail')?'NightlineRush-Detail.exe':args.includes('--paint')?'NightlineRush-Paint.exe':args.includes('--studio')?'NightlineRush-Studio.exe':args.includes('--chronicles')?'NightlineRush-Chronicles.exe':args.includes('--rivals')?'NightlineRush-Rivals.exe':args.includes('--sound')?'NightlineRush-Sound.exe':args.includes('--pro')?'NightlineRush-Pro.exe':args.includes('--night')?'NightlineRush-Night.exe':args.includes('--tour')?'NightlineRush-Tour.exe':args.includes('--arcade')?'NightlineRush-Arcade.exe':'NightlineRush.exe')
+ const binary=join(dir,'release',args.includes('--black21')?'NightlineRush-Black21.exe':args.includes('--modular')?'NightlineRush-Modular.exe':args.includes('--detail')?'NightlineRush-Detail.exe':args.includes('--paint')?'NightlineRush-Paint.exe':args.includes('--studio')?'NightlineRush-Studio.exe':args.includes('--chronicles')?'NightlineRush-Chronicles.exe':args.includes('--rivals')?'NightlineRush-Rivals.exe':args.includes('--sound')?'NightlineRush-Sound.exe':args.includes('--pro')?'NightlineRush-Pro.exe':args.includes('--night')?'NightlineRush-Night.exe':args.includes('--tour')?'NightlineRush-Tour.exe':args.includes('--arcade')?'NightlineRush-Arcade.exe':'NightlineRush.exe')
  const movie=args.includes('--qa')&&args.includes('--view=movie')&&!args.includes('--sample')
  const filmPath=args.find(x=>x.startsWith('--shots='))?.slice(8)
  const engine=process.env.GODOT||'godot'

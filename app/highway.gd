@@ -251,6 +251,7 @@ func extend(ahead:float):
 			var tunnel=underground(d)
 			var curve_here=curve(d)
 			if cfg.has("challenge"):challenge_marks(d,cfg.challenge)
+			if cfg.has("black21"):campaign_gates(d,cfg.black21)
 			for s in [-1,1]:
 				vista.stretch(self,d,s,a,b,r,t,f,tunnel,rng)
 				if tunnel:
@@ -368,3 +369,37 @@ func asphalt_y(point:Vector3,d:float)->float:
 	var up=lateral.cross(center(d+1.)-center(d-1.)).normalized()
 	return point.y-(point-center(d)).dot(up)/up.y
 
+
+func campaign_gates(d,m):
+	for pair in m.barriers:
+		if pair[0]<d||pair[0]>=d+4:continue
+		var z=float(pair[0])
+		var axis=right(z)
+		for side in [-1,1]:
+			var x=pair[1]+pair[2]*side
+			var p=loc(z,x,.045)
+			var count=ceili((7.7-absf(x))/.54)
+			for part in count:
+				var start=p+axis*(.54*part*side)
+				var end=start+axis*(.54*side)
+				var height=Vector3.UP*.85
+				plane(start,end,end+height,start+height,Color("ee5033") if part%2 else WHITE)
+				plane(start+height,end+height,end+height+Vector3.FORWARD*.4,start+height+Vector3.FORWARD*.4,INK)
+			var rim=p+Vector3.UP
+			plane(rim,rim+axis*.16,rim+axis*.16+Vector3.UP*1.77,rim+Vector3.UP*1.77,Color("34e3ff"))
+	var markers=[]
+	if m.proof>0:markers.append([m.proof,2.3 if m.story==2 else -2.3,3.3,Color("ffc443"),"SCAN"])
+	if m.mode=="relay":markers.append([m.length*.5,0.,6.55,Color("bcfa52"),"RELAY"])
+	for z in m.zones:markers.append([z,0.,6.55,Color("68e8ff"),"ESCAPE"])
+	for gate in markers:
+		if gate[0]<d||gate[0]>=d+4:continue
+		var z=gate[0]
+		var p=loc(z,gate[1],.05)
+		var ax=right(z)
+		for side in [-1,1]:
+			var post=p+ax*side*gate[2]
+			var top=post+Vector3.UP*4.45
+			plane(post,post+ax*.14,top+ax*.14,top,gate[3])
+		var high=p+Vector3.UP*4.45
+		plane(high-ax*gate[2],high+ax*gate[2],high+ax*gate[2]+Vector3.UP*.23,high-ax*gate[2]+Vector3.UP*.23,gate[3])
+		text_sign(z,gate[1],5.2,gate[4],.009,gate[3])

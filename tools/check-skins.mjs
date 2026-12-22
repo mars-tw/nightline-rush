@@ -63,7 +63,7 @@ const shapes=JSON.parse(profiles)
 assert.equal(shapes.license,spec.license)
 assert.deepEqual(Object.keys(shapes.cars).sort(),Object.keys(catalog.cars).sort(),'One profile per car')
 const assigned=new Set(), masters=new Set(), plates=new Map()
-for(let n=0;n<=22;n++){
+for(let n=0;n<=24;n++){
  const path='app/art/lacquer/panel'+n+'.png'
  assert(listed.has(path),'Unlisted artwork '+path)
  const entry=spec.files.find(a=>a.path===path)

@@ -111,6 +111,7 @@ var reconnect=0
 var meta={}
 var pause_confirm=false
 var loop=preload("res://soundtrack.gd").new()
+var black=preload("res://black21.gd").new()
 var book=preload("res://driver_book.gd").new()
 var atlas=preload("res://body_atlas.gd").new()
 var design_demo=false
@@ -214,7 +215,7 @@ func _ready():
 		if x=="--showroom"&&OS.get_name()!="iOS":showroom=true
 		if x=="--en":lang=1
 	if OS.get_name()=="Windows"&&OS.get_executable_path().get_file().to_lower()=="nightlinerush-arcade.exe":arcade_preview=true
-	if OS.get_name()=="Windows"&&OS.get_executable_path().get_file().to_lower() in ["nightlinerush-tour.exe","nightlinerush-night.exe","nightlinerush-pro.exe","nightlinerush-sound.exe","nightlinerush-rivals.exe","nightlinerush-chronicles.exe","nightlinerush-studio.exe","nightlinerush-paint.exe","nightlinerush-detail.exe","nightlinerush-modular.exe"]:tour_preview=true
+	if OS.get_name()=="Windows"&&OS.get_executable_path().get_file().to_lower() in ["nightlinerush-tour.exe","nightlinerush-night.exe","nightlinerush-pro.exe","nightlinerush-sound.exe","nightlinerush-rivals.exe","nightlinerush-chronicles.exe","nightlinerush-studio.exe","nightlinerush-paint.exe","nightlinerush-detail.exe","nightlinerush-modular.exe","nightlinerush-black21.exe"]:tour_preview=true
 	lang=int(ProjectSettings.get_setting("nightline/language",lang))
 	if OS.get_name()=="iOS":lang=0 if OS.get_locale_language().begins_with("zh") else 1
 	if drive_config.load(DRIVE_PREFS)==OK:
@@ -233,8 +234,9 @@ func _ready():
 		await RenderingServer.frame_post_draw
 		await get_tree().process_frame
 		trace_stage("title_drawn")
-	UI=ThemeDB.fallback_font if native_enabled&&lang==1 else load("res://art/Noto.otf")
+	UI=load("res://art/Noto.otf")
 	C=JSON.parse_string(FileAccess.get_file_as_string("res://data/catalog.json"))
+	black.g=self
 	for item in C.missions:missions[item.id]=item
 	if native_enabled:
 		welcome()
@@ -478,10 +480,10 @@ func clear(page,black_apex=false):
 		first_race_frame=false
 		engine.stop();road_noise.stop();tires_audio.stop();contact_audio.stop()
 		scene_view.material=null
-		show_world(page in ["home","garage","paint","arcade","tour_car","prize","bodykit","contracts","trophy","chapter","chapter_end","atlas"])
+		show_world(page in ["home","garage","paint","arcade","tour_car","prize","bodykit","contracts","trophy","chapter","chapter_end","atlas","bp_studio","bp_film"])
 		backdrop.texture=PORT
 		backdrop.modulate=Color.WHITE
-		if page not in ["home","garage","paint","arcade","apex","details","tour_car","prize","bodykit","contracts","trophy","chapter","chapter_end","atlas"]:shade(Color("070d19f9"),Color("0a1225d8"))
+		if page not in ["home","garage","paint","arcade","apex","details","tour_car","prize","bodykit","contracts","trophy","chapter","chapter_end","atlas","bp_studio","bp_film"]:shade(Color("070d19f9"),Color("0a1225d8"))
 
 func status(title,tab=0):
 	block(-1200,-500,4000,583,Color("080e1beb"))
@@ -528,12 +530,16 @@ func received(_result,code,_headers,body):
 			p={}
 			token=""
 		if p.is_empty():welcome()
-		elif current=="race":races()
+		elif current=="race":
+			if black.running:stop_race()
+			else:races()
 		elif current=="ad_loading":show_pool()
 		toast(tr2(errors.get(reason,"連線失敗，請重試"),"Request failed · "+reason));return
 	if obj.has("token"):token=obj.token
 	if obj.has("rows"):board=obj.rows
-	if obj.has("p"):ctx=obj;p=ctx.p
+	if obj.has("p"):
+		ctx=obj;p=ctx.p
+		if world:world.finishes21=p.get("campaign21",{}).get("finishes",{})
 	if next_call.is_valid():next_call.call()
 func act(a,cb):send(a,cb)
 func practice():
@@ -745,6 +751,8 @@ func home():
 	btn(1155,15,97,50,tr2("EN","繁中"),language,PANEL,20)
 	btn(1266,15,120,50,tr2("設定","Settings"),settings,PANEL,20)
 	txt(63,133,580,39,"WORLD SERIES   /   S"+num(ctx.clock.season+1)+"     •     WEEK "+num(ctx.clock.w),26,LIME,true)
+	if (device_save||local)&&p.has("campaign21"):
+		btn(1064,371,302,84,tr2("黑峰密令","BLACK APEX")+"    /    %02d"%p.campaign21.stars.size(),black.enter,Color("46211e"),24,GOLD)
 	if ctx.has("chronicle"):btn(1064,281,302,74,tr2("車手列傳","Driver stories")+"    %02d/16"%book.total(),book.board,LIME,23)
 	if ctx.has("series"):btn(1064,192,302,73,tr2("車手挑戰賽  〉","Rival keys   ›"),contracts,GOLD,25)
 	btn(1064,107,302,66,tr2("每日與每週任務","Daily & weekly"),tasks,Color("0a1122e9"),22,AQUA)
@@ -1000,10 +1008,13 @@ func car_page():
 	btn(57,572,146,76,"‹",func():current_car=posmod(current_car-1,p.cars.size());car_page(),PANEL,35)
 	btn(221,572,146,76,"›",func():current_car=(current_car+1)%p.cars.size();car_page(),PANEL,35)
 	if ctx.has("series"):btn(57,113,329,72,tr2("外觀改裝","Body workshop"),begin_kit.bind(id),GOLD,24)
-	btn(405,113,345,72,tr2("車身圖鑑","Car index")+"    /    87",func():atlas.open(self,id,design_demo),PANEL,23,AQUA)
+	btn(405,113,345,72,tr2("車身圖鑑","Car index")+"    /    "+str(C.cars.size()),func():atlas.open(self,id,design_demo),PANEL,23,AQUA)
 	btn(388,572,363,76,tr2("痛車貼紙","Livery studio"),paint_editor if p.car==id else null)
 	txt(61,652,688,44,tr2("展示模式，進度不存檔。左右拖曳旋轉車身。","Showroom. Progress is temporary. Drag to rotate.") if showroom else tr2("在車身上左右拖曳旋轉視角","Drag across the car to rotate"),19,HINT)
 func part_label(z):
+	if z.src=="black21":
+		var n=int(str(z.model).trim_prefix("relic"))
+		return "SS  "+l(C.black21.parts[n].name)+"  Lv."+str(int(z.level))
 	return ("SS+" if z.t==5 else C.tiers[z.t])+"  "+l(C.slots[z.slot])+"  Lv."+str(int(z.level))
 func tuning():
 	clear("tuning")
@@ -1025,12 +1036,13 @@ func tuning():
 	var z=arr[part_index]
 	var power=([8,7,8,7,8,7,7,6,8][selected_slot]-[6,5,4,2,0,-.5][z.t])*(.5+z.level*.05)
 	txt(779,111,606,61,part_label(z)+"    +%0.2f%%"%power,28,RANKS[z.t])
-	txt(780,178,590,44,tr2("點一下副屬性可鎖定一條","Tap a bonus to lock it")+"    /    "+z.src,20,HINT)
+	txt(780,178,590,44,tr2("黑峰限定配件 · 固定屬性","Black Apex · fixed bonuses") if z.src=="black21" else tr2("點一下副屬性可鎖定一條","Tap a bonus to lock it")+"    /    "+z.src,20,HINT)
 	for i in z.mods.size():
 		var v=z.mods[i]
 		var labels=tr2("起步|出彎|濕地|轉向|制動|氮氣|甩尾","Launch|Exit|Rain|Steering|Braking|Nitro|Drift").split("|")
 		btn(779,238+i*60,597,53,labels[v[0]]+"    +%.1f%%"%(v[1]/10.0)+("     ◇" if lock==i else ""),func():lock=-1 if lock==i else i;tuning(),Color("344861") if lock==i else PANEL,20)
 	for i in 4:
+		if z.src=="black21"&&i>=2:continue
 		var action=["equip","upgrade","roll","scrap"][i]
 		var word=[tr2("裝備","Equip"),tr2("升級","Upgrade")+"  "+str(int(z.level*250))+" CR",tr2("重洗   −8 材料","Reroll   −8"),tr2("拆解","Scrap")][i]
 		var go=func():act({"op":"tune","id":z.id,"mode":action,"lock":lock},tuning)
@@ -1217,7 +1229,10 @@ func stop_race():
 		else:welcome()
 		return
 	packet={};mask=0
-	if training:school()
+	if black.running:
+		black.running=false
+		black.brief()
+	elif training:school()
 	elif m.get("kind","")=="chronicle":book.open_stage(int(m.stage))
 	elif m.get("kind","")=="contract":contracts()
 	elif in_sprint:arcade_menu()
@@ -1299,6 +1314,7 @@ func build_hud():
 		meta.lesson=txt(478,174,484,52,"",23,WHITE,false,1)
 	elif m.goal!="finish"&&!m.has("challenge"):txt(276,114,280,45,goal(m.goal),20,WHITE)
 	if world.ride:attach_navigation()
+	if packet.cfg.has("black21"):black.create_hud()
 	if m.kind=="chronicle":
 		var focus=C.npc[m.person]
 		var evolution=C.stories.roster[m.person]
@@ -1346,6 +1362,7 @@ func controls(dt):
 func _input(e):
 	if e is InputEventKey&&e.pressed&&!e.echo:
 		if e.keycode==KEY_ESCAPE:
+			if current.begins_with("bp_"):black.back();return
 			if current=="atlas":atlas.leave();return
 			if current in ["race","wait"]:stop_race()
 			elif current in ["chapter","chapter_end","atlas"]:book.board()
@@ -1370,7 +1387,7 @@ func _input(e):
 		elif current in ["details","tour_brief"]&&e.keycode==KEY_ENTER:start_race(false)
 		elif current=="tour"&&e.keycode==KEY_ENTER:select_stage()
 		elif current=="race"&&e.keycode==KEY_M&&meta.has("radar"):meta.radar.full=!meta.radar.full
-	if current in ["home","garage","paint","arcade","tour_car","prize","bodykit","contracts","trophy","chapter","chapter_end","atlas"]:
+	if current in ["home","garage","paint","arcade","tour_car","prize","bodykit","contracts","trophy","chapter","chapter_end","atlas","bp_studio","bp_film"]:
 		if current=="atlas"&&(atlas.showing_print||atlas.close_view):return
 		if e is InputEventMouseMotion&&e.button_mask==MOUSE_BUTTON_MASK_LEFT:world.garage_angle+=e.relative.x*.006
 		if e is InputEventScreenDrag:world.garage_angle+=e.relative.x*.006
@@ -1392,6 +1409,7 @@ func _input(e):
 
 func _process(dt):
 	if replaying:return
+	if current.begins_with("bp_"):black.advance(dt)
 	if current=="drive_settings"&&pad:
 		pad.sample(dt,50.,75.,1,-1.)
 	if native_enabled&&scene_ready:native_events()
@@ -1445,6 +1463,9 @@ func _process(dt):
 		elapsed=0
 	for i in pos.size():
 		var row=snap.cars[i]
+		if snap.has("black21")&&snap.black21.switch>0:
+			pos[i]=row.duplicate()
+			continue
 		var lead=0. if row[13]>0. else minf(.064,packet_age)
 		var predicted=row[0]+row[2]*lead
 		var gain=1.-exp(-dt*35.)
@@ -1456,6 +1477,7 @@ func _process(dt):
 			else:pos[i][j]=row[j]
 	render_race(dt)
 func render_race(dt):
+	if packet.cfg.has("black21"):black.update_race()
 	world.drive(pos,player,dt,mask)
 	var car=pos[player]
 	if meta.has("radar"):update_navigation(car)
@@ -1488,6 +1510,14 @@ func render_race(dt):
 	meta.place.text="%d  /  %d"%[snap.order.find(float(player))+1,pos.size()]
 	meta.time.text="%05.2f S     /     %d M"%[snap.tick*.05,maxi(0,int(packet.cfg.length-car[0]))]
 	meta.bar.size.x=clampf(car[0]/packet.cfg.length*504,1,504)
+	if snap.has("black21"):
+		var progress21=snap.black21
+		if packet.cfg.black21.mode=="survive":
+			meta.place.text="%d / %d"%[snap.order.find(float(player))+1,6-progress21.out.size()]
+			meta.time.text="%.1f S     /     150 S"%(progress21.rawTicks*.05)
+			meta.bar.size.x=clampf(progress21.rawTicks/3000.*504,1,504)
+		else:
+			meta.time.text="%05.2f S    /    %d M"%[progress21.rawTicks*.05,maxi(0,int(packet.cfg.length-car[0]))]
 	if world.ride:
 		meta.gauge.display(car,mask,dt,world.ride,countdown)
 		loop.driving(car[23],bool(mask&4)&&car[2]>10,car[18],car[17],dt)
@@ -1510,6 +1540,10 @@ func render_race(dt):
 		if car[4]!=0:meta.cue.text="DRIFT   %d M"%car[10]
 	if packet.cfg.items&&!pad:buttons[32].text=tr2("等待道具|衝刺|護盾|干擾|充能|抓地","Item|Sprint|Shield|Slow|Nitro|Grip").split("|")[int(car[6])]
 func results():
+	if ctx.out is Dictionary&&ctx.out.has("bp"):
+		black.running=false
+		black.results()
+		return
 	if m.get("kind","")=="chronicle":book.results();return
 	if m.get("kind","")=="contract":contract_result();return
 	if m.get("kind","")=="tour":tour_results(ctx.out);return

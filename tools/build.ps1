@@ -1,4 +1,4 @@
-param([ValidateSet("Windows","iOS","Both","Arcade","Tour","Night","Pro","Sound","Rivals","Chronicles","Studio","Paint","Detail","Modular")][string]$Target="Both",[string]$Engine=$env:GODOT,[switch]$Store,[switch]$TestFlight,[ValidatePattern('^ios(-[0-9]+)?$')][string]$IosOutput='ios')
+param([ValidateSet("Windows","iOS","Both","Black21","Arcade","Tour","Night","Pro","Sound","Rivals","Chronicles","Studio","Paint","Detail","Modular")][string]$Target="Both",[string]$Engine=$env:GODOT,[switch]$Store,[switch]$TestFlight,[ValidatePattern('^ios(-[0-9]+)?$')][string]$IosOutput='ios')
 $ErrorActionPreference='Stop'
 if($TestFlight -and $Store){throw 'Choose either Store or TestFlight'}
 $root=Split-Path -Parent $PSScriptRoot
@@ -23,7 +23,9 @@ if($Target -ne 'iOS'){
       $config=[Text.Encoding]::UTF8.GetString($before).Replace('[preset.0.options]',"[preset.0.options]`ncustom_template/release=`"$($template.Replace('\','/'))`"")
       [IO.File]::WriteAllText($preset,$config,[Text.UTF8Encoding]::new($false))
     }
-    if($Target -eq 'Modular'){
+    if($Target -eq 'Black21'){
+      Invoke-NightlineEngine --export-release Windows ../release/NightlineRush-Black21.exe
+    }elseif($Target -eq 'Modular'){
       Invoke-NightlineEngine --export-release Windows ../release/NightlineRush-Modular.exe
     }elseif($Target -eq 'Detail'){
       Invoke-NightlineEngine --export-release Windows ../release/NightlineRush-Detail.exe

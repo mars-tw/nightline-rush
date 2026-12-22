@@ -34,6 +34,7 @@ var springs=[]
 var occlusion:ImmediateMesh
 var release=0.
 var rolling=0.
+var withdrawn21=[]
 var drift_pull=0.
 var exit_lens=0.
 
@@ -123,14 +124,16 @@ func follow(cars,idx,dt,input,vehicles,tires):
 			springs.append([Vector3.ZERO,Vector3.ZERO,0.])
 			footprints.append([])
 		var gap=d-dist
-		c.visible=gap>-8.0&&gap<187.
+		c.visible=gap>-8.0&&gap<187.&&i not in withdrawn21
 		# A chasing rival behind our bumper must never pass through the chase lens.
 		if i!=idx&&gap< -2.5&&absf(k[1]-side)<1.92:c.visible=false
 		if !c.visible:continue
 		var stop_lamp=c.get_meta("stop_lamp")
 		var braking=(input&12)!=0 if i==idx else k[2]<c.get_meta("last_pace",k[2])-dt*5.
 		c.set_meta("last_pace",k[2])
-		if stop_lamp:stop_lamp.set_shader_parameter("lamp",2.5 if braking else .72)
+		if stop_lamp:
+			var pulse=route.cfg.has("black21")&&route.cfg.black21.mode=="hunt"&&i!=idx
+			stop_lamp.set_shader_parameter("lamp",(3. if sin(time*19+i)>0. else .28) if pulse else (2.5 if braking else .72))
 		var covered=route.underground(d)
 		if covered!=c.get_meta("covered",false):
 			c.set_meta("covered",covered)

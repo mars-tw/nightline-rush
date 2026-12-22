@@ -11,7 +11,7 @@ import {buildSync} from 'esbuild'
 const epoch=Date.UTC(2026,11,20),c=current(epoch)
 const spec={...setup(profile()),motion:3,tour:1}
 test('18 route presets and three new arcs have exact map previews, geometry and reachable markers',()=>{
- assert.equal(C.places.length,18);assert.equal(C.missions.length,517);assert.equal(Object.keys(C.cars).length,87)
+ assert.equal(C.places.length,18);assert.equal(C.missions.length,517);assert.equal(Object.keys(C.cars).length,95)
  const layouts=new Set()
  for(const district of C.tour){
   assert.equal(C.cars[district.car].source,'tour')

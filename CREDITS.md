@@ -16,3 +16,7 @@
 - [第十七版](docs/DETAIL.md) 的輪胎、輪圈、燈具、卡鉗與車漆效果由 Nightline Rush / mars-tw 製作。幾何原檔在 tools/coachwork.py，材質原檔在 app/motors。沿用既有 87 幅原廠彩繪。可授權的新增造型採 CC BY-SA 4.0。
 - [車輛素材庫 18](docs/FLEET.md) 由 Nightline Rush / mars-tw 製作，沿用原創車身、輪組與彩繪。GPUtw.ai 提供雲端算力，環境遮光使用自製 CUDA 程式，預覽使用 Blender Cycles 算圖。幾何、遮光與可授權插畫採 CC BY-SA 4.0，程式採 AGPL-3.0-only。
 - [第十九版模組工坊](docs/MODULES.md) 的白模、選配定位、車漆與接地查表由 Nightline Rush / mars-tw 製作，使用 GPUtw.ai 的 NVIDIA RTX 5090 與 Blender Cycles。製作程式和可編輯配置位於 tools/modules、app/data/modules.json 和 skins/source。白模與可授權預覽採 CC BY-SA 4.0，程式採 AGPL-3.0-only。
+
+## Black Apex / Second Ten (21)
+
+Original additional body profiles, geometry, sockets, six mechanical assemblies, eight wrap paintings and sixteen character expression sets by Nightline Rush / mars-tw. CC BY-SA 4.0. The six original texture sheets were generated using OpenAI image generation. Source PNGs, prompts and layout metadata are supplied with the artwork. See docs/BLACK21.md for the rebuild sequence and skins/manifest.json for individual source paths. No third-party vehicle body or character assets are required by this chapter.

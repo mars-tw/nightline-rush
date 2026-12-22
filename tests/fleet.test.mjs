@@ -10,7 +10,7 @@ const d=JSON.parse(read(root+'fields.json'))
 const catalog=JSON.parse(read('app/data/catalog.json'))
 test('GPU bake matches every shell, car, sample count and corresponding source kernel',()=>{
  assert.deepEqual(Object.keys(d.cars).sort(),Object.keys(catalog.cars).sort())
- assert.equal(Object.keys(d.cars).length,87)
+ assert.equal(Object.keys(d.cars).length,95)
  assert.equal(d.license,'CC-BY-SA-4.0')
  assert.equal(d.archive,digest(read(root+'accessibility.npz')))
  assert.equal(d.kernel,digest(read('tools/baking/visibility.cu').toString().replaceAll('\r\n','\n')))
@@ -22,7 +22,7 @@ test('GPU bake matches every shell, car, sample count and corresponding source k
   total+=c.cells
   fields.add(c.field)
  }
- assert.equal(fields.size,87)
+ assert.equal(fields.size,95)
  assert.equal(total,d.samples)
  assert.equal(total*d.raysPerSample,d.rays)
 })

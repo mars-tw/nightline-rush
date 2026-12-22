@@ -1,3 +1,4 @@
+import {act21,settle21,init21} from './black21.mjs'
 import {C,byId,storyProgress,guard,apply,unlocked,profile,refresh,clock,setup,adCredit,finish,rotation} from './domain.mjs'
 import {makeRace,replay} from './race.mjs'
 export const version=1
@@ -48,6 +49,10 @@ export function start(p,a,c,now,ranked=false,newKey=()=>crypto.randomUUID()){
 }
 export function perform(p,a,c,now,local=false,device=null){
  refresh(p,c)
+ if(local||device&&p.offline){
+  init21(p,now)
+  if(a.op==='bp')return act21(p,a,c,now,device?.newKey?.()??crypto.randomUUID(),setup)
+ }
  if(a.op==='start')return start(p,a,c,now,false,device?.newKey)
  if(a.op==='finish'){
   guard(p.run&&p.run.key===a.key&&now-p.run.ts<600000,'expired')
@@ -55,7 +60,10 @@ export function perform(p,a,c,now,local=false,device=null){
   guard(m.kind!=='event'||p.run.cycle===c.cycle,'rotation')
   const res=replay(makeRace(m,[spec],C.npc,track),a.inputs)
   guard(now-ts>=(res.time-.5)*1000,'time')
-  p.run=null;return finish(p,m,res,c,1,false,device?.rand)
+  const snapshot=p.run
+  p.run=null
+  if(spec.bp)return settle21(p,snapshot,res,now,device?.rand)
+  return finish(p,m,res,c,1,false,device?.rand)
  }
  if(a.op==='previewAd'&&local){adCredit(p,c,now,crypto.randomUUID());return []}
  if(a.op==='profile')return []
@@ -71,5 +79,6 @@ export function settle(p,key,res,n,ranked,c){
  const m=byId[run.mid]
  if(m.kind==='event')guard(c.cycle===run.cycle,'rotation')
  p.run=null;refresh(p,c)
+ if(run.spec.bp)return settle21(p,run,res,c.startTime??run.ts)
  return finish(p,m,res,c,n,ranked)
 }

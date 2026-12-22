@@ -13,12 +13,12 @@
     "sky visibility U8"
   ],
   "raysPerSample": 4096,
-  "samples": 1615881,
-  "rays": 6618648576,
+  "samples": 1765802,
+  "rays": 7232724992,
   "kernel": "011d1674d98fb510447aa2e9ecef0be353a2672cb4ef8e7584d1422dccf76e7f",
   "input": "84e3dc15800ffe3eb87315b678414c67d5a05b65951e52c6c86a7f81743321c6",
   "result": "9f01e8bb703794a231358fc2eb16cdfc2246e5167b9faaf35f5ba7c46fe1829f",
-  "archive": "1ef4ee6b15291e27aa387ef1259ac652b997a5d4a95916497b0a9cec19467f29",
+  "archive": "4e015d466843132003d4cb211cb034fdc61948690d2bc0b844ef98a667b87592",
   "cars": {
     "ace01": {
       "source": "1b7e20a28540097b2203a46f920fd82fa07f1afb9424959297d582ae68df5c8a",
@@ -628,6 +628,76 @@
       "cells": 21183,
       "meanAmbient": 0.32775,
       "meanSky": 0.39
+    },
+    "bp01": {
+      "source": "311d76b5ce414f1ad044f0e99c6c2fbc51467073f86621604cfd54320f08d906",
+      "field": "c9036f7345a55e741c3e600065c4dd7bd889cb45f0734f85dd372f17bc6e93d6",
+      "cells": 18052,
+      "meanAmbient": 0.36931,
+      "meanSky": 0.42478,
+      "engine": "CPU 21"
+    },
+    "bp02": {
+      "source": "c365e27172a492bbddf6a76780f27e96421aac92f478cf3267ae046459261b01",
+      "field": "e9edc69b97537b3e02aa0207a817cdfbdb64af442953dd6cfd05c38acc9800ab",
+      "cells": 18874,
+      "meanAmbient": 0.35091,
+      "meanSky": 0.39587,
+      "engine": "CPU 21"
+    },
+    "bp03": {
+      "source": "346320c1c797cc1656f2437434eb8ce6d44e28ed8599cba21168554d80a087a5",
+      "field": "28ed2308cf039b0745ed4d677f2284b58319bdc44b49343df69f7f6e9a1a0634",
+      "cells": 18316,
+      "meanAmbient": 0.38611,
+      "meanSky": 0.44583,
+      "engine": "CPU 21"
+    },
+    "bp04": {
+      "source": "c6fec7163b7cb19e0ac819f4b50986ff149b46fbba1a33de0df6d1c9329d4a53",
+      "field": "aa60af11d983d0a4b6465fa5e44564fb26f62b48b7437b710f5e8b3b12638c0f",
+      "cells": 17917,
+      "meanAmbient": 0.38189,
+      "meanSky": 0.4319,
+      "engine": "CPU 21"
+    },
+    "bp05": {
+      "source": "cb321af04c3086459822241a7d9b81a95f76a177f8cbbd6d0364d442153c9fb9",
+      "field": "0bce60c114a6b96bd010cd4029cad80d9576645de05f699bcddf2919b8d9ece0",
+      "cells": 19935,
+      "meanAmbient": 0.35203,
+      "meanSky": 0.41617,
+      "engine": "CPU 21"
+    },
+    "bp06": {
+      "source": "ed5ac087d669f5450319892c52fffa301c893fd2e6d24247c438c2c1dbf038ea",
+      "field": "d4fd8d2e9cc692e5da1737798dd6660406d5f4d8db5e2f38e4cc9afb167476b2",
+      "cells": 19488,
+      "meanAmbient": 0.36052,
+      "meanSky": 0.42757,
+      "engine": "CPU 21"
+    },
+    "bp07": {
+      "source": "3dc9b8da726ca9953e21c9f0998f33223b145ddc1402c0d8120307a261d99853",
+      "field": "8398b8b1fedefd97c151f862daaf92d8cf9d9951aecc9a70ad21f91ef55b0aaa",
+      "cells": 16469,
+      "meanAmbient": 0.335,
+      "meanSky": 0.36836,
+      "engine": "CPU 21"
+    },
+    "bp08": {
+      "source": "ab09193087348dae5b888e00df49cd2732a7405466d3119f789a6d20f3da30bf",
+      "field": "0459ec425a3000382588e7e4c7eef298ab8506807c74cf2b2fcdedd2af7a3e51",
+      "cells": 20870,
+      "meanAmbient": 0.32011,
+      "meanSky": 0.38496,
+      "engine": "CPU 21"
     }
+  },
+  "extension": {
+    "version": 21,
+    "source": "tools/black21/bake.py",
+    "sha256": "075ffe26c55764b5cbe471efdba02dc2fecb323a48e10abc5e504e770f5b4132",
+    "originalInputAndResult": "Fleet 18 only"
   }
 }

@@ -36,10 +36,10 @@ function parse(id){
  }
  return {nodes,geometry}
 }
-test('87 independent bare shells, distinct position buffers at both resolutions and matching axles',()=>{
+test('95 independent bare shells, distinct position buffers at both resolutions and matching axles',()=>{
  const hi=new Set(),lo=new Set(),forms=new Set()
- assert.equal(ids.length,87)
- assert.equal(readdirSync('app/motors/cars').filter(f=>f.endsWith('.glb')).length,87)
+ assert.equal(ids.length,95)
+ assert.equal(readdirSync('app/motors/cars').filter(f=>f.endsWith('.glb')).length,95)
  for(const id of ids){
   const {nodes,geometry}=parse(id),c=C.cars[id],plan=stats.cars[id]
   assert.equal(c.body,id)
@@ -58,15 +58,15 @@ test('87 independent bare shells, distinct position buffers at both resolutions 
   assert((a.bounds[1]-a.bounds[0])*100>=c.shell.length,id+' length')
   assert.equal(['barchetta','targa'].includes(plan.shape),!!nodes.Driver)
  }
- assert.equal(hi.size,87);assert.equal(lo.size,87);assert.equal(forms.size,87)
+ assert.equal(hi.size,95);assert.equal(lo.size,95);assert.equal(forms.size,95)
 })
-test('each car has an exclusive full-colour print, including all 71 non-legend cars',()=>{
+test('each car has an exclusive full-colour print, including all 79 non-legend cars',()=>{
  const inks=new Set(), names=new Set(), sheets=new Set()
  for(const id of ids){
   const c=C.cars[id],{panel,row,name,focus}=c.livery
   assert(c.shell.hood>25&&c.shell.belt>55)
   assert(Number.isInteger(panel)&&Number.isInteger(row)&&row>=0&&row<=3)
-  assert(panel>=0&&panel<=22&&panel!==4)
+  assert(panel>=0&&panel<=24&&panel!==4)
   assert.equal(panel<4,c.source==='legend')
   if(panel<4)assert.equal(panel*4+row,c.owner)
   assert(focus.every(x=>x>0&&x<1))
@@ -76,9 +76,9 @@ test('each car has an exclusive full-colour print, including all 71 non-legend c
   inks.add(panel+'/'+row)
   names.add(name[0])
  }
- assert.equal(inks.size,87)
- assert.equal(names.size,87)
- for(let panel=0;panel<=22;panel++){
+ assert.equal(inks.size,95)
+ assert.equal(names.size,95)
+ for(let panel=0;panel<=24;panel++){
   const data=readFileSync('app/art/lacquer/panel'+panel+'.png')
   assert.equal(data.subarray(1,4).toString(),'PNG')
   assert(data.readUInt32BE(16)>=1200&&data.readUInt32BE(20)>=1200)
@@ -86,7 +86,7 @@ test('each car has an exclusive full-colour print, including all 71 non-legend c
   const settings=readFileSync('app/art/lacquer/panel'+panel+'.png.import','utf8')
   assert.match(settings,/mipmaps\/generate=true/)
  }
- assert.equal(sheets.size,23)
+ assert.equal(sheets.size,25)
 })
 test('saved wraps never affect performance, unlocks or another car; legacy saves still work',()=>{
  let data='',baseline=setup(profile())

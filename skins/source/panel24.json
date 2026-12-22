@@ -1,0 +1,53 @@
+{
+  "file": "app/art/lacquer/panel24.png",
+  "author": "Nightline Rush / mars-tw",
+  "license": "CC-BY-SA-4.0",
+  "origin": "Original GPT Image generation, Nightline 21",
+  "prompt": "Generate ONE square high resolution raster texture atlas composed of FOUR DIFFERENT ultra-wide edge-to-edge racing car vinyl wrap paintings arranged as 4 equally tall horizontal strips. PRECISE layout: 100% width each, 25% total height each. The four 4:1 strips must touch, straight horizontal seams, absolutely no white margin, borders, labels or divider lines. Each band is a self-contained wide illustration with a big striking iconic motif in its middle, bold dynamic trailing shapes extending across the full band, airbrush highlights, custom Japanese itasha motorsport art, dynamic inkwork and fine technical details on vivid lacquer colors. No car, no mockup, no branding or text, no wheels. This is flat 2D original graphic print artwork to apply directly on a car. Exactly 4 stripes from top to bottom: First: purple lunar eclipse with flaming solar corona and magenta sweeping cosmic rays. Second: ivory swan with layered gold feathers on brilliant burgundy filigree. Third: vibrant neon green and pale jade viper with spiral scale patterns against deep forest black. Fourth: black golden emperor dragon with elegant long curling whiskers, golden claws, and vivid flowing gilded calligraphic brushwork above red and black cloud swirls.",
+  "strips": [
+    {
+      "id": "bp05",
+      "name": [
+        "紫焰日蝕",
+        "Corona"
+      ],
+      "focus": [
+        0.5,
+        0.5
+      ]
+    },
+    {
+      "id": "bp06",
+      "name": [
+        "白金天鵝",
+        "Gilded Swan"
+      ],
+      "focus": [
+        0.5,
+        0.5
+      ]
+    },
+    {
+      "id": "bp07",
+      "name": [
+        "竹影翠蛇",
+        "Jade Viper"
+      ],
+      "focus": [
+        0.5,
+        0.5
+      ]
+    },
+    {
+      "id": "bp08",
+      "name": [
+        "黑峰龍印",
+        "Imperial Seal"
+      ],
+      "focus": [
+        0.5,
+        0.5
+      ]
+    }
+  ]
+}

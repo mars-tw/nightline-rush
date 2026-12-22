@@ -104,7 +104,7 @@ class White:
 
 def build(src,out):
     lib=read(src/'library.json')
-    assert lib['version']==18 and lib['ambientBake'] and len(lib['cars'])==87
+    assert lib['version']==18 and lib['ambientBake'] and len(lib['cars']) in (87,95)
     recipe={'version':19,'source':18,'license':'CC-BY-SA-4.0','cars':{},'rimOptions':list(range(8))}
     for tier,suffix in [('Showroom',''),('Race','_run')]:
         gear=Source(src/('running_gear'+suffix+'.glb'))

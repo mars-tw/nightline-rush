@@ -254,9 +254,9 @@ export function apply(p,a,c,now,r=rand){
   guard(item);const price=250*item.level
   if(a.mode==='equip')p.equip[item.slot]=item.id
   else if(a.mode==='upgrade'){guard(item.level<10&&p.gold>=price&&p.metal>=2,'funds');p.gold-=price;p.metal-=2;item.level++}
-  else if(a.mode==='roll'){guard(p.metal>=8&&item.mods.length&&Number.isInteger(a.lock)&&a.lock>=-1&&a.lock<item.mods.length,'funds')
+  else if(a.mode==='roll'){guard(item.src!=='black21','locked');guard(p.metal>=8&&item.mods.length&&Number.isInteger(a.lock)&&a.lock>=-1&&a.lock<item.mods.length,'funds')
    item.mods=item.mods.map((v,i)=>i===a.lock?v:modifier(item.t,r));p.metal-=8}
-  else if(a.mode==='scrap'){guard(p.equip[item.slot]!==item.id);p.metal+=2+item.t;p.parts=p.parts.filter(x=>x!==item)}
+  else if(a.mode==='scrap'){guard(item.src!=='black21','locked');guard(p.equip[item.slot]!==item.id);p.metal+=2+item.t;p.parts=p.parts.filter(x=>x!==item)}
   else throw Error('mode')
   break
  }

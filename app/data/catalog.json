@@ -1,4 +1,5604 @@
 {
+ "black21": {
+  "acts": [
+   {
+    "name": [
+     "消失的車架號碼",
+     "The missing chassis"
+    ],
+    "mode": [
+     "追捕",
+     "Pursuit"
+    ],
+    "proof": [
+     "刻錯日期的拓印",
+     "A misdated rubbing"
+    ],
+    "options": [
+     [
+      "交給許岑",
+      "Give it to Cen"
+     ],
+     [
+      "讓林曜帶路",
+      "Follow Yao"
+     ]
+    ],
+    "leads": [
+     [
+      "港務印章在左側。",
+      "Port seal on the left."
+     ],
+     [
+      "右側有拖車的暗記。",
+      "Tow marks on the right."
+     ]
+    ],
+    "tracks": [
+     0,
+     0,
+     9,
+     0,
+     15,
+     9,
+     11,
+     15,
+     11,
+     15
+    ],
+    "car": "bp01",
+    "actors": [
+     0,
+     1
+    ]
+   },
+   {
+    "name": [
+     "地下王座",
+     "Underground crown"
+    ],
+    "mode": [
+     "車隊戰",
+     "Team battle"
+    ],
+    "proof": [
+     "拆過的發令燈",
+     "A tampered start lamp"
+    ],
+    "options": [
+     [
+      "相信蓮的碼表",
+      "Trust Ren’s watch"
+     ],
+     [
+      "保住凜的底片",
+      "Keep Rin’s film"
+     ]
+    ],
+    "leads": [
+     [
+      "左道的光慢半拍。",
+      "The left lamp lags."
+     ],
+     [
+      "右邊有反光。",
+      "A reflection on the right."
+     ]
+    ],
+    "tracks": [
+     1,
+     1,
+     13,
+     1,
+     13,
+     14,
+     13,
+     1,
+     14,
+     1
+    ],
+    "car": "bp02",
+    "actors": [
+     2,
+     3
+    ]
+   },
+   {
+    "name": [
+     "活到最後",
+     "Last one running"
+    ],
+    "mode": [
+     "生存淘汰",
+     "Elimination"
+    ],
+    "proof": [
+     "沒有車手的號碼布",
+     "The driverless entry"
+    ],
+    "options": [
+     [
+      "救下替補車手",
+      "Help the reserve"
+     ],
+     [
+      "盯緊幽靈車",
+      "Trail the ghost"
+     ]
+    ],
+    "leads": [
+     [
+      "左邊的維修口。",
+      "Service bay on the left."
+     ],
+     [
+      "計時員在右邊。",
+      "Timekeeper on the right."
+     ]
+    ],
+    "tracks": [
+     2,
+     3,
+     4,
+     2,
+     7,
+     4,
+     3,
+     2,
+     4,
+     3
+    ],
+    "car": "bp03",
+    "actors": [
+     4,
+     5
+    ]
+   },
+   {
+    "name": [
+     "禁運物資",
+     "Contraband"
+    ],
+    "mode": [
+     "限時運送",
+     "Courier"
+    ],
+    "proof": [
+     "繼電器的焦痕",
+     "Burnt relay contacts"
+    ],
+    "options": [
+     [
+      "先送冷藏箱",
+      "Move the cooler"
+     ],
+     [
+      "先送錄音帶",
+      "Move the tape"
+     ]
+    ],
+    "leads": [
+     [
+      "左邊有冰水痕。",
+      "Ice trail on the left."
+     ],
+     [
+      "右邊有磁帶。",
+      "Tape on the right."
+     ]
+    ],
+    "tracks": [
+     4,
+     5,
+     10,
+     4,
+     7,
+     16,
+     10,
+     16,
+     5,
+     16
+    ],
+    "car": "bp04",
+    "actors": [
+     6,
+     7
+    ]
+   },
+   {
+    "name": [
+     "兩個人的終點",
+     "A finish for two"
+    ],
+    "mode": [
+     "雙車接力",
+     "Relay"
+    ],
+    "proof": [
+     "同秒出現的兩張收據",
+     "Two simultaneous receipts"
+    ],
+    "options": [
+     [
+      "把鑰匙給 Maya",
+      "Keys to Maya"
+     ],
+     [
+      "把鑰匙給 Adrian",
+      "Keys to Adrian"
+     ]
+    ],
+    "leads": [
+     [
+      "她在左側交接。",
+      "She passed it on the left."
+     ],
+     [
+      "他停在右側。",
+      "He stopped on the right."
+     ]
+    ],
+    "tracks": [
+     6,
+     6,
+     9,
+     7,
+     12,
+     15,
+     6,
+     12,
+     15,
+     17
+    ],
+    "car": "bp05",
+    "actors": [
+     8,
+     9
+    ]
+   },
+   {
+    "name": [
+     "被遺忘的原型車",
+     "The forgotten prototype"
+    ],
+    "mode": [
+     "原型車修復",
+     "Restoration"
+    ],
+    "proof": [
+     "停賽訊號的副軌",
+     "A second stop signal"
+    ],
+    "options": [
+     [
+      "修復原廠電路",
+      "Repair factory wiring"
+     ],
+     [
+      "保留私接線路",
+      "Keep the bypass"
+     ]
+    ],
+    "leads": [
+     [
+      "原廠線走左邊。",
+      "Stock leads go left."
+     ],
+     [
+      "跳線從右側穿過。",
+      "Jumper goes right."
+     ]
+    ],
+    "tracks": [
+     3,
+     7,
+     4,
+     13,
+     10,
+     11,
+     2,
+     4,
+     13,
+     10
+    ],
+    "car": "bp06",
+    "actors": [
+     10,
+     11
+    ]
+   },
+   {
+    "name": [
+     "午夜委託",
+     "Midnight dispatch"
+    ],
+    "mode": [
+     "情報委託",
+     "Dispatch"
+    ],
+    "proof": [
+     "監察席的金屬鑰匙",
+     "The steward’s key"
+    ],
+    "options": [
+     [
+      "將消息放上電台",
+      "Broadcast the tip"
+     ],
+     [
+      "靜默跟車",
+      "Follow in silence"
+     ]
+    ],
+    "leads": [
+     [
+      "發射站在左側。",
+      "Mast on the left."
+     ],
+     [
+      "右邊的影子動了。",
+      "A shadow on the right."
+     ]
+    ],
+    "tracks": [
+     14,
+     11,
+     12,
+     13,
+     9,
+     14,
+     17,
+     11,
+     15,
+     17
+    ],
+    "car": "bp07",
+    "actors": [
+     12,
+     13
+    ]
+   },
+   {
+    "name": [
+     "第十秒",
+     "The tenth second"
+    ],
+    "mode": [
+     "黑峰首領戰",
+     "Black Apex"
+    ],
+    "proof": [
+     "第十秒的原始指令",
+     "The original restart order"
+    ],
+    "options": [
+     [
+      "由 Selena 作證",
+      "Selena testifies"
+     ],
+     [
+      "請軒割交出金錶",
+      "Ask Xuan for the watch"
+     ]
+    ],
+    "leads": [
+     [
+      "左邊能看見證人席。",
+      "Witness box on the left."
+     ],
+     [
+      "腕錶指向右邊。",
+      "The watch points right."
+     ]
+    ],
+    "tracks": [
+     12,
+     13,
+     14,
+     17,
+     15,
+     8,
+     13,
+     17,
+     15,
+     8
+    ],
+    "car": "bp08",
+    "actors": [
+     14,
+     15
+    ]
+   }
+  ],
+  "stages": [
+   {
+    "id": "bp-1",
+    "ch": 0,
+    "j": 0,
+    "title": [
+     "拓印",
+     "Rubbing"
+    ],
+    "track": 0,
+    "lines": [
+     [
+      "別擦掉底漆。",
+      "Leave the primer."
+     ],
+     [
+      "有字？",
+      "An inscription?"
+     ],
+     [
+      "用鉛筆側面描。",
+      "Use the side of the pencil."
+     ],
+     [
+      "末三碼是零。",
+      "Three zeroes at the end."
+     ],
+     [
+      "那是我的測試車。",
+      "That was my test car."
+     ],
+     [
+      "車籍卻寫著報廢。",
+      "The register says scrap."
+     ]
+    ]
+   },
+   {
+    "id": "bp-2",
+    "ch": 0,
+    "j": 1,
+    "title": [
+     "藍燈",
+     "Blue lights"
+    ],
+    "track": 0,
+    "lines": [
+     [
+      "港警封了東門。",
+      "Police closed the east gate."
+     ],
+     [
+      "有人報失竊。",
+      "Someone reported a theft."
+     ],
+     [
+      "誰的名字？",
+      "Whose name?"
+     ],
+     [
+      "你的。",
+      "Yours."
+     ],
+     [
+      "我連報案電話都沒打。",
+      "I never called it in."
+     ],
+     [
+      "那通電話來自島上。",
+      "The call came from the island."
+     ]
+    ]
+   },
+   {
+    "id": "bp-3",
+    "ch": 0,
+    "j": 2,
+    "title": [
+     "空櫃",
+     "Empty crate"
+    ],
+    "track": 9,
+    "lines": [
+     [
+      "卡鉗還溫著。",
+      "Calipers are warm."
+     ],
+     [
+      "剛有人開過。",
+      "Someone just drove it."
+     ],
+     [
+      "跟著那道胎印。",
+      "Follow that tyre mark."
+     ],
+     [
+      "只到空貨櫃。",
+      "It ends at an empty crate."
+     ],
+     [
+      "底下有一道滑軌。",
+      "There’s a rail underneath."
+     ],
+     [
+      "整個車頭都能滑進去。",
+      "A whole nose fits in there."
+     ]
+    ]
+   },
+   {
+    "id": "bp-4",
+    "ch": 0,
+    "j": 3,
+    "title": [
+     "逆潮",
+     "Against the tide"
+    ],
+    "track": 0,
+    "lines": [
+     [
+      "攔車帶只留一道縫。",
+      "One gap in the barricade."
+     ],
+     [
+      "我看得到反光。",
+      "I see the reflectors."
+     ],
+     [
+      "雨地別急打方向。",
+      "Easy hands in the wet."
+     ],
+     [
+      "左輪差點壓線。",
+      "Left tyre nearly crossed."
+     ],
+     [
+      "你聽到箱裡的震動嗎？",
+      "Hear that rattle?"
+     ],
+     [
+      "像碼表在走。",
+      "Like a stopwatch."
+     ]
+    ]
+   },
+   {
+    "id": "bp-5",
+    "ch": 0,
+    "j": 4,
+    "title": [
+     "兩把鑰匙",
+     "Two keys"
+    ],
+    "track": 15,
+    "lines": [
+     [
+      "我想留下拓印。",
+      "I want the rubbing."
+     ],
+     [
+      "我能帶你找拖車。",
+      "I can find the tow truck."
+     ],
+     [
+      "我們只能分開走。",
+      "We have to split up."
+     ],
+     [
+      "字跡碰水就糊了。",
+      "Water will ruin the ink."
+     ],
+     [
+      "讓車手決定。",
+      "Let the driver choose."
+     ],
+     [
+      "我把兩個地點都標上。",
+      "I marked both leads."
+     ]
+    ]
+   },
+   {
+    "id": "bp-6",
+    "ch": 0,
+    "j": 5,
+    "title": [
+     "引擎蓋裡",
+     "Under the hood"
+    ],
+    "track": 9,
+    "lines": [
+     [
+      "鉚釘有兩層。",
+      "Two layers of rivets."
+     ],
+     [
+      "誰換過銘牌？",
+      "Who switched the plate?"
+     ],
+     [
+      "拆開才知道。",
+      "Let me open it."
+     ],
+     [
+      "下面刻著星期日。",
+      "Sunday underneath."
+     ],
+     [
+      "事故發生在星期六。",
+      "The crash was Saturday."
+     ],
+     [
+      "差的那天有人加班。",
+      "Somebody worked overnight."
+     ]
+    ]
+   },
+   {
+    "id": "bp-7",
+    "ch": 0,
+    "j": 6,
+    "title": [
+     "拖車繩",
+     "Tow line"
+    ],
+    "track": 11,
+    "lines": [
+     [
+      "我替你擋住後車。",
+      "I’ll cover the rear."
+     ],
+     [
+      "妳的車沒裝防撞桿。",
+      "You have no crash bar."
+     ],
+     [
+      "所以別讓我白跑。",
+      "Make it count."
+     ],
+     [
+      "拖車開進了橋下。",
+      "The tow truck turned below."
+     ],
+     [
+      "把掛鉤收好。",
+      "Keep the tow hook."
+     ],
+     [
+      "上頭有黑峰的山紋。",
+      "It bears the Apex crest."
+     ]
+    ]
+   },
+   {
+    "id": "bp-8",
+    "ch": 0,
+    "j": 7,
+    "title": [
+     "潮位印",
+     "Tide mark"
+    ],
+    "track": 15,
+    "lines": [
+     [
+      "看小地圖的金色門。",
+      "Watch for the gold gate."
+     ],
+     [
+      "切進去就有影像？",
+      "Will it capture the mark?"
+     ],
+     [
+      "讓車載鏡頭掃過去。",
+      "Pass the onboard camera over it."
+     ],
+     [
+      "潮水快上來了。",
+      "The tide’s coming in."
+     ],
+     [
+      "缺了可以回頭補。",
+      "We can make another pass."
+     ],
+     [
+      "留著原檔，別修圖。",
+      "Keep the raw shot."
+     ]
+    ]
+   },
+   {
+    "id": "bp-9",
+    "ch": 0,
+    "j": 8,
+    "title": [
+     "最後通牒",
+     "Last warning"
+    ],
+    "track": 11,
+    "lines": [
+     [
+      "港警說車架要扣留。",
+      "Police want to impound it."
+     ],
+     [
+      "先交拓印給他們。",
+      "Give them the copy."
+     ],
+     [
+      "對方竟然知道號碼。",
+      "They knew the number already."
+     ],
+     [
+      "有內線？",
+      "Inside help?"
+     ],
+     [
+      "有人替我們簽收過。",
+      "Someone signed for us."
+     ],
+     [
+      "筆跡像神谷蓮。",
+      "It looks like Ren’s hand."
+     ]
+    ]
+   },
+   {
+    "id": "bp-10",
+    "ch": 0,
+    "j": 9,
+    "title": [
+     "放行",
+     "Cleared"
+    ],
+    "track": 15,
+    "lines": [
+     [
+      "走橋上的檢查點。",
+      "Take the bridge checkpoints."
+     ],
+     [
+      "我把假報案錄音送到了。",
+      "I delivered the false call."
+     ],
+     [
+      "等藍燈退開再衝。",
+      "Wait for the lights to clear."
+     ],
+     [
+      "他們撤銷通緝了。",
+      "The alert is lifted."
+     ],
+     [
+      "這把鑰匙能發動幻影。",
+      "This key wakes the Phantom."
+     ],
+     [
+      "榛山有人等我們。",
+      "Someone’s waiting on Haruna."
+     ]
+    ]
+   },
+   {
+    "id": "bp-11",
+    "ch": 1,
+    "j": 0,
+    "title": [
+     "舊章",
+     "Old seal"
+    ],
+    "track": 1,
+    "lines": [
+     [
+      "那是我的印章。",
+      "That seal is mine."
+     ],
+     [
+      "簽收人卻不是你。",
+      "But you never signed."
+     ],
+     [
+      "贏下這一站我就解釋。",
+      "Win this round and I’ll explain."
+     ],
+     [
+      "你連名次都不在意？",
+      "You don’t care about placing?"
+     ],
+     [
+      "三個人的分數才算。",
+      "Three scores decide it."
+     ],
+     [
+      "那就一起回來。",
+      "Then we come home together."
+     ]
+    ]
+   },
+   {
+    "id": "bp-12",
+    "ch": 1,
+    "j": 1,
+    "title": [
+     "三角隊形",
+     "Triangle"
+    ],
+    "track": 1,
+    "lines": [
+     [
+      "別搶第一個彎。",
+      "Leave the first corner."
+     ],
+     [
+      "你讓誰先走？",
+      "Who leads?"
+     ],
+     [
+      "二號車，右側超過。",
+      "Number two, pass on the right."
+     ],
+     [
+      "你讓出了整條內線。",
+      "You gave up the inside."
+     ],
+     [
+      "他替我們吃到尾流。",
+      "He caught the draft for us."
+     ],
+     [
+      "這次我來收尾。",
+      "I’ll bring us home next time."
+     ]
+    ]
+   },
+   {
+    "id": "bp-13",
+    "ch": 1,
+    "j": 2,
+    "title": [
+     "燈罩",
+     "Lamp cover"
+    ],
+    "track": 13,
+    "lines": [
+     [
+      "原廠燈罩是透明的。",
+      "The original lens was clear."
+     ],
+     [
+      "這個有紅膜。",
+      "This one has a red film."
+     ],
+     [
+      "取下來對著光。",
+      "Hold it up to the light."
+     ],
+     [
+      "看見兩個燈芯了。",
+      "There are two filaments."
+     ],
+     [
+      "其中一個不接裁判席。",
+      "One bypasses race control."
+     ],
+     [
+      "那它接到哪？",
+      "Where does it go?"
+     ]
+    ]
+   },
+   {
+    "id": "bp-14",
+    "ch": 1,
+    "j": 3,
+    "title": [
+     "雨線",
+     "Rain line"
+    ],
+    "track": 1,
+    "lines": [
+     [
+      "我走乾線。",
+      "I’ll take the dry line."
+     ],
+     [
+      "雨裡你會被困住。",
+      "That traps you in rain."
+     ],
+     [
+      "妳有別的路？",
+      "Another route?"
+     ],
+     [
+      "外圈有粗砂。",
+      "Coarse grit outside."
+     ],
+     [
+      "抓地比我想的好。",
+      "More grip than I expected."
+     ],
+     [
+      "記住輪胎的聲音。",
+      "Remember the tyre sound."
+     ]
+    ]
+   },
+   {
+    "id": "bp-15",
+    "ch": 1,
+    "j": 4,
+    "title": [
+     "底片",
+     "Negative"
+    ],
+    "track": 13,
+    "lines": [
+     [
+      "我有當天的碼表。",
+      "I kept the watch."
+     ],
+     [
+      "我有未沖洗的底片。",
+      "I kept an undeveloped roll."
+     ],
+     [
+      "他們只准帶一件出場。",
+      "They’ll let one item out."
+     ],
+     [
+      "你還信那個裁判？",
+      "You still trust that official?"
+     ],
+     [
+      "我信秒針。",
+      "I trust the second hand."
+     ],
+     [
+      "那我信光。",
+      "I trust light."
+     ]
+    ]
+   },
+   {
+    "id": "bp-16",
+    "ch": 1,
+    "j": 5,
+    "title": [
+     "第二束光",
+     "Second beam"
+    ],
+    "track": 14,
+    "lines": [
+     [
+      "燈亮之前有雜訊。",
+      "Noise before the light."
+     ],
+     [
+      "像有人按了第二次。",
+      "Like a second press."
+     ],
+     [
+      "把頻率記下來。",
+      "Log the frequency."
+     ],
+     [
+      "一長兩短。",
+      "One long, two short."
+     ],
+     [
+      "那是維修通道的呼號。",
+      "That’s the pit channel."
+     ],
+     [
+      "有人在冒充他們。",
+      "Someone copied their call."
+     ]
+    ]
+   },
+   {
+    "id": "bp-17",
+    "ch": 1,
+    "j": 6,
+    "title": [
+     "拆隊",
+     "Split the pack"
+    ],
+    "track": 13,
+    "lines": [
+     [
+      "他們要切開我們。",
+      "They want us separated."
+     ],
+     [
+      "讓我從後面補上。",
+      "I’ll close from behind."
+     ],
+     [
+      "先護住領跑的。",
+      "Protect our leader first."
+     ],
+     [
+      "我剛好卡住缺口。",
+      "I just filled the gap."
+     ],
+     [
+      "你還有氮氣嗎？",
+      "Any nitro left?"
+     ],
+     [
+      "留給最後的直線。",
+      "Saved for the straight."
+     ]
+    ]
+   },
+   {
+    "id": "bp-18",
+    "ch": 1,
+    "j": 7,
+    "title": [
+     "暗房",
+     "Darkroom"
+    ],
+    "track": 1,
+    "lines": [
+     [
+      "金門那裡有殘影。",
+      "Afterimage at the gold gate."
+     ],
+     [
+      "燈箱反射在擋風玻璃。",
+      "A reflection in the windscreen."
+     ],
+     [
+      "別撞碎它。",
+      "Don’t break the glass."
+     ],
+     [
+      "底片上有人戴白手套。",
+      "White gloves in the negative."
+     ],
+     [
+      "我們都戴黑的。",
+      "Ours were black."
+     ],
+     [
+      "貴賓席才發白色。",
+      "White was for guests."
+     ]
+    ]
+   },
+   {
+    "id": "bp-19",
+    "ch": 1,
+    "j": 8,
+    "title": [
+     "被偷的印章",
+     "Stolen seal"
+    ],
+    "track": 14,
+    "lines": [
+     [
+      "我把章交給過領隊。",
+      "I lent the seal to the captain."
+     ],
+     [
+      "那天他在哪裡？",
+      "Where was he that day?"
+     ],
+     [
+      "在醫院等我醒來。",
+      "At the hospital waiting for me."
+     ],
+     [
+      "所以他也被利用了。",
+      "They used him too."
+     ],
+     [
+      "我們去找保管箱。",
+      "Let’s find the locker."
+     ],
+     [
+      "先過資格賽。",
+      "Qualify first."
+     ]
+    ]
+   },
+   {
+    "id": "bp-20",
+    "ch": 1,
+    "j": 9,
+    "title": [
+     "空王座",
+     "Empty throne"
+    ],
+    "track": 1,
+    "lines": [
+     [
+      "三戰比完才開箱。",
+      "Three wins open the locker."
+     ],
+     [
+      "我記下每站成績。",
+      "I’ll log each leg."
+     ],
+     [
+      "輸了就從這一站再來。",
+      "Retry only the lost leg."
+     ],
+     [
+      "冠軍椅上沒人。",
+      "The winner’s seat is empty."
+     ],
+     [
+      "只有一張零號報名單。",
+      "Only an entry for car zero."
+     ],
+     [
+      "駕駛欄寫著無人。",
+      "Driver listed as unmanned."
+     ]
+    ]
+   },
+   {
+    "id": "bp-21",
+    "ch": 2,
+    "j": 0,
+    "title": [
+     "第六格",
+     "Grid six"
+    ],
+    "track": 2,
+    "lines": [
+     [
+      "別站在最後。",
+      "Stay off the tail."
+     ],
+     [
+      "每半分鐘關一道閘。",
+      "A gate shuts every thirty seconds."
+     ],
+     [
+      "最後一個會被叫停。",
+      "Last place gets pulled."
+     ],
+     [
+      "我還聽得見六副引擎。",
+      "I still hear six engines."
+     ],
+     [
+      "現在只剩五副。",
+      "Now there are five."
+     ],
+     [
+      "那是誰的車？",
+      "Whose car dropped out?"
+     ]
+    ]
+   },
+   {
+    "id": "bp-22",
+    "ch": 2,
+    "j": 1,
+    "title": [
+     "替補",
+     "Reserve"
+    ],
+    "track": 3,
+    "lines": [
+     [
+      "這號碼我穿過。",
+      "I wore that number."
+     ],
+     [
+      "你不是正選嗎？",
+      "Weren’t you the starter?"
+     ],
+     [
+      "我在暖胎圈被換下。",
+      "They pulled me on the warm-up lap."
+     ],
+     [
+      "誰接了你的車？",
+      "Who took your seat?"
+     ],
+     [
+      "連車門都沒打開。",
+      "The door never opened."
+     ],
+     [
+      "難怪椅背還綁著工具。",
+      "That explains the tools on the seat."
+     ]
+    ]
+   },
+   {
+    "id": "bp-23",
+    "ch": 2,
+    "j": 2,
+    "title": [
+     "無人彎",
+     "Empty corner"
+    ],
+    "track": 4,
+    "lines": [
+     [
+      "它不會看後照鏡。",
+      "It ignores the mirrors."
+     ],
+     [
+      "但每彎都走一樣的線。",
+      "Same arc every time."
+     ],
+     [
+      "試著逼它變線。",
+      "Force it to move."
+     ],
+     [
+      "它寧可慢下來。",
+      "It chose to slow down."
+     ],
+     [
+      "像在等下一個指令。",
+      "Waiting for a command."
+     ],
+     [
+      "我找到接收器了。",
+      "Found the receiver."
+     ]
+    ]
+   },
+   {
+    "id": "bp-24",
+    "ch": 2,
+    "j": 3,
+    "title": [
+     "倒數五秒",
+     "Five seconds"
+    ],
+    "track": 2,
+    "lines": [
+     [
+      "倒數時別看車尾。",
+      "Eyes up during the count."
+     ],
+     [
+      "我要知道誰在追。",
+      "I need to know who’s there."
+     ],
+     [
+      "聽引擎轉速。",
+      "Listen to their revs."
+     ],
+     [
+      "右邊那輛退了。",
+      "The one on the right backed off."
+     ],
+     [
+      "還有左邊的。",
+      "Still one on the left."
+     ],
+     [
+      "它錯過了閘門。",
+      "It missed the gate."
+     ]
+    ]
+   },
+   {
+    "id": "bp-25",
+    "ch": 2,
+    "j": 4,
+    "title": [
+     "座椅下",
+     "Under the seat"
+    ],
+    "track": 7,
+    "lines": [
+     [
+      "有人敲安全艙。",
+      "Someone’s tapping the cage."
+     ],
+     [
+      "替補還在裡面？",
+      "The reserve is still inside?"
+     ],
+     [
+      "另一台車正逃走。",
+      "The other car is getting away."
+     ],
+     [
+      "我們只能追一邊。",
+      "One direction only."
+     ],
+     [
+      "我把破窗器放這。",
+      "Glass hammer’s here."
+     ],
+     [
+      "你選，我掩護。",
+      "Choose. I’ll cover you."
+     ]
+    ]
+   },
+   {
+    "id": "bp-26",
+    "ch": 2,
+    "j": 5,
+    "title": [
+     "換號",
+     "Number swap"
+    ],
+    "track": 4,
+    "lines": [
+     [
+      "兩件賽服一樣重。",
+      "Both suits weigh the same."
+     ],
+     [
+      "一件塞滿鉛片。",
+      "One is packed with lead."
+     ],
+     [
+      "車檢只量重量。",
+      "Inspection only checked weight."
+     ],
+     [
+      "有人拿它騙過地磅。",
+      "They fooled the scales."
+     ],
+     [
+      "鉛片有廠號。",
+      "There’s a foundry stamp."
+     ],
+     [
+      "跟那個箱子相同。",
+      "It matches the crate."
+     ]
+    ]
+   },
+   {
+    "id": "bp-27",
+    "ch": 2,
+    "j": 6,
+    "title": [
+     "生存線",
+     "Survival line"
+    ],
+    "track": 3,
+    "lines": [
+     [
+      "最後兩車了。",
+      "Down to the last pair."
+     ],
+     [
+      "別讓他碰你的後軸。",
+      "Keep him off your rear axle."
+     ],
+     [
+      "我走長線保車速。",
+      "I’ll carry speed outside."
+     ],
+     [
+      "你的胎溫剛好。",
+      "Your tyres are ready."
+     ],
+     [
+      "最後一聲鈴響了。",
+      "There’s the last bell."
+     ],
+     [
+      "終於能聽見自己呼吸。",
+      "I can hear myself breathe."
+     ]
+    ]
+   },
+   {
+    "id": "bp-28",
+    "ch": 2,
+    "j": 7,
+    "title": [
+     "白紙車牌",
+     "Paper plate"
+    ],
+    "track": 2,
+    "lines": [
+     [
+      "看那片護欄。",
+      "Look at that rail."
+     ],
+     [
+      "掛著半張號碼布。",
+      "Half a number bib is snagged there."
+     ],
+     [
+      "經過金門時掃描。",
+      "Scan it at the gold gate."
+     ],
+     [
+      "我看清楚了。",
+      "I see it now."
+     ],
+     [
+      "號碼底下是配重表。",
+      "Ballast figures under the number."
+     ],
+     [
+      "有人把乘員當成貨物。",
+      "They listed a driver as cargo."
+     ]
+    ]
+   },
+   {
+    "id": "bp-29",
+    "ch": 2,
+    "j": 8,
+    "title": [
+     "不肯熄火",
+     "Still running"
+    ],
+    "track": 4,
+    "lines": [
+     [
+      "沒人的車怎麼還在跑？",
+      "Why is an empty car moving?"
+     ],
+     [
+      "接收器從看台取電。",
+      "Its receiver draws power from the stand."
+     ],
+     [
+      "那裡只有裁判。",
+      "Only officials sit there."
+     ],
+     [
+      "還有贊助方席位。",
+      "And sponsor seats."
+     ],
+     [
+      "最後一圈我去問。",
+      "I’ll ask on the final lap."
+     ],
+     [
+      "他們已經搬走了。",
+      "They cleared out."
+     ]
+    ]
+   },
+   {
+    "id": "bp-30",
+    "ch": 2,
+    "j": 9,
+    "title": [
+     "唯一倖存者",
+     "Sole survivor"
+    ],
+    "track": 3,
+    "lines": [
+     [
+      "我一直恨那個替補。",
+      "I blamed the reserve for years."
+     ],
+     [
+      "他也以為你搶了他的車。",
+      "He thought you stole his seat."
+     ],
+     [
+      "這次留到最後吧。",
+      "Stay in to the end."
+     ],
+     [
+      "旗子落下了。",
+      "Flag down."
+     ],
+     [
+      "我想把號碼布還他。",
+      "I want him to have his number back."
+     ],
+     [
+      "順便問問冷藏箱。",
+      "Ask about the cooler too."
+     ]
+    ]
+   },
+   {
+    "id": "bp-31",
+    "ch": 3,
+    "j": 0,
+    "title": [
+     "不能晃的箱子",
+     "Fragile freight"
+    ],
+    "track": 4,
+    "lines": [
+     [
+      "這箱要直立。",
+      "Keep this upright."
+     ],
+     [
+      "裡面是油？",
+      "Oil inside?"
+     ],
+     [
+      "是事故車的繼電器。",
+      "The wreck’s relay."
+     ],
+     [
+      "有撞擊貼紙。",
+      "There’s a shock label."
+     ],
+     [
+      "別讓它變紅。",
+      "Keep it from turning red."
+     ],
+     [
+      "我走最平的路。",
+      "Smoothest route it is."
+     ]
+    ]
+   },
+   {
+    "id": "bp-32",
+    "ch": 3,
+    "j": 1,
+    "title": [
+     "霧裡的封條",
+     "Fog seal"
+    ],
+    "track": 5,
+    "lines": [
+     [
+      "溫度在上升。",
+      "Temperature’s rising."
+     ],
+     [
+      "霧燈看不清路。",
+      "Fog lights are useless."
+     ],
+     [
+      "沿白線走。",
+      "Follow the edge line."
+     ],
+     [
+      "封條完好。",
+      "Seal intact."
+     ],
+     [
+      "裡面的水結了冰。",
+      "The water froze inside."
+     ],
+     [
+      "有人在保存指紋。",
+      "Someone preserved a print."
+     ]
+    ]
+   },
+   {
+    "id": "bp-33",
+    "ch": 3,
+    "j": 2,
+    "title": [
+     "白色轉接頭",
+     "White adapter"
+    ],
+    "track": 10,
+    "lines": [
+     [
+      "這個插頭停產了。",
+      "They discontinued this plug."
+     ],
+     [
+      "為什麼還有全新的？",
+      "Why is this one new?"
+     ],
+     [
+      "倉庫最近補過貨。",
+      "The store was restocked recently."
+     ],
+     [
+      "收件人叫顧衡。",
+      "Signed for by Gu Heng."
+     ],
+     [
+      "那是監察長。",
+      "The sponsor steward."
+     ],
+     [
+      "他說自己不懂電路。",
+      "He claimed to know nothing about circuits."
+     ]
+    ]
+   },
+   {
+    "id": "bp-34",
+    "ch": 3,
+    "j": 3,
+    "title": [
+     "煞車距離",
+     "Stopping room"
+    ],
+    "track": 4,
+    "lines": [
+     [
+      "別讓箱子撞上椅背。",
+      "Keep the case off the seat."
+     ],
+     [
+      "我把固定帶多繞一圈。",
+      "I doubled the strap."
+     ],
+     [
+      "入彎前先減速。",
+      "Slow before turn-in."
+     ],
+     [
+      "貼紙還是白的。",
+      "Label’s still white."
+     ],
+     [
+      "第二層藏著一枚保險絲。",
+      "A fuse under the liner."
+     ],
+     [
+      "額定電流大了一倍。",
+      "Twice the rated current."
+     ]
+    ]
+   },
+   {
+    "id": "bp-35",
+    "ch": 3,
+    "j": 4,
+    "title": [
+     "分送",
+     "Separate routes"
+    ],
+    "track": 7,
+    "lines": [
+     [
+      "冰箱只能保冷一趟。",
+      "One cold run left."
+     ],
+     [
+      "磁帶也快退磁了。",
+      "The recording is fading too."
+     ],
+     [
+      "先保哪件？",
+      "Which goes first?"
+     ],
+     [
+      "我可以走舊隧道。",
+      "I can take the old tunnel."
+     ],
+     [
+      "別停在高架上。",
+      "Don’t stop on the viaduct."
+     ],
+     [
+      "好，分頭出發。",
+      "Right. We split here."
+     ]
+    ]
+   },
+   {
+    "id": "bp-36",
+    "ch": 3,
+    "j": 5,
+    "title": [
+     "砂石雨",
+     "Gravel shower"
+    ],
+    "track": 16,
+    "lines": [
+     [
+      "前面的卡車在漏砂。",
+      "That truck is losing gravel."
+     ],
+     [
+      "不能一直貼著它。",
+      "We can’t sit in its wake."
+     ],
+     [
+      "保持兩個車身。",
+      "Keep two lengths clear."
+     ],
+     [
+      "箱蓋沒有新凹痕。",
+      "No fresh dents."
+     ],
+     [
+      "原本那個凹痕很方。",
+      "The old dent is square."
+     ],
+     [
+      "正好能放一個開關。",
+      "A switch fits it."
+     ]
+    ]
+   },
+   {
+    "id": "bp-37",
+    "ch": 3,
+    "j": 6,
+    "title": [
+     "電流方向",
+     "Current flow"
+    ],
+    "track": 10,
+    "lines": [
+     [
+      "燒痕從外往內。",
+      "It burnt from outside in."
+     ],
+     [
+      "不是引擎過熱？",
+      "Not an overheating engine?"
+     ],
+     [
+      "電流是從賽道來的。",
+      "The current came from the track."
+     ],
+     [
+      "繼電器在車上。",
+      "But the relay rode in the car."
+     ],
+     [
+      "有人能隔空把它打開。",
+      "Someone could trip it remotely."
+     ],
+     [
+      "接收器就是開關。",
+      "The receiver was the switch."
+     ]
+    ]
+   },
+   {
+    "id": "bp-38",
+    "ch": 3,
+    "j": 7,
+    "title": [
+     "焦痕",
+     "Heat signature"
+    ],
+    "track": 16,
+    "lines": [
+     [
+      "找下一道金色門。",
+      "Find the next gold gate."
+     ],
+     [
+      "我來穩住箱架。",
+      "I’ll steady the mount."
+     ],
+     [
+      "讀取燒熔面積。",
+      "Scan the molten contact."
+     ],
+     [
+      "溫度記錄對上了。",
+      "Heat log matches."
+     ],
+     [
+      "恰好多了一秒。",
+      "One extra second."
+     ],
+     [
+      "就在紅旗之後。",
+      "Right after the red flag."
+     ]
+    ]
+   },
+   {
+    "id": "bp-39",
+    "ch": 3,
+    "j": 8,
+    "title": [
+     "逆向提單",
+     "Return manifest"
+    ],
+    "track": 5,
+    "lines": [
+     [
+      "提單寫著來回。",
+      "Manifest says round trip."
+     ],
+     [
+      "空箱也得送回去？",
+      "Return an empty case?"
+     ],
+     [
+      "送回去的人才有收據。",
+      "Only the return driver gets a receipt."
+     ],
+     [
+      "這張有兩個簽名。",
+      "Two signatures here."
+     ],
+     [
+      "一左一右。",
+      "One on each side."
+     ],
+     [
+      "兩個人約好交車。",
+      "A planned handoff."
+     ]
+    ]
+   },
+   {
+    "id": "bp-40",
+    "ch": 3,
+    "j": 9,
+    "title": [
+     "低溫終點",
+     "Cold finish"
+    ],
+    "track": 16,
+    "lines": [
+     [
+      "最後一箱不能破。",
+      "Last case. Keep it sealed."
+     ],
+     [
+      "我知道這段有多顛。",
+      "I know these bumps."
+     ],
+     [
+      "過線前也別鬆手。",
+      "Stay sharp through the line."
+     ],
+     [
+      "箱內的舊照片洗出來了。",
+      "The old photo developed."
+     ],
+     [
+      "兩台車，共用一張通行證。",
+      "Two cars on one pass."
+     ],
+     [
+      "去問 Maya 怎麼換的。",
+      "Ask Maya about the swap."
+     ]
+    ]
+   },
+   {
+    "id": "bp-41",
+    "ch": 4,
+    "j": 0,
+    "title": [
+     "交棒",
+     "Pass it on"
+    ],
+    "track": 6,
+    "lines": [
+     [
+      "我負責前半程。",
+      "I’ll take the first stint."
+     ],
+     [
+      "你跑直線，我來收彎。",
+      "You take the straights. I’ll take the bends."
+     ],
+     [
+      "交換區不要踩死煞車。",
+      "No panic stop at the exchange."
+     ],
+     [
+      "看，計時暫停了。",
+      "See the clock pause?"
+     ],
+     [
+      "換好了嗎？",
+      "Keys across?"
+     ],
+     [
+      "換好了，還能追。",
+      "Yes. We’re still in it."
+     ]
+    ]
+   },
+   {
+    "id": "bp-42",
+    "ch": 4,
+    "j": 1,
+    "title": [
+     "共用通行證",
+     "One pass"
+    ],
+    "track": 6,
+    "lines": [
+     [
+      "一張證只能進一台車。",
+      "One pass lets one car in."
+     ],
+     [
+      "第二台藏在卡車裡。",
+      "They hid the second in a truck."
+     ],
+     [
+      "出場時怎麼辦？",
+      "How did it get out?"
+     ],
+     [
+      "兩台各跑一半。",
+      "Half the course each."
+     ],
+     [
+      "計時器沒發現嗎？",
+      "Didn’t the clock notice?"
+     ],
+     [
+      "它只讀鑰匙。",
+      "It only reads the key."
+     ]
+    ]
+   },
+   {
+    "id": "bp-43",
+    "ch": 4,
+    "j": 2,
+    "title": [
+     "尾流密語",
+     "Slipstream code"
+    ],
+    "track": 9,
+    "lines": [
+     [
+      "你跟得太近了。",
+      "You’re too close."
+     ],
+     [
+      "我要聽那三下喇叭。",
+      "I need to hear the three honks."
+     ],
+     [
+      "一長兩短？",
+      "One long and two short?"
+     ],
+     [
+      "正好和發令燈相同。",
+      "Just like the start light."
+     ],
+     [
+      "後車接到訊號了。",
+      "Car two got the message."
+     ],
+     [
+      "原來是換手暗號。",
+      "A signal to swap drivers."
+     ]
+    ]
+   },
+   {
+    "id": "bp-44",
+    "ch": 4,
+    "j": 3,
+    "title": [
+     "交錯彎",
+     "Scissors"
+    ],
+    "track": 7,
+    "lines": [
+     [
+      "我出彎會往右放。",
+      "I’ll drift right on exit."
+     ],
+     [
+      "那我貼左。",
+      "I’ll hug the left."
+     ],
+     [
+      "交接後別急著回切。",
+      "Don’t cut back after the switch."
+     ],
+     [
+      "護欄離我一掌。",
+      "A palm from the rail."
+     ],
+     [
+      "再近就要重烤漆了。",
+      "Any closer and we need paint."
+     ],
+     [
+      "你還欠我上次的錢。",
+      "You still owe me for last time."
+     ]
+    ]
+   },
+   {
+    "id": "bp-45",
+    "ch": 4,
+    "j": 4,
+    "title": [
+     "誰拿鑰匙",
+     "Who holds the key"
+    ],
+    "track": 12,
+    "lines": [
+     [
+      "我可以直接交給裁判。",
+      "I could hand it to the judge."
+     ],
+     [
+      "你敢相信監察席？",
+      "You trust the stewards?"
+     ],
+     [
+      "你有更好的方法嗎？",
+      "Got a better idea?"
+     ],
+     [
+      "我拿去驗指紋。",
+      "I’ll get the prints checked."
+     ],
+     [
+      "我怕我們沒時間。",
+      "Time’s running out."
+     ],
+     [
+      "讓車手指定保管人。",
+      "Our driver picks the custodian."
+     ]
+    ]
+   },
+   {
+    "id": "bp-46",
+    "ch": 4,
+    "j": 5,
+    "title": [
+     "紅色備匙",
+     "Red spare"
+    ],
+    "track": 15,
+    "lines": [
+     [
+      "鑰匙背後有紅漆。",
+      "There’s red paint on the back."
+     ],
+     [
+      "那是封蠟。",
+      "That’s sealing wax."
+     ],
+     [
+      "壓著一枚戒指紋。",
+      "A ring left its mark."
+     ],
+     [
+      "顧衡戴的方戒。",
+      "Gu’s square signet."
+     ],
+     [
+      "我以為他不碰車。",
+      "He said he never touched the cars."
+     ],
+     [
+      "但他碰過鑰匙。",
+      "He did touch the key."
+     ]
+    ]
+   },
+   {
+    "id": "bp-47",
+    "ch": 4,
+    "j": 6,
+    "title": [
+     "最後十米",
+     "Ten metres left"
+    ],
+    "track": 6,
+    "lines": [
+     [
+      "我會撐到交接點。",
+      "I’ll reach the exchange."
+     ],
+     [
+      "你左前胎在冒煙。",
+      "Your front left is smoking."
+     ],
+     [
+      "還有十米。",
+      "Ten metres."
+     ],
+     [
+      "好了，換我。",
+      "I’ve got it now."
+     ],
+     [
+      "你怎麼知道我要停？",
+      "How did you know I’d stop?"
+     ],
+     [
+      "你不再罵人了。",
+      "You stopped swearing."
+     ]
+    ]
+   },
+   {
+    "id": "bp-48",
+    "ch": 4,
+    "j": 7,
+    "title": [
+     "雙重時間戳",
+     "Double stamp"
+    ],
+    "track": 12,
+    "lines": [
+     [
+      "兩台車各有一張收據。",
+      "One receipt per car."
+     ],
+     [
+      "給我掃一下時間。",
+      "Let me scan the times."
+     ],
+     [
+      "相隔四十公里。",
+      "Forty kilometres apart."
+     ],
+     [
+      "卻是同一秒開的。",
+      "Stamped in the same second."
+     ],
+     [
+      "印表機連著同一台主機。",
+      "Both printers used one host."
+     ],
+     [
+      "第三台車在替我們打卡。",
+      "Another car checked in for us."
+     ]
+    ]
+   },
+   {
+    "id": "bp-49",
+    "ch": 4,
+    "j": 8,
+    "title": [
+     "空位",
+     "Vacant seat"
+    ],
+    "track": 15,
+    "lines": [
+     [
+      "我在名單上找到第三台了。",
+      "I found the third entry."
+     ],
+     [
+      "什麼車？",
+      "What car?"
+     ],
+     [
+      "一台沒領牌的原型車。",
+      "An unregistered prototype."
+     ],
+     [
+      "它的車手欄也空著。",
+      "Another empty driver field."
+     ],
+     [
+      "你願意替它跑嗎？",
+      "Would you take its seat?"
+     ],
+     [
+      "修好它再說。",
+      "Fix it first."
+     ]
+    ]
+   },
+   {
+    "id": "bp-50",
+    "ch": 4,
+    "j": 9,
+    "title": [
+     "同秒過線",
+     "Dead heat"
+    ],
+    "track": 17,
+    "lines": [
+     [
+      "兩面旗，一個秒數。",
+      "Two flags. One time."
+     ],
+     [
+      "今晚得讓他們看見兩台車。",
+      "Tonight they see both cars."
+     ],
+     [
+      "我把備匙交出去。",
+      "Passing the spare."
+     ],
+     [
+      "收到，我接最後一段。",
+      "Received. Last stint is mine."
+     ],
+     [
+      "原型車的倉門開了。",
+      "The prototype bay is open."
+     ],
+     [
+      "裡面怎麼只有一副骨架？",
+      "Why is there just a frame?"
+     ]
+    ]
+   },
+   {
+    "id": "bp-51",
+    "ch": 5,
+    "j": 0,
+    "title": [
+     "裸架",
+     "Bare frame"
+    ],
+    "track": 3,
+    "lines": [
+     [
+      "摸摸橫樑背面。",
+      "Feel the back of the beam."
+     ],
+     [
+      "有一排焊點。",
+      "A row of welds."
+     ],
+     [
+      "我親手點的。",
+      "I made those."
+     ],
+     [
+      "你說車早就熔了。",
+      "You said it was melted down."
+     ],
+     [
+      "我把它藏起來了。",
+      "I hid it."
+     ],
+     [
+      "那就讓它再跑一次。",
+      "Then let it run again."
+     ]
+    ]
+   },
+   {
+    "id": "bp-52",
+    "ch": 5,
+    "j": 1,
+    "title": [
+     "偏磨",
+     "Uneven wear"
+    ],
+    "track": 7,
+    "lines": [
+     [
+      "左邊的煞車盤薄了兩毫米。",
+      "Left rotor lost two millimetres."
+     ],
+     [
+      "有人一直踩住煞車？",
+      "Someone rode the brake?"
+     ],
+     [
+      "踩住了還在加速。",
+      "It accelerated under braking."
+     ],
+     [
+      "試車時先直線點煞。",
+      "Test it with a straight-line tap."
+     ],
+     [
+      "油壓回來了。",
+      "Pressure is back."
+     ],
+     [
+      "現在可以安心入彎。",
+      "Now we can turn in."
+     ]
+    ]
+   },
+   {
+    "id": "bp-53",
+    "ch": 5,
+    "j": 2,
+    "title": [
+     "不對稱",
+     "Asymmetry"
+    ],
+    "track": 4,
+    "lines": [
+     [
+      "副車架歪了。",
+      "The subframe’s bent."
+     ],
+     [
+      "我能用反打救。",
+      "I can countersteer."
+     ],
+     [
+      "能救一次，救不了整晚。",
+      "Once, not all night."
+     ],
+     [
+      "先跑一段甩尾。",
+      "Let’s put it sideways."
+     ],
+     [
+      "回正時方向盤沒有跳。",
+      "No kick on the unwind."
+     ],
+     [
+      "這次焊準了。",
+      "You got the weld right."
+     ]
+    ]
+   },
+   {
+    "id": "bp-54",
+    "ch": 5,
+    "j": 3,
+    "title": [
+     "輪胎溫度",
+     "Tyre temperature"
+    ],
+    "track": 13,
+    "lines": [
+     [
+      "暖胎不要急。",
+      "Bring the tyres in gently."
+     ],
+     [
+      "外側還是冷的。",
+      "Outer shoulders are cold."
+     ],
+     [
+      "右彎試著多留半米。",
+      "Leave half a metre on the right."
+     ],
+     [
+      "兩側壓力平了。",
+      "Pressure is even now."
+     ],
+     [
+      "能裝避震了。",
+      "Ready for the dampers."
+     ],
+     [
+      "終於像一台車了。",
+      "Finally feels like a car."
+     ]
+    ]
+   },
+   {
+    "id": "bp-55",
+    "ch": 5,
+    "j": 4,
+    "title": [
+     "兩條線路",
+     "Two circuits"
+    ],
+    "track": 10,
+    "lines": [
+     [
+      "原廠接頭在這。",
+      "Factory plug here."
+     ],
+     [
+      "旁邊為什麼多一條？",
+      "Why the extra wire?"
+     ],
+     [
+      "那條能繞過斷電器。",
+      "It bypasses the cut-off."
+     ],
+     [
+      "拆掉就少一份證據。",
+      "Pull it and we lose proof."
+     ],
+     [
+      "只接量測器，別接動力。",
+      "Probe it, never power it."
+     ],
+     [
+      "看你想查哪一端。",
+      "Pick an end to trace."
+     ]
+    ]
+   },
+   {
+    "id": "bp-56",
+    "ch": 5,
+    "j": 5,
+    "title": [
+     "藍色火花",
+     "Blue spark"
+    ],
+    "track": 11,
+    "lines": [
+     [
+      "沒啟動就跳火。",
+      "A spark with the engine off."
+     ],
+     [
+      "我先拔電瓶。",
+      "Battery out first."
+     ],
+     [
+      "傳來的是另一組電壓。",
+      "A second voltage is coming in."
+     ],
+     [
+      "計時塔在供電。",
+      "Power from the timing tower."
+     ],
+     [
+      "塔上沒有人。",
+      "The tower is empty."
+     ],
+     [
+      "地底還有一間控制室。",
+      "There’s a room below it."
+     ]
+    ]
+   },
+   {
+    "id": "bp-57",
+    "ch": 5,
+    "j": 6,
+    "title": [
+     "記憶合金",
+     "Memory metal"
+    ],
+    "track": 2,
+    "lines": [
+     [
+      "這塊板記得撞擊方向。",
+      "This panel remembers the impact."
+     ],
+     [
+      "你能讀出來？",
+      "You can read it?"
+     ],
+     [
+      "看金屬拉伸的紋路。",
+      "Follow the stretch lines."
+     ],
+     [
+      "車從右側撞上來。",
+      "It struck from the right."
+     ],
+     [
+      "右邊當時封路。",
+      "That lane was closed."
+     ],
+     [
+      "有人替它開了門。",
+      "Someone let it through."
+     ]
+    ]
+   },
+   {
+    "id": "bp-58",
+    "ch": 5,
+    "j": 7,
+    "title": [
+     "副軌",
+     "Second channel"
+    ],
+    "track": 4,
+    "lines": [
+     [
+      "錄音裡還有個聲音。",
+      "Another voice on the recording."
+     ],
+     [
+      "把低頻拉高。",
+      "Bring up the bass."
+     ],
+     [
+      "經過金門時再聽。",
+      "Listen as you cross the gold gate."
+     ],
+     [
+      "那是許岑在喊停。",
+      "That’s Cen calling a stop."
+     ],
+     [
+      "誰把它從主軌剪掉了？",
+      "Who cut it from the main track?"
+     ],
+     [
+      "剪口留在第九秒。",
+      "The edit is at nine seconds."
+     ]
+    ]
+   },
+   {
+    "id": "bp-59",
+    "ch": 5,
+    "j": 8,
+    "title": [
+     "舊殼新心",
+     "Old shell"
+    ],
+    "track": 13,
+    "lines": [
+     [
+      "引擎蓋能扣上了。",
+      "Bonnet latches again."
+     ],
+     [
+      "車燈也亮了。",
+      "Headlights too."
+     ],
+     [
+      "這是它十年來第一次見光。",
+      "First daylight in ten years."
+     ],
+     [
+      "儀表上怎麼有留言？",
+      "What’s on the dashboard?"
+     ],
+     [
+      "「交給零號。」",
+      "“Deliver to Zero.”"
+     ],
+     [
+      "這字是誰刻的？",
+      "Who carved it?"
+     ]
+    ]
+   },
+   {
+    "id": "bp-60",
+    "ch": 5,
+    "j": 9,
+    "title": [
+     "白羽歸來",
+     "White feathers"
+    ],
+    "track": 10,
+    "lines": [
+     [
+      "最後試一下緊急煞車。",
+      "One last brake test."
+     ],
+     [
+      "踏板不會再沉。",
+      "Pedal’s holding firm."
+     ],
+     [
+      "把手套箱打開。",
+      "Open the glove box."
+     ],
+     [
+      "一根白色羽毛。",
+      "A white feather."
+     ],
+     [
+      "是我女兒那年的護身符。",
+      "My daughter’s old lucky charm."
+     ],
+     [
+      "收好吧，這次你來交車。",
+      "Keep it. You deliver the car this time."
+     ]
+    ]
+   },
+   {
+    "id": "bp-61",
+    "ch": 6,
+    "j": 0,
+    "title": [
+     "午夜呼叫",
+     "Midnight call"
+    ],
+    "track": 14,
+    "lines": [
+     [
+      "你總算肯接電話了。",
+      "You finally picked up."
+     ],
+     [
+      "我只聽，不說。",
+      "I listen. I don’t talk."
+     ],
+     [
+      "那就跟著車燈。",
+      "Then follow the lights."
+     ],
+     [
+      "有人從環線跟來了。",
+      "We have a tail from the ring."
+     ],
+     [
+      "你不是不說話？",
+      "Thought you didn’t talk."
+     ],
+     [
+      "我也不想死。",
+      "I don’t want to die either."
+     ]
+    ]
+   },
+   {
+    "id": "bp-62",
+    "ch": 6,
+    "j": 1,
+    "title": [
+     "空白信封",
+     "Blank envelope"
+    ],
+    "track": 11,
+    "lines": [
+     [
+      "信封連地址都沒寫。",
+      "There’s no address."
+     ],
+     [
+      "看紙背。",
+      "Look at the back."
+     ],
+     [
+      "壓痕是碼頭編號。",
+      "A pier number in relief."
+     ],
+     [
+      "別讓它沾水。",
+      "Keep it dry."
+     ],
+     [
+      "封口藏著一小片磁帶。",
+      "A strip of tape in the flap."
+     ],
+     [
+      "聲音我認得。",
+      "I know that voice."
+     ]
+    ]
+   },
+   {
+    "id": "bp-63",
+    "ch": 6,
+    "j": 2,
+    "title": [
+     "交接人",
+     "The courier"
+    ],
+    "track": 12,
+    "lines": [
+     [
+      "那人穿著我的外套。",
+      "He’s wearing my coat."
+     ],
+     [
+      "我借給他的。",
+      "I lent it to him."
+     ],
+     [
+      "想把我當誘餌？",
+      "Using me as bait?"
+     ],
+     [
+      "你的車是誘餌。",
+      "Your car is."
+     ],
+     [
+      "那我中途換車。",
+      "Then I’ll change cars."
+     ],
+     [
+      "第一次跟得上我的想法。",
+      "Now you’re catching on."
+     ]
+    ]
+   },
+   {
+    "id": "bp-64",
+    "ch": 6,
+    "j": 3,
+    "title": [
+     "靜默校準",
+     "Silent calibration"
+    ],
+    "track": 13,
+    "lines": [
+     [
+      "他們鎖住了通訊。",
+      "They jammed the radio."
+     ],
+     [
+      "用胎印傳話。",
+      "Leave a tyre mark."
+     ],
+     [
+      "你要我畫什麼？",
+      "What should I draw?"
+     ],
+     [
+      "一個零。",
+      "A zero."
+     ],
+     [
+      "我就知道。",
+      "Of course."
+     ],
+     [
+      "零的缺口朝北。",
+      "Leave a gap to the north."
+     ]
+    ]
+   },
+   {
+    "id": "bp-65",
+    "ch": 6,
+    "j": 4,
+    "title": [
+     "廣播權",
+     "On air"
+    ],
+    "track": 9,
+    "lines": [
+     [
+      "現在播出去還來得及。",
+      "We could broadcast now."
+     ],
+     [
+      "他們會換頻道。",
+      "They’ll switch frequencies."
+     ],
+     [
+      "不播，誰會相信？",
+      "Who will believe us otherwise?"
+     ],
+     [
+      "先拿到能開門的東西。",
+      "First get us inside."
+     ],
+     [
+      "你還有多少秘密？",
+      "How many secrets left?"
+     ],
+     [
+      "只剩這一把。",
+      "Just one key."
+     ]
+    ]
+   },
+   {
+    "id": "bp-66",
+    "ch": 6,
+    "j": 5,
+    "title": [
+     "頻道七",
+     "Channel seven"
+    ],
+    "track": 14,
+    "lines": [
+     [
+      "巡邏隊也聽到雜訊了。",
+      "Patrol heard the noise too."
+     ],
+     [
+      "那是錄好的警笛。",
+      "That siren’s a recording."
+     ],
+     [
+      "真車在後面。",
+      "Real cars behind us."
+     ],
+     [
+      "過檢查點，別停。",
+      "Through the gate. Keep moving."
+     ],
+     [
+      "前面還有一道。",
+      "One more up ahead."
+     ],
+     [
+      "最後一台也甩掉了。",
+      "Lost the last one."
+     ]
+    ]
+   },
+   {
+    "id": "bp-67",
+    "ch": 6,
+    "j": 6,
+    "title": [
+     "替身車隊",
+     "Stand-ins"
+    ],
+    "track": 17,
+    "lines": [
+     [
+      "他們有三台同型車。",
+      "Three identical cars."
+     ],
+     [
+      "看車底的燈色。",
+      "Watch the underglow."
+     ],
+     [
+      "最慢的那台才是真的。",
+      "The slow one’s genuine."
+     ],
+     [
+      "讓隊友看住兩側。",
+      "Have the team cover both sides."
+     ],
+     [
+      "他在往看台打燈。",
+      "He’s flashing the stand."
+     ],
+     [
+      "有人在回應。",
+      "Someone flashed back."
+     ]
+    ]
+   },
+   {
+    "id": "bp-68",
+    "ch": 6,
+    "j": 7,
+    "title": [
+     "監察席",
+     "The steward’s box"
+    ],
+    "track": 11,
+    "lines": [
+     [
+      "金門正對第七排。",
+      "Gold gate faces row seven."
+     ],
+     [
+      "我找到了鑰匙孔。",
+      "I see the keyhole."
+     ],
+     [
+      "為什麼有兩道刮痕？",
+      "Why two scratches?"
+     ],
+     [
+      "有人配過副鑰匙。",
+      "A duplicate was cut."
+     ],
+     [
+      "哪一把在你手上？",
+      "Which one have you got?"
+     ],
+     [
+      "短的那把。",
+      "The short one."
+     ]
+    ]
+   },
+   {
+    "id": "bp-69",
+    "ch": 6,
+    "j": 8,
+    "title": [
+     "最後一次交接",
+     "Last exchange"
+    ],
+    "track": 15,
+    "lines": [
+     [
+      "Selena 要親自取件。",
+      "Selena is collecting in person."
+     ],
+     [
+      "她想知道我們站哪邊。",
+      "She wants to know our side."
+     ],
+     [
+      "我只站在終點這邊。",
+      "I’m on the finish line’s side."
+     ],
+     [
+      "把信封換到第二台。",
+      "Move the envelope to car two."
+     ],
+     [
+      "收件人簽名了。",
+      "Signed for."
+     ],
+     [
+      "她用的是左手。",
+      "She used her left hand."
+     ]
+    ]
+   },
+   {
+    "id": "bp-70",
+    "ch": 6,
+    "j": 9,
+    "title": [
+     "零號來電",
+     "Zero calling"
+    ],
+    "track": 17,
+    "lines": [
+     [
+      "門後有一排監視器。",
+      "A wall of screens."
+     ],
+     [
+      "只有一台還亮著。",
+      "Only one is live."
+     ],
+     [
+      "軒割坐在裡面。",
+      "Xuan is inside."
+     ],
+     [
+      "那是十年前的畫面。",
+      "That feed is ten years old."
+     ],
+     [
+      "他手上的錶在倒走。",
+      "His watch runs backwards."
+     ],
+     [
+      "問他為什麼。",
+      "Ask him why."
+     ]
+    ]
+   },
+   {
+    "id": "bp-71",
+    "ch": 7,
+    "j": 0,
+    "title": [
+     "王的籌碼",
+     "King’s wager"
+    ],
+    "track": 12,
+    "lines": [
+     [
+      "Viktor 把鑰匙押上了。",
+      "Viktor wagers his key."
+     ],
+     [
+      "他只信大直線。",
+      "He trusts long straights."
+     ],
+     [
+      "你訓練過他。",
+      "You trained him."
+     ],
+     [
+      "也教過他怎麼輸。",
+      "I taught him how to lose too."
+     ],
+     [
+      "他交出了保管號碼。",
+      "He surrendered the locker number."
+     ],
+     [
+      "第二關，找女王。",
+      "Next, find the queen."
+     ]
+    ]
+   },
+   {
+    "id": "bp-72",
+    "ch": 7,
+    "j": 1,
+    "title": [
+     "短甩的女王",
+     "Queen of snaps"
+    ],
+    "track": 13,
+    "lines": [
+     [
+      "Reina 在下坡等你。",
+      "Reina waits downhill."
+     ],
+     [
+      "別跟她比誰先甩。",
+      "Don’t slide before she does."
+     ],
+     [
+      "她會立刻反打。",
+      "She snaps right back."
+     ],
+     [
+      "等她收油的瞬間。",
+      "Wait for the lift."
+     ],
+     [
+      "她說你還欠她一次道歉。",
+      "She says you owe her an apology."
+     ],
+     [
+      "我知道是為了誰。",
+      "I know who it’s for."
+     ]
+    ]
+   },
+   {
+    "id": "bp-73",
+    "ch": 7,
+    "j": 2,
+    "title": [
+     "惡魔檔位",
+     "Devil’s gear"
+    ],
+    "track": 14,
+    "lines": [
+     [
+      "Dante 又在故意掉檔。",
+      "Dante keeps dropping a gear."
+     ],
+     [
+      "他在等渦輪補壓。",
+      "He’s building boost."
+     ],
+     [
+      "有辦法截住他嗎？",
+      "Can we cut him off?"
+     ],
+     [
+      "別截，從外面繞。",
+      "Don’t. Go around."
+     ],
+     [
+      "他交出一張席次表。",
+      "He handed over the seating chart."
+     ],
+     [
+      "第七排的名字被撕了。",
+      "The name in row seven was torn out."
+     ]
+    ]
+   },
+   {
+    "id": "bp-74",
+    "ch": 7,
+    "j": 3,
+    "title": [
+     "無聲換線",
+     "Ghost line"
+    ],
+    "track": 17,
+    "lines": [
+     [
+      "Zero 的後燈熄了。",
+      "Zero’s tail lamps went dark."
+     ],
+     [
+      "他想要你看錯線。",
+      "He wants you to misread him."
+     ],
+     [
+      "看反光就能跟。",
+      "Follow the reflection."
+     ],
+     [
+      "進隧道就沒海面了。",
+      "No sea inside the tunnel."
+     ],
+     [
+      "還有牆上的燈。",
+      "Still got the wall lamps."
+     ],
+     [
+      "好，你抓到他的節奏了。",
+      "Good. You found his rhythm."
+     ]
+    ]
+   },
+   {
+    "id": "bp-75",
+    "ch": 7,
+    "j": 4,
+    "title": [
+     "金錶背面",
+     "Back of the watch"
+    ],
+    "track": 15,
+    "lines": [
+     [
+      "要我說出當年的事嗎？",
+      "Want my testimony?"
+     ],
+     [
+      "妳可以拒絕。",
+      "You can refuse."
+     ],
+     [
+      "那你的錶呢？",
+      "And your watch?"
+     ],
+     [
+      "裡面有我扣住的九秒。",
+      "It holds the nine seconds I delayed."
+     ],
+     [
+      "先聽人，還是先看錶？",
+      "A witness or a watch first?"
+     ],
+     [
+      "今天由車手決定。",
+      "Our driver decides today."
+     ]
+    ]
+   },
+   {
+    "id": "bp-76",
+    "ch": 7,
+    "j": 5,
+    "title": [
+     "封存令",
+     "Sealed order"
+    ],
+    "track": 8,
+    "lines": [
+     [
+      "當年是你命令封存。",
+      "You ordered the records sealed."
+     ],
+     [
+      "沒錯。我怕車隊解散。",
+      "Yes. I feared losing the team."
+     ],
+     [
+      "你讓許岑背了十年。",
+      "Cen carried it for ten years."
+     ],
+     [
+      "我的證詞還不夠。",
+      "My confession wasn’t enough."
+     ],
+     [
+      "那就帶我們回指揮台。",
+      "Then take us back to race control."
+     ],
+     [
+      "先穿過他們的防線。",
+      "Get through their line first."
+     ]
+    ]
+   },
+   {
+    "id": "bp-77",
+    "ch": 7,
+    "j": 6,
+    "title": [
+     "先行車",
+     "Pace car"
+    ],
+    "track": 13,
+    "lines": [
+     [
+      "第一台放行車是誰的？",
+      "Who owned the pace car?"
+     ],
+     [
+      "贊助方借的。",
+      "A sponsor loan."
+     ],
+     [
+      "那台沒有登記車手。",
+      "No driver was registered."
+     ],
+     [
+      "因為它只需要一個接收器。",
+      "All it needed was a receiver."
+     ],
+     [
+      "有人在看台遙控。",
+      "Remote control from the stand."
+     ],
+     [
+      "這次要留下證據。",
+      "This time keep the proof."
+     ]
+    ]
+   },
+   {
+    "id": "bp-78",
+    "ch": 7,
+    "j": 7,
+    "title": [
+     "第十秒",
+     "Second ten"
+    ],
+    "track": 17,
+    "lines": [
+     [
+      "別錯過最後的金門。",
+      "Don’t miss the final gold gate."
+     ],
+     [
+      "那裡對準了監察席。",
+      "It faces the steward’s box."
+     ],
+     [
+      "白手套下面有方戒。",
+      "A square ring under white gloves."
+     ],
+     [
+      "我看得見。",
+      "I can see it."
+     ],
+     [
+      "你願意交出原件嗎？",
+      "Will you turn over the original?"
+     ],
+     [
+      "贏過我，我就交。",
+      "Beat me and it’s yours."
+     ]
+    ]
+   },
+   {
+    "id": "bp-79",
+    "ch": 7,
+    "j": 8,
+    "title": [
+     "沒有退路",
+     "No retreat"
+    ],
+    "track": 15,
+    "lines": [
+     [
+      "最後一次守內線。",
+      "One last inside defence."
+     ],
+     [
+      "妳還要替他們跑？",
+      "Still racing for them?"
+     ],
+     [
+      "我替當年那個替補跑。",
+      "For the reserve they abandoned."
+     ],
+     [
+      "那就別放水。",
+      "Give it everything."
+     ],
+     [
+      "我贏回了發言權。",
+      "I earned the right to speak."
+     ],
+     [
+      "下一場輪到我。",
+      "My turn."
+     ]
+    ]
+   },
+   {
+    "id": "bp-80",
+    "ch": 7,
+    "j": 9,
+    "title": [
+     "誰有權起跑",
+     "Who gives the start"
+    ],
+    "track": 8,
+    "lines": [
+     [
+      "黑峰島、星港、再回黑峰。",
+      "Apex, Starport, then back."
+     ],
+     [
+      "最後一段，只有我和你。",
+      "Just us on the last leg."
+     ],
+     [
+      "手錶停在十秒。",
+      "The watch reads ten."
+     ],
+     [
+      "那是有人按下復賽的時刻。",
+      "That’s when someone restarted the race."
+     ],
+     [
+      "證物全在你手裡了。",
+      "You hold the evidence now."
+     ],
+     [
+      "你要拆了黑峰，還是留下來改變它？",
+      "Bring Apex down or stay and change it?"
+     ]
+    ]
+   }
+  ],
+  "parts": [
+   {
+    "id": "relic0",
+    "name": [
+     "追跡凸輪軸",
+     "Trace cams"
+    ],
+    "level": 3,
+    "slot": 0,
+    "mods": [
+     [
+      0,
+      9
+     ],
+     [
+      1,
+      8
+     ],
+     [
+      4,
+      9
+     ]
+    ]
+   },
+   {
+    "id": "relic1",
+    "name": [
+     "霧港渦輪",
+     "Mist turbine"
+    ],
+    "level": 7,
+    "slot": 1,
+    "mods": [
+     [
+      1,
+      9
+     ],
+     [
+      4,
+      9
+     ],
+     [
+      5,
+      9
+     ]
+    ]
+   },
+   {
+    "id": "relic2",
+    "name": [
+     "短行程齒組",
+     "Short gears"
+    ],
+    "level": 9,
+    "slot": 2,
+    "mods": [
+     [
+      2,
+      9
+     ],
+     [
+      0,
+      10
+     ],
+     [
+      6,
+      9
+     ]
+    ]
+   },
+   {
+    "id": "relic3",
+    "name": [
+     "夜櫻熱熔胎",
+     "Sakura slicks"
+    ],
+    "level": 13,
+    "slot": 3,
+    "mods": [
+     [
+      3,
+      9
+     ],
+     [
+      3,
+      8
+     ],
+     [
+      0,
+      9
+     ]
+    ]
+   },
+   {
+    "id": "relic4",
+    "name": [
+     "雷鳴對向鉗",
+     "Thunder calipers"
+    ],
+    "level": 17,
+    "slot": 4,
+    "mods": [
+     [
+      4,
+      9
+     ],
+     [
+      6,
+      9
+     ],
+     [
+      1,
+      9
+     ]
+    ]
+   },
+   {
+    "id": "relic5",
+    "name": [
+     "風切避震",
+     "Shear dampers"
+    ],
+    "level": 19,
+    "slot": 5,
+    "mods": [
+     [
+      5,
+      9
+     ],
+     [
+      2,
+      10
+     ],
+     [
+      2,
+      9
+     ]
+    ]
+   },
+   {
+    "id": "relic6",
+    "name": [
+     "鈦骨分流器",
+     "Titan splitter"
+    ],
+    "level": 23,
+    "slot": 6,
+    "mods": [
+     [
+      6,
+      9
+     ],
+     [
+      5,
+      8
+     ],
+     [
+      3,
+      9
+     ]
+    ]
+   },
+   {
+    "id": "relic7",
+    "name": [
+     "競技薄殼",
+     "Feather shell"
+    ],
+    "level": 27,
+    "slot": 7,
+    "mods": [
+     [
+      0,
+      9
+     ],
+     [
+      1,
+      9
+     ],
+     [
+      4,
+      9
+     ]
+    ]
+   },
+   {
+    "id": "relic8",
+    "name": [
+     "赤牛雙瓶",
+     "Twin charge"
+    ],
+    "level": 29,
+    "slot": 8,
+    "mods": [
+     [
+      1,
+      9
+     ],
+     [
+      4,
+      10
+     ],
+     [
+      5,
+      9
+     ]
+    ]
+   },
+   {
+    "id": "relic9",
+    "name": [
+     "密封汽缸頭",
+     "Sealed head"
+    ],
+    "level": 33,
+    "slot": 0,
+    "mods": [
+     [
+      2,
+      9
+     ],
+     [
+      0,
+      8
+     ],
+     [
+      6,
+      9
+     ]
+    ]
+   },
+   {
+    "id": "relic10",
+    "name": [
+     "耐寒葉片",
+     "Frost impeller"
+    ],
+    "level": 37,
+    "slot": 1,
+    "mods": [
+     [
+      3,
+      9
+     ],
+     [
+      3,
+      9
+     ],
+     [
+      0,
+      9
+     ]
+    ]
+   },
+   {
+    "id": "relic11",
+    "name": [
+     "信差長齒比",
+     "Courier gears"
+    ],
+    "level": 39,
+    "slot": 2,
+    "mods": [
+     [
+      4,
+      9
+     ],
+     [
+      6,
+      10
+     ],
+     [
+      1,
+      9
+     ]
+    ]
+   },
+   {
+    "id": "relic12",
+    "name": [
+     "日蝕雨胎",
+     "Eclipse wets"
+    ],
+    "level": 43,
+    "slot": 3,
+    "mods": [
+     [
+      5,
+      9
+     ],
+     [
+      2,
+      8
+     ],
+     [
+      2,
+      9
+     ]
+    ]
+   },
+   {
+    "id": "relic13",
+    "name": [
+     "熱交換碟",
+     "Thermal rotors"
+    ],
+    "level": 47,
+    "slot": 4,
+    "mods": [
+     [
+      6,
+      9
+     ],
+     [
+      5,
+      9
+     ],
+     [
+      3,
+      9
+     ]
+    ]
+   },
+   {
+    "id": "relic14",
+    "name": [
+     "雙速阻尼",
+     "Twin dampers"
+    ],
+    "level": 49,
+    "slot": 5,
+    "mods": [
+     [
+      0,
+      9
+     ],
+     [
+      1,
+      10
+     ],
+     [
+      4,
+      9
+     ]
+    ]
+   },
+   {
+    "id": "relic15",
+    "name": [
+     "白羽底板",
+     "White floor"
+    ],
+    "level": 53,
+    "slot": 6,
+    "mods": [
+     [
+      1,
+      9
+     ],
+     [
+      4,
+      8
+     ],
+     [
+      5,
+      9
+     ]
+    ]
+   },
+   {
+    "id": "relic16",
+    "name": [
+     "手敲鋁門",
+     "Alloy doors"
+    ],
+    "level": 57,
+    "slot": 7,
+    "mods": [
+     [
+      2,
+      9
+     ],
+     [
+      0,
+      9
+     ],
+     [
+      6,
+      9
+     ]
+    ]
+   },
+   {
+    "id": "relic17",
+    "name": [
+     "古典噴嘴",
+     "Heritage jets"
+    ],
+    "level": 59,
+    "slot": 8,
+    "mods": [
+     [
+      3,
+      9
+     ],
+     [
+      3,
+      10
+     ],
+     [
+      0,
+      9
+     ]
+    ]
+   },
+   {
+    "id": "relic18",
+    "name": [
+     "無聲曲軸",
+     "Silent crank"
+    ],
+    "level": 63,
+    "slot": 0,
+    "mods": [
+     [
+      4,
+      9
+     ],
+     [
+      6,
+      8
+     ],
+     [
+      1,
+      9
+     ]
+    ]
+   },
+   {
+    "id": "relic19",
+    "name": [
+     "綠焰增壓器",
+     "Jade compressor"
+    ],
+    "level": 67,
+    "slot": 1,
+    "mods": [
+     [
+      5,
+      9
+     ],
+     [
+      2,
+      9
+     ],
+     [
+      2,
+      9
+     ]
+    ]
+   },
+   {
+    "id": "relic20",
+    "name": [
+     "密碼序列箱",
+     "Cipher gearbox"
+    ],
+    "level": 69,
+    "slot": 2,
+    "mods": [
+     [
+      6,
+      9
+     ],
+     [
+      5,
+      10
+     ],
+     [
+      3,
+      9
+     ]
+    ]
+   },
+   {
+    "id": "relic21",
+    "name": [
+     "帝冠競技胎",
+     "Regent tyres"
+    ],
+    "level": 73,
+    "slot": 3,
+    "mods": [
+     [
+      0,
+      9
+     ],
+     [
+      1,
+      8
+     ],
+     [
+      4,
+      9
+     ]
+    ]
+   },
+   {
+    "id": "relic22",
+    "name": [
+     "黑金陶瓷碟",
+     "Obsidian discs"
+    ],
+    "level": 77,
+    "slot": 4,
+    "mods": [
+     [
+      1,
+      9
+     ],
+     [
+      4,
+      9
+     ],
+     [
+      5,
+      9
+     ]
+    ]
+   },
+   {
+    "id": "relic23",
+    "name": [
+     "王座主動懸吊",
+     "Throne springs"
+    ],
+    "level": 79,
+    "slot": 5,
+    "mods": [
+     [
+      2,
+      9
+     ],
+     [
+      0,
+      10
+     ],
+     [
+      6,
+      9
+     ]
+    ]
+   }
+  ],
+  "pieces": [
+   [
+    "車體骨架",
+    "Frame"
+   ],
+   [
+    "引擎總成",
+    "Engine"
+   ],
+   [
+    "進氣系統",
+    "Intake"
+   ],
+   [
+    "變速箱",
+    "Transmission"
+   ],
+   [
+    "懸吊總成",
+    "Suspension"
+   ],
+   [
+    "煞車系統",
+    "Brakes"
+   ],
+   [
+    "輪胎與輪圈",
+    "Wheels"
+   ],
+   [
+    "空力套件",
+    "Aero"
+   ],
+   [
+    "燈組與外殼",
+    "Body and lamps"
+   ],
+   [
+    "電腦、鑰匙與彩繪",
+    "ECU, keys and wrap"
+   ]
+  ],
+  "shots": [
+   [
+    {
+     "track": 0,
+     "length": 1400,
+     "phase": 2,
+     "seed": 21123,
+     "wet": false,
+     "items": false,
+     "series": 1,
+     "arcade": 2,
+     "bends": [
+      [
+       107,
+       135,
+       0,
+       0.9075712110370514
+      ],
+      [
+       283,
+       170,
+       0.9075712110370514,
+       -1.413716694115407
+      ],
+      [
+       498,
+       107,
+       -0.5061454830783556,
+       -0.6108652381980153
+      ],
+      [
+       713,
+       200,
+       -1.117010721276371,
+       1.8151424220741026
+      ],
+      [
+       937,
+       128,
+       0.6981317007977318,
+       -0.5410520681182421
+      ],
+      [
+       1206,
+       138,
+       0.15707963267948966,
+       -0.9599310885968813
+      ],
+      [
+       1367,
+       140,
+       -0.8028514559173916,
+       1.0297442586766545
+      ],
+      [
+       1589,
+       121,
+       0.22689280275926285,
+       -0.22689280275926285
+      ]
+     ]
+    },
+    {
+     "track": 15,
+     "length": 1400,
+     "phase": 3,
+     "seed": 21124,
+     "wet": true,
+     "items": false,
+     "series": 1,
+     "storm": [
+      0,
+      100,
+      900,
+      180
+     ],
+     "arcade": 2,
+     "bends": [
+      [
+       76,
+       129,
+       0,
+       0.6108652381980153
+      ],
+      [
+       225,
+       147,
+       0.6108652381980153,
+       -1.1693705988362009
+      ],
+      [
+       416,
+       166,
+       -0.5585053606381855,
+       1.3613568165555772
+      ],
+      [
+       670,
+       189,
+       0.8028514559173916,
+       -1.0122909661567112
+      ],
+      [
+       886,
+       154,
+       -0.20943951023931956,
+       -0.890117918517108
+      ],
+      [
+       1082,
+       162,
+       -1.0995574287564276,
+       1.239183768915974
+      ],
+      [
+       1345,
+       139,
+       0.13962634015954636,
+       -0.13962634015954636
+      ],
+      [
+       1560,
+       129,
+       0,
+       0.6108652381980153
+      ]
+     ]
+    },
+    {
+     "track": 15,
+     "length": 1400,
+     "phase": 4,
+     "seed": 21125,
+     "wet": false,
+     "items": false,
+     "series": 1,
+     "arcade": 2,
+     "bends": [
+      [
+       68,
+       117,
+       0,
+       -0.6108652381980153
+      ],
+      [
+       203,
+       133,
+       -0.6108652381980153,
+       1.1693705988362009
+      ],
+      [
+       376,
+       150,
+       0.5585053606381855,
+       -1.3613568165555772
+      ],
+      [
+       606,
+       171,
+       -0.8028514559173916,
+       1.0122909661567112
+      ],
+      [
+       802,
+       140,
+       0.20943951023931956,
+       0.890117918517108
+      ],
+      [
+       980,
+       146,
+       1.0995574287564276,
+       -1.239183768915974
+      ],
+      [
+       1217,
+       125,
+       -0.13962634015954636,
+       0.13962634015954636
+      ],
+      [
+       1410,
+       117,
+       0,
+       -0.6108652381980153
+      ],
+      [
+       1545,
+       133,
+       -0.6108652381980153,
+       1.1693705988362009
+      ]
+     ]
+    }
+   ],
+   [
+    {
+     "track": 1,
+     "length": 1400,
+     "phase": 2,
+     "seed": 21136,
+     "wet": false,
+     "items": false,
+     "series": 1,
+     "arcade": 2,
+     "bends": [
+      [
+       76,
+       103,
+       0,
+       -0.8552113334772214
+      ],
+      [
+       203,
+       152,
+       -0.8552113334772214,
+       1.658062789394613
+      ],
+      [
+       385,
+       116,
+       0.8028514559173916,
+       -0.7330382858376184
+      ],
+      [
+       517,
+       94,
+       0.06981317007977318,
+       -0.6806784082777885
+      ],
+      [
+       634,
+       149,
+       -0.6108652381980153,
+       1.7802358370342162
+      ],
+      [
+       840,
+       187,
+       1.1693705988362009,
+       -2.059488517353309
+      ],
+      [
+       1061,
+       127,
+       -0.8901179185171081,
+       1.117010721276371
+      ],
+      [
+       1255,
+       98,
+       0.22689280275926285,
+       -0.22689280275926285
+      ],
+      [
+       1429,
+       103,
+       0,
+       -0.8552113334772214
+      ],
+      [
+       1556,
+       152,
+       -0.8552113334772214,
+       1.658062789394613
+      ]
+     ]
+    },
+    {
+     "track": 13,
+     "length": 1400,
+     "phase": 3,
+     "seed": 21137,
+     "wet": true,
+     "items": false,
+     "series": 1,
+     "storm": [
+      0,
+      100,
+      900,
+      180
+     ],
+     "arcade": 2,
+     "bends": [
+      [
+       70,
+       133,
+       0,
+       1.0821041362364843
+      ],
+      [
+       227,
+       126,
+       1.0821041362364843,
+       -1.5707963267948966
+      ],
+      [
+       377,
+       125,
+       -0.4886921905584123,
+       0.9599310885968813
+      ],
+      [
+       556,
+       155,
+       0.47123889803846897,
+       -1.7278759594743862
+      ],
+      [
+       739,
+       168,
+       -1.2566370614359172,
+       2.007128639793479
+      ],
+      [
+       985,
+       122,
+       0.7504915783575618,
+       -0.8028514559173916
+      ],
+      [
+       1133,
+       118,
+       -0.05235987755982989,
+       0.05235987755982989
+      ],
+      [
+       1321,
+       133,
+       0,
+       1.0821041362364843
+      ],
+      [
+       1478,
+       126,
+       1.0821041362364843,
+       -1.5707963267948966
+      ],
+      [
+       1628,
+       125,
+       -0.4886921905584123,
+       0.9599310885968813
+      ]
+     ]
+    },
+    {
+     "track": 1,
+     "length": 1400,
+     "phase": 4,
+     "seed": 21138,
+     "wet": false,
+     "items": false,
+     "series": 1,
+     "arcade": 2,
+     "bends": [
+      [
+       80,
+       109,
+       0,
+       -0.8552113334772214
+      ],
+      [
+       215,
+       160,
+       -0.8552113334772214,
+       1.658062789394613
+      ],
+      [
+       407,
+       122,
+       0.8028514559173916,
+       -0.7330382858376184
+      ],
+      [
+       545,
+       98,
+       0.06981317007977318,
+       -0.6806784082777885
+      ],
+      [
+       668,
+       157,
+       -0.6108652381980153,
+       1.7802358370342162
+      ],
+      [
+       884,
+       197,
+       1.1693705988362009,
+       -2.059488517353309
+      ],
+      [
+       1117,
+       133,
+       -0.8901179185171081,
+       1.117010721276371
+      ],
+      [
+       1321,
+       102,
+       0.22689280275926285,
+       -0.22689280275926285
+      ],
+      [
+       1503,
+       109,
+       0,
+       -0.8552113334772214
+      ],
+      [
+       1638,
+       160,
+       -0.8552113334772214,
+       1.658062789394613
+      ]
+     ]
+    }
+   ],
+   [
+    {
+     "track": 2,
+     "length": 1400,
+     "phase": 2,
+     "seed": 21149,
+     "wet": false,
+     "items": false,
+     "series": 1,
+     "arcade": 2,
+     "bends": [
+      [
+       124,
+       179,
+       0,
+       0.6806784082777885
+      ],
+      [
+       350,
+       143,
+       0.6806784082777885,
+       -0.9773843811168246
+      ],
+      [
+       635,
+       193,
+       -0.29670597283903605,
+       -0.9424777960769379
+      ],
+      [
+       904,
+       221,
+       -1.239183768915974,
+       1.7627825445142729
+      ],
+      [
+       1196,
+       160,
+       0.5235987755982988,
+       -0.6108652381980153
+      ],
+      [
+       1406,
+       118,
+       -0.08726646259971647,
+       0.8726646259971648
+      ],
+      [
+       1584,
+       152,
+       0.7853981633974483,
+       -0.7853981633974483
+      ]
+     ]
+    },
+    {
+     "track": 7,
+     "length": 1400,
+     "phase": 3,
+     "seed": 21150,
+     "wet": true,
+     "items": false,
+     "series": 1,
+     "storm": [
+      0,
+      100,
+      900,
+      180
+     ],
+     "arcade": 2,
+     "bends": [
+      [
+       74,
+       101,
+       0,
+       -0.8552113334772214
+      ],
+      [
+       199,
+       148,
+       -0.8552113334772214,
+       1.658062789394613
+      ],
+      [
+       376,
+       113,
+       0.8028514559173916,
+       -0.7330382858376184
+      ],
+      [
+       504,
+       91,
+       0.06981317007977318,
+       -0.6806784082777885
+      ],
+      [
+       618,
+       145,
+       -0.6108652381980153,
+       1.7802358370342162
+      ],
+      [
+       818,
+       182,
+       1.1693705988362009,
+       -2.059488517353309
+      ],
+      [
+       1033,
+       124,
+       -0.8901179185171081,
+       1.117010721276371
+      ],
+      [
+       1223,
+       95,
+       0.22689280275926285,
+       -0.22689280275926285
+      ],
+      [
+       1392,
+       101,
+       0,
+       -0.8552113334772214
+      ],
+      [
+       1517,
+       148,
+       -0.8552113334772214,
+       1.658062789394613
+      ]
+     ]
+    },
+    {
+     "track": 3,
+     "length": 1400,
+     "phase": 4,
+     "seed": 21151,
+     "wet": false,
+     "items": false,
+     "series": 1,
+     "arcade": 2,
+     "bends": [
+      [
+       70,
+       121,
+       0,
+       -0.8901179185171081
+      ],
+      [
+       214,
+       127,
+       -0.8901179185171081,
+       1.1344640137963142
+      ],
+      [
+       368,
+       103,
+       0.24434609527920614,
+       -0.8203047484373349
+      ],
+      [
+       522,
+       172,
+       -0.5759586531581288,
+       1.6929693744344996
+      ],
+      [
+       716,
+       117,
+       1.117010721276371,
+       -1.0122909661567112
+      ],
+      [
+       870,
+       112,
+       0.10471975511965978,
+       -0.7853981633974483
+      ],
+      [
+       1023,
+       92,
+       -0.6806784082777885,
+       0.6806784082777885
+      ],
+      [
+       1185,
+       121,
+       0,
+       -0.8901179185171081
+      ],
+      [
+       1329,
+       127,
+       -0.8901179185171081,
+       1.1344640137963142
+      ],
+      [
+       1483,
+       103,
+       0.24434609527920614,
+       -0.8203047484373349
+      ],
+      [
+       1637,
+       172,
+       -0.5759586531581288,
+       1.6929693744344996
+      ]
+     ]
+    }
+   ],
+   [
+    {
+     "track": 4,
+     "length": 1400,
+     "phase": 2,
+     "seed": 21162,
+     "wet": false,
+     "items": false,
+     "series": 1,
+     "arcade": 2,
+     "bends": [
+      [
+       118,
+       170,
+       0,
+       -0.6806784082777885
+      ],
+      [
+       333,
+       136,
+       -0.6806784082777885,
+       0.9773843811168246
+      ],
+      [
+       604,
+       184,
+       0.29670597283903605,
+       0.9424777960769379
+      ],
+      [
+       860,
+       210,
+       1.239183768915974,
+       -1.7627825445142729
+      ],
+      [
+       1138,
+       152,
+       -0.5235987755982988,
+       0.6108652381980153
+      ],
+      [
+       1338,
+       112,
+       0.08726646259971647,
+       -0.8726646259971648
+      ],
+      [
+       1507,
+       145,
+       -0.7853981633974483,
+       0.7853981633974483
+      ]
+     ]
+    },
+    {
+     "track": 7,
+     "length": 1400,
+     "phase": 3,
+     "seed": 21163,
+     "wet": true,
+     "items": false,
+     "series": 1,
+     "storm": [
+      0,
+      100,
+      900,
+      180
+     ],
+     "arcade": 2,
+     "bends": [
+      [
+       80,
+       109,
+       0,
+       0.8552113334772214
+      ],
+      [
+       215,
+       160,
+       0.8552113334772214,
+       -1.658062789394613
+      ],
+      [
+       407,
+       122,
+       -0.8028514559173916,
+       0.7330382858376184
+      ],
+      [
+       545,
+       98,
+       -0.06981317007977318,
+       0.6806784082777885
+      ],
+      [
+       668,
+       157,
+       0.6108652381980153,
+       -1.7802358370342162
+      ],
+      [
+       884,
+       197,
+       -1.1693705988362009,
+       2.059488517353309
+      ],
+      [
+       1117,
+       133,
+       0.8901179185171081,
+       -1.117010721276371
+      ],
+      [
+       1321,
+       102,
+       -0.22689280275926285,
+       0.22689280275926285
+      ],
+      [
+       1503,
+       109,
+       0,
+       0.8552113334772214
+      ],
+      [
+       1638,
+       160,
+       0.8552113334772214,
+       -1.658062789394613
+      ]
+     ]
+    },
+    {
+     "track": 16,
+     "length": 1400,
+     "phase": 4,
+     "seed": 21164,
+     "wet": false,
+     "items": false,
+     "series": 1,
+     "arcade": 2,
+     "bends": [
+      [
+       67,
+       113,
+       0,
+       -0.7504915783575618
+      ],
+      [
+       208,
+       167,
+       -0.7504915783575618,
+       1.7104226669544431
+      ],
+      [
+       407,
+       149,
+       0.9599310885968813,
+       -1.7802358370342162
+      ],
+      [
+       598,
+       102,
+       -0.8203047484373349,
+       0.6806784082777886
+      ],
+      [
+       730,
+       134,
+       -0.13962634015954636,
+       1.1344640137963142
+      ],
+      [
+       902,
+       175,
+       0.9948376736367679,
+       -1.9547687622336491
+      ],
+      [
+       1132,
+       130,
+       -0.9599310885968813,
+       0.9599310885968813
+      ],
+      [
+       1329,
+       113,
+       0,
+       -0.7504915783575618
+      ],
+      [
+       1470,
+       167,
+       -0.7504915783575618,
+       1.7104226669544431
+      ]
+     ]
+    }
+   ],
+   [
+    {
+     "track": 6,
+     "length": 1400,
+     "phase": 2,
+     "seed": 21175,
+     "wet": false,
+     "items": false,
+     "series": 1,
+     "arcade": 2,
+     "bends": [
+      [
+       99,
+       125,
+       0,
+       -0.9075712110370514
+      ],
+      [
+       262,
+       158,
+       -0.9075712110370514,
+       1.413716694115407
+      ],
+      [
+       462,
+       99,
+       0.5061454830783556,
+       0.6108652381980153
+      ],
+      [
+       661,
+       185,
+       1.117010721276371,
+       -1.8151424220741026
+      ],
+      [
+       868,
+       119,
+       -0.6981317007977318,
+       0.5410520681182421
+      ],
+      [
+       1118,
+       128,
+       -0.15707963267948966,
+       0.9599310885968813
+      ],
+      [
+       1267,
+       130,
+       0.8028514559173916,
+       -1.0297442586766545
+      ],
+      [
+       1473,
+       112,
+       -0.22689280275926285,
+       0.22689280275926285
+      ],
+      [
+       1684,
+       125,
+       0,
+       -0.9075712110370514
+      ]
+     ]
+    },
+    {
+     "track": 12,
+     "length": 1400,
+     "phase": 3,
+     "seed": 21176,
+     "wet": true,
+     "items": false,
+     "series": 1,
+     "storm": [
+      0,
+      100,
+      900,
+      180
+     ],
+     "arcade": 2,
+     "bends": [
+      [
+       160,
+       176,
+       0,
+       0.5585053606381855
+      ],
+      [
+       416,
+       140,
+       0.5585053606381855,
+       -1.0821041362364843
+      ],
+      [
+       581,
+       164,
+       -0.5235987755982988,
+       1.3788101090755203
+      ],
+      [
+       930,
+       151,
+       0.8552113334772214,
+       -0.7504915783575616
+      ],
+      [
+       1140,
+       145,
+       0.10471975511965978,
+       -0.9599310885968813
+      ],
+      [
+       1363,
+       160,
+       -0.8552113334772214,
+       0.8552113334772214
+      ],
+      [
+       1683,
+       176,
+       0,
+       0.5585053606381855
+      ]
+     ]
+    },
+    {
+     "track": 17,
+     "length": 1400,
+     "phase": 4,
+     "seed": 21177,
+     "wet": false,
+     "items": false,
+     "series": 1,
+     "arcade": 2,
+     "bends": [
+      [
+       146,
+       193,
+       0,
+       -0.47123889803846897
+      ],
+      [
+       386,
+       115,
+       -0.47123889803846897,
+       0.9250245035569946
+      ],
+      [
+       526,
+       147,
+       0.4537856055185257,
+       -1.117010721276371
+      ],
+      [
+       803,
+       183,
+       -0.6632251157578453,
+       1.4660765716752369
+      ],
+      [
+       1021,
+       107,
+       0.8028514559173916,
+       -0.6632251157578453
+      ],
+      [
+       1152,
+       114,
+       0.13962634015954636,
+       -0.9075712110370513
+      ],
+      [
+       1401,
+       173,
+       -0.767944870877505,
+       0.767944870877505
+      ],
+      [
+       1720,
+       193,
+       0,
+       -0.47123889803846897
+      ]
+     ]
+    }
+   ],
+   [
+    {
+     "track": 3,
+     "length": 1400,
+     "phase": 2,
+     "seed": 21188,
+     "wet": false,
+     "items": false,
+     "series": 1,
+     "arcade": 2,
+     "bends": [
+      [
+       74,
+       127,
+       0,
+       0.8901179185171081
+      ],
+      [
+       226,
+       133,
+       0.8901179185171081,
+       -1.1344640137963142
+      ],
+      [
+       388,
+       109,
+       -0.24434609527920614,
+       0.8203047484373349
+      ],
+      [
+       550,
+       180,
+       0.5759586531581288,
+       -1.6929693744344996
+      ],
+      [
+       754,
+       123,
+       -1.117010721276371,
+       1.0122909661567112
+      ],
+      [
+       916,
+       118,
+       -0.10471975511965978,
+       0.7853981633974483
+      ],
+      [
+       1077,
+       96,
+       0.6806784082777885,
+       -0.6806784082777885
+      ],
+      [
+       1247,
+       127,
+       0,
+       0.8901179185171081
+      ],
+      [
+       1399,
+       133,
+       0.8901179185171081,
+       -1.1344640137963142
+      ],
+      [
+       1561,
+       109,
+       -0.24434609527920614,
+       0.8203047484373349
+      ]
+     ]
+    },
+    {
+     "track": 10,
+     "length": 1400,
+     "phase": 3,
+     "seed": 21189,
+     "wet": true,
+     "items": false,
+     "series": 1,
+     "storm": [
+      0,
+      100,
+      900,
+      180
+     ],
+     "arcade": 2,
+     "bends": [
+      [
+       67,
+       147,
+       0,
+       1.0122909661567112
+      ],
+      [
+       233,
+       167,
+       1.0122909661567112,
+       -1.8325957145940461
+      ],
+      [
+       425,
+       131,
+       -0.8203047484373349,
+       1.0297442586766545
+      ],
+      [
+       584,
+       123,
+       0.20943951023931956,
+       -1.0122909661567112
+      ],
+      [
+       734,
+       179,
+       -0.8028514559173916,
+       1.6929693744344996
+      ],
+      [
+       938,
+       152,
+       0.8901179185171081,
+       -1.1344640137963142
+      ],
+      [
+       1107,
+       101,
+       -0.24434609527920614,
+       -0.6981317007977318
+      ],
+      [
+       1228,
+       141,
+       -0.9424777960769379,
+       1.2566370614359172
+      ],
+      [
+       1416,
+       132,
+       0.3141592653589793,
+       -0.3141592653589793
+      ],
+      [
+       1615,
+       147,
+       0,
+       1.0122909661567112
+      ]
+     ]
+    },
+    {
+     "track": 10,
+     "length": 1400,
+     "phase": 4,
+     "seed": 21190,
+     "wet": false,
+     "items": false,
+     "series": 1,
+     "arcade": 2,
+     "bends": [
+      [
+       61,
+       133,
+       0,
+       -1.0122909661567112
+      ],
+      [
+       211,
+       151,
+       -1.0122909661567112,
+       1.8325957145940461
+      ],
+      [
+       385,
+       119,
+       0.8203047484373349,
+       -1.0297442586766545
+      ],
+      [
+       530,
+       111,
+       -0.20943951023931956,
+       1.0122909661567112
+      ],
+      [
+       666,
+       162,
+       0.8028514559173916,
+       -1.6929693744344996
+      ],
+      [
+       851,
+       138,
+       -0.8901179185171081,
+       1.1344640137963142
+      ],
+      [
+       1004,
+       91,
+       0.24434609527920614,
+       0.6981317007977318
+      ],
+      [
+       1113,
+       127,
+       0.9424777960769379,
+       -1.2566370614359172
+      ],
+      [
+       1283,
+       120,
+       -0.3141592653589793,
+       0.3141592653589793
+      ],
+      [
+       1464,
+       133,
+       0,
+       -1.0122909661567112
+      ],
+      [
+       1614,
+       151,
+       -1.0122909661567112,
+       1.8325957145940461
+      ]
+     ]
+    }
+   ],
+   [
+    {
+     "track": 14,
+     "length": 1400,
+     "phase": 2,
+     "seed": 21201,
+     "wet": false,
+     "items": false,
+     "series": 1,
+     "arcade": 2,
+     "bends": [
+      [
+       96,
+       151,
+       0,
+       -0.9599310885968813
+      ],
+      [
+       302,
+       156,
+       -0.9599310885968813,
+       1.2915436464758039
+      ],
+      [
+       561,
+       132,
+       0.33161255787892263,
+       0.8726646259971647
+      ],
+      [
+       765,
+       149,
+       1.2042771838760873,
+       -1.6755160819145563
+      ],
+      [
+       942,
+       113,
+       -0.47123889803846897,
+       -0.6806784082777886
+      ],
+      [
+       1150,
+       170,
+       -1.1519173063162575,
+       1.3089969389957472
+      ],
+      [
+       1359,
+       142,
+       0.15707963267948966,
+       -0.15707963267948966
+      ],
+      [
+       1597,
+       151,
+       0,
+       -0.9599310885968813
+      ]
+     ]
+    },
+    {
+     "track": 9,
+     "length": 1400,
+     "phase": 3,
+     "seed": 21202,
+     "wet": true,
+     "items": false,
+     "series": 1,
+     "storm": [
+      0,
+      100,
+      900,
+      180
+     ],
+     "arcade": 2,
+     "bends": [
+      [
+       104,
+       124,
+       0,
+       0.6632251157578453
+      ],
+      [
+       262,
+       167,
+       0.6632251157578453,
+       -1.3962634015954638
+      ],
+      [
+       526,
+       145,
+       -0.7330382858376184,
+       1.2391837689159741
+      ],
+      [
+       709,
+       122,
+       0.5061454830783556,
+       -0.7853981633974483
+      ],
+      [
+       877,
+       158,
+       -0.2792526803190927,
+       -0.6981317007977319
+      ],
+      [
+       1120,
+       183,
+       -0.9773843811168246,
+       1.3962634015954638
+      ],
+      [
+       1335,
+       152,
+       0.4188790204786391,
+       0.5061454830783555
+      ],
+      [
+       1535,
+       116,
+       0.9250245035569946,
+       -0.9250245035569946
+      ]
+     ]
+    },
+    {
+     "track": 17,
+     "length": 1400,
+     "phase": 4,
+     "seed": 21203,
+     "wet": false,
+     "items": false,
+     "series": 1,
+     "arcade": 2,
+     "bends": [
+      [
+       150,
+       198,
+       0,
+       -0.47123889803846897
+      ],
+      [
+       396,
+       118,
+       -0.47123889803846897,
+       0.9250245035569946
+      ],
+      [
+       540,
+       151,
+       0.4537856055185257,
+       -1.117010721276371
+      ],
+      [
+       824,
+       188,
+       -0.6632251157578453,
+       1.4660765716752369
+      ],
+      [
+       1048,
+       110,
+       0.8028514559173916,
+       -0.6632251157578453
+      ],
+      [
+       1183,
+       117,
+       0.13962634015954636,
+       -0.9075712110370513
+      ],
+      [
+       1438,
+       177,
+       -0.767944870877505,
+       0.767944870877505
+      ],
+      [
+       1765,
+       198,
+       0,
+       -0.47123889803846897
+      ]
+     ]
+    }
+   ],
+   [
+    {
+     "track": 12,
+     "length": 1400,
+     "phase": 2,
+     "seed": 21214,
+     "wet": false,
+     "items": false,
+     "series": 1,
+     "arcade": 2,
+     "bends": [
+      [
+       172,
+       189,
+       0,
+       0.5585053606381855
+      ],
+      [
+       447,
+       151,
+       0.5585053606381855,
+       -1.0821041362364843
+      ],
+      [
+       625,
+       176,
+       -0.5235987755982988,
+       1.3788101090755203
+      ],
+      [
+       1001,
+       163,
+       0.8552113334772214,
+       -0.7504915783575616
+      ],
+      [
+       1228,
+       156,
+       0.10471975511965978,
+       -0.9599310885968813
+      ],
+      [
+       1468,
+       172,
+       -0.8552113334772214,
+       0.8552113334772214
+      ]
+     ]
+    },
+    {
+     "track": 15,
+     "length": 1400,
+     "phase": 3,
+     "seed": 21215,
+     "wet": true,
+     "items": false,
+     "series": 1,
+     "storm": [
+      0,
+      100,
+      900,
+      180
+     ],
+     "arcade": 2,
+     "bends": [
+      [
+       68,
+       117,
+       0,
+       -0.6108652381980153
+      ],
+      [
+       203,
+       133,
+       -0.6108652381980153,
+       1.1693705988362009
+      ],
+      [
+       376,
+       150,
+       0.5585053606381855,
+       -1.3613568165555772
+      ],
+      [
+       606,
+       171,
+       -0.8028514559173916,
+       1.0122909661567112
+      ],
+      [
+       802,
+       140,
+       0.20943951023931956,
+       0.890117918517108
+      ],
+      [
+       980,
+       146,
+       1.0995574287564276,
+       -1.239183768915974
+      ],
+      [
+       1217,
+       125,
+       -0.13962634015954636,
+       0.13962634015954636
+      ],
+      [
+       1410,
+       117,
+       0,
+       -0.6108652381980153
+      ],
+      [
+       1545,
+       133,
+       -0.6108652381980153,
+       1.1693705988362009
+      ]
+     ]
+    },
+    {
+     "track": 8,
+     "length": 1400,
+     "phase": 4,
+     "seed": 21216,
+     "wet": false,
+     "items": false,
+     "series": 1,
+     "arcade": 2,
+     "bends": [
+      [
+       76,
+       103,
+       0,
+       -0.8552113334772214
+      ],
+      [
+       203,
+       152,
+       -0.8552113334772214,
+       1.658062789394613
+      ],
+      [
+       385,
+       116,
+       0.8028514559173916,
+       -0.7330382858376184
+      ],
+      [
+       517,
+       94,
+       0.06981317007977318,
+       -0.6806784082777885
+      ],
+      [
+       634,
+       149,
+       -0.6108652381980153,
+       1.7802358370342162
+      ],
+      [
+       840,
+       187,
+       1.1693705988362009,
+       -2.059488517353309
+      ],
+      [
+       1061,
+       127,
+       -0.8901179185171081,
+       1.117010721276371
+      ],
+      [
+       1255,
+       98,
+       0.22689280275926285,
+       -0.22689280275926285
+      ],
+      [
+       1429,
+       103,
+       0,
+       -0.8552113334772214
+      ],
+      [
+       1556,
+       152,
+       -0.8552113334772214,
+       1.658062789394613
+      ]
+     ]
+    }
+   ]
+  ],
+  "prologue": [
+   [
+    0,
+    "上回你跑贏軒割，他在鏡頭前替我澄清。可這本簿子，少了一頁。",
+    "Xuan cleared my name after your race. But this logbook is missing a page."
+   ],
+   [
+    1,
+    "十年前的事故？紅旗舉起九秒後，計時器又走了。",
+    "The crash ten years ago? Nine seconds after the red flag, the clock started again."
+   ],
+   [
+    15,
+    "那九秒是我扣住的。你該查的是第十秒，誰叫他們繼續跑。",
+    "I held those nine seconds. Find out who told them to race on the tenth."
+   ],
+   [
+    0,
+    "八台事故測試車，拆散送往八座車庫。先去基隆找第一副車架。",
+    "Eight test cars, scattered across eight garages. Start with the frame in Keelung."
+   ]
+  ],
+  "endings": [
+   [
+    [
+     "黑峰崩落",
+     "Apex falls"
+    ],
+    [
+     "你把原始資料交給公開聽證會。贊助人撤資，黑峰解散。",
+     "You release the logs at a public hearing. Sponsors leave. Black Apex dissolves."
+    ],
+    [
+     "那天我擅自扣住紅旗的紀錄，也在裡面吧？",
+     "You included the delay I ordered, didn’t you?"
+    ],
+    [
+     "每一秒都在。今天，許岑揮旗。",
+     "Every second. Cen waves the flag today."
+    ]
+   ],
+   [
+    [
+     "午夜共犯",
+     "Midnight pact"
+    ],
+    [
+     "你把原件交給獨立車手保管。黑峰卸下招牌，車隊改由眾人投票決定。",
+     "Independent drivers take custody of the originals. The team votes on its future."
+    ],
+    [
+     "新聯盟第一條規矩，誰來寫？",
+     "Who writes our first rule?"
+    ],
+    [
+     "維修站任何一個人都有權叫停。你也得聽。",
+     "Anyone in the pits can call a stop. Even you have to listen."
+    ]
+   ],
+   [
+    [
+     "第十秒",
+     "Second ten"
+    ],
+    [
+     "八台車的時鐘對齊。復賽命令來自贊助方監察長顧衡，他要保住最後十秒的轉播違約金。",
+     "All eight clocks agree. Sponsor steward Gu Heng restarted the race to avoid a broadcast penalty."
+    ],
+    [
+     "我的錶證明他用了備用鑰匙。可那九秒的沉默，是我自己選的。",
+     "My watch proves he used the spare key. But I chose those nine seconds of silence."
+    ],
+    [
+     "顧衡被停職調查。清晨，許岑把黑金鑰匙還給你。這次，等她說可以再起步。",
+     "Gu is suspended. At dawn Cen hands you the black and gold key. This time, wait for her signal."
+    ]
+   ]
+  ]
+ },
  "stories": {
   "roster": [
    {
@@ -5639,6 +11239,478 @@
     "head": "crown",
     "tail": "crown",
     "feature": "spine"
+   }
+  },
+  "bp01": {
+   "id": "bp01",
+   "name": "PHANTOM R32X",
+   "body": "bp01",
+   "color": "123348",
+   "accent": "38dcf9",
+   "tier": 2,
+   "pi": 566,
+   "stats": [
+    66,
+    72,
+    77,
+    69,
+    73,
+    70
+   ],
+   "kit": [
+    0,
+    2,
+    1,
+    2,
+    0
+   ],
+   "model": 87,
+   "number": 81,
+   "mark": "TRACE",
+   "source": "black21",
+   "owner": 1,
+   "livery": {
+    "panel": 23,
+    "row": 0,
+    "name": [
+     "霜月雪豹",
+     "Moon Leopard"
+    ],
+    "focus": [
+     0.5,
+     0.5
+    ]
+   },
+   "shell": {
+    "belt": 79,
+    "hood": 134.5,
+    "name": [
+     "峽脊快背",
+     "Twin ridge fastback"
+    ],
+    "shape": "fast",
+    "base": 267,
+    "fore": 90,
+    "aft": 95,
+    "width": 191,
+    "height": 128,
+    "length": 452,
+    "head": "sabre",
+    "tail": "claw",
+    "feature": "slit"
+   }
+  },
+  "bp02": {
+   "id": "bp02",
+   "name": "RAIJIN GT",
+   "body": "bp02",
+   "color": "581522",
+   "accent": "ffd031",
+   "tier": 2,
+   "pi": 607,
+   "stats": [
+    71,
+    79,
+    77,
+    73,
+    87,
+    66
+   ],
+   "kit": [
+    0,
+    1,
+    3,
+    1,
+    0
+   ],
+   "model": 88,
+   "number": 82,
+   "mark": "THUNDER",
+   "source": "black21",
+   "owner": 3,
+   "livery": {
+    "panel": 23,
+    "row": 1,
+    "name": [
+     "金雷鬼面",
+     "Thunder Mask"
+    ],
+    "focus": [
+     0.5,
+     0.5
+    ]
+   },
+   "shell": {
+    "belt": 84,
+    "hood": 104.5,
+    "name": [
+     "短軸雷鳴",
+     "Storm Kammback"
+    ],
+    "shape": "kamm",
+    "base": 241,
+    "fore": 76,
+    "aft": 69,
+    "width": 196,
+    "height": 132,
+    "length": 386,
+    "head": "square",
+    "tail": "arrow",
+    "feature": "boxpod"
+   }
+  },
+  "bp03": {
+   "id": "bp03",
+   "name": "TITAN RS",
+   "body": "bp03",
+   "color": "1a1920",
+   "accent": "ff7223",
+   "tier": 3,
+   "pi": 720,
+   "stats": [
+    88,
+    90,
+    62,
+    78,
+    75,
+    85
+   ],
+   "kit": [
+    0,
+    3,
+    2,
+    2,
+    0
+   ],
+   "model": 89,
+   "number": 83,
+   "mark": "FORGE",
+   "source": "black21",
+   "owner": 5,
+   "livery": {
+    "panel": 23,
+    "row": 2,
+    "name": [
+     "赤鋼巨角",
+     "Iron Horn"
+    ],
+    "focus": [
+     0.5,
+     0.5
+    ]
+   },
+   "shell": {
+    "belt": 89,
+    "hood": 188,
+    "name": [
+     "闊肩長尾",
+     "Longtail muscle"
+    ],
+    "shape": "muscle",
+    "base": 294,
+    "fore": 102,
+    "aft": 111,
+    "width": 207,
+    "height": 131,
+    "length": 507,
+    "head": "split",
+    "tail": "bar",
+    "feature": "blower"
+   }
+  },
+  "bp04": {
+   "id": "bp04",
+   "name": "VECTOR GT-S",
+   "body": "bp04",
+   "color": "153778",
+   "accent": "cce3fa",
+   "tier": 3,
+   "pi": 743,
+   "stats": [
+    75,
+    73,
+    90,
+    93,
+    77,
+    74
+   ],
+   "kit": [
+    0,
+    2,
+    1,
+    1,
+    0
+   ],
+   "model": 90,
+   "number": 84,
+   "mark": "COURIER",
+   "source": "black21",
+   "owner": 7,
+   "livery": {
+    "panel": 23,
+    "row": 3,
+    "name": [
+     "霧海翠鳥",
+     "Sea Kingfisher"
+    ],
+    "focus": [
+     0.5,
+     0.5
+    ]
+   },
+   "shell": {
+    "belt": 85,
+    "hood": 126.5,
+    "name": [
+     "旅行獵跑",
+     "Aero shooting brake"
+    ],
+    "shape": "brake",
+    "base": 279,
+    "fore": 88,
+    "aft": 93,
+    "width": 194,
+    "height": 136,
+    "length": 460,
+    "head": "needle",
+    "tail": "boomerang",
+    "feature": "rail"
+   }
+  },
+  "bp05": {
+   "id": "bp05",
+   "name": "ECLIPSE V12",
+   "body": "bp05",
+   "color": "2b0d4d",
+   "accent": "fa4bcc",
+   "tier": 3,
+   "pi": 785,
+   "stats": [
+    92,
+    86,
+    76,
+    72,
+    75,
+    97
+   ],
+   "kit": [
+    0,
+    3,
+    3,
+    2,
+    0
+   ],
+   "model": 91,
+   "number": 85,
+   "mark": "TWINS",
+   "source": "black21",
+   "owner": 9,
+   "livery": {
+    "panel": 24,
+    "row": 0,
+    "name": [
+     "紫焰日蝕",
+     "Corona"
+    ],
+    "focus": [
+     0.5,
+     0.5
+    ]
+   },
+   "shell": {
+    "belt": 70,
+    "hood": 120.5,
+    "name": [
+     "短艙中置",
+     "Canopy V12"
+    ],
+    "shape": "mid",
+    "base": 281,
+    "fore": 112,
+    "aft": 103,
+    "width": 211,
+    "height": 112,
+    "length": 496,
+    "head": "stack",
+    "tail": "halo",
+    "feature": "engine"
+   }
+  },
+  "bp06": {
+   "id": "bp06",
+   "name": "REGALIA LM",
+   "body": "bp06",
+   "color": "3a0e26",
+   "accent": "ffcf71",
+   "tier": 4,
+   "pi": 894,
+   "stats": [
+    96,
+    92,
+    89,
+    91,
+    82,
+    95
+   ],
+   "kit": [
+    0,
+    1,
+    2,
+    2,
+    0
+   ],
+   "model": 92,
+   "number": 86,
+   "mark": "REBORN",
+   "source": "black21",
+   "owner": 11,
+   "livery": {
+    "panel": 24,
+    "row": 1,
+    "name": [
+     "白金天鵝",
+     "Gilded Swan"
+    ],
+    "focus": [
+     0.5,
+     0.5
+    ]
+   },
+   "shell": {
+    "belt": 76,
+    "hood": 206,
+    "name": [
+     "長鼻耐久",
+     "Endurance GT"
+    ],
+    "shape": "longnose",
+    "base": 298,
+    "fore": 109,
+    "aft": 91,
+    "width": 201,
+    "height": 119,
+    "length": 498,
+    "head": "oval",
+    "tail": "triple",
+    "feature": "gills"
+   }
+  },
+  "bp07": {
+   "id": "bp07",
+   "name": "SPECTRE RX",
+   "body": "bp07",
+   "color": "092618",
+   "accent": "97ef30",
+   "tier": 4,
+   "pi": 913,
+   "stats": [
+    85,
+    91,
+    98,
+    94,
+    99,
+    83
+   ],
+   "kit": [
+    0,
+    3,
+    1,
+    1,
+    0
+   ],
+   "model": 93,
+   "number": 87,
+   "mark": "CIPHER",
+   "source": "black21",
+   "owner": 13,
+   "livery": {
+    "panel": 24,
+    "row": 2,
+    "name": [
+     "竹影翠蛇",
+     "Jade Viper"
+    ],
+    "focus": [
+     0.5,
+     0.5
+    ]
+   },
+   "shell": {
+    "belt": 74,
+    "hood": 121.5,
+    "name": [
+     "輕量敞篷",
+     "Split hoop targa"
+    ],
+    "shape": "targa",
+    "base": 253,
+    "fore": 85,
+    "aft": 96,
+    "width": 187,
+    "height": 118,
+    "length": 434,
+    "head": "pop",
+    "tail": "orbit",
+    "feature": "hoop"
+   }
+  },
+  "bp08": {
+   "id": "bp08",
+   "name": "X-01 IMPERATOR",
+   "body": "bp08",
+   "color": "0e121b",
+   "accent": "efba45",
+   "tier": 4,
+   "pi": 960,
+   "stats": [
+    96,
+    99,
+    92,
+    93,
+    94,
+    99
+   ],
+   "kit": [
+    0,
+    1,
+    3,
+    2,
+    0
+   ],
+   "model": 94,
+   "number": 88,
+   "mark": "IMPERATOR",
+   "source": "black21",
+   "owner": 15,
+   "livery": {
+    "panel": 24,
+    "row": 3,
+    "name": [
+     "黑峰龍印",
+     "Imperial Seal"
+    ],
+    "focus": [
+     0.5,
+     0.5
+    ]
+   },
+   "shell": {
+    "belt": 63,
+    "hood": 143.5,
+    "name": [
+     "帝冠飛翼",
+     "Imperator LM"
+    ],
+    "shape": "prototype",
+    "base": 307,
+    "fore": 110,
+    "aft": 106,
+    "width": 216,
+    "height": 108,
+    "length": 523,
+    "head": "crown",
+    "tail": "loop",
+    "feature": "sail"
    }
   }
  },

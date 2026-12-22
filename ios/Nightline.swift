@@ -58,6 +58,9 @@ private final class Nightline: NSObject, GKMatchDelegate, FullScreenContentDeleg
     var currentAd: RewardedAd?
     var consentReady = false
     var loadingAd = false
+    var careerAd = false
+    // The career has its own ad unit without server verification. No unit, no entry in the menu.
+    var careerAds: Bool { (Bundle.main.object(forInfoDictionaryKey:"NightlineCareerAdUnit") as? String)?.isEmpty == false }
     var localID: String { game == nil ? "local" : GKLocalPlayer.local.gamePlayerID }
     var lab: Bool { Bundle.main.object(forInfoDictionaryKey:"NightlineDeviceLab") as? Bool == true }
     func pairLab() {
@@ -117,11 +120,12 @@ private final class Nightline: NSObject, GKMatchDelegate, FullScreenContentDeleg
             #if targetEnvironment(simulator)
             captureSprint = ProcessInfo.processInfo.arguments.contains("--capture-sprint")
             #endif
-            emit(["type":"config","url":endpoint,"lab":lab,"testflight":testFlight,"capture":captureSprint,"frameProbe":Bundle.main.object(forInfoDictionaryKey:"NightlineFrameProbe") as? Bool == true])
+            emit(["type":"config","url":endpoint,"lab":lab,"testflight":testFlight,"capture":captureSprint,"deviceAds":careerAds,"frameProbe":Bundle.main.object(forInfoDictionaryKey:"NightlineFrameProbe") as? Bool == true])
             if !captureSprint && !endpoint.isEmpty { updateConsent() }
         case "pair": pairLab()
         case "deviceCareer":
-            guard let action=a["action"] as? Packet else {return}
+            // Only an earned ad may post adReward, never a request from the game script.
+            guard let action=a["action"] as? Packet, action["op"] as? String != "adReward" else {return}
             deviceCareer(action)
         case "auth": login()
         case "guest": beginPractice(a["car"] as? String ?? "c01",track:a["track"] as? Int ?? 0)
@@ -135,7 +139,7 @@ private final class Nightline: NSObject, GKMatchDelegate, FullScreenContentDeleg
             stop()
             run = ["mid":"play0","track":0,"spec":invoke("car",[])]
             beginSolo()
-        case "prepareAd": prepareAd()
+        case "prepareAd": prepareAd(career:a["career"] as? Bool == true)
         case "ad": if let proof = a["intent"] as? String, !testFlight || proof=="testflight" {showAd(proof)}
         case "privacy":
             Task { @MainActor in
@@ -162,7 +166,7 @@ private final class Nightline: NSObject, GKMatchDelegate, FullScreenContentDeleg
         }
     }
     // A failed read or write must never replace a working profile with a fresh garage.
-    func deviceCareer(_ action: Packet) {
+    func deviceCareer(_ action: Packet, done: Packet? = nil) {
         do {
             let directory=try files.url(for:.applicationSupportDirectory,in:.userDomainMask,appropriateFor:nil,create:true)
             let save=directory.appendingPathComponent("nightline-career-v1.json")
@@ -180,7 +184,7 @@ private final class Nightline: NSObject, GKMatchDelegate, FullScreenContentDeleg
                 guard !content.isEmpty else { throw CocoaError(.fileWriteUnknown) }
                 if old != content { try Data(content.utf8).write(to:save,options:[.atomic,.completeFileProtectionUntilFirstUserAuthentication]) }
             }
-            emit(["type":"deviceResult","payload":payload])
+            emit(done ?? ["type":"deviceResult","payload":payload])
         } catch {
             emit(["type":"deviceResult","payload":["error":"save"]])
         }
@@ -207,13 +211,14 @@ private final class Nightline: NSObject, GKMatchDelegate, FullScreenContentDeleg
             }
         })
     }
-    func prepareAd() {
+    func prepareAd(career: Bool) {
         guard !loadingAd && !adOnScreen else {return}
         currentAd = nil
+        careerAd = career
         loadingAd = true
         Task { @MainActor in
             defer { loadingAd = false }
-            guard let configuredUnit = Bundle.main.object(forInfoDictionaryKey:"NightlineAdUnit") as? String,
+            guard let configuredUnit = Bundle.main.object(forInfoDictionaryKey:career ? "NightlineCareerAdUnit" : "NightlineAdUnit") as? String,
                   !configuredUnit.isEmpty else { emit(["type":"adUnavailable"]);return }
             let unit = (lab || testFlight) ? "ca-app-pub-3940256099942544/1712485313" : configuredUnit
             do {
@@ -233,10 +238,10 @@ private final class Nightline: NSObject, GKMatchDelegate, FullScreenContentDeleg
         }
     }
     func showAd(_ intent: String) {
-        guard !adOnScreen,let ad = currentAd, let vc = presenter, vc.presentedViewController == nil else {
+        guard !adOnScreen,careerAd == (intent == "device"),let ad = currentAd, let vc = presenter, vc.presentedViewController == nil else {
             emit(["type":"adUnavailable"]);return
         }
-        if !testFlight {
+        if !testFlight && intent != "device" {
             let options = ServerSideVerificationOptions()
             options.customRewardText = intent
             ad.serverSideVerificationOptions = options
@@ -250,6 +255,7 @@ private final class Nightline: NSObject, GKMatchDelegate, FullScreenContentDeleg
                 guard let self=self,self.lastBonus==receipt else {return}
                 self.lastBonus=nil
                 if self.testFlight { self.emit(self.invoke("betaCredit",[receipt.uuidString])) }
+                else if intent == "device" { self.deviceCareer(["op":"adReward"],done:["type":"reward","intent":intent]) }
                 else { self.emit(["type":"reward","intent":intent]) }
             }
         }

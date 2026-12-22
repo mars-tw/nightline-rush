@@ -1,5 +1,5 @@
 import {makeRace,step,decode,frame} from '../server/race.mjs'
-import {C,byId,profile,rotation,draw,setup} from '../server/domain.mjs'
+import {C,byId,profile,rotation,draw,setup,adCredit} from '../server/domain.mjs'
 import {transact,current,perform,response} from '../server/service.mjs'
 let race,keys,history,done
 // Only the bundled script is executed. No downloaded JavaScript.
@@ -70,11 +70,15 @@ export function deviceAction(snapshot,a,key,now){
   if(!p||![1,2].includes(p.version)||!p.cars?.includes(p.car)||!C.cars[p.car])throw Error('save')
   p.offline=true
   const c=current(now)
-  const out=perform(p,a,c,now,false,{newKey:()=>key,rand:Math.random})
+  // adReward is posted only by the native bridge, once the ad SDK reports an earned reward.
+  // Same allowance as online: five tickets a day, 120 seconds apart.
+  let out
+  if(a.op==='adReward'){perform(p,{op:'profile'},c,now,false,{newKey:()=>key,rand:Math.random});adCredit(p,c,now,key);out=[]}
+  else out=perform(p,a,c,now,false,{newKey:()=>key,rand:Math.random})
   if(a.op==='start'||a.op==='bp'&&a.type==='start')out.transport='solo'
   return {data:JSON.stringify(p),payload:response(p,c,now,out)}
  }catch(err){
-  const code=['locked','funds','tickets','rotation','expired','online','car','invalid'].includes(err.message)?err.message:'save'
+  const code=['locked','funds','tickets','rotation','expired','online','car','invalid','cooldown'].includes(err.message)?err.message:'save'
   return {error:code}
  }
 }

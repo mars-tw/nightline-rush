@@ -126,6 +126,7 @@ var prior_tickets=0
 var ad_poll=0
 var ad_loading=false
 var ad_playing=false
+var device_ads=false
 const POLICY="https://example.invalid/privacy"
 var device_save=false
 var inbox_elapsed=0.
@@ -1132,12 +1133,15 @@ func show_pool():
 		var text=tr2("看廣告領 1 張券","Watch ad for 1 ticket")
 		if device_lab:text=tr2("示範廣告領測試券","Demo ad for test ticket")
 		if beta_test:text=tr2("前往獨立廣告抽車測試","Open isolated test draw")
-		elif device_save:text=tr2("連線車庫限定","Online garage only")
+		elif device_save&&!device_ads:text=tr2("連線車庫限定","Online garage only")
 		if local:text=tr2("本機測試領 1 張券","Simulate 1 ticket")
-		btn(405,552,570,76,text if beta_test else text+"    ·    %d / 5"%p.ads.n,beta_open if beta_test else (ad_dialog if !device_save&&p.ads.n<5&&!ad_loading else null),Color("243348"),21,GOLD)
+		btn(405,552,570,76,text if beta_test else text+"    ·    %d / 5"%p.ads.n,beta_open if beta_test else (ad_dialog if (!device_save||device_ads)&&p.ads.n<5&&!ad_loading else null),Color("243348"),21,GOLD)
 		txt(990,565,355,47,tr2("券與保底跨週保留","Pity carries over"),18,HINT)
 	else:txt(406,550,882,68,tr2("重複車輛會轉換為 12 份材料。","Duplicate cars yield 12 materials."),21,HINT)
 func ad_dialog():
+	if device_save:
+		var wait=mini(120,120-int((Time.get_unix_time_from_system()*1000.-p.ads.last)/1000.))
+		if wait>0:toast(tr2("再等 %d 秒就能看下一支廣告。","Next ad in %d seconds.")%wait);return
 	prior_tickets=p.wallet[3]
 	confirm(tr2("看完廣告並通過驗證後，可領 1 張限定券。是否抽卡由你決定。沒抽中指定獎勵時可獲得材料。每天最多領 5 張，每次需間隔 120 秒。","Earn one ticket after the ad. Random draws are separate. Misses give materials. Five daily, 120s apart.")+(tr2(" 本機版僅測試發券。"," Local simulation only.") if local else ""),func():
 		if local:act({"op":"previewAd"},show_pool)
@@ -1147,11 +1151,11 @@ func ad_dialog():
 			clear("ad_loading")
 			txt(85,290,1270,89,tr2("正在準備廣告…","Loading ad…"),35,WHITE,false,1)
 			btn(520,449,400,76,tr2("取消","Cancel"),show_pool)
-			native({"op":"prepareAd"})
+			native({"op":"prepareAd","career":device_save})
 	,show_pool)
 func present_reward():
 	if current!="ad_loading":return
-	var intent=ctx.out.intent
+	var intent="device" if device_save else ctx.out.intent
 	show_pool()
 	native({"op":"ad","intent":intent})
 func refresh_ad():
@@ -1592,6 +1596,8 @@ func native_events():
 			url=msg.url
 			beta_test=msg.get("testflight",false)
 			device_lab=msg.get("lab",false)
+			# Career ads appear only where the native bridge can credit a device save itself.
+			device_ads=msg.get("deviceAds",false)
 			if current=="welcome":
 				welcome()
 				if msg.get("frameProbe",false):
@@ -1645,7 +1651,9 @@ func native_events():
 					beta_view()
 					native({"op":"ad","intent":"testflight"})
 				return
-			if current=="ad_loading":act({"op":"adIntent"},present_reward)
+			if current=="ad_loading":
+				if device_save:present_reward()
+				else:act({"op":"adIntent"},present_reward)
 			elif current=="pool":show_pool()
 		"adDismissed":
 			ad_playing=false

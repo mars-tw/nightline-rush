@@ -8,7 +8,8 @@ const pad=i=>'bp0'+(i+1)
 const tickDay=now=>Math.floor((now+28800000)/86400000)
 const modes=['hunt','crew','survive','cargo','relay','restore','dispatch','apex']
 export function init21(p,now){
- const d=p.campaign21??={v:1,stars:{},evidence:[],built:[],seen:[],choice:{},elite:{},pity:{},collection:[],endings:[],daily:{day:0,won:[]},series:{},cosmetics:[]}
+ const d=p.campaign21??={v:1,stars:{},evidence:[],built:[],seen:[],choice:{},elite:{},pity:{},collection:[],endings:[],daily:{day:0,won:[]},series:{},cosmetics:[],imperator:false}
+ d.imperator??=false
  check(d.v===1&&d.stars&&Array.isArray(d.built),'save')
  const day=tickDay(now)
  if(day>d.daily.day){

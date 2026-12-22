@@ -32,7 +32,7 @@ func run():
 	var save=b.save
 	for n in 80:save.stars[str(n)]=3
 	for c in 8:save.built.append(c);save.choice[str(c)]=1;save.evidence.append(c)
-	save.imperator=true
+	save.erase("imperator")
 	for lang in 2:
 		g.lang=lang
 		b.hub();verify("bp_hub")

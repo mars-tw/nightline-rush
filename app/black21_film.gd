@@ -59,6 +59,19 @@ func reveal(world,amount):
 		rig=load("res://motors/workshop21.glb").instantiate()
 		rig.name="AssemblyRig"
 		car.add_child(rig)
+		for child in rig.find_children("*","MeshInstance3D",true,false):
+			for i in child.mesh.get_surface_count():
+				var mat=child.mesh.surface_get_material(i)
+				if mat is StandardMaterial3D:
+					var metal=mat.duplicate()
+					var original={"Steel":Color("526779"),"Titanium":Color("acb6c2"),"Bronze":Color("c78648"),"Carbon":Color("293342"),"Ocean":Color("20abb8"),"Valve":Color("e53230")}
+					var paint=original.get(mat.resource_name,Color("858c9b"))
+					metal.albedo_color=paint.darkened(.43)
+					metal.metallic=.63
+					metal.roughness=.35
+					metal.emission_enabled=true
+					metal.emission=paint.darkened(.77)
+					child.set_surface_override_material(i,metal)
 		var dimensions=world.library.cars[game.C.black21.acts[chapter].car].shell if game else null
 		if dimensions:rig.scale=Vector3(dimensions.width/192.,1.,dimensions.base/260.)
 	for n in 6:

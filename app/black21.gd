@@ -57,7 +57,12 @@ func can(i):
 func unlocked_movie(which):
 	return can(ch*10+[0,4,9,9][which])&&(which<3||has(save.built,ch))
 func plate(x,y,w,h,text,call,color=NAVY,sz=23,fg=CREAM):
-	return g.btn(x,y,w,h,text,call,color,sz,fg)
+	var bright=color==LIME||color==GOLD
+	var control=g.btn(x,y,w,h,text,call,color,sz,INK if bright else fg)
+	if bright:
+		for state in ["font_color","font_hover_color","font_pressed_color","font_focus_color","font_hover_pressed_color"]:
+			control.add_theme_color_override(state,INK)
+	return control
 func title(page,text,exit_to):
 	speaking=false
 	g.clear(page,true)
@@ -324,7 +329,10 @@ func workshop(n):
 	var car=g.C.cars[a.car].duplicate(true)
 	if !owned:car.clay=true
 	g.world.garage(car,{},false,g.saved_kit(a.car),g.saved_film(a.car))
-	g.world.garage_angle=-.49
+	g.world.garage_angle=.36
+	g.world.camera.fov=36.8
+	g.world.camera.position=Vector3(6.12,2.29,5.85)
+	g.world.camera.look_at(Vector3(1.40,.62,-1.44))
 	if !owned:
 		film.game=g;film.chapter=ch
 		film.reveal(g.world,pcs)
@@ -340,7 +348,7 @@ func workshop(n):
 	plate(894,587,465,80,t("設為出賽車","Drive this car") if owned else name,equip.bind(a.car) if owned else (build if pcs==10 else null),LIME if pcs==10 else NAVY)
 	plate(68,649,329,77,t("精英配件","Elite parts"),collection,NAVY,22,CYAN)
 	if owned:plate(416,649,425,77,t("輪換三星外觀","Cycle star finishes"),cycle_style,GOLD)
-	if owned&&ch==7&&save.imperator:plate(412,550,429,76,t("黑金典藏","Imperial black and gold"),set_style.bind(-1),BRICK,22,GOLD)
+	if owned&&ch==7&&save.get("imperator",false):plate(412,550,429,76,t("黑金典藏","Imperial black and gold"),set_style.bind(-1),BRICK,22,GOLD)
 func build():
 	send({"type":"build","index":ch*10+9},func():show_film(3,workshop.bind(ch)))
 func equip(id):g.act({"op":"drive","id":id},g.garage)

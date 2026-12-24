@@ -16,6 +16,12 @@ func t(zh,en):return g.tr2(zh,en)
 func l(v):return g.l(v)
 
 # ---- 首頁 ----
+# 車子站在導覽右邊、出發卡上面，佔畫面六成。回傳輪胎著地的高度和地平線。
+func stand_car(x,floor_y):
+	var car=g.p.car
+	var zone=Rect2(x,k.safe.y+k.BAR,k.size.x-x,floor_y-10.-k.safe.y-k.BAR)
+	var foot=(zone.position.y+zone.size.y*.80)/k.size.y
+	return [foot,g.world.showpiece(g.C.cars[car],g.active_paint(car),g.saved_kit(car),g.saved_film(car),k.size.x/k.size.y,zone.get_center().x/k.size.x,foot,.655)]
 func home():
 	g.black.running=false;g.unsaved={};g.m={};g.coach=-1
 	g.clear("home")
@@ -23,11 +29,9 @@ func home():
 	var low=k.bottom()
 	var card_h=132. if k.roomy else 112.
 	var x=k.left()+k.RAIL
-	# 車子站在導覽右邊、出發卡上面，佔畫面六成。
-	var zone=Rect2(x,k.safe.y+k.BAR,k.size.x-x,low-card_h-10.-k.safe.y-k.BAR)
-	var foot=(zone.position.y+zone.size.y*.80)/k.size.y
-	var ratio=k.size.x/k.size.y
-	var sky=g.world.showpiece(g.C.cars[car],g.active_paint(car),g.saved_kit(car),g.saved_film(car),ratio,zone.get_center().x/k.size.x,foot,.655)
+	var stood=stand_car(x,low-card_h)
+	var foot=stood[0]
+	var sky=stood[1]
 	# 背景跟著鏡頭走：照片的地平線對到車子的地平線，底部一定蓋滿。
 	var tall=maxf(k.size.y*1.06,2.*(1.-sky)*k.size.y)*k.unit
 	var wide=tall*g.PORT.get_width()/g.PORT.get_height()

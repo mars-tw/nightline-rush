@@ -22,7 +22,7 @@ def bridge_source(root):
     for name in ('GoogleMobileAds','UserMessagingPlatform'):swift=swift.replace('import '+name+'\n','')
     swift=swift.replace('private final class Nightline: NSObject, FullScreenContentDelegate {','private final class Nightline: NSObject {').replace('    var currentAd: RewardedAd?\n','')
     i=swift.index('    // The consent status is asked for only when');j=swift.index('    func invoke(_ name:String')
-    swift=swift[:i]+'    func prepareAd() { emit(["type":"adUnavailable"]) }\n    func showAd() { emit(["type":"adUnavailable"]) }\n    func privacyOptions() { message("privacy_network") }\n'+swift[j:]
+    swift=swift[:i]+'    func prepareAd() { post(["type":"adUnavailable"]) }\n    func showAd() { post(["type":"adUnavailable"]) }\n    func privacyOptions() { message("privacy_network") }\n'+swift[j:]
     if re.search(r'MobileAds|RewardedAd|ConsentInformation|ConsentForm',swift):raise ValueError('ad code left in the lab bridge')
     if swift.count('"frameProbe":false')!=1:raise ValueError('frame probe hook changed')
     swift=swift.replace('"frameProbe":false','"frameProbe":true')
@@ -33,9 +33,25 @@ def bridge_source(root):
             // 錄完才有這個檔案，平常離開比賽不會觸發。
             let results=folder.appendingPathComponent("GameLoopResults")
             if files.fileExists(atPath:results.appendingPathComponent("capture-index.json").path) {
-                do { try marsIdentify(results) } catch { print("Unable to save lab identity",error) }
-                finishRecordedGameLoop()
+                let table=costs.mapValues { v in ["count":Double(v.count),"mean_ms":v.reduce(0,+)/Double(max(1,v.count)),"max_ms":v.max() ?? 0] }
+                if let d=try? JSONSerialization.data(withJSONObject:table,options:[.sortedKeys]) { try? d.write(to:results.appendingPathComponent("native-cost.json")) }
+                DispatchQueue.main.async {
+                    do { try marsIdentify(results) } catch { print("Unable to save lab identity",error) }
+                    finishRecordedGameLoop()
+                }
             }''')
+    # 原生端每種運算和寫檔花多久，驗收包才量
+    for a,b in (('    func invoke(_ name:String,_ args:[Any])->Packet {\n','''    var costs: [String: [Double]] = [:]
+    func clocked(_ name: String, _ from: UInt64) { costs[name, default: []].append(Double(DispatchTime.now().uptimeNanoseconds - from) / 1_000_000) }
+    func invoke(_ name:String,_ args:[Any])->Packet {
+        let from = DispatchTime.now().uptimeNanoseconds
+        defer { clocked(name, from) }
+'''),('            do { try d.write(to:output, options:.atomic); pending.removeFirst() } catch { return }\n','''            let from = DispatchTime.now().uptimeNanoseconds
+            do { try d.write(to:output, options:.atomic); pending.removeFirst() } catch { return }
+            clocked("write", from)
+''')):
+        if swift.count(a)!=1:raise ValueError('timing hook changed: '+a[:40])
+        swift=swift.replace(a,b)
     return swift+'\nprivate let compiledSimulation = "'+js.decode()+'"\n'
 def bridge():
     root=Path('release/ios/NightlineRush')

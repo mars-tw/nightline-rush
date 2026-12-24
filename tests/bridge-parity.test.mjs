@@ -37,3 +37,11 @@ test('one career request at a time on Android, and only the ad callback may cred
  assert.match(body(java,'private void nextCareer()'),/if \(saving \|\| jobs\.isEmpty\(\)\) return;/);assert.match(java,/"adReward"\.equals\(action\.optString\("op"\)\)\) failCareer\("invalid"\)/)
 })
 test('requests queue behind an unread one',()=>{assert.match(body(game.replace(/func send_one\(\):([^]*?)\nfunc /,'func send_one(){$1}\nfunc '),'func send_one()'),/FileAccess\.file_exists\(REQUEST\)/)})
+test('iPhone 的比賽運算、存檔和收發不佔主執行緒',()=>{
+ assert.match(swift,/let work = DispatchQueue\(label: "nightline\.bridge"/)
+ assert.doesNotMatch(swift,/RunLoop\.main|Timer\(timeInterval/)
+ assert.equal((swift.match(/makeTimerSource\(queue: (self\.)?work\)/g)||[]).length,2)
+ // 廣告在主執行緒，送事件一律走 post，存檔回到佇列做
+ const ads=swift.slice(swift.indexOf('// The consent status'),swift.indexOf('func invoke('));assert.doesNotMatch(ads,/[^.]\bemit\(/);assert.match(ads,/self\.work\.async \{ self\.deviceCareer/)
+ for(const op of ['prepareAd','showAd','privacyOptions'])assert.match(swift,new RegExp('DispatchQueue\\.main\\.async \\{ self\\.'+op))
+})

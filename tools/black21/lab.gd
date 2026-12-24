@@ -14,6 +14,10 @@ var due=0
 var writing=false
 var measured={}
 var notes=[]
+# 每一格超過 30 毫秒都記：開跑後幾毫秒、這格多久、停在哪一頁、還有幾樣東西在背景載、是不是在等存檔
+var stalls=[]
+var opened=0
+var before=0
 func _ready():
 	g=load("res://main.tscn").instantiate()
 	add_child(g)
@@ -75,8 +79,8 @@ func run():
 	await rest(3.);await tap(g.tr2("回首頁","Home"));await until(func():return g.current=="home");await rest(2.)
 	lap=3;await until(func():return !writing,5.)
 	clip.close()
-	put("capture-index.json",{"frames":frames,"columns":["relative_us","jpeg_bytes","tick","mask"],"recorded_pass":recorded,"measured_pass":measured,"steps":notes})
-	print("NL_LAB ",JSON.stringify(notes)," frames ",frames.size())
+	put("capture-index.json",{"frames":frames,"columns":["relative_us","jpeg_bytes","tick","mask"],"recorded_pass":recorded,"measured_pass":measured,"steps":notes,"stalls":stalls,"stall_columns":["ms_since_open","gap_ms","lap","page","loading","saving"]})
+	print("NL_LAB ",JSON.stringify(notes)," frames ",frames.size()," stalls ",JSON.stringify(stalls.slice(0,40)))
 	g.native({"op":"stop"})
 # 首頁停十秒，一格一格記時間。reflection 是停完時倒影還在不在，不在就是自動降級了。
 func measure_home():
@@ -106,6 +110,10 @@ func put(name,data):
 	var f=FileAccess.open(RESULTS+"/"+name,FileAccess.WRITE)
 	if f:f.store_string(JSON.stringify(data));f.close()
 func _process(_dt):
+	var now=Time.get_ticks_usec()
+	if !opened:opened=now
+	elif now-before>30000&&stalls.size()<400:stalls.append([(now-opened)/1000,(now-before)/1000,lap,g.current,g.fetching.size(),g.busy])
+	before=now
 	if g.current=="race"&&is_instance_valid(g.pad)&&!g.paused&&!g.busy&&g.pos.size():drive()
 	if lap==2&&began:film(Time.get_ticks_usec())
 # 只操作觸控區，不碰物理。

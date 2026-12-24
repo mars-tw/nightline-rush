@@ -19,7 +19,7 @@ uniform float base_shine=.50;  // 正上方往下看也有的倒影，自己車�
 uniform float shine=2.4;       // 倒影整體強弱
 uniform float streak_len=2.4;  // 燈光往下拖多長
 uniform float darken=.74;      // 濕了以後柏油壓多暗
-uniform float glitter=1.;       // 粗石子上的碎光
+uniform float glitter=.62;       // 粗石子上的碎光
 varying vec3 place;
 varying float fog;
 void vertex(){place=(MODEL_MATRIX*vec4(VERTEX,1.)).xyz;fog=smoothstep(84.,380.,- (MODELVIEW_MATRIX*vec4(VERTEX,1.)).z);}
@@ -94,9 +94,9 @@ void fragment(){
   float puddle=smoothstep(mix(.92,.42,wet),mix(.99,.60,wet),pond)*step(.1,wet);
   float rough=mix(1.,.16,puddle);
   vec2 bump=(vec2(grain,scratches)-.5)*rough;
-  vec2 base=vec2(SCREEN_UV.x,1.-SCREEN_UV.y)+vec2(bump.x*.016,bump.y*.030);
+  vec2 base=vec2(SCREEN_UV.x,1.-SCREEN_UV.y)+vec2(bump.x*.007,bump.y*.014);
   float reach=(.010+.050*rough)*streak_len;
-  float shift=(grain-.5)*.33;   // 每顆石子錯開一點，取樣少也不會看到分層
+  float shift=(grain-.5)*.17;   // 每顆石子錯開一點，取樣少也不會看到分層
   vec3 seen=vec3(0.);float sum=0.;
   for(int i=0;i<7;i++){
    float k=(float(i)-3.)/3.+shift;

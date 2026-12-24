@@ -165,8 +165,8 @@ func names_ok(r):
 		var points=tag.font_size*tag.pixel_size/(reach*2.*tan(deg_to_rad(eye.fov*.5)))*g.kit.size.y*zoom
 		result.least_font=minf(result.least_font,points)
 		if points<11.:bad("車手名字太小","比賽 "+r.label,tag.text,"%.1f"%points)
-		var s=eye.unproject_position(tag.global_position);var wide=tag.font.get_string_size(tag.text,HORIZONTAL_ALIGNMENT_LEFT,-1,tag.font_size).x*points/tag.font_size
-		var box=Rect2(s.x/eye.get_viewport().size.y*g.kit.size.y-wide*.5,s.y/eye.get_viewport().size.y*g.kit.size.y-points*.5,wide,points)
+		var s=eye.unproject_position(tag.global_position);var wide=tag.font.get_string_size(tag.text,HORIZONTAL_ALIGNMENT_LEFT,-1,tag.font_size).x*points/zoom/tag.font_size   # 位置用介面點數，字高也要換回介面點數
+		var box=Rect2(s.x/eye.get_viewport().size.y*g.kit.size.y-wide*.5,s.y/eye.get_viewport().size.y*g.kit.size.y-points/zoom*.5,wide,points/zoom)
 		for other in shown:if other.intersects(box):bad("車手名字疊在一起","比賽 "+r.label,tag.text)
 		shown.append(box)
 		if g.pos[i][0]-g.pos[g.player][0]>26.5:bad("遠處還掛著名字","比賽 "+r.label,tag.text)

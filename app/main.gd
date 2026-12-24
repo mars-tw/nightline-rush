@@ -43,8 +43,10 @@ var mirror_view:TextureRect
 var mirror_vp:SubViewport
 # 首頁太吃力時改成省電畫質：關掉倒影，車子算小一點。每次開遊戲重新判斷。
 var home_lite=false
-# 比賽畫質：0 全開，1 關路面倒影，2 再關反鋸齒
+# 比賽畫質：0 全開，1 倒影畫粗一點，2 關倒影，3 再關反鋸齒，4 解析度降到 600。當場降，只降不升，下次開遊戲重新判斷
 var race_tier=0
+const RACE_LAST=4
+var race_slow=0
 var road_vp:SubViewport
 # 沒有 Metal 或 Vulkan 的裝置改用相容繪圖。寬螢幕會再縮一點，手機上實際約 540 以上。
 var compat_height=600.
@@ -293,29 +295,29 @@ func show_world(enabled):
 	if mirror_vp:mirror_vp.render_target_update_mode=SubViewport.UPDATE_DISABLED
 	if road_vp:road_vp.render_target_update_mode=SubViewport.UPDATE_DISABLED
 	mirror_view.visible=false
-func fit_camera():
+func fit_camera(page=current):
 	if !vp:return
 	var area=get_viewport().get_visible_rect().size
 	var ratio=clampf(area.x/maxf(area.y,1.),1.20,2.55)
 	var plain=compat_height*COMPAT_SCALE[compat_tier]
-	var height=plain if is_compatibility else (720. if native_enabled else 900.)
-	if current=="home":height=plain if is_compatibility else (720. if home_lite else 864.)
-	elif current!="race":ratio=16./9.
+	var height=plain if is_compatibility else ((600. if race_tier>3 else 720.) if native_enabled else 900.)
+	if page=="home":height=plain if is_compatibility else (720. if home_lite else 864.)
+	elif page!="race":ratio=16./9.
 	# Preserve subpixel garage shadows across the transparent composite.
 	# Leave the racing resolution and device antialiasing budget unchanged.
-	var inspect_car=current!="race"&&!is_compatibility
+	var inspect_car=page!="race"&&!is_compatibility
 	vp.use_hdr_2d=inspect_car
 	# 車身邊緣和細線要反鋸齒才不會斷成虛線。跟不上的手機自動關掉。
-	var lite=home_lite if current=="home" else race_tier>1
+	var lite=home_lite if page=="home" else race_tier>2
 	if is_compatibility:vp.msaa_3d=Viewport.MSAA_2X if compat_tier==0 else Viewport.MSAA_DISABLED
-	else:vp.msaa_3d=Viewport.MSAA_DISABLED if native_enabled&&lite else (Viewport.MSAA_2X if current=="race" else Viewport.MSAA_4X)   # 比賽時車在動，兩倍就夠，首頁近看用四倍
+	else:vp.msaa_3d=Viewport.MSAA_DISABLED if native_enabled&&lite else (Viewport.MSAA_2X if page=="race" else Viewport.MSAA_4X)   # 比賽時車在動，兩倍就夠，首頁近看用四倍
 	if inspect_car:scene_view.material=studio_finish
 	elif scene_view.material==studio_finish:scene_view.material=null
 	var budget=height*height*16./9.
 	var actual=minf(height,sqrt(budget/ratio))
 	vp.size=Vector2i(roundi(ratio*actual),roundi(actual))
-	if road_vp:road_vp.size=Vector2i(Vector2(vp.size)*.42)
-	scene_view.stretch_mode=TextureRect.STRETCH_SCALE if current in ["race","home"] else TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	road_vp_size()
+	scene_view.stretch_mode=TextureRect.STRETCH_SCALE if page in ["race","home"] else TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 # 首頁濕地板的倒影：倒過來的車另外算一張小圖，墊在車子底下。
 func reflect(line,ground):
 	home_time=0.;home_frames=[]
@@ -376,6 +378,20 @@ func stock(wait=false):
 	for file in ResourceLoader.list_directory("res://art/ui"):
 		var path="res://art/ui/"+file
 		if file.ends_with(".png")&&!kit.shelf.has(file.get_basename())&&!fetching.has(path)&&ResourceLoader.load_threaded_request(path)==OK:fetching.append(path)
+# 比賽和首頁的畫布大小、色彩格式、反鋸齒都不同，切換時要重配一大塊顯示記憶體，回首頁就會卡一格。
+# 趁玩家在看成績，先在背後換好、畫一次。看不到，也不影響成績頁。
+func warm_home():
+	if current!="results"||is_compatibility||p.is_empty():return
+	ensure_world()
+	fit_camera("home")
+	var low=kit.bottom()-(132. if kit.roomy else 112.)
+	var stood=menu.stand_car(kit.left()+kit.RAIL,low)
+	world.visible=true
+	vp.render_target_update_mode=SubViewport.UPDATE_ONCE
+	if home_lite:return
+	reflect(stood[0],Vector4(0.,0.,1.,1.))
+	mirror_view.visible=false
+	mirror_vp.render_target_update_mode=SubViewport.UPDATE_ONCE
 func unpack_stock():
 	for path in fetching.duplicate():
 		var state=ResourceLoader.load_threaded_get_status(path)
@@ -384,20 +400,27 @@ func unpack_stock():
 		if state!=ResourceLoader.THREAD_LOAD_LOADED:continue
 		if path.begins_with(kit.ART):kit.shelf[path.get_file().get_basename()]=ResourceLoader.load_threaded_get(path)
 		else:pantry[path]=ResourceLoader.load_threaded_get(path)
+	if fetching.is_empty():warm_home()
 func watch_race(dt):
-	if race_tier>1||is_compatibility||OS.has_feature("web"):return
+	if race_tier>=RACE_LAST||is_compatibility||OS.has_feature("web"):return
 	race_time+=dt
-	if race_time<3.||dt>.25:return
+	if race_time<2.:return
 	race_frames+=1
-	if race_time<8.:return
-	if race_frames<250:
-		race_tier+=1
-		print("NL_RACE_TIER ",race_tier)
-		if race_tier==1:dry_road()
-	race_time=0.;race_frames=0
+	if dt>1./40.:race_slow+=1
+	var span=race_time-2.
+	if span<3.:return
+	var pace=race_frames/span
+	# 平均不到 50 格，或每十格就有一格慢到 40 格以下，就降一段；不到 38 格一次降兩段
+	if pace<50.||race_slow>race_frames*.1:
+		race_tier=mini(race_tier+(2 if pace<38. else 1),RACE_LAST)
+		print("NL_RACE_TIER ",race_tier," ",roundi(pace))
+		if race_tier==1:road_vp_size()
+		else:dry_road()
+		if race_tier>2:fit_camera()
+	race_time=0.;race_frames=0;race_slow=0
 # 濕路面的倒影：同一個場景用翻到路面下的鏡頭再拍一張小圖。
 func wet_road():
-	if is_compatibility||race_tier>0||!world.ride:return
+	if is_compatibility||race_tier>1||!world.ride:return
 	if !world.course.shiny():
 		dry_road();return
 	if !road_vp:
@@ -410,13 +433,15 @@ func wet_road():
 		road_vp.add_child(eye)
 		add_child(road_vp)
 		eye.current=true
-	road_vp.size=Vector2i(Vector2(vp.size)*.42)
+	road_vp_size()
 	road_vp.render_target_update_mode=SubViewport.UPDATE_ALWAYS
 	var camera=road_vp.get_node("Eye")
 	camera.environment=world.camera.environment
 	world.ride.eye=camera
 	world.course.mat.set_shader_parameter("mirror",road_vp.get_texture())
 	world.course.mat.set_shader_parameter("mirror_on",1.)
+func road_vp_size():
+	if road_vp:road_vp.size=Vector2i(Vector2(vp.size)*(.42 if race_tier==0 else .26))
 func dry_road():
 	if road_vp:road_vp.render_target_update_mode=SubViewport.UPDATE_DISABLED
 	if world&&world.ride:world.ride.eye=null
@@ -836,6 +861,7 @@ func resume_race():
 	sheet=null
 	paused=false
 	countdown=3.
+	if world&&world.ride:world.ride.puffs.clear()   # 暫停前冒的煙，車停著倒數時會蒙在車上
 	hold_until=Time.get_ticks_msec()+2500
 	native({"op":"hold"})
 	sound.hold(false)
@@ -865,7 +891,7 @@ func handle_packet(data):
 			if world.ride&&!is_compatibility:scene_view.material=screen_fx
 			build_hud()
 			meter.start(world.vehicles)
-			race_time=0.;race_frames=0
+			race_time=0.;race_frames=0;race_slow=0
 			print("NL_RACE ",data.grid.size()," ",m.id)
 			if native_enabled&&!replaying:
 				first_race_frame=true
@@ -1133,6 +1159,7 @@ func results():
 	coach=-1
 	sound.play("win" if ctx.out.ok else "lose")
 	stock()
+	if fetching.is_empty():warm_home.call_deferred()
 	print("NL_RESULT ",ctx.out.time," place ",ctx.out.place," ok ",ctx.out.ok)
 	match str(m.get("kind","")):
 		"chronicle":book.results()

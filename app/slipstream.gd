@@ -157,6 +157,8 @@ func follow(cars,idx,dt,input,vehicles,tires):
 			var water=route.wetness(d) if !covered else 0.
 			var hue=route.color.srgb_to_linear()
 			clearcoat.set_shader_parameter("light_bank",Vector4(hue.r,hue.g,hue.b,water))
+		# 先把車擺好再算名字，大小和位置才是這一格的
+		seat(c,k,i,tires,dt,i==idx)
 		if i!=idx:
 			var tag=c.get_node("RacerTag")
 			# 名字只給近的車，字固定 13 點，不會縮到看不清楚。
@@ -170,7 +172,6 @@ func follow(cars,idx,dt,input,vehicles,tires):
 				# 越遠字相對越高，整行抬到車頂上面，才不會被車身或路面切掉。
 				tag.position.y=1.42+.62*tag.font_size*tag.pixel_size
 				tag.modulate.a=clampf((TAG_REACH-gap)/5.,0.,1.);tag.outline_modulate.a=tag.modulate.a
-		seat(c,k,i,tires,dt,i==idx)
 	occlusion.surface_end()
 	if names:part_names(cars,vehicles,idx,dist)
 	if !route.compact:

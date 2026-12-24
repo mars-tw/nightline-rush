@@ -40,6 +40,8 @@ func display(k,input,dt,ride,eta):
 func plate(x,y,w,h,c,lean=9):
 	draw_colored_polygon(PackedVector2Array([Vector2(x+lean,y),Vector2(x+w+lean,y),Vector2(x+w,y+h),Vector2(x,y+h)]),c)
 
+func say(zh,en):return en if english else zh
+
 func word(x,y,t,s,c,font=FAST):
 	draw_string(font,Vector2(x+1,y+2),t,HORIZONTAL_ALIGNMENT_LEFT,-1,s,Color("040817dd"))
 	draw_string(font,Vector2(x,y),t,HORIZONTAL_ALIGNMENT_LEFT,-1,s,c)
@@ -60,8 +62,9 @@ func _draw():
 			draw_line(drop,drop+Vector2(dx*.027*velocity-turn*9.,10.+14.*velocity),Color(.73,.86,1.,.14*rain),1.45)
 	if circuit>=15&&countdown<=0.:
 		plate(974,156,284,35,INK,7)
-		var weather=("RAIN" if rain>.51 else "DAMP" if rain>.10 else "CLEAR")
-		word(993,181,["STARPORT","MISTLINE","BAYSIDE"][circuit-15]+"   /   "+weather,18,ICE)
+		var road=[["星港","Starport"],["霧線","Mistline"],["環灣","Bayside"]][circuit-15]
+		var sky=["下雨","rain"] if rain>.51 else (["路面微濕","damp road"] if rain>.10 else ["路面乾","dry road"])
+		word(993,181,say(road[0],road[1])+"   "+say(sky[0],sky[1]),18,ICE)
 	if power>.03:
 		for i in range(42):
 			var q=fposmod(i*.618033,1.)
@@ -77,7 +80,7 @@ func _draw():
 			plate(1051+i*10.3,129,8,12,c,2)
 	plate(1072,52,45,53,LIME,9)
 	draw_string(FAST,Vector2(1086,92),str(int(car[19])),HORIZONTAL_ALIGNMENT_LEFT,-1,38,Color("081026"))
-	word(1224,117,"KM/H",19,ICE)
+	word(1077,123,"km/h",17,ICE)
 	if absf(turn)>.174&&countdown<0.:
 		var sign_turn=signf(turn)
 		var tint=Color("ff9d50") if absf(turn)>.68 else AMBER
@@ -86,14 +89,14 @@ func _draw():
 			var v=Vector2(720+j*29,146)
 			draw_polyline(PackedVector2Array([v+Vector2(-sign_turn*7,-13),v+Vector2(sign_turn*7,0),v+Vector2(-sign_turn*7,13)]),tint,6.,true)
 	plate(516,698,400,65,INK,12)
-	var caption="N I T R O"
+	var caption=say("氮氣","Nitro")
 	var tint=ICE
-	if car[21]>0:caption="EXIT BOOST";tint=LIME
+	if car[21]>0:caption=say("出彎加速","Exit boost");tint=LIME
 	elif was_sliding&&car[24]>0.:
-		caption="DRIFT   %d M"%maxf(0,car[10]-drift_start);tint=AMBER
-	elif car[16]>.78:caption="NITRO  /  ON"
-	elif car[22]>.26:caption="SLIPSTREAM";tint=LIME
-	elif bits&4:caption="BRAKE";tint=AMBER
+		caption=say("甩尾   %d 公尺","Drift   %d m")%maxf(0,car[10]-drift_start);tint=AMBER
+	elif car[16]>.78:caption=say("氮氣噴射中","Nitro on")
+	elif car[22]>.26:caption=say("跟車省力中","Slipstream");tint=LIME
+	elif bits&4:caption=say("煞車","Brake");tint=AMBER
 	word(544,730,caption,26,tint)
 	word(842,730,"%03d"%roundi(car[5]),25,WHITE)
 	plate(541,741,354,9,Color("394663"),3)
@@ -101,13 +104,13 @@ func _draw():
 	if car[24]>0.:
 		for i in 10:plate(708+i*10,716,7,13,AMBER if car[24]*10>i else Color("404450"),3)
 	if !mobile:
-		for pair in [[1,50,60,"A"],[2,118,60,"D"],[4,981,83,"S"],[8,1072,152,"SPACE"],[16,1232,142,"SHIFT"]]:
+		for pair in [[1,50,60,"A"],[2,118,60,"D"],[4,981,83,"S"],[8,1072,152,say("空白鍵","Space")],[16,1232,142,"Shift"]]:
 			var active=bits&pair[0]
 			var x=pair[1]
 			plate(x,712,pair[2],43,Color("182b38f1") if active else INK,8)
 			if active:plate(x,752,pair[2],4,LIME,1)
 			var w=FAST.get_string_size(pair[3],0,-1,22).x
 			word(x+(pair[2]-w)*.5+4,741,pair[3],22,LIME if active else WHITE)
-		for a in [[78,"轉向","STEER"],[1005,"煞車","BRAKE"],[1130,"甩尾","DRIFT"],[1285,"氮氣","NITRO"]]:
+		for a in [[78,"轉向","Steer"],[1005,"煞車","Brake"],[1130,"甩尾","Drift"],[1285,"氮氣","Nitro"]]:
 			word(a[0],700,a[2] if english else a[1],18,WHITE,FAST if english else UI)
 

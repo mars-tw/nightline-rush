@@ -172,7 +172,7 @@ func sample(dt:float,speed:float,gas:float,gear_item:int,timer:float,exit_ticks:
 	if pickup&&(v.has("item")||item_pulse>0.):mask|=32
 	fuel=gas
 	hint=timer>0.
-	label=("ITEM|DASH|GUARD|SLOW|FILL|GRIP" if english else "道具|衝刺|護盾|干擾|充能|抓地").split("|")[clampi(gear_item,0,5)]
+	label=("Item|Dash|Shield|Slow|Refill|Grip" if english else "道具|衝刺|護盾|干擾|充能|抓地").split("|")[clampi(gear_item,0,5)]
 	queue_redraw()
 	return mask
 
@@ -215,9 +215,9 @@ func _draw():
 		var path=(nitro-brake).normalized()
 		var pos=brake+path*106*button_scale
 		draw_polyline(PackedVector2Array([pos-path.rotated(-.85)*15,pos,pos-path.rotated(.85)*15]),AQUA,5.,true)
-	var txt=("DRIFT" if slide else "BRAKE") if english else ("甩尾" if slide else "煞車")
+	var txt=("Drift" if slide else "Brake") if english else ("甩尾" if slide else "煞車")
 	caption(brake+Vector2(0,-14),txt,32,GOLD if mask&12 else WHITE)
-	caption(brake+Vector2(0,28),("TO NITRO" if slide else "TURN + HOLD") if english else ("滑向氮氣" if slide else "轉向甩尾"),19,GOLD)
+	caption(brake+Vector2(0,28),("then nitro" if slide else "turn + hold") if english else ("滑向氮氣" if slide else "轉向甩尾"),19,GOLD)
 	ring(nitro,78.*button_scale,LIME if exit_ready else AQUA,bool(mask&16))
 	if exit_ready:draw_arc(nitro,91.*button_scale,0.,TAU,48,Color(LIME,.64),3.,true)
 	if exit_flash>0.:draw_arc(nitro,89.*button_scale+(.44-exit_flash)*25.,0.,TAU,72,Color(LIME,exit_flash*2.),6.,true)
@@ -225,11 +225,11 @@ func _draw():
 	for j in 2:
 		var p=nitro+Vector2(0,j*14.-12)
 		draw_polyline(PackedVector2Array([p+Vector2(-22,0),p-Vector2(0,16),p+Vector2(22,0)]),AQUA,7.,true)
-	caption(nitro+Vector2(0,32),("EXIT" if english else "出彎") if exit_ready else ("NITRO" if english else "氮氣"),24,WHITE)
+	caption(nitro+Vector2(0,32),("Now" if english else "出彎") if exit_ready else ("Nitro" if english else "氮氣"),24,WHITE)
 	if pickup:
 		ring(item,58.*button_scale,LIME,bool(mask&32))
 		caption(item,label,21,LIME)
 	if hint:
-		caption(stick-Vector2(0,148),"STEER" if english else ("輕點左右轉向" if style==2 else "左右滑動轉向"),23,WHITE)
-		caption(Vector2(720,656),"AUTO THROTTLE    /    TURN + BRAKE TO DRIFT" if english else "自動加速，轉向時按住煞車甩尾",23,WHITE)
+		caption(stick-Vector2(0,148),"Steer" if english else ("輕點左右轉向" if style==2 else "左右滑動轉向"),23,WHITE)
+		caption(Vector2(720,656),"Throttle is automatic. Hold the brake while turning to drift." if english else "自動加速，轉向時按住煞車甩尾",23,WHITE)
 

@@ -18,7 +18,7 @@ func take(name):
 func hero(i,trial=""):
 	var id="legend%02d"%i if trial=="" else trial
 	var artwork=g.C.cars[id].livery
-	g.atlas.primer=false
+	g.atlas.colour=0
 	g.atlas.view=0
 	g.atlas.open(g,id)
 	g.world.set_process(false)

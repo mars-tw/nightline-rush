@@ -1,10 +1,11 @@
 // Replay the new story against the JS shipped inside the isolated Xcode export.
+import {compiledEngine} from '../../tests/compiled-engine.mjs'
 import {readFileSync,writeFileSync} from 'node:fs'
 import {runInNewContext} from 'node:vm'
 import assert from 'node:assert/strict'
 import {drive21} from '../../tests/black21-pilot.mjs'
 import {C} from '../../server/domain.mjs'
-const js=readFileSync('release/ios-21/NightlineRush/dummy.swift','utf8').match(/compiledSimulation = "([^"]+)"/)[1]
+const js=compiledEngine(process.argv[2]).match(/compiledSimulation = "([^"]+)"/)[1]
 const box={}
 runInNewContext(Buffer.from(js,'base64').toString(),box)
 const app=box.NL

@@ -8,7 +8,6 @@ const SHADE=Color("061121ed")
 const INK=Color("091323")
 const STEEL=Color("34475c")
 const ACT=[Color("67eef5"),Color("e6f465"),Color("ffb559"),Color("ff8399")]
-const ROMAN=["I","II","III","IV"]
 
 func init(game):
 	g=game
@@ -34,10 +33,10 @@ func board():
 	g.in_sprint=false
 	g.clear("book")
 	var complete=total()
-	g.status(t("車手列傳","Driver stories")+"     /     %02d · 16"%complete,2)
+	g.status(t("車手列傳     看完 %d / 16 位","Driver stories     %d / 16")%complete,2)
 	for j in 4:
 		var x=52+337*j
-		g.txt(x,98,315,51,"0%d     %s"%[j+1,label(g.C.stories.acts[j])],24,ACT[j])
+		g.txt(x,98,315,51,"%d     %s"%[j+1,label(g.C.stories.acts[j])],24,ACT[j])
 		for i in 4:
 			var index=j*4+i
 			var r=g.C.stories.roster[index]
@@ -53,13 +52,13 @@ func board():
 			g.txt(x+230,y+46,72,38,("4 / 4" if n==4 else "%d / 4"%n) if ready else t("鎖定","Locked"),17,g.LIME if n==4 else g.HINT,false,2)
 			for s in 4:g.block(x+18+72*s,y+86,65,4,ACT[j] if n>s else STEEL)
 	g.btn(53,622,263,69,t("原有支線","Side races"),func():g.listing("side"),g.PANEL,22)
-	if complete==16:g.btn(333,622,1047,69,t("終章　／　十六份證詞","Epilogue  /  Sixteen signatures"),epilogue,g.GOLD,25)
+	if complete==16:g.btn(333,622,1047,69,t("終章：十六份證詞","Epilogue: sixteen signatures"),epilogue,g.GOLD,25)
 	else:
 		var next=0
 		for r in g.C.stories.roster:
 			if g.ctx.allowed.has(r.ids[0])&&laps(r)<4:
 				next=int(r.person);break
-		g.txt(340,624,660,65,t("每位車手四章。贏下第四章，獲得最終版座駕。","Win chapter four to collect each driver’s final build."),22,g.HINT)
+		g.txt(340,624,660,65,t("每位車手四章。第四章跑贏，就能開走他最終版的車。","Win chapter four to collect each driver’s final build."),22,g.HINT)
 		g.btn(1006,622,375,69,t("接續  ","Next   ")+label(g.C.npc[next].name),select.bind(next),g.LIME,23)
 
 func select(index):
@@ -69,18 +68,18 @@ func select(index):
 
 func gate_reason(r):
 	if person==15&&!g.ctx.allowed.has(r.ids[0]):
-		return t("完成 8 條列傳，包含許岑、Zero 和 Selena，或將黑峰島主線推進至 EX-10。","Complete 8 stories including Cen, Zero and Selena, or reach EX-10 on Black Apex.")
+		return t("跑完 8 條列傳，其中要有許岑、Zero 和 Selena。或是把黑峰島跑到第 10 關。","Finish 8 stories including Cen, Zero and Selena, or reach stage 10 on Black Apex.")
 	if !g.ctx.allowed.has(r.ids[0]):
-		var alt=["",t("主線第 20 關","story race 20"),t("主線第 50 關","story race 50"),t("黑峰島 EX-01","Black Apex EX-01")][r.act]
-		return t("完成 %d 條列傳或通過%s即可開放這組車手。目前已完成 %d 條。","Finish %d driver stories or clear %s. You have completed %d stories.")%[int(r.need),alt,total()]
-	return t("先通過上一章，就能接續這段故事。","Clear the preceding chapter to continue this story.")
+		var alt=["",t("主線第 20 關","story race 20"),t("主線第 50 關","story race 50"),t("黑峰島第 1 關","Black Apex stage 1")][r.act]
+		return t("跑完 %d 條列傳，或是過了%s，這組車手就會開放。你現在跑完 %d 條。","Finish %d driver stories or clear %s to meet these drivers. You have finished %d.")%[int(r.need),alt,total()]
+	return t("先過上一章，故事才接得下去。","Clear the previous chapter to continue the story.")
 
 func show_build(r,form):
 	var car=g.C.cars[r.key]
 	g.world.garage(car,{},true,form.kit)
 	g.world.garage_angle=-.35
 	g.shade(Color("02081818"),Color("030916ce"))
-	g.txt(59,113,730,48,"#"+r.code+"   /   "+g.C.npc[r.person].alias+"     +     EVO  "+ROMAN[step],30,ACT[int(r.act)],true)
+	g.txt(59,113,730,48,"#"+r.code+"     "+label(g.C.npc[r.person].name)+t("     第 %d 階改裝","     Build %d")%(step+1),30,ACT[int(r.act)],true)
 	g.txt(54,152,753,77,car.name,48,g.WHITE,true)
 	var tune=g.C.npc[r.person].career.tactic
 	var stat=t("極速|起步|轉向|抓地|甩尾|氮氣","Speed|Launch|Steering|Grip|Drift|Nitro").split("|")[tune.favored]
@@ -89,10 +88,10 @@ func show_build(r,form):
 	var rims=t("原廠圈|鍛造五爪|白金雙肋|燻黑渦扇","Stock rims|Bronze 5|Twin 8|Turbofan").split("|")[kit[1]]
 	var wing=t("原廠翼|鴨尾翼|單層翼|雙層翼","Stock wing|Ducktail|Club wing|Double wing").split("|")[kit[2]]
 	var floor_kit=t("原廠底盤|競技前鏟|風刀與擴散器","Stock floor|Front lip|Diffuser").split("|")[kit[3]]
-	g.txt(60,217,728,43,rims+"   /   "+wing+"   /   "+floor_kit,21,g.AQUA)
+	g.txt(60,217,728,43,rims+"     "+wing+"     "+floor_kit,21,g.AQUA)
 	g.block(57,516,726,58,SHADE)
-	g.txt(75,521,292,46,"PI    %d"%int(form.pi)+("      +%d"%delta if delta else ""),28,g.LIME,true)
-	g.txt(363,521,395,46,stat+"   "+str(int(form.stats[tune.favored]))+"    /    "+t("車手調校","Rival tune"),21,g.AQUA,false,2)
+	g.txt(75,521,292,46,g.rating(form.pi)+("     +%d"%delta if delta else ""),28,g.LIME,true)
+	g.txt(363,521,395,46,stat+"   "+str(int(form.stats[tune.favored]))+"     "+t("最拿手的一項","Strongest stat"),21,g.AQUA,false,2)
 
 func open_stage(which):
 	if g.busy:return
@@ -103,25 +102,25 @@ func open_stage(which):
 	var ok=g.ctx.allowed.has(m.id)
 	g.clear("chapter",person==15)
 	show_build(r,driver.career.forms[step])
-	g.status(label(driver.name)+"   /   "+label(r.title),2)
+	g.status(label(driver.name)+"     "+label(r.title),2)
 	for j in 4:
 		var x=57+j*183
-		var tag=ROMAN[j]+("   ✓" if won(r.ids[j]) else "   ·" if !g.ctx.allowed.has(r.ids[j]) else "")
-		g.btn(x,590,174,72,tag,open_stage.bind(j),ACT[int(r.act)] if step==j else g.PANEL,27,INK if step==j else g.WHITE)
+		var tag=t("第 %d 章","Part %d")%(j+1)+("   ✓" if won(r.ids[j]) else "   ·" if !g.ctx.allowed.has(r.ids[j]) else "")
+		g.btn(x,590,174,72,tag,open_stage.bind(j),ACT[int(r.act)] if step==j else g.PANEL,23,INK if step==j else g.WHITE)
 	g.txt(60,664,716,42,t("點選階段比較改裝，拖動車身可旋轉視角。","Select a build to compare parts. Drag to rotate."),19,g.HINT)
 	g.block(813,108,574,582,SHADE)
 	g.block(813,108,574,5,ACT[int(r.act)])
-	g.txt(840,127,524,47,label(r.style)+"    /    "+label(g.C.places[m.ch]),22,g.AQUA)
-	g.txt(839,175,520,58,"%02d    "%[step+1]+(label(m.title) if ok else t("尚未解鎖","Locked")),30)
+	g.txt(840,127,524,47,label(r.style)+"     "+label(g.C.places[m.ch]),22,g.AQUA)
+	g.txt(839,175,520,58,"%d    "%[step+1]+(label(m.title) if ok else t("尚未解鎖","Locked")),30)
 	g.para(841,241,518,122,label(m.story) if ok else gate_reason(r),23,g.WHITE)
 	g.para(841,367,515,79,label(r.tip),21,g.GOLD)
 	var task=g.objective(m) if m.has("challenge") else g.goal(m.goal)
-	g.txt(841,450,521,47,task+"    /    %d m"%int(m.length),22,g.LIME)
+	g.txt(841,450,521,47,task+t("     %d 公尺","     %d m")%int(m.length),22,g.LIME)
 	var prize=t("首勝獲得限定車","Win the final car") if step==3 else t("下一階改裝","Next evolution")
-	var loot=t("已通過，可重跑","Complete. Replay anytime.") if won(m.id) else prize+"   +%d CR"%int(m.bonus)
+	var loot=t("已通過，可重跑","Complete. Replay anytime.") if won(m.id) else prize+t("     +%d 金幣","     +%d credits")%int(m.bonus)
 	g.txt(841,500,519,42,loot,20,g.HINT)
 	g.btn(840,568,176,85,t("名冊","Drivers"),board,g.PANEL,23)
-	g.btn(1033,568,322,85,t("出賽","Race")+"   PI "+str(int(form_pi())) if ok else t("未開放","Locked"),race if ok else null,g.LIME if ok else STEEL,24)
+	g.btn(1033,568,322,85,t("出賽","Race")+"   "+g.rating(form_pi()) if ok else t("未開放","Locked"),race if ok else null,g.LIME if ok else STEEL,24)
 
 func form_pi():return g.C.npc[person].career.forms[step].pi
 func race():
@@ -142,16 +141,16 @@ func results():
 	if upgraded:step+=1
 	g.clear("chapter_end",person==15)
 	show_build(r,forms[step])
-	g.status(label(g.C.npc[person].name)+"    /    "+label(g.m.title),2)
+	g.status(label(g.C.npc[person].name)+"     "+label(g.m.title),2)
 	var state=t("再挑戰一次","Try again")
 	if upgraded:state=t("改裝完成","Next build") if z.first else t("下一階段","Next stage")
-	if upgraded:state=state+"    PI %d   →   %d"%[int(forms[again].pi),int(forms[step].pi)]
+	if upgraded:state=state+t("     性能 %d → %d","     Rating %d → %d")%[int(forms[again].pi),int(forms[step].pi)]
 	elif z.ok:state=t("限定車已入庫","Car collected") if z.unlock==r.key else t("已收藏這台車","Already collected")
 	g.txt(58,591,738,64,state,30,g.LIME if z.ok else g.GOLD)
 	g.block(815,117,565,560,SHADE)
-	g.txt(844,140,508,78,"P%d    /    %.3f S"%[int(z.place),z.time],51,g.LIME if z.ok else g.CORAL,true)
+	g.txt(844,140,508,78,g.placing(z.place)+t("     %.3f 秒","     %.3f s")%z.time,45,g.LIME if z.ok else g.CORAL,true)
 	g.para(844,241,508,128,label(g.m.radio) if z.ok else label(r.tip),25,g.WHITE)
-	var summary="+%d CR    /    %d M    /    %d HITS"%[int(z.gold),int(z.drift),int(z.hits)]
+	var summary=t("+%d 金幣     甩尾 %d 公尺     碰撞 %d 次","+%d credits     Drift %d m     Hits %d")%[int(z.gold),int(z.drift),int(z.hits)]
 	g.txt(844,372,514,48,summary,24,g.AQUA,true)
 	if g.m.has("challenge"):
 		g.txt(844,425,492,44,g.mode_title(g.m.goal)+"   %d / %d"%[int(z.score),int(g.m.challenge.target)],22,g.GOLD)
@@ -166,9 +165,9 @@ func drive(key):g.act({"op":"drive","id":key},g.garage)
 func epilogue():
 	if total()!=16:return
 	g.clear("book",true)
-	g.status(t("終章　／　十六份證詞","Epilogue  /  Sixteen signatures"),2)
-	g.txt(85,150,1240,91,"16 / 16     +     BLACK APEX",64,g.LIME,true)
-	g.para(87,279,1222,198,t("清晨，基隆港。許岑打開第二本維修簿，裡頭多了十五個簽名。軒割把金色頭盔擱在最後一頁，替她按住海風吹起的紙角。\n「今天還要比嗎？」林曜問。許岑把筆遞給你。「等我把十六台車都檢查完。」","Dawn at Keelung. Fifteen signatures have joined Cen’s in the second log. Xuan sets his gold helmet on the last page to keep it from blowing away.\n“Are we racing today?” Yao asks. Cen hands you the pen. “After I check all sixteen cars.”"),30,g.WHITE)
+	g.status(t("終章：十六份證詞","Epilogue: sixteen signatures"),2)
+	g.txt(85,150,1240,91,t("16 位車手，全部到齊","All sixteen drivers"),64,g.LIME,true)
+	g.para(87,279,1222,198,t("清晨，基隆港。許岑翻開第二本維修簿，裡面多了十五個簽名。林曜的簽得最大，Zero 只畫了一個圈。軒割把金色頭盔壓在最後一頁，替她擋海風。\n「今天還要比嗎？」林曜問。許岑把筆遞給你。「等我把十六台車都檢查完。」","Dawn at Keelung. Fifteen names have joined Cen’s in the second log. Zero just drew a circle. Xuan sets his gold helmet on the page to keep the wind off.\n“Are we racing today?” Yao asks. Cen hands you the pen. “After I’ve checked all sixteen cars.”"),30,g.WHITE)
 	g.btn(87,550,405,80,t("回車庫","Garage"),g.garage,g.LIME)
 	g.btn(518,550,405,80,t("再看一次列傳","Driver roster"),board)
 

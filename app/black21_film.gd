@@ -37,13 +37,14 @@ func start(g,c,n,callback):
 		if n>=4:rival="legend15"
 		var grid=[{"id":hero,"h":true},{"id":rival,"h":false,"alias":cast.alias,"npc":act.actors[1]}]
 		cars=[frame(0.),frame(4.)]
+		g.world.english=g.lang==1
 		g.world.race({"cfg":cfg,"grid":grid,"you":0,"initial":{"cars":cars}})
 		g.world.vehicles[1].get_node("RacerTag").modulate=Color.TRANSPARENT
 		g.loop.play_cue(g.loop.XUAN if c==7||n>=4 else g.loop.race_cue(int(cfg.track),{}),true)
 		g.engine.play()
 	g.block(-1000,-1000,4000,1080,Color("040710"))
 	g.block(-1000,691,4000,1010,Color("040710"))
-	g.txt(60,13,960,50,"BLACK APEX     /     "+g.num(c+1)+"    •    "+g.num(n+1),21,g.GOLD,true)
+	g.txt(60,13,960,50,g.tr2("黑峰密令     第 %d 章","Black Apex     Chapter %d")%(c+1),21,g.GOLD,true)
 	heading=g.txt(60,700,894,78,label,34,g.WHITE)
 	caption=g.txt(870,710,505,54,g.l(g.C.places[act.tracks[[0,4,9,9,9,9,9][n]]]),20,g.AQUA,false,2)
 	fade=g.block(-1000,-600,3800,2100,Color.BLACK)

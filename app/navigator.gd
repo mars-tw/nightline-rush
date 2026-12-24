@@ -82,6 +82,7 @@ func project(d,x=0.):
 	var delta=point-here
 	return Vector2(105,133)+Vector2(delta.dot(course_x),delta.dot(course_z))*.62
 
+var english=false
 func text_at(p,s,sz,col):
 	draw_string(FONT,p,s,HORIZONTAL_ALIGNMENT_LEFT,-1,sz,col)
 
@@ -127,7 +128,7 @@ func _draw():
 				if i==upcoming:draw_arc(pos,9.,0.,TAU,16,WHITE,1.6,true)
 	if full:
 		marker(overview[0],6.,LIME)
-		if preview:text_at(overview[0]+Vector2(-15,-13),"START",16,LIME)
+		if preview:text_at(overview[0]+Vector2(-15,-13),"Start" if english else "起點",16,LIME)
 	if full||config.length-d<245:
 		var end=project(config.length)
 		for a in 4:
@@ -157,7 +158,7 @@ func _draw():
 		tri.append(tri[0]);draw_polyline(tri,Color("0b172d"),1.8,true)
 	draw_rect(Rect2(0,0,size.x,3),tint)
 	draw_rect(Rect2(0,size.y-29,size.x,29),Color("0b1629f8"))
-	text_at(Vector2(12,size.y-8),("ROUTE    /    %d M"%int(config.length)) if preview else ("FULL    /    %d %%"%clampi(int(d*100/config.length),0,100) if full else "RADAR    /    200 M"),17,WHITE)
+	text_at(Vector2(12,size.y-8),("Course   %d m" if english else "全長   %d 公尺")%int(config.length) if preview else (("Whole course   %d%%" if english else "全程   %d%%")%clampi(int(d*100/config.length),0,100) if full else ("Next 200 m" if english else "前方 200 公尺")),17,WHITE)
 	if !preview:
 		text_at(Vector2(size.x-34,size.y-6),"-" if full else "+",24,tint)
 

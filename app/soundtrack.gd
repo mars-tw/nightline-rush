@@ -2,7 +2,7 @@
 extends Node
 
 # Keep the compressed masters outside the launch scene. At most two are playing.
-const NAMES=["Blue Hour Shift","Last Lap Surge","Apex Pursuit","Calculating The Apex"]
+const NAMES=[["藍調時刻，準備上工","Blue Hour Shift"],["最後一圈，全下","Last Lap Surge"],["追進彎心","Apex Pursuit"],["算準那個彎","Calculating The Apex"]]
 const FILES=["blue_hour_shift","last_lap_surge","apex_pursuit","calculating_the_apex"]
 const GARAGE=0
 const PASS=1

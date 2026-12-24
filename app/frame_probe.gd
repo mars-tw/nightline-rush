@@ -12,7 +12,6 @@ var cars=0
 var peak_visible=0
 var calls=0
 var triangles=0
-var dismiss=false
 const WINDOW_US=16000000
 const WARMUP_US=2000000
 
@@ -30,10 +29,6 @@ func start(grid):
 	peak_visible=0;calls=0;triangles=0
 	intervals=PackedInt32Array()
 	armed=true
-
-func toggle():
-	enabled=!enabled
-	if !enabled:clear()
 
 func tick(grid,now):
 	if !armed:return false

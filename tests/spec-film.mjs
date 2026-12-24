@@ -1,10 +1,11 @@
 // Generate footage from the exact JS bundled for iOS. Drive the earned cars with standard controls.
+import {compiledEngine} from './compiled-engine.mjs'
 import {readFileSync,writeFileSync} from 'node:fs'
 import {runInNewContext} from 'node:vm'
 import {drive} from './arcade-pilot.mjs'
 import {byId,C} from '../server/domain.mjs'
 import assert from 'node:assert/strict'
-const swift=readFileSync(process.argv[2]||'release/ios-9/NightlineRush/dummy.swift','utf8')
+const swift=compiledEngine(process.argv[2])
 const dir=process.argv[3]||'.cache/tour'
 const sim={}
 runInNewContext(Buffer.from(swift.match(/compiledSimulation = "([A-Za-z0-9+/=]+)"/)[1],'base64').toString(),sim)

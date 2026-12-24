@@ -46,15 +46,15 @@ func update(tick,k):
 
 func prompt(k,en):
 	var b=bends[index] if index<bends.size() else []
-	if b.is_empty():return "FINISH" if en else "衝向終點"
-	var side=("R" if en else "右") if b[3]>0 else ("L" if en else "左")
+	if b.is_empty():return "Finish the race" if en else "衝向終點"
+	var side=("right" if en else "右") if b[3]>0 else ("left" if en else "左")
 	if !inside:
-		var lead=("NEXT" if en else "下個彎") if !result else (("CLEAN" if en else "成功") if result>0 else ("RETRY" if en else "再接再厲"))
-		return "%s   /   %s   %d m"%[lead,side,maxi(0,int(b[0]-k[0]))]
-	if dirty:return "WALL  /  RESET" if en else "碰牆了，準備下一彎"
+		var lead=("Next bend" if en else "下個彎") if !result else (("Clean" if en else "成功") if result>0 else ("Try the next one" if en else "下一彎再來"))
+		return ("%s: %s in %d m" if en else "%s     往%s   %d 公尺")%[lead,side,maxi(0,int(b[0]-k[0]))]
+	if dirty:return "Hit the wall. Set up the next bend" if en else "碰牆了，準備下一彎"
 	if mode==1:
-		if boost:return "HOLD YOUR LINE" if en else "穩住路線"
-		if k[10]-mark>=24.&&k[0]>b[0]+.48*b[1]:return "BOOST NOW" if en else "鬆煞車，接氮氣"
-		return ("%s   /   DRIFT   %d / 24 m" if en else "%s彎甩尾   %d / 24 m")%[side,mini(24,int(k[10]-mark))]
-	if apex:return "CLEAR THE EXIT" if en else "保持路線，別碰牆"
-	return ("%s   /   INSIDE   137+" if en else "靠%s走內線   137 km/h")%side
+		if boost:return "Hold your line" if en else "穩住路線"
+		if k[10]-mark>=24.&&k[0]>b[0]+.48*b[1]:return "Off the brake, nitro now" if en else "鬆煞車，接氮氣"
+		return ("Drift %s   %d / 24 m" if en else "往%s甩   %d / 24 公尺")%[side,mini(24,int(k[10]-mark))]
+	if apex:return "Keep off the wall" if en else "保持路線，別碰牆"
+	return ("Stay %s, 137 km/h or more" if en else "靠%s走內線   時速 137 以上")%side

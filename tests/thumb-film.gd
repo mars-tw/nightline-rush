@@ -92,7 +92,7 @@ func run():
 		if soundtrack:g.training=0
 		g.handle_packet(c.packet)
 		if soundtrack:
-			print("CUE ",Engine.get_frames_drawn()," ",g.loop.NAMES[g.loop.selected])
+			print("CUE ",Engine.get_frames_drawn()," ",g.loop.NAMES[g.loop.selected][1])
 			for j in 3*fps:
 				g.countdown=3.-j/float(fps)
 				g.controls(1./fps)

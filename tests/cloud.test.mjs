@@ -38,6 +38,9 @@ test('Worker + D1 local integration: auth, CAS inventory, duplicate protection, 
   assert((await send({op:'previewAd'})).error)
   assert.equal((await send({op:'adIntent'})).error,'ads_unavailable')
   assert.equal((await send({op:'board'})).rows.length,0)
+  // 同一位玩家一分鐘只收一則不當廣告回報
+  assert((await send({op:'report'})).p);assert.equal((await send({op:'report'})).error,'cooldown')
+  assert.equal((await db.prepare('SELECT count(*) AS n FROM reports').first()).n,1)
   const run=await send({op:'start',id:'play2',track:1})
   assert.equal(run.out?.transport,'gamekit')
   assert((await send({op:'finish',key:run.out.key,place:1,inputs:[[0,1]],proofs:[run.out.peer]})).error)
@@ -63,10 +66,10 @@ test('Local isolated SSV: signature, ticket credit exactly once, spend and coold
  const {privateKey,publicKey}=generateKeyPairSync('ec',{namedCurve:'P-256'})
  const pub=publicKey.export({type:'spki',format:'der'}).toString('base64')
  const script=buildSync({entryPoints:['server/worker.mjs'],bundle:true,platform:'neutral',external:['node:crypto'],format:'esm',write:false}).outputFiles[0].text
- const key=crypto.randomUUID(),uid='local-ssv-test'
+ const key=crypto.randomUUID(),uid='local-ssv-test';let asked=0
  const env=new Miniflare(convertV4MiniflareOptions({modules:true,script,compatibilityDate:'2026-09-01',compatibilityFlags:['nodejs_compat'],
    d1Databases:['DB'],durableObjects:{GRID:{className:'RaceGrid',useSQLite:true}},
-   outboundService:async req=>{assert.equal(req.url,'https://www.gstatic.com/admob/reward/verifier-keys.json');return Response.json({keys:[{keyId:42,base64:pub}]})},
+   outboundService:async req=>{asked++;assert.equal(req.url,'https://www.gstatic.com/admob/reward/verifier-keys.json');return Response.json({keys:[{keyId:42,base64:pub}]})},
    bindings:{SIGNING_KEY:key,BUNDLE_ID:'org.example.nightlinerush',FIRST_MONDAY:'2026-12-14T00:00:00.000Z',RANKED_BUDGET:'0',SSV_VERIFIED:'true',AD_UNIT:'local/0001',AD_REWARD:'ticket'}}))
  try{
   const db=await env.getD1Database('DB')
@@ -90,6 +93,9 @@ test('Local isolated SSV: signature, ticket credit exactly once, spend and coold
   assert.equal(spent.p.wallet[3],0)
   assert.equal((await send({op:'adIntent'})).error,'cooldown')
   assert.equal((await db.prepare('SELECT count(*) as n FROM ad_receipts').first()).n,1)
+  // 亂填金鑰編號不能讓服務一直往外要金鑰
+  const before=asked;for(let i=0;i<5;i++)assert.equal((await env.dispatchFetch(url.replace('key_id=42','key_id='+(100+i)))).status,400)
+  assert.equal(asked,before)
  }finally{await env.dispose()}
 })
 

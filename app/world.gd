@@ -3,6 +3,7 @@ extends Node3D
 var library: Dictionary
 var camera: Camera3D
 var vehicles: Array=[]
+var english=false
 var finishes21={}
 var tires: Array=[]
 var cfg: Dictionary={}
@@ -16,9 +17,7 @@ var spin=0.0
 var is_garage=true
 var car_root: Node3D
 var cam_base=Vector3(5.85,2.06,6.05)
-var look_base=Vector3(-0.86,0.59,0.68)
 var scene_t=0.0
-var cam_offset=0.0
 var hero: Node3D
 var detail={}
 var garage_angle=0.0
@@ -26,7 +25,6 @@ var accel_fx=[]
 var builder=SurfaceTool.new()
 const ART=preload("res://art/livery.png")
 const GOLD=Color("ffc552")
-const RED=Color("ff2541")
 const DARK=Color("0a1021")
 
 func _ready():
@@ -315,7 +313,7 @@ func build_track():
 		box(gantry,Vector3(0,6.38,0),Vector3(15.35,1.36,.38),DARK)
 		box(gantry,Vector3(0,5.75,.21),Vector3(15,.095,.05),pal,true)
 		var label=Label3D.new()
-		label.text="N I G H T L I N E     /     "+("S T A R T" if d==0 else "F I N I S H")
+		label.text="NIGHTLINE     "+(("Start" if d==0 else "Finish") if english else ("起點" if d==0 else "終點"))
 		label.font=load("res://art/Speed.ttf")
 		label.font_size=110
 		label.pixel_size=.009
@@ -324,6 +322,16 @@ func build_track():
 		for j in 24:
 			box(gantry,Vector3(-6.9+j*.6,.023,.34*(j%2)),Vector3(.6,.018,.34),Color.WHITE,true)
 
+# 車頂名牌。模擬端給的 alias 是代號，畫面上改放車手的名字。
+func racer(info,i):
+	var pick=1 if english else 0
+	if info.get("police",false):return ["警車 %d","Police %d"][pick]%i
+	if !info.has("npc"):return ["玩家 %d","Player %d"][pick]%(i+1)
+	var who=str(library.npc[int(info.npc)].name[pick])
+	if info.get("lead",false):return "#"+str(library.stories.roster[int(info.npc)].code)+"   "+who
+	if info.has("ally"):return (["隊友   ","Teammate   "] if info.ally else ["對手   ","Rival   "])[pick]+who
+	return who
+
 func race(data):
 	clear()
 	is_garage=false
@@ -331,6 +339,7 @@ func race(data):
 	if cfg.has("arcade"):
 		course=Road.new().init(cfg)
 		course.scene_settings=library.scenery
+		course.english=english
 		course.build(car_root)
 		ride=Chase.new().init(car_root,course,camera)
 	else:build_track()
@@ -344,7 +353,7 @@ func race(data):
 		vehicles.append(car)
 		if i!=int(data.you):
 			var tag=Label3D.new()
-			tag.text=("#"+str(library.stories.roster[info.npc].code)+"   " if info.get("lead",false) else ("AI   " if !info.h else ""))+info.alias
+			tag.text=racer(info,i)
 			tag.font=load("res://art/Speed.ttf")
 			tag.font_size=32
 			tag.name="RacerTag"

@@ -8,7 +8,6 @@ var camera:Camera3D
 var boom=0.
 var pan=0.
 var lean=0.
-var push=0.
 var kick=0.
 var impact=0.
 var last_gear=1

@@ -35,12 +35,20 @@ export function rotation(ctx){
  if(ctx.cycle<12)return a
  return {...a,fleet:a.fleet.filter(x=>!C.cars[x].retired)}
 }
+// A phone clock can be turned back. Only a later day reopens the claims. A stored day far in the
+// future means the clock used to be wrong: return to today and keep what was already claimed.
+export function turn(was,now,slack=0){return !(was>=0)||now>was?'new':now<was-slack?'back':''}
 export function refresh(p,c){
  p.tour??={};p.bodykits??={};p.version=2
- if(p.ads.d!==c.d)p.ads={d:c.d,n:0,last:p.ads.last}
- if(p.daily.d!==c.d)p.daily={d:c.d,n:0,drift:0,cars:[],online:0,claims:[]}
- if(p.weekly.id!==c.cycle)p.weekly={id:c.cycle,n:0,tracks:[],top:0,tech:0,claims:[],done:[]}
- if(p.season.id!==c.season)p.season={id:c.season,points:0}
+ const ads=turn(p.ads.d,c.d,2),daily=turn(p.daily.d,c.d,2),weekly=turn(p.weekly.id,c.cycle,1),season=turn(p.season.id,c.season)
+ if(ads==='new')p.ads={d:c.d,n:0,last:p.ads.last}
+ if(ads==='back')p.ads={d:c.d,n:p.ads.n,last:Math.min(p.ads.last,c.d*day)}
+ if(daily==='new')p.daily={d:c.d,n:0,drift:0,cars:[],online:0,claims:[]}
+ if(daily==='back')p.daily.d=c.d
+ if(weekly==='new')p.weekly={id:c.cycle,n:0,tracks:[],top:0,tech:0,claims:[],done:[]}
+ if(weekly==='back')p.weekly.id=c.cycle
+ if(season==='new')p.season={id:c.season,points:0}
+ if(season==='back')p.season.id=c.season
 }
 export function adCredit(p,c,now,transaction){
  guard(typeof transaction==='string'&&transaction.length>0&&!p.grants.includes(transaction),'duplicate')
@@ -280,6 +288,7 @@ export function apply(p,a,c,now,r=rand){
   guard(p.draws===100&&['n1','n2','n3'].includes(a.id)&&!owned(p,a.id)&&Object.keys(p.wins).filter(x=>x.startsWith('t')).length>=3*p.cars.filter(x=>x[0]==='n').length,'locked');grant(p,a.id);break}
  case 'claim':{
   const {daily:d,weekly:w}=p, i=a.id,arr=i<4?d:w
+  guard(Number.isInteger(i))
   guard([d.n>=3,d.drift>=1500,d.cars.length>=2,p.offline?d.clean>=1:d.online>=1,w.n>=15,w.tracks.length>=5,w.top>=5,w.tech>=1][i]&&!arr.claims.includes(i),'locked')
   arr.claims.push(i)
   if(!i)p.gold+=3000

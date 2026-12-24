@@ -68,7 +68,7 @@ func run():
 		g.m=m;g.track=c.packet.cfg.track
 		g.handle_packet(c.packet)
 		check(g.world.vehicles[1].get_meta("fit")==c.packet.grid[1].kit.map(func(x):return int(x)),"opponent")
-		check(g.world.vehicles[1].get_node("RacerTag").text.contains(g.C.npc[m.person].alias),"driver name")
+		check(g.world.vehicles[1].get_node("RacerTag").text.contains(g.l(g.C.npc[m.person].name)),"driver name")
 		for j in 243:
 			var t=j*2./3.
 			var n=floori(t)

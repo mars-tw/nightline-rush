@@ -13,6 +13,8 @@ public func nightline_init() {
 // The two files live in this app's private Documents directory (Godot user://).
 // Write atomically and never overwrite an event that hasn't been consumed.
 private typealias Packet = [String: Any]
+// Leaving a race discards these. Saved results and ad events must still reach the game.
+private let raceTypes: Set<String> = ["state", "start", "replay", "wait", "practice", "error"]
 private final class Nightline: NSObject, GKMatchDelegate, FullScreenContentDelegate {
     static let shared = Nightline()
     let files = FileManager.default
@@ -23,6 +25,7 @@ private final class Nightline: NSObject, GKMatchDelegate, FullScreenContentDeleg
         return context
     }()
     var waitingForScene = false
+    var startsAt: Date?
     var testFlight: Bool { Bundle.main.object(forInfoDictionaryKey:"NightlineTestFlight") as? Bool == true }
     var lastBonus: UUID?
     var adOnScreen=false
@@ -94,9 +97,10 @@ private final class Nightline: NSObject, GKMatchDelegate, FullScreenContentDeleg
         UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }
           .flatMap { $0.windows }.first { $0.isKeyWindow }?.rootViewController
     }
+    var inFront: Bool { UIApplication.shared.applicationState == .active }
     func install() {
         // Wait for a frame from the menu before allocating JavaScriptCore or any ad SDK.
-        try? files.removeItem(at: folder.appendingPathComponent("nightline_out.json"))
+        for name in ["nightline_out.json", "nightline_req.json"] { try? files.removeItem(at: folder.appendingPathComponent(name)) }
         let poller=Timer(timeInterval:1.0 / 60,repeats:true){ [weak self] _ in self?.poll() }
         RunLoop.main.add(poller,forMode:.common)
     }
@@ -104,6 +108,7 @@ private final class Nightline: NSObject, GKMatchDelegate, FullScreenContentDeleg
         if p["type"] as? String == "state" && pending.last?["type"] as? String == "state" { pending.removeLast() }
         pending.append(p)
     }
+    // Only a reason code. The game picks the wording in the language the player is using.
     func message(_ s: String) { emit(["type":"message","message":s]) }
     func poll() {
         let output = folder.appendingPathComponent("nightline_out.json")
@@ -144,7 +149,7 @@ private final class Nightline: NSObject, GKMatchDelegate, FullScreenContentDeleg
         case "privacy":
             Task { @MainActor in
                 do { try await ConsentForm.presentPrivacyOptionsForm(from:self.presenter) }
-                catch { self.message("Privacy options unavailable.") }
+                catch { self.message("privacy") }
             }
         case "race":
             stop()
@@ -161,6 +166,9 @@ private final class Nightline: NSObject, GKMatchDelegate, FullScreenContentDeleg
                 transmit(["op":"keys","v":v,"seq":sendCounter],reliable:false)
             }
             else { masks[localID] = v }
+        case "hold":
+            // Back from another app: the game shows a fresh three-second countdown.
+            if started && !waitingForScene && game == nil { startsAt = Date().addingTimeInterval(3) }
         case "stop": stop()
         default: break
         }
@@ -182,7 +190,13 @@ private final class Nightline: NSObject, GKMatchDelegate, FullScreenContentDeleg
                 if exists {try files.removeItem(at:save)}
             } else {
                 guard !content.isEmpty else { throw CocoaError(.fileWriteUnknown) }
-                if old != content { try Data(content.utf8).write(to:save,options:[.atomic,.completeFileProtectionUntilFirstUserAuthentication]) }
+                if old != content {
+                    do { try Data(content.utf8).write(to:save,options:[.atomic,.completeFileProtectionUntilFirstUserAuthentication]) }
+                    catch {
+                        emit(["type":"deviceResult","payload":["error":"space"]])
+                        return
+                    }
+                }
             }
             emit(done ?? ["type":"deviceResult","payload":payload])
         } catch {
@@ -190,7 +204,7 @@ private final class Nightline: NSObject, GKMatchDelegate, FullScreenContentDeleg
         }
     }
     func login() {
-        guard endpoint.hasPrefix("https://") else {message("Server not configured. Offline practice is available.");return}
+        guard endpoint.hasPrefix("https://") else {message("offline");return}
         let me = GKLocalPlayer.local
         if me.isAuthenticated { identity();return }
         me.authenticateHandler = { [weak self] vc,error in
@@ -288,13 +302,14 @@ private final class Nightline: NSObject, GKMatchDelegate, FullScreenContentDeleg
         timer?.invalidate();timer=nil
         game?.delegate=nil;game?.disconnect();game=nil
         searchNumber+=1;lastPacket.removeAll();inputOrder.removeAll();sendCounter=0
-        started=false;participants=[];requests=[:];masks=[:];host="";pending=[]
+        started=false;startsAt=nil;participants=[];requests=[:];masks=[:];host=""
+        pending.removeAll { raceTypes.contains($0["type"] as? String ?? "") }
     }
     func beginPractice(_ id:String,track:Int) {
         stop()
         let payload=invoke("guest",[])
         let car=invoke("car",[testFlight ? id : "c01"])
-        guard payload["p"] != nil, car["id"] != nil else { message("Practice unavailable."); return }
+        guard payload["p"] != nil, car["id"] != nil else { message("practice"); return }
         run = ["mid":"play0","track":(0..<18).contains(track) ? track : 0,"spec":car]
         host="local"
         participants=[host]
@@ -384,11 +399,13 @@ private final class Nightline: NSObject, GKMatchDelegate, FullScreenContentDeleg
         } else {emit(begin)}
         let proofs=begin["proofs"] as? [String] ?? []
         waitingForScene = game == nil
-        var time: Date? = waitingForScene ? nil : Date().addingTimeInterval(3)
+        startsAt = waitingForScene ? nil : Date().addingTimeInterval(3)
         let clock=Timer(timeInterval:0.05,repeats:true){ [weak self] timer in
             guard let self=self,!self.waitingForScene else {return}
-            if time==nil {time=Date().addingTimeInterval(3)}
-            guard let start=time,Date()>=start else {return}
+            // A solo race waits while a call or Control Center covers the game.
+            if self.game == nil && !self.inFront {return}
+            if self.startsAt==nil {self.startsAt=Date().addingTimeInterval(3)}
+            guard let start=self.startsAt,Date()>=start else {return}
             let now=ProcessInfo.processInfo.systemUptime
             let inputs = self.participants.map { uid -> Int in
                 if uid != self.localID && now-(self.lastPacket[uid] ?? 0)>0.42 {return 0}
@@ -403,7 +420,11 @@ private final class Nightline: NSObject, GKMatchDelegate, FullScreenContentDeleg
                 if i==0 {self.masks["finished"]=1;self.emit(payload)}
                 else {self.transmit(payload,reliable:true)}
             }
-            if step["end"] as? Bool==true {timer.invalidate()}
+            if step["end"] as? Bool==true {
+                timer.invalidate()
+                // Five minutes without crossing the line. Tell the game instead of freezing on the track.
+                if self.game == nil && self.masks["finished"]==nil {self.emit(["type":"error"])}
+            }
         }
         timer=clock
         RunLoop.main.add(clock,forMode:.common)

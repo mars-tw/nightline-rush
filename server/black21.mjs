@@ -15,6 +15,8 @@ export function init21(p,now){
  if(day>d.daily.day){
   d.daily={day,won:[],jobs:[0,1,2].map(i=>({level:[0,3,4,2,5][(day+i*2)%5]*10+1+(day*13+i*3)%6,track:(day*7+i*5)%18,seed:(day*491+i*177)%100000+10000}))}
  }
+ // 時間曾經調到很後面，改回來後從今天接著算，領過的不重開。
+ else if(day<d.daily.day-2)d.daily.day=day
  return d
 }
 export function total(d){return Object.values(d.stars).reduce((x,y)=>x+y,0)}

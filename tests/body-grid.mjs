@@ -1,4 +1,5 @@
 // Default replays use the 16 earned vehicles. --prints uses only an in-memory trial garage.
+import {compiledEngine} from './compiled-engine.mjs'
 import {readFileSync,writeFileSync} from 'node:fs'
 import {runInNewContext} from 'node:vm'
 import {drive} from './arcade-pilot.mjs'
@@ -6,7 +7,7 @@ import {byId,C} from '../server/domain.mjs'
 import {createPreview} from '../server/preview.mjs'
 import assert from 'node:assert/strict'
 const dir=process.argv[2]||'.cache/shape15/stories'
-const swift=readFileSync(process.argv[3]||'release/ios-15/NightlineRush/dummy.swift','utf8')
+const swift=compiledEngine(process.argv[3])
 const env={}
 runInNewContext(Buffer.from(swift.match(/compiledSimulation = "([A-Za-z0-9+/=]+)"/)[1],'base64').toString(),env)
 const sim=env.NL

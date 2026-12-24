@@ -119,6 +119,8 @@ async function handle(request,env){
  }
  let out=[]
  if(a.op==='report'){
+  // One report a minute per player, so a script cannot fill the table.
+  guard(!(now-p.reported<60000),'cooldown');p.reported=now
   await env.DB.prepare('INSERT INTO reports VALUES(?,?,?,?)').bind(crypto.randomUUID(),uid,now,env.AD_UNIT||'').run()
  }else if(qa&&a.op==='demoReward'){
   guard(p.intent&&p.intent===a.intent&&p.intentUntil>now,'expired')

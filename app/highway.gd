@@ -108,6 +108,7 @@ func commit(limit=350):
 	body.visibility_range_end=limit
 	body.visibility_range_end_margin=22.0
 	current_section.add_child(body)
+var english=false
 func text_sign(d,x,y,caption,scale_factor,tint):
 	var n=Label3D.new()
 	n.text=caption
@@ -206,7 +207,7 @@ func girder(d,mode):
 			plane(b+y*.25,b+y*.25+x*.20,b+y*1.19+x*.61,b+y*1.19+x*.41,color if v<4 else led)
 		var p=r+x*j*3.9-z*.2
 		plane(p-x*1.32-y*.03,p+x*1.32-y*.03,p+x*1.32+y*.05,p-x*1.32+y*.05,WHITE)
-	var names=["N I G H T L I N E    /    S T A R T","N I G H T L I N E    /    F I N I S H","APEX     /     SECTOR     %02d"%(1+int(d/416)), "NIGHTLINE      ///      RUSH"]
+	var names=["NIGHTLINE     "+("Start" if english else "起點"),"NIGHTLINE     "+("Finish" if english else "終點"),("Sector %d" if english else "第 %d 路段")%(1+int(d/416)),"NIGHTLINE   RUSH"]
 	text_sign(d-.19,0,top+.72,names[mode],.0093,WHITE)
 	if mode<=1:
 		for j in 28:
@@ -321,7 +322,7 @@ func challenge_marks(d,test):
 			plane(ptr+y*.52,ptr-y*.52,ptr-across*side*.62,ptr-across*side*.62,tint)
 		plane(base-across*width+4.02*y,base+across*width+4.02*y,base+across*width+4.24*y,base-across*width+4.24*y,tint)
 		long_panel(center(at_d),center(at_d+.53),across,right(at_d+.53),middle-width,.065,middle+width,.065,tint)
-		var name="GATE" if test.goal=="gate" else ("DRIFT" if test.goal=="zone" else "%d KM/H"%int(test.speed))
+		var name=("Gate" if english else "通過") if test.goal=="gate" else (("Drift" if english else "甩尾區") if test.goal=="zone" else "%d km/h"%int(test.speed))
 		text_sign(at_d-.25,middle,4.76,name,.011,tint)
 
 func wetness(d:float):
@@ -388,9 +389,9 @@ func campaign_gates(d,m):
 			var rim=p+Vector3.UP
 			plane(rim,rim+axis*.16,rim+axis*.16+Vector3.UP*1.77,rim+Vector3.UP*1.77,Color("34e3ff"))
 	var markers=[]
-	if m.proof>0:markers.append([m.proof,2.3 if m.story==2 else -2.3,3.3,Color("ffc443"),"SCAN"])
-	if m.mode=="relay":markers.append([m.length*.5,0.,6.55,Color("bcfa52"),"RELAY"])
-	for z in m.zones:markers.append([z,0.,6.55,Color("68e8ff"),"ESCAPE"])
+	if m.proof>0:markers.append([m.proof,2.3 if m.story==2 else -2.3,3.3,Color("ffc443"),"Scan" if english else "掃描"])
+	if m.mode=="relay":markers.append([m.length*.5,0.,6.55,Color("bcfa52"),"Swap" if english else "換車"])
+	for z in m.zones:markers.append([z,0.,6.55,Color("68e8ff"),"Break through" if english else "衝過去"])
 	for gate in markers:
 		if gate[0]<d||gate[0]>=d+4:continue
 		var z=gate[0]

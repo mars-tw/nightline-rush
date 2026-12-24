@@ -55,11 +55,12 @@ export function perform(p,a,c,now,local=false,device=null){
  }
  if(a.op==='start')return start(p,a,c,now,false,device?.newKey)
  if(a.op==='finish'){
-  guard(p.run&&p.run.key===a.key&&now-p.run.ts<600000,'expired')
+  // A device race pauses with the app and has no trusted clock, so only online runs expire.
+  guard(p.run&&p.run.key===a.key&&(device||now-p.run.ts<600000),'expired')
   const {spec,mid,track,ts}=p.run,m=byId[mid]
   guard(m.kind!=='event'||p.run.cycle===c.cycle,'rotation')
   const res=replay(makeRace(m,[spec],C.npc,track),a.inputs)
-  guard(now-ts>=(res.time-.5)*1000,'time')
+  guard(device||now-ts>=(res.time-.5)*1000,'time')
   const snapshot=p.run
   p.run=null
   if(spec.bp)return settle21(p,snapshot,res,now,device?.rand)

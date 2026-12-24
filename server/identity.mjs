@@ -27,7 +27,8 @@ export async function apple(env,a,now){
  const stamp=Buffer.alloc(8);stamp.writeBigUInt64BE(BigInt(a.ts))
  const bytes=Buffer.concat([Buffer.from(a.id),Buffer.from(env.BUNDLE_ID),stamp,Buffer.from(a.salt,'base64')])
  guard(verify('RSA-SHA256',bytes,cert.publicKey,Buffer.from(a.proof,'base64')),'identity')
- await env.DB.prepare('INSERT INTO auth_replays VALUES (?,?)').bind(sha(bytes),now+360000).run()
+ // One-time proofs only matter while Apple's timestamp is still accepted. Drop the old ones.
+ await env.DB.batch([env.DB.prepare('DELETE FROM auth_replays WHERE expires<=?').bind(now),env.DB.prepare('INSERT INTO auth_replays VALUES (?,?)').bind(sha(bytes),now+360000)])
  return sha(env.BUNDLE_ID+'/'+a.id)
 }
 // Google's P-256 signatures are DER sequences; WebCrypto uses fixed-width r || s.
@@ -47,7 +48,7 @@ export function rawSignature(der){
  guard(pos===der.length,'der')
  return out
 }
-let adKeys,until=0
+let adKeys,until=0,asked=0
 export async function verifySSV(url,env,now){
  const args=url.searchParams
  const probe=args.get('custom_data')==='nightline-verify-v1'
@@ -56,7 +57,9 @@ export async function verifySSV(url,env,now){
  guard(probe||(unit&&reward),'unit')
  const raw=url.search.slice(1),i=raw.indexOf('&signature=')
  guard(i>0&&/^signature=[^&]+&key_id=\d+$/.test(raw.slice(i+1)),'signature')
- if(now>until||!adKeys?.some(k=>String(k.keyId)===args.get('key_id'))){
+ // An unknown key may be a rotation. Ask again at most once a minute, whatever callers send.
+ if(now>until||now-asked>60000&&!adKeys?.some(k=>String(k.keyId)===args.get('key_id'))){
+  asked=now
   const r=await fetch('https://www.gstatic.com/admob/reward/verifier-keys.json',{redirect:'manual'})
   guard(r.ok,'verifier');adKeys=(await r.json()).keys;until=now+3600000
  }

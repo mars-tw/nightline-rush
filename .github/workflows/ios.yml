@@ -29,7 +29,7 @@ jobs:
           npm ci --no-audit --no-fund
           node tools/catalog.mjs
           node tools/check-skins.mjs --tracked
-          node --test tests/black21.test.mjs tests/career-ads.test.mjs
+          node --test tests/black21.test.mjs tests/career-ads.test.mjs tests/device-rules.test.mjs tests/briefings.test.mjs tests/words.test.mjs
           python3 -B tools/black21/lab.py stage
       - name: Install official Godot and templates
         run: |
@@ -62,7 +62,8 @@ jobs:
           xcodebuild -project NightlineRush.xcodeproj -scheme NightlineRush -configuration Release -destination 'generic/platform=iOS' -derivedDataPath "$RUNNER_TEMP/derived" CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO COMPILER_INDEX_STORE_ENABLE=NO build > "$RUNNER_TEMP/build.log" 2>&1 || { grep -E 'error:|failed|fatal' "$RUNNER_TEMP/build.log" | cut -c1-240 | tail -36; tail -6 "$RUNNER_TEMP/build.log"; exit 1; }
           app="$RUNNER_TEMP/derived/Build/Products/Release-iphoneos/NightlineRush.app"
           test ! -f "$app/embedded.mobileprovision"
-          test "$(plutil -extract CFBundleVersion raw "$app/Info.plist")" = "22"
+          test "$(plutil -extract CFBundleVersion raw "$app/Info.plist")" = "23"
+          test "$(plutil -extract CFBundleShortVersionString raw "$app/Info.plist")" = "1.0.1"
           test "$(plutil -extract NightlineFrameProbe raw "$app/Info.plist")" = true
           test -z "$(plutil -extract NightlineEndpoint raw "$app/Info.plist")"
           mkdir Payload
@@ -134,7 +135,7 @@ jobs:
           npm ci --no-audit --no-fund
           node tools/catalog.mjs
           node tools/check-skins.mjs --tracked
-          node --test tests/black21.test.mjs tests/career-ads.test.mjs
+          node --test tests/black21.test.mjs tests/career-ads.test.mjs tests/device-rules.test.mjs tests/briefings.test.mjs tests/words.test.mjs
           python3 -B tools/black21/store.py stage
           node --check ios/engine.mjs
       - name: Install official Godot and templates
@@ -168,7 +169,8 @@ jobs:
           xcodebuild -project NightlineRush.xcodeproj -scheme NightlineRush -configuration Release -destination 'generic/platform=iOS' -derivedDataPath "$RUNNER_TEMP/derived" CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO COMPILER_INDEX_STORE_ENABLE=NO build > "$RUNNER_TEMP/build.log" 2>&1 || { grep -E 'error:|failed|fatal' "$RUNNER_TEMP/build.log" | cut -c1-240 | tail -36; tail -6 "$RUNNER_TEMP/build.log"; exit 1; }
           app="$RUNNER_TEMP/derived/Build/Products/Release-iphoneos/NightlineRush.app"
           test ! -f "$app/embedded.mobileprovision"
-          test "$(plutil -extract CFBundleVersion raw "$app/Info.plist")" = "22"
+          test "$(plutil -extract CFBundleVersion raw "$app/Info.plist")" = "23"
+          test "$(plutil -extract CFBundleShortVersionString raw "$app/Info.plist")" = "1.0.1"
           for key in NightlineFrameProbe NightlineDeviceLab NightlineTestFlight MarsLabOnly GADApplicationIdentifier NightlineAdUnit; do
             if plutil -extract "$key" raw "$app/Info.plist" >/dev/null 2>&1; then exit 1; fi
           done

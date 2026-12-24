@@ -28,8 +28,8 @@ Nightline Rush / mars-tw 對這批音樂中依法享有且可授權的著作權�
 ```sh
 node tools/check-skins.mjs --tracked
 node tests/tour-fixture.mjs .cache/music
-node tests/thumb-film.mjs release/ios-11/NightlineRush/dummy.swift .cache/music
-godot --headless --main-pack release/ios-11/NightlineRush.pck --script "$PWD/tests/music-mix.gd" -- --showroom "$PWD/.cache/music"
+node tests/thumb-film.mjs release/ios/NightlineRush/dummy.swift .cache/music
+godot --headless --main-pack release/ios/NightlineRush.pck --script "$PWD/tests/music-mix.gd" -- --showroom "$PWD/.cache/music"
 ```
 
 測試會將配樂、引擎和輪胎分開量測，並記錄每首音檔解包後的 SHA-256。測試的數值來自遊戲音訊匯流排，無法代替手機揚聲器、耳機和實際持機環境的試聽。

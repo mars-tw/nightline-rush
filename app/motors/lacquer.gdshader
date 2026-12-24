@@ -17,6 +17,11 @@ uniform vec4 light_bank=vec4(.24,.58,.95,0.);
 uniform float covered=0.;
 uniform int part=0;
 uniform bool clay=false;
+uniform sampler2D tail_map:source_color,filter_linear_mipmap_anisotropic,repeat_disable;
+uniform sampler2D tail_nrm:filter_linear_mipmap_anisotropic,repeat_disable;
+uniform float street=0.;
+varying vec3 car_x;
+varying vec3 car_y;
 uniform sampler2D brdf : filter_linear, repeat_disable;
 uniform vec3 caliper_color:source_color=vec3(.7,.02,.01);
 uniform float patch_length=.087;
@@ -40,6 +45,7 @@ void vertex(){
   if(abs(VERTEX.z-wires[i].x)<.007&&VERTEX.y>wires[i].y&&VERTEX.y<wires[i].z){VERTEX=vec3(0.,.5,0.);break;}
  }
  local_pos=VERTEX;
+ car_x=normalize(MODEL_MATRIX[0].xyz);car_y=normalize(MODEL_MATRIX[1].xyz);
  spindle_y=(MODEL_MATRIX*vec4(VERTEX,0.)).y;
  // Preserve the loaded radius at the contact centre. Flatten only the bottom arc in world space.
  if((part==1 || (part==16 && UV.x<.046)) && spindle_y<-.30){
@@ -53,7 +59,8 @@ void vertex(){
  depth=length((MODELVIEW_MATRIX*vec4(VERTEX,1.)).xyz);
 }
 float line_gloss(float u,float size){
- return exp(-abs(u)*size);
+ float s=min(size,.85/max(fwidth(u),.00001));
+ return exp(-abs(u)*s)*sqrt(s/size);
 }
 float grain(vec3 p){
  vec3 q=fract(floor(p)*vec3(.1031,.1030,.0973));
@@ -64,6 +71,13 @@ void fragment(){
  vec3 n=normalize((INV_VIEW_MATRIX*vec4(NORMAL,0.)).xyz);
  vec3 eye=normalize((INV_VIEW_MATRIX*vec4(VIEW,0.)).xyz);
  n*=mix(-1.,1.,step(0.,dot(n,eye)));
+ vec4 tail=vec4(0.,0.,0.,1.);
+ vec4 relief=vec4(.5,.5,0.,1.);
+ if(part==17){
+  tail=texture(tail_map,UV);
+  relief=texture(tail_nrm,UV);
+  n=normalize(n+car_x*(.5-relief.r)*1.05+car_y*(.5-relief.g)*1.05);
+ }
  vec3 r=reflect(-eye,n);
  float ndv=clamp(dot(eye,n),0.,1.);
  float fresnel=pow(1.-ndv,4.);
@@ -130,7 +144,7 @@ void fragment(){
 
   vec2 lut=texture(brdf,vec2(ndv,clamp(.13+(1.-gloss)*.38,.095,.45))).rg;
   float film=clamp(.042*lut.x+lut.y,.038,.94);
-  float baked=clamp(UV.y,.40,1.);
+  float baked=part==17?clamp(tail.r*1.55,.10,1.):clamp(UV.y,.40,1.);
   float sky=smoothstep(-.04,.23,r.y);
   float lip=line_gloss(r.y-.08+.055*r.z,32.);
   float side=pow(max(dot(r,normalize(vec3(-.76,.37,.50))),0.),62.);
@@ -170,6 +184,36 @@ void fragment(){
   finish=metallic*(1.-.73*film)*baked+(coat+edge_light)*mix(.38,1.02,shoulder)*mix(1.,.72,high)*sky_visibility;
  }else if(part==0){
   finish*=mix(1.,clamp(UV.y,.42,1.),.70);
+ }
+ if(enamel>.5&&race>.5){
+  // 比賽時的車漆：暗部壓深、顏色加飽和，亮的只留反光
+  float tone=dot(finish,vec3(.3,.5,.2));
+  finish=max(vec3(0.),mix(vec3(tone),finish,1.34))*mix(.34,.96,smoothstep(.04,.62,tone));
+  finish+=max(vec3(0.),env-vec3(.10))*(.10+.75*fresnel)*canopy*smoothstep(-.10,.35,r.y);
+  if(street>.5){
+   // 兩側招牌的顏色掃過車身：每 13 公尺換一塊，左右不同
+   float mark=(travel-p.z)/13.;
+   vec3 lit=vec3(0.);
+   for(int i=0;i<2;i++){
+    float side=i==0?-1.:1.;
+    float at=mark+(i==0?.0:.5);
+    float id=floor(at);float mid=1.-abs(fract(at)*2.-1.);
+    float pick=fract(sin(id*12.9898+side*4.1)*43758.5);
+    vec3 neon=pick<.28?vec3(1.,.16,.07):(pick<.5?vec3(1.,.68,.26):(pick<.68?vec3(.12,.9,.45):(pick<.84?vec3(.25,.55,1.):vec3(1.,.35,.75))));
+    vec3 wx=normalize(vec3(car_x.x,0.,car_x.z))*side;
+    float face=max(0.,dot(n,normalize(wx+vec3(0.,.35,0.))));
+    float glint=pow(max(0.,dot(r,normalize(wx+vec3(0.,.30,0.)))),18.);
+    lit+=neon*mid*(face*face*.09*(.25+color)+glint*.60);
+   }
+   finish+=lit*canopy*smoothstep(.05,.4,p.y);
+  }
+ }
+ if(part==17){
+  // 車尾細節（碳纖、柵網、燈筒）都在貼圖裡，光和反射跟著賽道走
+  vec3 light=vec3(.46,.52,.64)+vec3(.30,.35,.42)*top+vec3(.40,.31,.21)*warm+vec3(.95,.80,.58)*reach*.45;
+  vec3 detail=tail.rgb*light*.80*mix(.42,1.,canopy)+(env*.62+stripe*.30+cool*.18*contour)*(.05+.95*fresnel+.10*relief.a)*mix(.22,1.,relief.a)*canopy*smoothstep(-.35,.25,r.y);
+  detail=mix(detail,tail.rgb*vec3(1.15,.42,.42)*(.42+lamp*.92)+vec3(.30,.10,.05)*max(lamp-1.,0.),relief.b);
+  finish=mix(detail,finish,smoothstep(.35,.65,tail.a));
  }
  int wheel=part==16?int(round(UV.x*32.)):part;
  if(wheel>=1&&wheel<=7){
@@ -237,7 +281,7 @@ void fragment(){
   }
  }else if(part==15){
   finish=pigment*(.44+.14*top)*smoothstep(-.355,-.18,spindle_y)*canopy;
- }else if(lamp>0.)finish+=pigment*lamp;
+ }else if(lamp>0.&&part!=17)finish+=pigment*lamp;
  // Preserve colour below mid-grey, then taper specular peaks instead of clipping to white.
  vec3 peak=max(finish-vec3(.49),vec3(0.));
  finish=min(finish,vec3(.49))+peak/(1.+1.96*peak);

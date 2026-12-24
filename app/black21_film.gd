@@ -41,7 +41,7 @@ func start(g,c,n,callback):
 		g.world.race({"cfg":cfg,"grid":grid,"you":0,"initial":{"cars":cars}})
 		g.world.vehicles[1].get_node("RacerTag").modulate=Color.TRANSPARENT
 		g.loop.play_cue(g.loop.XUAN if c==7||n>=4 else g.loop.race_cue(int(cfg.track),{}),true)
-		g.engine.play()
+		g.sound.rev(.4,-6.)
 	var k=g.kit
 	var strip=k.safe.y+40.
 	g.block(-200,-200,k.size.x+400,200+strip,Color("040710"))
@@ -125,9 +125,7 @@ func tick(dt):
 			cam.position=Vector3(4.,1.6+2.*(t-.71),5.7)
 			cam.look_at(Vector3(0,.6,0))
 			if !lighted:
-				game.engine.volume_db=-13.
-				game.engine.pitch_scale=.82
-				game.engine.play();lighted=true
+				game.sound.play("engine_start");game.sound.rev(.12,-6.);lighted=true
 		return
 	var road=w.course
 	var d=45.+(28.+chapter*1.5)*elapsed+elapsed*elapsed*.94
@@ -143,7 +141,7 @@ func tick(dt):
 		row[16]=1. if t>.62&&t<.83 else 0.
 		row[23]=absf(row[4])
 	w.drive(cars,0,dt,16 if t>.62 else 0)
-	game.engine.pitch_scale=.73+.83*t
+	game.sound.rev(.3+.6*t,-6.)
 	var focus=w.vehicles[0]
 	var pos=focus.position
 	var side=1. if (chapter+shot)%2 else -1.
@@ -166,7 +164,7 @@ func tick(dt):
 func finish():
 	if !live:return
 	live=false
-	game.engine.stop()
+	game.sound.quiet()
 	var cb=done
 	done=Callable()
 	if cb.is_valid():cb.call()

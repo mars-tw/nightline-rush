@@ -9,7 +9,9 @@ varying vec3 point;
 varying vec3 sun;
 // 每棟樓一個固定的亂數。內插過的值每個像素差一點點，拿去算亂數就會變成整片閃爍的雜點。
 varying flat float block;
+#include "res://underside.gdshaderinc"
 void vertex(){
+ VERTEX=above_road(VERTEX,MODEL_MATRIX,CAMERA_VISIBLE_LAYERS);
  block=floor(UV2.y*16.+.5)/16.;
  point=(MODEL_MATRIX*vec4(VERTEX,1.)).xyz;
  depth=length(point-CAMERA_POSITION_WORLD);

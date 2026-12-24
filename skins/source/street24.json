@@ -1,0 +1,89 @@
+{
+ "note": "Street scenery, tail panels, exhaust flame, wheel blur and replacement skylines for version 24. Facade, shopfront, sign, sky, flame and tail artwork started as images generated with Google Gemini and Flow (Nano Banana 3 and 2.1). Geometry, atlas layout, normal maps, signs placement and compositing are original work in Blender 5.2 and Python.",
+ "files": {
+  "app/street24/keelung.png": {
+   "from": [
+    "facade A to F",
+    "side wall",
+    "shopfronts",
+    "signs 1 and 2",
+    "roof and arcade objects"
+   ],
+   "generator": "Nano Banana 3 (signs 2: Nano Banana 2.1)",
+   "work": "cut, relit, packed into one 4096 atlas with baked shading"
+  },
+  "app/street24/keelung_sky.png": {
+   "from": [
+    "Keelung dusk sky"
+   ],
+   "generator": "Nano Banana 2.1",
+   "work": "container cranes taken from the project's own dock panorama"
+  },
+  "app/street24/jet.png": {
+   "from": [
+    "side flames on black"
+   ],
+   "generator": "Nano Banana 3",
+   "work": "four shapes cropped and faded to black on every edge"
+  },
+  "app/street24/rims.png": {
+   "from": [
+    "the project's own rim models"
+   ],
+   "generator": "none",
+   "work": "rendered from the front in Blender and blurred by rotation"
+  },
+  "app/data/street24.json": {
+   "from": [],
+   "generator": "none",
+   "work": "house order, sign slots and atlas positions"
+  },
+  "app/data/street24_keelung.bin": {
+   "from": [],
+   "generator": "none",
+   "work": "quads of the modelled houses: position, UV, baked colour"
+  },
+  "app/motors/tail24/c01_map.png": {
+   "from": [
+    "Kestrel tail"
+   ],
+   "generator": "Nano Banana 3",
+   "work": "aligned to the original tail, colour and body mask"
+  },
+  "app/motors/tail24/c01_nrm.png": {
+   "from": [
+    "Kestrel tail"
+   ],
+   "generator": "Nano Banana 3",
+   "work": "relief, gloss and lamp mask"
+  },
+  "app/motors/platform/Race/c01.glb": {
+   "from": [
+    "the project's own race body"
+   ],
+   "generator": "none",
+   "work": "rear panel remodelled for the new tail maps"
+  },
+  "app/art/garage.png": {
+   "from": [
+    "project backdrop"
+   ],
+   "generator": "project original plus own tower",
+   "work": "a real landmark replaced by an original tower"
+  },
+  "app/art/xuan.png": {
+   "from": [
+    "project illustration"
+   ],
+   "generator": "project original plus own tower",
+   "work": "same tower"
+  },
+  "app/art/terrain/dock.png": {
+   "from": [
+    "project panorama"
+   ],
+   "generator": "project original plus own tower",
+   "work": "a real landmark replaced by an original tower"
+  }
+ }
+}

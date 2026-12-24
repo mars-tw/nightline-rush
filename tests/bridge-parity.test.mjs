@@ -36,4 +36,4 @@ test('one career request at a time on Android, and only the ad callback may cred
  if(!java)return
  assert.match(body(java,'private void nextCareer()'),/if \(saving \|\| jobs\.isEmpty\(\)\) return;/);assert.match(java,/"adReward"\.equals\(action\.optString\("op"\)\)\) failCareer\("invalid"\)/)
 })
-test('requests queue behind an unread one',()=>{assert.match(body(game.replace(/func flush_outbox\(\):([^]*?)\nfunc /,'func flush_outbox(){$1}\nfunc '),'func flush_outbox()'),/FileAccess\.file_exists\(REQUEST\)/)})
+test('requests queue behind an unread one',()=>{assert.match(body(game.replace(/func send_one\(\):([^]*?)\nfunc /,'func send_one(){$1}\nfunc '),'func send_one()'),/FileAccess\.file_exists\(REQUEST\)/)})

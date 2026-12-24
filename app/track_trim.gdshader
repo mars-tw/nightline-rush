@@ -3,7 +3,9 @@ render_mode unshaded,cull_disabled;
 uniform vec3 haze:source_color;
 varying float depth;
 varying vec3 world;
+#include "res://underside.gdshaderinc"
 void vertex(){
+ VERTEX=above_road(VERTEX,MODEL_MATRIX,CAMERA_VISIBLE_LAYERS);
  world=(MODEL_MATRIX*vec4(VERTEX,1.)).xyz;
  depth=length((MODELVIEW_MATRIX*vec4(VERTEX,1.)).xyz);
 }

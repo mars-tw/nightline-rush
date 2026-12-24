@@ -150,8 +150,14 @@ func show_race(r):
 		var name_tag=car.get_node_or_null("RacerTag")
 		if name_tag&&name_tag.visible:bad("倒數時還有名字","比賽 "+r.label,name_tag.text)
 	g.countdown=-1.;g.render_race(.05)
+	names_ok(r)
+	# 起跑那一刻五台車最擠，名字最容易疊
+	g.pos=r.start.initial.cars.duplicate(true);g.world.ride.init_done=false
+	for n in 30:g.render_race(.05)
+	names_ok(r)
+func names_ok(r):
 	# 車手名字：看得到的就要看得清楚，遠的不顯示。
-	var eye=g.world.camera
+	var eye=g.world.camera;var shown=[]
 	for i in g.world.vehicles.size():
 		var tag=g.world.vehicles[i].get_node_or_null("RacerTag")
 		if !tag||!tag.visible||!g.world.vehicles[i].visible:continue
@@ -159,6 +165,10 @@ func show_race(r):
 		var points=tag.font_size*tag.pixel_size/(reach*2.*tan(deg_to_rad(eye.fov*.5)))*g.kit.size.y*zoom
 		result.least_font=minf(result.least_font,points)
 		if points<11.:bad("車手名字太小","比賽 "+r.label,tag.text,"%.1f"%points)
+		var s=eye.unproject_position(tag.global_position);var wide=tag.font.get_string_size(tag.text,HORIZONTAL_ALIGNMENT_LEFT,-1,tag.font_size).x*points/tag.font_size
+		var box=Rect2(s.x/eye.get_viewport().size.y*g.kit.size.y-wide*.5,s.y/eye.get_viewport().size.y*g.kit.size.y-points*.5,wide,points)
+		for other in shown:if other.intersects(box):bad("車手名字疊在一起","比賽 "+r.label,tag.text)
+		shown.append(box)
 		if g.pos[i][0]-g.pos[g.player][0]>26.5:bad("遠處還掛著名字","比賽 "+r.label,tag.text)
 func run():
 	out=arg("out");d=JSON.parse_string(FileAccess.get_file_as_string(out+"/fixture.json"))

@@ -18,6 +18,7 @@ var forested=false
 var quality=true
 var uv=[]
 var sky:MeshInstance3D
+var street
 const Y=Vector3.UP
 const STEEL=Color("5e7085")
 const WHITE=Color.WHITE
@@ -34,6 +35,12 @@ func setup(root,track,settings,compact):
 		mist=[Color("e7a489"),Color("80a8a5"),Color("60437e")][kind-12]
 	if kind>=15:mist=[Color("214268"),Color("526681"),Color("462949")][kind-15]
 	panorama=load("res://art/terrain/"+land+".png")
+	var towns=JSON.parse_string(FileAccess.get_file_as_string("res://data/street24.json"))
+	if towns.has(str(kind)):
+		var town=towns[str(kind)]
+		street=load("res://street24/street24.gd").new().setup(town.city,town)
+		panorama=load("res://street24/"+town.city+"_sky.png")
+		params=Vector3(town.sky[0],town.sky[1],town.sky[2]);mist=Color(town.haze)
 	materials=load("res://art/terrain/surfaces.png")
 	ground_mat.shader=TERRAIN
 	ground_mat.set_shader_parameter("atlas",materials)
@@ -256,6 +263,7 @@ func stretch(hwy,d,s,a,b,r,t,f,tunnel,random):
 		if s<0:cliff(d,s,a,b,r,t,f,random)
 		else:ocean(s,a,b,r,t)
 	elif kind==11:port(hwy,d,s,a,b,r,t,f,random)
+	elif street:street.stretch(self,hwy,d,s,a,b,r,t)
 	else:city(d,s,a,r,f,random)
 
 # Cable-stayed bridge. Use the actual road anchors so the cables end at the parapet.

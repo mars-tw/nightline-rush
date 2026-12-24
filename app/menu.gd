@@ -79,7 +79,14 @@ func scene(ch):
 const WET=[10,13,15,16,17]
 func wet(v,ch):return bool(v.get("rain",false))||ch in WET
 # 出發卡的底圖：每條賽道一張遊戲裡的實景。
-func photo(ch):return load("res://art/start/%d.jpg"%ch)
+# 只留最近用到的三張實景
+var photos=[]
+func photo(ch):
+	for x in photos:if x[0]==ch:return x[1]
+	var v=load("res://art/start/%d.jpg"%ch)
+	photos.append([ch,v])
+	if photos.size()>3:photos.pop_front()
+	return v
 # 跑完會拿到什麼。數字和 server/domain.mjs 的結算一樣：第一名 1,400 金幣，名次往後少一點。
 func prize(v):
 	var got=[]
@@ -290,6 +297,7 @@ func ready_tasks():
 func claim(list):
 	if list.is_empty():tasks();return
 	var i=list.pop_front()
+	g.sound.play("coin")
 	g.act({"op":"claim","id":i},claim.bind(list))
 func tasks():
 	g.clear("tasks")

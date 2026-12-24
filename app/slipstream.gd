@@ -15,6 +15,7 @@ var time=0.
 var ribbon:ImmediateMesh
 var smoke:ImmediateMesh
 var glow:ImmediateMesh
+var jets
 var stripes:Array=[]
 var puffs:Array=[]
 var sparks:Array=[]
@@ -37,6 +38,8 @@ var rolling=0.
 var withdrawn21=[]
 var drift_pull=0.
 var exit_lens=0.
+# 路面倒影的鏡頭：把追車鏡頭對著路面翻到下面去
+var eye:Camera3D
 # 畫面高度幾點，名牌用它換算成固定大小
 var field_height=390.
 const TAG_POINTS=13.
@@ -70,6 +73,7 @@ func init(parent,track,cam):
 	ribbon=vessel(false)
 	smoke=vessel(false)
 	glow=vessel(true)
+	jets=load("res://jet24.gd").new().setup(root)
 	return self
 
 func follow(cars,idx,dt,input,vehicles,tires):
@@ -149,6 +153,7 @@ func follow(cars,idx,dt,input,vehicles,tires):
 		var clearcoat=c.get_meta("moving_paint")
 		if clearcoat:
 			clearcoat.set_shader_parameter("travel",d)
+			if c.has_meta("tail_coat"):c.get_meta("tail_coat").set_shader_parameter("travel",d)
 			var water=route.wetness(d) if !covered else 0.
 			var hue=route.color.srgb_to_linear()
 			clearcoat.set_shader_parameter("light_bank",Vector4(hue.r,hue.g,hue.b,water))
@@ -157,13 +162,17 @@ func follow(cars,idx,dt,input,vehicles,tires):
 			# 名字只給近的車，字固定 13 點，不會縮到看不清楚。
 			tag.visible=names&&gap>2.45&&gap<TAG_REACH
 			if tag.visible:
+				# 甩尾時鏡頭會轉，前面的車也可能暫時在鏡頭後面，那就不寫名字
 				var reach=-camera.to_local(tag.global_position).z
+				if reach<.6:tag.visible=false
+				reach=maxf(.6,reach)
 				tag.pixel_size=TAG_POINTS/tag.font_size*reach*2.*tan(deg_to_rad(camera.fov*.5))/field_height
 				# 越遠字相對越高，整行抬到車頂上面，才不會被車身或路面切掉。
 				tag.position.y=1.42+.62*tag.font_size*tag.pixel_size
 				tag.modulate.a=clampf((TAG_REACH-gap)/5.,0.,1.);tag.outline_modulate.a=tag.modulate.a
 		seat(c,k,i,tires,dt,i==idx)
 	occlusion.surface_end()
+	if names:part_names(cars,vehicles,idx,dist)
 	if !route.compact:
 		var tails=PackedVector4Array()
 		for i in cars.size():
@@ -174,9 +183,38 @@ func follow(cars,idx,dt,input,vehicles,tires):
 		while tails.size()<5:tails.append(Vector4(0,-800,0,0))
 		route.mat.set_shader_parameter("traffic",tails)
 	route.update(me,input)
+	if is_instance_valid(eye):under(dist)
 	effects(me,vehicles[idx],input,dt,cars,idx,vehicles)
 	init_done=true
 
+# 起跑時五台車擠在一起，名字會疊成一團。近的先寫，和前面寫過的疊到就先不寫。
+func part_names(cars,vehicles,idx,dist):
+	var order=[]
+	for i in cars.size():
+		if i==idx||!vehicles[i].visible:continue
+		var tag=vehicles[i].get_node("RacerTag")
+		if tag.visible:order.append([cars[i][0]-dist,tag])
+	if order.size()<2:return
+	order.sort_custom(func(a,b):return a[0]<b[0])
+	var tall=2.*tan(deg_to_rad(camera.fov*.5))
+	var taken=[]
+	for item in order:
+		var tag=item[1]
+		var at=camera.to_local(tag.global_position)
+		var point=field_height/(maxf(.5,-at.z)*tall)
+		var size=Vector2(tag.font.get_string_size(tag.text,HORIZONTAL_ALIGNMENT_LEFT,-1,tag.font_size).x,tag.font_size*1.25)*tag.pixel_size*point
+		var box=Rect2(Vector2(at.x,-at.y)*point-size*.5,size).grow(3.)
+		if taken.any(func(x):return x.intersects(box)):tag.visible=false
+		else:taken.append(box)
+func under(dist):
+	var spot:Vector3=route.loc(dist+7.,0.)
+	var ahead:Vector3=(route.center(dist+16.)-route.center(dist-2.)).normalized()
+	var up:Vector3=route.right(dist+7.).cross(ahead).normalized()
+	var c=camera.global_transform
+	var flip=func(v):return v-up*2.*v.dot(up)
+	eye.global_transform=Transform3D(Basis(flip.call(c.basis.x),-flip.call(c.basis.y),flip.call(c.basis.z)),c.origin-up*2.*(c.origin-spot).dot(up))
+	eye.fov=camera.fov
+	RenderingServer.global_shader_parameter_set("road_plane",Vector4(up.x,up.y,up.z,up.dot(spot)-.12))
 func quad(surface,a,b,c,d,tint,tail):
 	surface.surface_set_color(tint)
 	surface.surface_add_vertex(a);surface.surface_add_vertex(b)
@@ -193,9 +231,13 @@ func soft(mesh,p,r,u,c):
 		mesh.surface_add_vertex(p+r*cos(a)+u*sin(a))
 		mesh.surface_add_vertex(p+r*cos(b)+u*sin(b))
 
-# 煙貼著路面：下半部最多只伸到路面，到那裡剛好淡掉，不會被路面切出一條直線。
+# 煙貼著路面：從路面淡入，最濃的地方離地至少半個煙團高。剛冒出來的煙很低，
+# 只把下半截壓扁的話，最濃的那一排會貼在地上，變成一條水平切邊。
 func haze(mesh,p,r,u,c,height):
-	var low=minf(1.,maxf(.05,height)/maxf(.01,u.length()))
+	var tall=u.length()
+	var rise=maxf(height,tall*.55)
+	p+=u/maxf(.01,tall)*(rise-height)
+	var low=minf(1.,rise/maxf(.01,tall))
 	for step in range(12):
 		var a=TAU*step/12.
 		var b=TAU*(step+1)/12.
@@ -262,9 +304,11 @@ func effects(k,car,inputs,dt,pack,player,vehicles):
 			var p=puff[1]+t*puff[2]
 			var opacity=maxf(0.,(1.-t/puff[3]))*puff[4]
 			var height=.08+t*puff[2].y
+			opacity*=smoothstep(0.,.07,t)   # 剛離開輪胎時淡入
 			haze(smoke,p,right*r*1.54,up*r*.85,Color(.72,.79,.91,opacity*.74),height)
 			haze(smoke,p+up*.23+right*r*.40,right*r*.82,up*r*.69,Color(.62,.71,.82,opacity*.49),height+.21)
 		smoke.surface_end()
+	jets.begin()
 	glow.clear_surfaces()
 	glow.surface_begin(Mesh.PRIMITIVE_TRIANGLES)
 	for side in [-1,1]:
@@ -280,10 +324,8 @@ func effects(k,car,inputs,dt,pack,player,vehicles):
 			var fire=maxf(throttle,kick*1.15)
 			var dir=rear*fire*(.87+.19*sin(76.*time+side))
 			var tint=Color("28ceff") if throttle>.1 else Color("ff9223")
-			soft(glow,tip,right*.43*fire,up*.25*fire,Color(tint,.87))
-			for r in [up*.091,right*.103]:
-				quad(glow,tip+r,tip-r,tip+dir*1.37,tip+dir*1.37,Color(tint,.85),Color(tint,0))
-				quad(glow,tip+r*.49,tip-r*.49,tip+dir*.6,tip+dir*.6,Color(.93,1,1,.98),Color(tint,.2))
+			soft(glow,tip,right*.24*fire,up*.20*fire,Color(tint,.32))
+			jets.add(tip,rear.normalized(),camera.global_position,camera.global_basis.x,time,fire,0. if throttle>.1 else 1.,side+1)
 	for i in vehicles.size():
 		var opponent=vehicles[i]
 		if i==player||!opponent.visible||pack[i][0]<d+1.||pack[i][0]>d+58.:continue
@@ -292,14 +334,15 @@ func effects(k,car,inputs,dt,pack,player,vehicles):
 			soft(glow,p,right*.58,up*.17,Color(1.,.028,.013,.51))
 			if pack[i][16]>.05:
 				var tip=opponent.get_node("Suspension").to_global(opponent.get_meta("mounts")["JetL" if side<0 else "JetR"])
-				soft(glow,tip,right*.37,up*.26,Color(.046,.65,1.,.89))
-				quad(glow,tip+up*.089,tip-up*.089,tip+opponent.basis.z*.84,tip+opponent.basis.z*.84,Color(.5,.93,1.,.94),Color(.1,.45,1.,0.))
+				soft(glow,tip,right*.28,up*.22,Color(.046,.5,1.,.32))
+				jets.add(tip,opponent.global_basis.z.normalized(),camera.global_position,camera.global_basis.x,time,pack[i][16],0.,i*2+side+3)
 	for spark in sparks:
 		var t=time-spark[0]
 		var point=spark[1]+spark[2]*t-Vector3.UP*6*t*t
 		var q=point-spark[2]*.062
 		quad(glow,point+up*.017,point-up*.017,q,q,Color(1,.73,.09,max(0.,1.-t*2.4)),Color(1,.26,.04,.04))
 	glow.surface_end()
+	jets.finish()
 
 
 func seat(c,k,i,tires,dt,hero):
@@ -352,6 +395,11 @@ func seat(c,k,i,tires,dt,hero):
 		var steering=clampf(-k[15]*.26+k[4]*.50,-.54,.54) if j<2 else 0.
 		tire.position=c.to_local(patch+up*radius)
 		Coach.roll(tire,steering,-st[2]/radius)
+		var whirl=tire.get_node_or_null("Upright/Whirl")
+		if whirl&&whirl.visible!=(k[2]>13.):
+			whirl.visible=k[2]>13.
+			for part in tire.get_children():
+				if part.has_meta("spokes"):part.visible=!whirl.visible
 		var length=Coach.contact_size(loading+(1. if j<2 else -1.)*pitch*5.+(-1. if j%2==0 else 1.)*load*7.)
 		var along=forward.rotated(up,steering)
 		soft(occlusion,patch+up*.01,axis.rotated(up,steering)*(.224 if j<2 else .248),along*length*2.7,Color(.001,.002,.005,.99))

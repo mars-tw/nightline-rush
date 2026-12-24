@@ -26,7 +26,7 @@ writeFileSync(join(out,'fixture.json'),JSON.stringify({packs,races}))
 const home=join(out,'user');const run=spawnSync(process.env.GODOT,['--headless','--audio-driver','Dummy','--path','app','--script',resolve(process.env.TAPS?'tests/taps.gd':'tests/layout.gd'),'--','--out='+out.replaceAll('\\','/'),'--guard='+(process.env.GUARD||''),'--sizes='+sizes],{encoding:'utf8',windowsHide:true,timeout:1500000,maxBuffer:1e8,env:{...process.env,APPDATA:home}})
 const log=run.stdout+run.stderr;writeFileSync(join(out,'godot.log'),log)
 if(process.env.TAPS){console.log(log.split('\n').filter(l=>/^(連點|過|沒過|SCRIPT ERROR|Parse Error)/.test(l)).join('\n'));if(!process.argv[2])rmSync(out,{recursive:true,force:true});process.exit(run.status||/SCRIPT ERROR|Parse Error/.test(log)?1:0)}
-const errors=[...log.matchAll(/SCRIPT ERROR.*\n.*|Parse Error.*/g)].map(x=>x[0]);const r=JSON.parse(readFileSync(join(out,'layout.json'),'utf8'))
+const errors=[...log.matchAll(/SCRIPT ERROR.*\n.*|Parse Error.*|SHADER ERROR.*/g)].map(x=>x[0]);const r=JSON.parse(readFileSync(join(out,'layout.json'),'utf8'))
 const words=[],seen=new Set();for(const w of r.words){if(seen.has(w.lang+w.text))continue;seen.add(w.lang+w.text)
  if(w.lang===0){const x=allowed(w.text);if(x.length)words.push(['中文版露出英文',w.page,x.join(' '),w.text])}
  if(w.lang===1&&/[\u3400-\u9fff]/.test(w.text)&&!w.text.includes('繁體中文'))words.push(['英文版混了中文',w.page,'',w.text])

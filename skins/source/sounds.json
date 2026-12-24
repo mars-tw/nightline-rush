@@ -1,0 +1,743 @@
+{
+ "說明": "每個聲音用到的原檔。K 是 Kenney，B 是 BigSoundBank 編號，A 是 AI 產的原檔。沒有列原檔的部分是程式合成。",
+ "音效": {
+  "engine_low": {
+   "用途": "一般車引擎，低轉（錄音的基準 27.4 赫茲）",
+   "做法": "主體是實錄",
+   "來源": [
+    "B:0187"
+   ]
+  },
+  "engine_mid": {
+   "用途": "一般車引擎，中轉（基準 45 赫茲）",
+   "做法": "主體是實錄",
+   "來源": [
+    "B:0291"
+   ]
+  },
+  "engine_high": {
+   "用途": "一般車引擎，高轉（基準 100 赫茲）",
+   "做法": "主體是 AI 產生，疊實錄或合成",
+   "來源": [
+    "A:r_onboard_0",
+    "A:r_v8_1"
+   ]
+  },
+  "top_low": {
+   "用途": "頂級車引擎，低轉（基準 60 赫茲）",
+   "做法": "主體是 AI 產生，疊實錄或合成",
+   "來源": [
+    "A:r_low_0",
+    "A:r_low_2"
+   ]
+  },
+  "top_mid": {
+   "用途": "頂級車引擎，中轉（基準 130 赫茲）",
+   "做法": "主體是 AI 產生，疊實錄或合成",
+   "來源": [
+    "A:r_v12_0",
+    "A:r_v12_4"
+   ]
+  },
+  "top_high": {
+   "用途": "頂級車引擎，高轉尖叫（基準 260 赫茲）",
+   "做法": "主體是 AI 產生，疊實錄或合成",
+   "來源": [
+    "A:r_down_5",
+    "A:r_v12_3"
+   ]
+  },
+  "engine_start": {
+   "用途": "一般車發動",
+   "做法": "主體是實錄",
+   "來源": [
+    "B:0189",
+    "B:0291"
+   ]
+  },
+  "top_start": {
+   "用途": "頂級車發動、轟一下油門",
+   "做法": "主體是 AI 產生，疊實錄或合成",
+   "來源": [
+    "A:r_rev_2",
+    "A:r_rev_4",
+    "A:r_rev_5",
+    "B:0189"
+   ]
+  },
+  "backfire": {
+   "用途": "收油、降檔時排氣管啪啪響（頂級車）",
+   "做法": "主體是 AI 產生，疊實錄或合成",
+   "來源": [
+    "A:r_down_0",
+    "A:r_down_1",
+    "A:r_down_3",
+    "A:r_down_4"
+   ]
+  },
+  "shift_up": {
+   "用途": "升檔頓一下",
+   "做法": "主體是實錄",
+   "來源": [
+    "B:0291",
+    "K:impactMetal_medium_000.ogg",
+    "K:impactMetal_medium_001.ogg",
+    "K:impactMetal_medium_002.ogg",
+    "K:impactMetal_medium_003.ogg",
+    "K:switch-a.ogg",
+    "K:switch-b.ogg"
+   ]
+  },
+  "shift_down": {
+   "用途": "降檔補油",
+   "做法": "主體是實錄",
+   "來源": [
+    "B:0291",
+    "K:switch-a.ogg",
+    "K:switch-b.ogg"
+   ]
+  },
+  "drift_loop": {
+   "用途": "甩尾時持續播，音量跟滑動量走",
+   "做法": "主體是 AI 產生，疊實錄或合成",
+   "來源": [
+    "A:r_screech_3",
+    "B:2369"
+   ]
+  },
+  "drift_start": {
+   "用途": "甩尾開始那一下",
+   "做法": "主體是 AI 產生，疊實錄或合成",
+   "來源": [
+    "A:r_skid_1",
+    "A:r_skid_2",
+    "A:r_skid_3",
+    "A:r_skid_5",
+    "B:2369"
+   ]
+  },
+  "drift_end": {
+   "用途": "輪胎重新咬住地面",
+   "做法": "主體是實錄",
+   "來源": [
+    "B:2369"
+   ]
+  },
+  "brake": {
+   "用途": "急煞",
+   "做法": "主體是 AI 產生，疊實錄或合成",
+   "來源": [
+    "A:r_skid_0",
+    "A:r_skid_1",
+    "A:r_skid_5"
+   ]
+  },
+  "road_wet": {
+   "用途": "濕路面的輪胎聲，音量跟車速走",
+   "做法": "主體是實錄",
+   "來源": [
+    "B:1290",
+    "B:2987"
+   ]
+  },
+  "wind_fast": {
+   "用途": "高速風切，時速 120 以上才進來",
+   "做法": "主體是實錄",
+   "來源": [
+    "B:0154",
+    "B:1714"
+   ]
+  },
+  "rain": {
+   "用途": "比賽時的雨",
+   "做法": "主體是實錄",
+   "來源": [
+    "B:1290"
+   ]
+  },
+  "rain_roof": {
+   "用途": "車庫、選單：雨打在車窗和屋頂",
+   "做法": "主體是實錄",
+   "來源": [
+    "B:1295"
+   ]
+  },
+  "thunder": {
+   "用途": "遠雷，一場最多兩次",
+   "做法": "主體是實錄",
+   "來源": [
+    "B:1296"
+   ]
+  },
+  "splash": {
+   "用途": "輾過水窪",
+   "做法": "主體是實錄",
+   "來源": [
+    "B:0495",
+    "B:1290"
+   ]
+  },
+  "crash_heavy": {
+   "用途": "正面撞上",
+   "做法": "主體是 AI 產生，疊實錄或合成",
+   "來源": [
+    "A:r_crash_1",
+    "A:r_crash_2",
+    "A:r_crash_4",
+    "A:r_crash_5",
+    "B:1776",
+    "K:impactGlass_heavy_000.ogg",
+    "K:impactGlass_heavy_001.ogg",
+    "K:impactGlass_heavy_002.ogg",
+    "K:impactGlass_heavy_003.ogg",
+    "K:impactGlass_light_001.ogg",
+    "K:impactGlass_light_002.ogg",
+    "K:impactGlass_light_003.ogg",
+    "K:impactGlass_light_004.ogg",
+    "K:impactMetal_heavy_000.ogg",
+    "K:impactMetal_heavy_001.ogg",
+    "K:impactMetal_heavy_002.ogg",
+    "K:impactMetal_heavy_003.ogg",
+    "K:impactPlate_heavy_000.ogg",
+    "K:impactPlate_heavy_001.ogg",
+    "K:impactPlate_heavy_002.ogg",
+    "K:impactPlate_heavy_003.ogg",
+    "K:impactPlate_medium_001.ogg",
+    "K:impactPlate_medium_002.ogg",
+    "K:impactPlate_medium_003.ogg",
+    "K:impactPlate_medium_004.ogg",
+    "K:impactTin_medium_000.ogg",
+    "K:impactTin_medium_001.ogg",
+    "K:impactTin_medium_002.ogg",
+    "K:impactTin_medium_003.ogg"
+   ]
+  },
+  "crash_light": {
+   "用途": "側邊擦撞、車碰車",
+   "做法": "主體是實錄",
+   "來源": [
+    "B:1771",
+    "K:impactMetal_medium_000.ogg",
+    "K:impactMetal_medium_001.ogg",
+    "K:impactMetal_medium_002.ogg",
+    "K:impactMetal_medium_003.ogg",
+    "K:impactPlate_medium_000.ogg",
+    "K:impactPlate_medium_001.ogg",
+    "K:impactPlate_medium_002.ogg",
+    "K:impactPlate_medium_003.ogg"
+   ]
+  },
+  "scrape_loop": {
+   "用途": "貼著護欄磨，火花同時出現",
+   "做法": "實錄疊合成",
+   "來源": [
+    "A:r_scrape_3",
+    "B:0303",
+    "B:0616"
+   ]
+  },
+  "scrape": {
+   "用途": "擦到護欄一下",
+   "做法": "主體是實錄",
+   "來源": [
+    "B:0303",
+    "K:impactMetal_light_000.ogg",
+    "K:impactMetal_light_001.ogg",
+    "K:impactMetal_light_002.ogg"
+   ]
+  },
+  "cone": {
+   "用途": "撞飛路錐、小東西",
+   "做法": "主體是實錄",
+   "來源": [
+    "K:impactPlank_medium_000.ogg",
+    "K:impactPlank_medium_001.ogg",
+    "K:impactPlank_medium_002.ogg",
+    "K:impactSoft_medium_000.ogg",
+    "K:impactSoft_medium_001.ogg",
+    "K:impactSoft_medium_002.ogg",
+    "K:impactTin_medium_000.ogg",
+    "K:impactTin_medium_001.ogg",
+    "K:impactTin_medium_002.ogg"
+   ]
+  },
+  "charge_1": {
+   "用途": "甩尾蓄到第 1 段（光帶變琥珀色）",
+   "做法": "實錄疊合成",
+   "來源": [
+    "K:impactMetal_light_000.ogg",
+    "K:impactMetal_light_001.ogg",
+    "K:impactMetal_light_002.ogg"
+   ]
+  },
+  "charge_2": {
+   "用途": "甩尾蓄到第 2 段（光帶變藍色）",
+   "做法": "實錄疊合成",
+   "來源": [
+    "K:impactMetal_light_000.ogg",
+    "K:impactMetal_light_001.ogg",
+    "K:impactMetal_light_002.ogg"
+   ]
+  },
+  "charge_3": {
+   "用途": "甩尾蓄到第 3 段（光帶變紫色）",
+   "做法": "實錄疊合成",
+   "來源": [
+    "K:impactMetal_light_000.ogg",
+    "K:impactMetal_light_001.ogg",
+    "K:impactMetal_light_002.ogg"
+   ]
+  },
+  "boost": {
+   "用途": "甩尾放開衝出去、氮氣",
+   "做法": "實錄疊合成",
+   "來源": [
+    "B:0291",
+    "K:thrusterFire_000.ogg",
+    "K:thrusterFire_001.ogg",
+    "K:thrusterFire_002.ogg"
+   ]
+  },
+  "near_miss": {
+   "用途": "貼著車過去、超車",
+   "做法": "主體是 AI 產生，疊實錄或合成",
+   "來源": [
+    "A:r_pass_1",
+    "A:r_pass_2",
+    "A:r_pass_5",
+    "B:2987"
+   ]
+  },
+  "rival_pass": {
+   "用途": "對手從旁邊超過",
+   "做法": "主體是 AI 產生，疊實錄或合成",
+   "來源": [
+    "A:r_pass_0",
+    "A:r_pass_2",
+    "A:r_pass_3",
+    "B:2987"
+   ]
+  },
+  "count_tick": {
+   "用途": "倒數 3、2、1",
+   "做法": "程式合成為主",
+   "來源": [
+    "K:switch-a.ogg",
+    "K:switch-b.ogg"
+   ]
+  },
+  "count_go": {
+   "用途": "衝！",
+   "做法": "程式合成為主",
+   "來源": []
+  },
+  "lap": {
+   "用途": "過一圈、過檢查點",
+   "做法": "程式合成為主",
+   "來源": []
+  },
+  "win": {
+   "用途": "第一名",
+   "做法": "程式合成為主",
+   "來源": []
+  },
+  "lose": {
+   "用途": "沒進名次",
+   "做法": "程式合成為主",
+   "來源": []
+  },
+  "ui_tap": {
+   "用途": "任何按鈕按下",
+   "做法": "實錄疊合成",
+   "來源": [
+    "K:switch-a.ogg",
+    "K:switch-b.ogg"
+   ]
+  },
+  "ui_confirm": {
+   "用途": "確認、出發",
+   "做法": "實錄疊合成",
+   "來源": [
+    "K:impactMetal_light_000.ogg",
+    "K:impactMetal_light_001.ogg",
+    "K:impactMetal_light_002.ogg"
+   ]
+  },
+  "ui_back": {
+   "用途": "返回、關閉",
+   "做法": "程式合成為主",
+   "來源": []
+  },
+  "ui_no": {
+   "用途": "不能按、錢不夠",
+   "做法": "實錄疊合成",
+   "來源": [
+    "K:impactMetal_light_000.ogg",
+    "K:impactMetal_light_001.ogg",
+    "K:impactMetal_light_002.ogg"
+   ]
+  },
+  "coin": {
+   "用途": "金幣入帳",
+   "做法": "實錄疊合成",
+   "來源": [
+    "K:impactMetal_light_000.ogg",
+    "K:impactMetal_light_001.ogg",
+    "K:impactMetal_light_002.ogg",
+    "K:impactMetal_light_003.ogg",
+    "K:impactMetal_light_004.ogg"
+   ]
+  },
+  "wrench": {
+   "用途": "改裝：棘輪扳手、鎖緊",
+   "做法": "主體是實錄",
+   "來源": [
+    "K:impactMetal_medium_000.ogg",
+    "K:impactMetal_medium_001.ogg",
+    "K:impactMetal_medium_002.ogg",
+    "K:impactPlate_light_000.ogg",
+    "K:impactPlate_light_001.ogg",
+    "K:impactPlate_light_002.ogg",
+    "K:switch-a.ogg",
+    "K:switch-b.ogg"
+   ]
+  },
+  "car_door": {
+   "用途": "換車、上車",
+   "做法": "主體是實錄",
+   "來源": [
+    "B:1524",
+    "B:1526",
+    "K:switch-a.ogg",
+    "K:switch-b.ogg"
+   ]
+  },
+  "unlock": {
+   "用途": "拿到新車：鐵捲門拉起",
+   "做法": "實錄疊合成",
+   "來源": [
+    "B:2358",
+    "K:impactPlate_heavy_000.ogg",
+    "K:impactPlate_heavy_001.ogg",
+    "K:impactPlate_heavy_002.ogg"
+   ]
+  }
+ },
+ "AI": {
+  "r_crash_1": {
+   "模型": "OpenSound/EzAudio s3_xl",
+   "描述": "a car crashes into a metal guardrail with a heavy metal impact",
+   "sha256": "a3c056984d55bf297f5deef7bdfede8b4531347a76caebe9d93aa897521523b2"
+  },
+  "r_crash_2": {
+   "模型": "OpenSound/EzAudio s3_xl",
+   "描述": "a car crashes into a metal guardrail with a heavy metal impact",
+   "sha256": "121d659a20ba477dbc47af67d4337a9e36a0ea1c25987dd16d43b744c5d86603"
+  },
+  "r_crash_4": {
+   "模型": "OpenSound/EzAudio s3_xl",
+   "描述": "a car crashes into a metal guardrail with a heavy metal impact",
+   "sha256": "2705aa985b4bd00b96896a1dc0685be33f70edec9e6f28058eabef17fa938ef0"
+  },
+  "r_crash_5": {
+   "模型": "OpenSound/EzAudio s3_xl",
+   "描述": "a car crashes into a metal guardrail with a heavy metal impact",
+   "sha256": "478e625c6d953baab2522b967170086e2a11e746c6e2fc2fc56c05b68b2f6379"
+  },
+  "r_down_0": {
+   "模型": "OpenSound/EzAudio s3_xl",
+   "描述": "a race car downshifts quickly with exhaust backfire pops and crackles",
+   "sha256": "e878605a61e81b73f68586806ce5b876d6a6beb4084956e67e670c14a73f9163"
+  },
+  "r_down_1": {
+   "模型": "OpenSound/EzAudio s3_xl",
+   "描述": "a race car downshifts quickly with exhaust backfire pops and crackles",
+   "sha256": "8fed6554c3c83779a41faaa4bc9988d71afc17cbc654bd12bc642d28e90681c9"
+  },
+  "r_down_3": {
+   "模型": "OpenSound/EzAudio s3_xl",
+   "描述": "a race car downshifts quickly with exhaust backfire pops and crackles",
+   "sha256": "7e153a44688e74e10cfaf6100d3efe4443271e0332b1e93529bb8e0c49c3991a"
+  },
+  "r_down_4": {
+   "模型": "OpenSound/EzAudio s3_xl",
+   "描述": "a race car downshifts quickly with exhaust backfire pops and crackles",
+   "sha256": "88684ca61d75d85aaec401abeff345bf6596047f8f3f6063fddcec1274d99182"
+  },
+  "r_down_5": {
+   "模型": "OpenSound/EzAudio s3_xl",
+   "描述": "a race car downshifts quickly with exhaust backfire pops and crackles",
+   "sha256": "19eca1abbd7f4b3e188c06cdec078512e6bdfc8b41d85a91e45a8a782f041d4e"
+  },
+  "r_low_0": {
+   "模型": "OpenSound/EzAudio s3_xl",
+   "描述": "a powerful V8 muscle car idling with a deep rumbling exhaust, steady",
+   "sha256": "923e3f93646b0ae2d930da93a981a4c15540281be6fc2ac58e55eca938417843"
+  },
+  "r_low_2": {
+   "模型": "OpenSound/EzAudio s3_xl",
+   "描述": "a powerful V8 muscle car idling with a deep rumbling exhaust, steady",
+   "sha256": "0f9882e75ca31798ae87a86fee8655edde27cad6edc9bbf14b524dc16755bde6"
+  },
+  "r_onboard_0": {
+   "模型": "OpenSound/EzAudio s3_xl",
+   "描述": "inside a race car at full throttle, constant high engine whine",
+   "sha256": "f19a699601fc2996ddcf91f781a854c0fd20fc92061d1497b54abf02922d636a"
+  },
+  "r_pass_0": {
+   "模型": "OpenSound/EzAudio s3_xl",
+   "描述": "a fast sports car passes by at high speed on a wet road",
+   "sha256": "5b0e8de1458e32d2036e994ab0930a662e39932d2d42ebc17cdfd44e0629a46f"
+  },
+  "r_pass_1": {
+   "模型": "OpenSound/EzAudio s3_xl",
+   "描述": "a fast sports car passes by at high speed on a wet road",
+   "sha256": "d8a865dfc88551575ab5b5094eacdcb349cb3eb1d46b30ad40e6ab336ac80054"
+  },
+  "r_pass_2": {
+   "模型": "OpenSound/EzAudio s3_xl",
+   "描述": "a fast sports car passes by at high speed on a wet road",
+   "sha256": "e75fc55a4451fed57325a4bbe607dc25b4e1f744ec6134646fc139d553aaa70b"
+  },
+  "r_pass_3": {
+   "模型": "OpenSound/EzAudio s3_xl",
+   "描述": "a fast sports car passes by at high speed on a wet road",
+   "sha256": "fe5e6ba2fcae3f46c3f05ea48e2fab8b703f706568354d126cb89fe341594f71"
+  },
+  "r_pass_5": {
+   "模型": "OpenSound/EzAudio s3_xl",
+   "描述": "a fast sports car passes by at high speed on a wet road",
+   "sha256": "f1df8d7c2028cf1ff3eb5f49b5584bbd4181cd2e2b561959e5648c0a4e5b1081"
+  },
+  "r_rev_2": {
+   "模型": "OpenSound/EzAudio s3_xl",
+   "描述": "a sports car engine revving loudly, exhaust roar, close up",
+   "sha256": "3525db2c8ec0593a6eb6a3d8bc60f29b084a933458473f8645cda6f21b8b4dbd"
+  },
+  "r_rev_4": {
+   "模型": "OpenSound/EzAudio s3_xl",
+   "描述": "a sports car engine revving loudly, exhaust roar, close up",
+   "sha256": "3f5edeeab592ffb44bc8c0a70a15b4cee0889a9fed5468be2a53554879ebbb27"
+  },
+  "r_rev_5": {
+   "模型": "OpenSound/EzAudio s3_xl",
+   "描述": "a sports car engine revving loudly, exhaust roar, close up",
+   "sha256": "1a1708270783b86c91fcb4d2bb63f7c70c83404cb8d9e21efbacc78d9c6fda87"
+  },
+  "r_scrape_3": {
+   "模型": "OpenSound/EzAudio s3_xl",
+   "描述": "metal scraping and grinding continuously against a steel guardrail",
+   "sha256": "a769cba9f6abfa6daf07fb8dfd8d18378d0185a4ea06745232f840bf0dc3c600"
+  },
+  "r_screech_3": {
+   "模型": "OpenSound/EzAudio s3_xl",
+   "描述": "car tires screeching loudly on asphalt during a drift",
+   "sha256": "ba43c48a47c8f9be492f3e10444b5575f6cb3a0d41a1da0bda5ce1ae71c85278"
+  },
+  "r_skid_0": {
+   "模型": "OpenSound/EzAudio s3_xl",
+   "描述": "a short sharp tire squeal as a car brakes hard",
+   "sha256": "c58282b8e1085f3338b0a8661c5026125f1c4417defbd3be6a069c66403af6af"
+  },
+  "r_skid_1": {
+   "模型": "OpenSound/EzAudio s3_xl",
+   "描述": "a short sharp tire squeal as a car brakes hard",
+   "sha256": "f1b70f2668298164b05cb2d25cd0d7f01c0bdeb9e2b60974aa584e2486542f19"
+  },
+  "r_skid_2": {
+   "模型": "OpenSound/EzAudio s3_xl",
+   "描述": "a short sharp tire squeal as a car brakes hard",
+   "sha256": "5e4683cec5d9f8f199a640957a3685cf7c081b92647c734eed23963d7c7df35c"
+  },
+  "r_skid_3": {
+   "模型": "OpenSound/EzAudio s3_xl",
+   "描述": "a short sharp tire squeal as a car brakes hard",
+   "sha256": "9bc26b8b03188edf2796d92f8e48db168cb4984c41fec5656a0f1829481df9d9"
+  },
+  "r_skid_5": {
+   "模型": "OpenSound/EzAudio s3_xl",
+   "描述": "a short sharp tire squeal as a car brakes hard",
+   "sha256": "770c65254acc087a127556d445ee6fca4e57062084e6e0786cc57ad079f5e952"
+  },
+  "r_v12_0": {
+   "模型": "OpenSound/EzAudio s3_xl",
+   "描述": "a supercar V12 engine held at constant very high rpm, steady screaming exhaust",
+   "sha256": "2e137a5aac70ca7f82c27fbe8e40696e6c3861bdab94260cb21645c8831e0dd6"
+  },
+  "r_v12_3": {
+   "模型": "OpenSound/EzAudio s3_xl",
+   "描述": "a supercar V12 engine held at constant very high rpm, steady screaming exhaust",
+   "sha256": "43f9bf61e5902fa88c535fa6cf3545a93e7069f2f850b5b692b04e1add998076"
+  },
+  "r_v12_4": {
+   "模型": "OpenSound/EzAudio s3_xl",
+   "描述": "a supercar V12 engine held at constant very high rpm, steady screaming exhaust",
+   "sha256": "3efde4b3ef5891768b58542256ab7e87574b7fc0fdae2d23c8d90fe6ca0e7454"
+  },
+  "r_v8_1": {
+   "模型": "OpenSound/EzAudio s3_xl",
+   "描述": "a V8 muscle car engine held at constant high throttle, deep steady roar",
+   "sha256": "0325305574a1d90c1b071bf582093916b0103dd49a53c40c5938f9b6fe0f6f2d"
+  }
+ },
+ "BigSoundBank": {
+  "0154": {
+   "title": "Strong wind #4",
+   "page": "https://bigsoundbank.com/s0154.html",
+   "頁面標示": "CC0 (public domain): Free and royalty-free",
+   "sha256": "5ab2ece1cbef4a05f8741a5fa146f0d6e54d6fc53d78aa2ca32664fd00e1b9ff"
+  },
+  "0187": {
+   "title": "Car (Arrival, Stop, Departure)",
+   "page": "https://bigsoundbank.com/s0187.html",
+   "頁面標示": "CC0 (public domain): Free and royalty-free",
+   "sha256": "b7012a57422e9fe75855d9b5b40da2a49651947e24f9e76e7e3fd8689eb28c27"
+  },
+  "0189": {
+   "title": "Car, Starting and Departure",
+   "page": "https://bigsoundbank.com/s0189.html",
+   "頁面標示": "CC0 (public domain): Free and royalty-free",
+   "sha256": "4f9f039c310615aafc34054aeaf5be85cd6b814ce3774c4fb8888c5c8aab401c"
+  },
+  "0291": {
+   "title": "Car Engine #2",
+   "page": "https://bigsoundbank.com/s0291.html",
+   "頁面標示": "CC0 (public domain): Free and royalty-free",
+   "sha256": "4bb73500ab7ad1ae5a655e56cfb9eb4b4fff7751ecb46bbe96d982d96864dbab"
+  },
+  "0303": {
+   "title": "Grinding Metal Gate #1",
+   "page": "https://bigsoundbank.com/s0303.html",
+   "頁面標示": "CC0 (public domain): Free and royalty-free",
+   "sha256": "3d6ddd46f4b7ca3198c7f8d00fea18e2d2a1be5809e7ce521d4723da888e6928"
+  },
+  "0495": {
+   "title": "Steps in the Mud",
+   "page": "https://bigsoundbank.com/s0495.html",
+   "頁面標示": "CC0 (public domain): Free and royalty-free",
+   "sha256": "78d66cf4c79deabd8a486101034f4c59a3cf1849ede8b40966268c153777335d"
+  },
+  "0616": {
+   "title": "Creaking metallic door",
+   "page": "https://bigsoundbank.com/s0616.html",
+   "頁面標示": "CC0 (public domain): Free and royalty-free",
+   "sha256": "8949cb2d9c169f7319c86a78e6721a4b6a1539796a1e35d031d13a3a6e95e36c"
+  },
+  "1290": {
+   "title": "Rain on Puddle",
+   "page": "https://bigsoundbank.com/s1290.html",
+   "頁面標示": "CC0 (public domain): Free and royalty-free",
+   "sha256": "8fd772dd6b086889867e65717c59599fdce90d85b7b10b6a23764427c346b8bb"
+  },
+  "1295": {
+   "title": "Rain on car windshield",
+   "page": "https://bigsoundbank.com/s1295.html",
+   "頁面標示": "CC0 (public domain): Free and royalty-free",
+   "sha256": "d90276805a234fda10bb093da4debec940d8df26471571677f137e41e4c2f07b"
+  },
+  "1296": {
+   "title": "Thunder and Rain on Car Windshield",
+   "page": "https://bigsoundbank.com/s1296.html",
+   "頁面標示": "CC0 (public domain): Free and royalty-free",
+   "sha256": "031b28d752315a7761d8e57021f6c9091e555163e8d29818c9fc2002ebab423a"
+  },
+  "1524": {
+   "title": "Car door #3",
+   "page": "https://bigsoundbank.com/s1524.html",
+   "頁面標示": "CC0 (public domain): Free and royalty-free",
+   "sha256": "534eee5d99e6248c5c8e94bb6ba1e76b713463b967a25c90a6c3e43373d7663b"
+  },
+  "1526": {
+   "title": "Car Door #4",
+   "page": "https://bigsoundbank.com/s1526.html",
+   "頁面標示": "CC0 (public domain): Free and royalty-free",
+   "sha256": "3ad80fafe6219f95f4182de134d2d22fee06b62b7cdb24dcb3d2a1daca8a631c"
+  },
+  "1714": {
+   "title": "Wind from inside #1",
+   "page": "https://bigsoundbank.com/s1714.html",
+   "頁面標示": "CC0 (public domain): Free and royalty-free",
+   "sha256": "15fb6f4690aa9f5508785c2b3ad84a663eed563b14e0e91c946824bf8ebcf051"
+  },
+  "1771": {
+   "title": "Falling sheet steel bar #1",
+   "page": "https://bigsoundbank.com/s1771.html",
+   "頁面標示": "CC0 (public domain): Free and royalty-free",
+   "sha256": "797cd919ecac434e6b9c1861109161174499cb0d8a56cab6ccc0ed0609ab7269"
+  },
+  "1776": {
+   "title": "Fall 2 sheet steel bars #1",
+   "page": "https://bigsoundbank.com/s1776.html",
+   "頁面標示": "CC0 (public domain): Free and royalty-free",
+   "sha256": "8036511b0d473f5df408c87502cc1500bbb1888904f041f453922f277d4f500d"
+  },
+  "2358": {
+   "title": "Metal barrier: Closure #1",
+   "page": "https://bigsoundbank.com/s2358.html",
+   "頁面標示": "CC0 (public domain): Free and royalty-free",
+   "sha256": "dd635017d69aa0dd80964d132b4dc45a66536fd568639b00171bdd61479d8f18"
+  },
+  "2369": {
+   "title": "Screeching tires #2",
+   "page": "https://bigsoundbank.com/s2369.html",
+   "頁面標示": "CC0 (public domain): Free and royalty-free",
+   "sha256": "cc388be22b69c21c7209110cdac0d5bdd79732c8ed75ad6ed106fa7dba989ef4"
+  },
+  "2987": {
+   "title": "Car passing 50km/h #3",
+   "page": "https://bigsoundbank.com/s2987.html",
+   "頁面標示": "CC0 (public domain): Free and royalty-free",
+   "sha256": "d965c0c1058fecba40c8494476d47fb6ae69bc7a40619bd3c405ff56b3b4fe81"
+  }
+ },
+ "Kenney": {
+  "impactGlass_heavy_000.ogg": "b44b39a940e8948e74b9bd3776bff980df43cf220abdaf0d467dc4c43c0244a5",
+  "impactGlass_heavy_001.ogg": "58686e0e562612cc566791844a10e269f8d1921f4766c14ba43976fd0a429f4e",
+  "impactGlass_heavy_002.ogg": "4978654ac840ad519692d5d5ba48a8101cabce13b9a577be73ad589185e5e9ed",
+  "impactGlass_heavy_003.ogg": "aed07b154f24410c17e5262bbef832842fb275d41fe297f721af7501d0e9c23a",
+  "impactGlass_light_001.ogg": "05e513fbd42829060eb37855f8c3866722ec5c39a8937c9bfde518cc609effa2",
+  "impactGlass_light_002.ogg": "710db7451bb7857b9140dfe6afe4621ea2188ad65eda3919c569d1bb285b933d",
+  "impactGlass_light_003.ogg": "765290ce32fa108c939a0dbd6fbacbcd05abde622b57b708eb8a64058ef4225a",
+  "impactGlass_light_004.ogg": "f535b7cb7835400d8d28bcf9e1cf047ce3c0eb7a6456bdb1a4a27acbec1ed2cb",
+  "impactMetal_heavy_000.ogg": "e07045693e4a2b3d165c424e3dab4c781d9ff8880a386880ac89a51315d7f831",
+  "impactMetal_heavy_001.ogg": "83554049f81f4db9209379e103c30bfa63f65c42189a03f300b045c2c82e23ae",
+  "impactMetal_heavy_002.ogg": "b914c8f1eb7c0f34bb165d7c77f4be0351f6be0660c13c53e65424e262e2c093",
+  "impactMetal_heavy_003.ogg": "b0f2ba4dabde9a87eb9c188a19d31e0c2300fd321adeba08d3b9b8aa011d7037",
+  "impactMetal_light_000.ogg": "33b5e6e37c6e9d54e07bf5a89b12c76e879f40c1ea83cdd82714df1d6f9fec6d",
+  "impactMetal_light_001.ogg": "fba69c467ddd85da7b1d82e259f936b876d9ba6a3d6f1b24bdd10468e46bfe08",
+  "impactMetal_light_002.ogg": "25a96f90a9a1f88a531e824e126f0519504625e5635e65a72e4f31611428db29",
+  "impactMetal_light_003.ogg": "92d5db6bfc672d9dc1b4f390b2900504f013187fa36335472554fafefa9050b1",
+  "impactMetal_light_004.ogg": "9b1c35820fba507081261f19ab5f461f69a5e2627a7d91acdb73ca3cfc997979",
+  "impactMetal_medium_000.ogg": "a96f879fec0864a8938e0c745b6996a6c5679c16a234ce31a01cc995e8401003",
+  "impactMetal_medium_001.ogg": "e8a9eaba7c4d27422e4eeb3e6c7100d5d7dc0f83e005efc98c960adcc5265337",
+  "impactMetal_medium_002.ogg": "7e89ce2ca0dbda95ea2b78d4b50791cab35c10d20e9f5ccd45dd0b00e99ff548",
+  "impactMetal_medium_003.ogg": "2a185e2e57211d02c1bdd33b872d6b6a2fe83e6c14f4e56f426a95e717acf08e",
+  "impactPlank_medium_000.ogg": "8403cd7a043f0391574c88c55dd205743725b5363d2407f6de145f201690b68f",
+  "impactPlank_medium_001.ogg": "d7c304319f8beac616231b62041fa8da74045b62d7155965516efb9b19303df4",
+  "impactPlank_medium_002.ogg": "f6a14da45994229676b4f29e6a35f504b5c2ec2b8166fb1a3b1aa004bc6911ef",
+  "impactPlate_heavy_000.ogg": "112d4f93ddcc370b410630f971c0f5d991856102da9c76bc5c5540d388e75aaa",
+  "impactPlate_heavy_001.ogg": "142fd6c77f13d25f318265901163f70f8dfe12f87829169a570025be43de7011",
+  "impactPlate_heavy_002.ogg": "b0cab75d1befa32b4cf215d8ee7e1c400a39182e8b105963b8e310f825b198a1",
+  "impactPlate_heavy_003.ogg": "59775f8979a396c8a793b0a1db206d5bdc651eae808d858e9acaee8ebda5bc6d",
+  "impactPlate_light_000.ogg": "6e797cf8a5bfc52d7ed5eb47c227974c1cf2a674954fec5b539cea7d62c7282c",
+  "impactPlate_light_001.ogg": "947915c2eb6ac57ee08fd3a48b297fd108d69abc72076e79882c21cad0eef56e",
+  "impactPlate_light_002.ogg": "8ac5869ea434cf0d364872774efe70b2d666a4f02ba35ddfc1e051d336721be8",
+  "impactPlate_medium_000.ogg": "b670d30452983369771081319c268475edaaafe782bf4e8d70bd7eef09d8823c",
+  "impactPlate_medium_001.ogg": "68ba7701b71ef620f498f3038e832157d71ac8db7ad59424545890b250ceb24e",
+  "impactPlate_medium_002.ogg": "68762e1ed49bb59ae6602fad6ce2ebac61958478ddb2668de9106f010cd4b6b0",
+  "impactPlate_medium_003.ogg": "964c5fcfb91e7710e2af25c2243c8b7160756b223b0984bacc9eb25bfeea057b",
+  "impactPlate_medium_004.ogg": "f0e8164081190839caff6c2958361b22780ffba5617f77f2d4ee3a4275b318bf",
+  "impactSoft_medium_000.ogg": "7d3ba0bb5e60a11b5d3e558c141303dcf494256675fbf753c0d252d2cf0481e3",
+  "impactSoft_medium_001.ogg": "7642a4fd43e547afe4f7adfadb3dabb681c0ff512f52c1674bae30a726841faf",
+  "impactSoft_medium_002.ogg": "5069e3571a77d7f7aae9ef71d0364aa245fb7d64a7c8cc9956f221d03088c089",
+  "impactTin_medium_000.ogg": "f4bbee66ca191ec744b84fc07ac9ed2a6fda955d51cfed8360f12b62815d3cbd",
+  "impactTin_medium_001.ogg": "84253095543c094d83cd749f42ecfbc96e356b60385f18a192c18eafb25b3cc6",
+  "impactTin_medium_002.ogg": "c1d2c4f9910d4529581ae56a9a9a01454c4619fbb7d6da7616221d8ec58cc0c4",
+  "impactTin_medium_003.ogg": "0d18737d93ba7aa0669f751094cbc1671bbebac4fe207783922938ce75e24334",
+  "switch-a.ogg": "1a4c90fed704b4f4b36d58f481117cfac5cdc25279a9af97d4765b71ff21ed48",
+  "switch-b.ogg": "f2ed0b3b5ad7662f0900d3ca5db81f314af6bf4583802874d308656ba31de1ad",
+  "thrusterFire_000.ogg": "0fdc474d93f209debf1fc4ea77765a669dcb7676db31b4d8a0a509685bccf374",
+  "thrusterFire_001.ogg": "924636edc923fe4aab5829b69dc5dc1c5d659dec5739865434dabee752a3bb79",
+  "thrusterFire_002.ogg": "5f7731c30196d73777d62eec7cb36a28bf63852e70244057b7625b888e71a3a8"
+ }
+}

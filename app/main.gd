@@ -14,6 +14,8 @@ const DRIVE_PREFS="user://drive.cfg"
 const REQUEST="user://nightline_req.json"
 const POLICY="https://example.invalid/privacy"
 # 看 3D 車子的頁面。其他頁面用車庫照片當背景。
+# 每種車身的引擎高低：大車低沉，原型車尖
+const VOICES={"muscle":.88,"box":.92,"saloon":.93,"longnose":.94,"estate":.95,"hatch":1.05,"wedge":1.04,"mid":1.08,"barchetta":1.1,"bridge":1.1,"prototype":1.15,"crown":1.15}
 const STAGE=["home","garage","paint","tour_car","prize","bodykit","contracts","trophy","chapter","chapter_end","atlas","bp_studio","bp_film"]
 var UI:Font
 var PORT:Texture2D
@@ -41,9 +43,16 @@ var mirror_view:TextureRect
 var mirror_vp:SubViewport
 # 首頁太吃力時改成省電畫質：關掉倒影，車子算小一點。每次開遊戲重新判斷。
 var home_lite=false
-var race_lite=false
+# 比賽畫質：0 全開，1 關路面倒影，2 再關反鋸齒
+var race_tier=0
+var road_vp:SubViewport
 # 沒有 Metal 或 Vulkan 的裝置改用相容繪圖。寬螢幕會再縮一點，手機上實際約 540 以上。
 var compat_height=600.
+# 跑不動就一段一段降：先關反鋸齒，再把 600 降到 480、360。到 360 就停，寬螢幕手機實際約 326，仍高過以前的 288。只降不升，下次開遊戲重新判斷。
+const COMPAT_SCALE=[1.,1.,.8,.6]
+var compat_tier=0
+var compat_wait=1.
+var compat_gaps=[]
 var race_time=0.
 var race_frames=0
 var home_time=0.
@@ -103,10 +112,7 @@ var coach=-1
 var coach_time=0.
 var pad
 var meta={}
-var engine=AudioStreamPlayer.new()
-var road_noise=AudioStreamPlayer.new()
-var tires_audio=AudioStreamPlayer.new()
-var contact_audio=AudioStreamPlayer.new()
+var sound=preload("res://night_audio.gd").new()
 # 廣告
 var prior_tickets=0
 var ad_poll=0
@@ -216,7 +222,7 @@ func _ready():
 	cl.add_child(ui)
 	ui.mouse_filter=Control.MOUSE_FILTER_IGNORE
 	get_viewport().size_changed.connect(reflow)
-	for part in [loop,engine,contact_audio,road_noise,tires_audio]:add_child(part)
+	for part in [loop,sound]:add_child(part)
 	if OS.get_name() in ["iOS","Android"]:lang=0 if OS.get_locale_language().begins_with("zh") else 1
 	if drive_config.load(DRIVE_PREFS)==OK:
 		for option in preferences:
@@ -244,6 +250,7 @@ func _ready():
 	await drawn_frame()
 	setup_audio()
 	scene_ready=true
+	start_post()
 	if native_enabled:native({"op":"config"})
 	else:
 		clear("boot")
@@ -284,26 +291,30 @@ func show_world(enabled):
 		vp.render_target_update_mode=SubViewport.UPDATE_ALWAYS if enabled else SubViewport.UPDATE_DISABLED
 		if !enabled:world.clear()
 	if mirror_vp:mirror_vp.render_target_update_mode=SubViewport.UPDATE_DISABLED
+	if road_vp:road_vp.render_target_update_mode=SubViewport.UPDATE_DISABLED
 	mirror_view.visible=false
 func fit_camera():
 	if !vp:return
 	var area=get_viewport().get_visible_rect().size
 	var ratio=clampf(area.x/maxf(area.y,1.),1.20,2.55)
-	var height=compat_height if is_compatibility else (720. if native_enabled else 900.)
-	if current=="home":height=compat_height if is_compatibility else (720. if home_lite else 864.)
+	var plain=compat_height*COMPAT_SCALE[compat_tier]
+	var height=plain if is_compatibility else (720. if native_enabled else 900.)
+	if current=="home":height=plain if is_compatibility else (720. if home_lite else 864.)
 	elif current!="race":ratio=16./9.
 	# Preserve subpixel garage shadows across the transparent composite.
 	# Leave the racing resolution and device antialiasing budget unchanged.
 	var inspect_car=current!="race"&&!is_compatibility
 	vp.use_hdr_2d=inspect_car
 	# 車身邊緣和細線要反鋸齒才不會斷成虛線。跟不上的手機自動關掉。
-	var lite=home_lite if current=="home" else race_lite
-	vp.msaa_3d=Viewport.MSAA_DISABLED if native_enabled&&lite else (Viewport.MSAA_2X if is_compatibility else Viewport.MSAA_4X)
+	var lite=home_lite if current=="home" else race_tier>1
+	if is_compatibility:vp.msaa_3d=Viewport.MSAA_2X if compat_tier==0 else Viewport.MSAA_DISABLED
+	else:vp.msaa_3d=Viewport.MSAA_DISABLED if native_enabled&&lite else (Viewport.MSAA_2X if current=="race" else Viewport.MSAA_4X)   # 比賽時車在動，兩倍就夠，首頁近看用四倍
 	if inspect_car:scene_view.material=studio_finish
 	elif scene_view.material==studio_finish:scene_view.material=null
 	var budget=height*height*16./9.
 	var actual=minf(height,sqrt(budget/ratio))
 	vp.size=Vector2i(roundi(ratio*actual),roundi(actual))
+	if road_vp:road_vp.size=Vector2i(Vector2(vp.size)*.42)
 	scene_view.stretch_mode=TextureRect.STRETCH_SCALE if current in ["race","home"] else TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 # 首頁濕地板的倒影：倒過來的車另外算一張小圖，墊在車子底下。
 func reflect(line,ground):
@@ -344,14 +355,92 @@ func watch_home(dt):
 	home_time=1.;home_frames=[]
 	if slow:lighten()
 # 比賽開跑三秒後看五秒。平均不到 50 格，下一場開始就關掉反鋸齒，正在跑的這場不動，免得頓一下。
+# 首頁那台車的模型和彩繪一直留著。以前離開首頁就丟掉，回來再解一次貼圖，每次卡一格約 90 毫秒。
+# 第一次還沒有，就趁比賽結算時在背景先載好。
+var pantry={}
+var fetching=[]
+func home_needs():
+	var car=str(p.car);var list=["res://art/garage.png","res://motors/platform/Showroom/hardware.glb","res://motors/platform/Showroom/%s.glb"%car,"res://motors/platform/Parts/%s.glb"%car]
+	var film=saved_film(car)
+	if film!=5:list.append("res://art/lacquer/panel%d.png"%(4 if film else int(C.cars[car].livery.panel)))
+	return list
+func stock(wait=false):
+	if p.is_empty():return
+	var needs=home_needs()
+	for path in pantry.keys():if !needs.has(path):pantry.erase(path)
+	for path in needs:
+		if pantry.has(path)||fetching.has(path)||!ResourceLoader.exists(path):continue
+		if wait:pantry[path]=load(path)
+		elif ResourceLoader.load_threaded_request(path)==OK:fetching.append(path)
+	if wait:return
+	for file in ResourceLoader.list_directory("res://art/ui"):
+		var path="res://art/ui/"+file
+		if file.ends_with(".png")&&!kit.shelf.has(file.get_basename())&&!fetching.has(path)&&ResourceLoader.load_threaded_request(path)==OK:fetching.append(path)
+func unpack_stock():
+	for path in fetching.duplicate():
+		var state=ResourceLoader.load_threaded_get_status(path)
+		if state==ResourceLoader.THREAD_LOAD_IN_PROGRESS:continue
+		fetching.erase(path)
+		if state!=ResourceLoader.THREAD_LOAD_LOADED:continue
+		if path.begins_with(kit.ART):kit.shelf[path.get_file().get_basename()]=ResourceLoader.load_threaded_get(path)
+		else:pantry[path]=ResourceLoader.load_threaded_get(path)
 func watch_race(dt):
-	if race_lite||OS.has_feature("web"):return
+	if race_tier>1||is_compatibility||OS.has_feature("web"):return
 	race_time+=dt
 	if race_time<3.||dt>.25:return
 	race_frames+=1
 	if race_time<8.:return
-	if race_frames<250:race_lite=true;print("NL_RACE_LITE")
+	if race_frames<250:
+		race_tier+=1
+		print("NL_RACE_TIER ",race_tier)
+		if race_tier==1:dry_road()
 	race_time=0.;race_frames=0
+# 濕路面的倒影：同一個場景用翻到路面下的鏡頭再拍一張小圖。
+func wet_road():
+	if is_compatibility||race_tier>0||!world.ride:return
+	if !world.course.shiny():
+		dry_road();return
+	if !road_vp:
+		road_vp=SubViewport.new()
+		road_vp.world_3d=vp.find_world_3d()
+		var eye=Camera3D.new()
+		eye.name="Eye"
+		eye.cull_mask=0xFFFFF&~4
+		eye.near=.3;eye.far=560.
+		road_vp.add_child(eye)
+		add_child(road_vp)
+		eye.current=true
+	road_vp.size=Vector2i(Vector2(vp.size)*.42)
+	road_vp.render_target_update_mode=SubViewport.UPDATE_ALWAYS
+	var camera=road_vp.get_node("Eye")
+	camera.environment=world.camera.environment
+	world.ride.eye=camera
+	world.course.mat.set_shader_parameter("mirror",road_vp.get_texture())
+	world.course.mat.set_shader_parameter("mirror_on",1.)
+func dry_road():
+	if road_vp:road_vp.render_target_update_mode=SubViewport.UPDATE_DISABLED
+	if world&&world.ride:world.ride.eye=null
+	if world&&world.course:world.course.mat.set_shader_parameter("mirror_on",0.)
+# 相容繪圖的手機差很多，所以看實際每格花多久，馬上降，不等下一場。等一秒穩定，再看兩秒。
+# 平均不到 45 格降一段，不到 24 格降兩段。慢到一格超過四分之一秒的也算進去。
+func watch_compat(dt):
+	if !is_compatibility||compat_tier>=COMPAT_SCALE.size()-1||OS.has_feature("web"):return
+	if compat_wait>0.:
+		compat_wait-=dt;compat_gaps=[]
+		return
+	compat_gaps.append(dt)
+	var total=0.
+	for x in compat_gaps:total+=x
+	if total<2.||compat_gaps.size()<5:return
+	# 單獨頓一下不算慢，用中間那格和平均一起看
+	var sorted=compat_gaps.duplicate();sorted.sort()
+	var usual=minf(total/sorted.size(),sorted[int(sorted.size()*.75)])
+	compat_gaps=[]
+	if usual<1./45.:return
+	compat_tier=mini(compat_tier+(2 if usual>1./24. else 1),COMPAT_SCALE.size()-1)
+	compat_wait=1.
+	print("NL_COMPAT ",compat_tier," ",roundi(1./usual))
+	fit_camera()
 func lighten():
 	home_lite=true
 	print("NL_HOME 省電畫質")
@@ -370,54 +459,14 @@ func reflow():
 func setup_audio():
 	if audio_ready:return
 	audio_ready=true
-	var sample=AudioStreamWAV.new()
-	sample.mix_rate=22050
-	sample.format=AudioStreamWAV.FORMAT_16_BITS
-	sample.loop_mode=AudioStreamWAV.LOOP_FORWARD
-	sample.loop_end=22050
-	var bytes=PackedByteArray()
-	bytes.resize(44100)
-	var wind=PackedByteArray()
-	var rubber=PackedByteArray()
-	wind.resize(44100);rubber.resize(44100)
-	var noise=RandomNumberGenerator.new()
-	noise.seed=771
-	var band=0.
-	for i in 22050:
-		var t=TAU*i/22050.0
-		var r=noise.randf_range(-1.,1.)
-		band+=.18*(r-band)
-		var pulse=t*53+.037*sin(7*t)+.022*band
-		var v=.68*sin(pulse)+.56*sin(pulse*2)+.49*sin(pulse*3+.4)+.26*sin(pulse*5)+.19*sin(pulse*7)+.08*sin(pulse*11)+.12*sin(t*317)+band*.26
-		bytes.encode_s16(i*2,int(13000*tanh(v*1.41)))
-		wind.encode_s16(i*2,int(21600*band+2900*r+1450*sin(363*t)*sin(19*t)))
-		rubber.encode_s16(i*2,int((.38*sin(749*t+6*sin(t*13))+.22*sin(1041*t+14*sin(t*4))+.17*r+.55*band)*14100))
-	for x in [road_noise,tires_audio]:
-		var layer=sample.duplicate()
-		layer.data=wind if x==road_noise else rubber
-		x.stream=layer
-		x.volume_db=-60
-	# A single short body impact, separate from the engine, tire and music buses.
-	var thud=sample.duplicate()
-	var hit_bytes=PackedByteArray()
-	hit_bytes.resize(9260)
-	var rumble=0.
-	for n in 4630:
-		var t=n/22050.
-		var noise_sample=noise.randf_range(-1.,1.)
-		rumble=lerpf(rumble,noise_sample,.085)
-		var resonant=sin(TAU*(132.-t*268.)*t)*exp(-t*35.)*.59
-		var vibration=(rumble*1.8+sin(t*1065.)*.25)*exp(-t*24.)
-		hit_bytes.encode_s16(2*n,roundi(24500.*tanh(resonant+vibration+noise_sample*exp(-t*109.))))
-	thud.loop_mode=AudioStreamWAV.LOOP_DISABLED
-	thud.data=hit_bytes
-	contact_audio.stream=thud
-	sample.data=bytes
-	engine.stream=sample
-	engine.volume_db=-10
+	sound.load_set("res://audio/night")
+	# 引擎、雨、配樂和撞擊一起響時總音量會超過上限，最後擋一道
+	if AudioServer.get_bus_effect_count(0)==0:
+		var guard=AudioEffectHardLimiter.new()
+		guard.ceiling_db=-1.
+		AudioServer.add_bus_effect(0,guard)
 	if current!="race":loop.play_cue(loop.GARAGE)
-func quiet():
-	engine.stop();road_noise.stop();tires_audio.stop();contact_audio.stop()
+func quiet():sound.quiet()
 
 # ---- 基本元件（單位是點） ----
 func style(bg,outline=Color.TRANSPARENT):
@@ -478,6 +527,7 @@ func press(cb,b=null):
 		return
 	tap_spot=spot;tap_box=box
 	if tap_seen.is_valid():tap_seen.call()
+	if current!="race":sound.play("ui_tap",-6.)
 	cb.call()
 # 手指按下去的位置（介面點數），從按下的那一刻記。用程式觸發時沒有手指，拿按鈕中央。
 var tap_down=Vector2(-999.,-999.)
@@ -512,7 +562,10 @@ func clear(page,black_apex=false):
 	current=page
 	if page=="race":
 		loop.play_cue(loop.race_cue(int(packet.cfg.track),m),true)
-	elif page!="soundtrack"&&audio_ready:
+	if audio_ready&&page!="race":
+		if page in ["garage","tuning","paint","bodykit"]:sound.garage()
+		else:sound.quiet()
+	if page!="race"&&page!="soundtrack"&&audio_ready:
 		loop.play_cue(loop.XUAN if black_apex||page=="apex" else loop.GARAGE)
 	for n in ui.get_children():
 		ui.remove_child(n)
@@ -608,7 +661,7 @@ func boot():
 func is_new():return p.wins.is_empty()&&int(p.xp)==0&&int(p.draws)==0&&int(p.daily.n)==0
 
 # ---- 頁面入口 ----
-func home():menu.home()
+func home():menu.home();stock(true)
 func races():menu.races()
 func tasks():menu.tasks()
 func settings():menu.settings()
@@ -742,7 +795,7 @@ func pause_race():
 	native({"op":"pause"})
 	if is_instance_valid(pad):pad.reset()
 	mask=0;last_mask=-1
-	for s in [engine,road_noise,tires_audio]:s.stream_paused=true
+	sound.hold(true)
 	pause_sheet()
 func new_sheet():
 	hold_taps()
@@ -764,7 +817,7 @@ func new_sheet():
 func pause_sheet():
 	var v=new_sheet()
 	kit.say(v,tr2("暫停","Paused"),26,WHITE,1)
-	kit.say(v,(objective(m) if m.has("challenge") else goal(m.goal)) if !black.running else black.objective(),14,HINT,1)
+	kit.say(v,(objective(m) if m.has("challenge") else (goal_done() if goal_met(pos[player]) else goal(m.goal))) if !black.running else black.objective(),14,HINT,1)
 	kit.key(v,tr2("繼續","Resume"),resume_race,"main",20,58)
 	kit.key(v,tr2("重跑這場","Restart race"),again,"plain",17,50)
 	var gap=Control.new();gap.custom_minimum_size=Vector2(0,6);v.add_child(gap)
@@ -785,7 +838,7 @@ func resume_race():
 	countdown=3.
 	hold_until=Time.get_ticks_msec()+2500
 	native({"op":"hold"})
-	for s in [engine,road_noise,tires_audio]:s.stream_paused=false
+	sound.hold(false)
 
 # ---- 比賽畫面 ----
 func handle_packet(data):
@@ -802,13 +855,14 @@ func handle_packet(data):
 			world.english=lang==1
 			world.race(data)
 			if world.ride:world.ride.field_height=kit.size.y
+			wet_road()
 			mask=0
-			engine.play()
-			if world.ride:
-				if !is_compatibility:scene_view.material=screen_fx
-				road_noise.play()
-				tires_audio.play()
-			for s in [engine,road_noise,tires_audio]:s.stream_paused=false
+			var ride_car=C.cars[packet.grid[player].id]
+			sound.grade="top" if int(ride_car.tier)>=4 else "street"
+			sound.tune=VOICES.get(str(ride_car.shell.shape),1.)
+			sound.wet=1. if packet.cfg.wet else 0.
+			sound.race_start()
+			if world.ride&&!is_compatibility:scene_view.material=screen_fx
 			build_hud()
 			meter.start(world.vehicles)
 			race_time=0.;race_frames=0
@@ -909,7 +963,9 @@ func _process(dt):
 	if replaying:return
 	if current.begins_with("bp_"):black.advance(dt)
 	if current in ["erase","confirm"]:menu.erase_tick(dt)
-	if current=="home":watch_home(dt)
+	if fetching.size():unpack_stock()
+	if current=="home":
+		watch_home(dt);watch_compat(dt)
 	if current=="drive_settings"&&pad:pad.sample(dt,50.,75.,1,-1.)
 	if native_enabled&&scene_ready:native_events()
 	if busy:
@@ -923,6 +979,7 @@ func _process(dt):
 	if current!="race"||!snap.has("cars")||first_race_frame||paused:return
 	if meter.armed&&countdown<=0.&&meter.tick(world.vehicles,Time.get_ticks_usec()):meter.save()
 	if countdown<=0.:watch_race(dt)
+	watch_compat(dt)
 	countdown-=minf(dt,.25)
 	elapsed+=dt
 	packet_age+=dt
@@ -952,9 +1009,10 @@ func follow(dt):
 			else:pos[i][j]=row[j]
 # 做到一次就算數的目標，做到了就說一聲再收起來。數字和過關判定用的是同一份。
 func goal_met(car):return m.goal=="boost"&&car[12]>=1||m.goal=="drift"&&car[10]>=100
+func goal_done():return tr2("氮氣用過了","Nitro used") if m.goal=="boost" else tr2("甩滿 100 公尺了","100 m drifted")
 func watch_goal(car,dt):
 	if !meta.has("goal")||!meta.goal.visible||!goal_met(car):return
-	meta.goal.text=tr2("氮氣用過了","Nitro used") if m.goal=="boost" else tr2("甩滿 100 公尺了","100 m drifted")
+	meta.goal.text=goal_done()
 	meta.goal.add_theme_color_override("font_color",LIME)
 	if countdown<=0.:meta.goal_left-=dt
 	if meta.goal_left<=0.:meta.goal.visible=false
@@ -978,9 +1036,8 @@ func render_race(dt):
 		if !impact_text.is_empty():
 			if meta.hit_left<.24:
 				var side_hit=absf(h)>1.96
-				contact_audio.pitch_scale=1.36 if side_hit else .87
-				contact_audio.volume_db=-13. if side_hit else -8.
-				contact_audio.play()
+				# 撞護欄的聲音由 sound.drive 放
+				if absf(car[17])<=.78:sound.contact(side_hit)
 				if pad:pad.pulse(17 if side_hit else 29)
 			meta.hit.text=impact_text;meta.hit_left=.46
 		meta.hit_left=maxf(0.,meta.hit_left-dt)
@@ -1008,13 +1065,23 @@ func render_race(dt):
 		screen_fx.set_shader_parameter("boost",power)
 		screen_fx.set_shader_parameter("bend",clampf(world.ride.swing+.18*car[4],-.54,.54))
 		screen_fx.set_shader_parameter("damage",absf(car[17]))
-		engine.pitch_scale=(.44+car[18]*2.48)*(1. if packet.grid[player].id=="c01" else .88)
-		engine.volume_db=-11.+car[18]*4.-(5. if car[20]>0 else 0.)
-		road_noise.pitch_scale=.6+car[2]*.014+power*.34
-		road_noise.volume_db=linear_to_db(.006+minf(1,car[2]/85.)*.45+power*.29+absf(car[17])*.21)
-		tires_audio.pitch_scale=.92+.14*car[23]+.09*car[15]
-		tires_audio.volume_db=linear_to_db(.001+car[23]*.29+(.16 if mask&4&&car[2]>10 else 0.)+absf(car[17])*.24)
+		if world.ride.route.night:sound.wet=world.ride.route.rainfall
+		sound.drive(car,mask,power,dt,countdown)
+		pass_by()
 	meta.count.text=str(int(ceil(countdown))) if countdown>0 else (tr2("衝！","GO!") if countdown>-.8 else "")
+# 近身超車和被超過各有聲音。用前後距離變號判斷，離太遠的不算。
+var side_by=[]
+var gate_rang=false
+func pass_by():
+	if side_by.size()!=pos.size():side_by=[];side_by.resize(pos.size())
+	for i in pos.size():
+		if i==player:continue
+		var gap=pos[i][0]-pos[player][0]
+		var before=side_by[i]
+		side_by[i]=gap
+		if before==null||countdown>0.||absf(gap)>6.||absf(pos[i][1]-pos[player][1])>4.5:continue
+		if before>0.&&gap<=0.:sound.play("near_miss",-3.)
+		elif before<0.&&gap>=0.:sound.play("rival_pass",-3.)
 func attach_navigation(x,y,under):
 	kit.glass(Rect2(x-4,y-4,114,114))
 	meta.radar=load("res://navigator.gd").new()
@@ -1054,6 +1121,8 @@ func update_navigation(k):
 	if k[28]>0:
 		text=tr2("過了！","Clear!") if k[27]>0 else tr2("沒過到","Missed")
 		c=LIME if k[27]>0 else CORAL
+		if !gate_rang&&k[27]>0:sound.play("lap",-3.)
+	gate_rang=k[28]>0
 	meta.next_gate.text=text
 	meta.next_gate.add_theme_color_override("font_color",c)
 func results():
@@ -1062,6 +1131,8 @@ func results():
 		black.results()
 		return
 	coach=-1
+	sound.play("win" if ctx.out.ok else "lose")
+	stock()
 	print("NL_RESULT ",ctx.out.time," place ",ctx.out.place," ok ",ctx.out.ok)
 	match str(m.get("kind","")):
 		"chronicle":book.results()
@@ -1073,19 +1144,63 @@ func results():
 func native(a):
 	if !native_enabled:return
 	if a.op=="ad":loop.ad_pause(true)
+	post_lock.lock()
 	# 離開比賽時，還沒送出的操作和開賽請求都作廢。操作只留最新一筆。
 	if a.op=="stop":outbox=outbox.filter(func(v):return v.op not in ["input","hold","pause","race"])
 	elif a.op=="input"&&!outbox.is_empty()&&outbox[-1].op=="input":outbox.pop_back()
 	outbox.append(a)
-	flush_outbox()
+	post_lock.unlock()
+	# 暫停、開賽、存檔這些少見又要馬上到的，當場就送；每秒好幾筆的操作交給背景。
+	if !post||a.op!="input":
+		send_mail();flush_outbox()
+# 收發在背景執行緒做。比賽時每秒二十筆狀態，在主執行緒讀檔、刪檔、解析，會讓畫面忽快忽慢。
+# 規則和以前一樣：讀完才刪、讀到空的下次再讀、寫不進去要告訴玩家。沒有執行緒的環境照舊在主執行緒做。
+var post:Thread
+var post_lock=Mutex.new()
+var send_lock=Mutex.new()
+var post_on=false
+var post_wait=8000
+var inbox=[]
+var undelivered=[]
+func start_post():
+	if post||!native_enabled||!OS.has_feature("threads"):return
+	post_on=true;post=Thread.new();post.start(post_loop)
+func stop_post():
+	post_on=false
+	if post:post.wait_to_finish();post=null
+func post_loop():
+	while post_on:
+		var msg=read_mail()
+		if msg is Dictionary:
+			post_lock.lock();inbox.append(msg);post_lock.unlock()
+		send_mail()
+		OS.delay_usec(post_wait)
+func _exit_tree():stop_post()
+func read_mail():
+	if !FileAccess.file_exists("user://nightline_out.json"):return null
+	var text=FileAccess.get_file_as_string("user://nightline_out.json")
+	# 這一刻讀不到就下一次再讀，不能直接刪掉，裡面可能是剛存好的成績。
+	if text.is_empty():return null
+	DirAccess.remove_absolute("user://nightline_out.json")
+	return JSON.parse_string(text)
+func send_mail():
+	send_lock.lock();send_one();send_lock.unlock()
+func send_one():
+	post_lock.lock()
+	if outbox.is_empty()||FileAccess.file_exists(REQUEST):post_lock.unlock();return
+	var a=outbox.pop_front()
+	post_lock.unlock()
+	if put_request(JSON.stringify(a),a.op!="input"):return
+	post_lock.lock();undelivered.append(a);post_lock.unlock()
 # 遊戲端和原生端用一個檔案傳請求。對方拿走前一筆才放下一筆，連續送出也不會互相蓋掉。
 func flush_outbox():
-	if outbox.is_empty()||FileAccess.file_exists(REQUEST):return
-	var a=outbox.pop_front()
-	if put_request(JSON.stringify(a),a.op!="input"):return
+	if !post:send_mail()
+	if undelivered.is_empty():return
+	post_lock.lock();var failed=undelivered;undelivered=[];post_lock.unlock()
 	# 寫不進去就是空間滿了，直接告訴玩家，不要讓畫面等到逾時。
-	if a.op=="deviceCareer":received({"error":"space"})
-	elif a.op not in ["input","hold","pause","stop"]:toast(tr2("手機空間滿了，先清出一點空間。","Your phone is out of storage. Free up some space first."))
+	for a in failed:
+		if a.op=="deviceCareer":received({"error":"space"})
+		elif a.op not in ["input","hold","pause","stop"]:toast(tr2("手機空間滿了，先清出一點空間。","Your phone is out of storage. Free up some space first."))
 func put_request(text,verify):
 	var draft=REQUEST+".tmp"
 	var file=FileAccess.open(draft,FileAccess.WRITE)
@@ -1097,13 +1212,16 @@ func put_request(text,verify):
 		file.close()
 	return DirAccess.rename_absolute(draft,REQUEST)==OK
 func native_events():
-	if !FileAccess.file_exists("user://nightline_out.json"):return
-	var text=FileAccess.get_file_as_string("user://nightline_out.json")
-	# 這一刻讀不到就下一格再讀，不能直接刪掉，裡面可能是剛存好的成績。
-	if text.is_empty():return
-	DirAccess.remove_absolute("user://nightline_out.json")
-	var msg=JSON.parse_string(text)
-	if !(msg is Dictionary):return
+	post_wait=1500 if current in ["race","wait"] else 8000
+	var mail=[]
+	if post:
+		if inbox.is_empty():return
+		post_lock.lock();mail=inbox;inbox=[];post_lock.unlock()
+	else:
+		var one=read_mail()
+		if one is Dictionary:mail=[one]
+	for msg in mail:take_mail(msg)
+func take_mail(msg):
 	match msg.get("type",""):
 		"config":
 			if str(msg.get("site","")).begins_with("https://"):site=msg.site

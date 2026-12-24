@@ -10,7 +10,7 @@ permissions:
   contents: read
 jobs:
   check:
-    if: inputs.kind == 'device' && github.event.repository.private == false && startsWith(github.ref, 'refs/heads/qa/black-21')
+    if: inputs.kind == 'device' && github.event.repository.private == false && github.ref == 'refs/heads/qa/v24'
     runs-on: macos-26-intel
     timeout-minutes: 34
     env:
@@ -62,8 +62,8 @@ jobs:
           xcodebuild -project NightlineRush.xcodeproj -scheme NightlineRush -configuration Release -destination 'generic/platform=iOS' -derivedDataPath "$RUNNER_TEMP/derived" CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO COMPILER_INDEX_STORE_ENABLE=NO build > "$RUNNER_TEMP/build.log" 2>&1 || { grep -E 'error:|failed|fatal' "$RUNNER_TEMP/build.log" | cut -c1-240 | tail -36; tail -6 "$RUNNER_TEMP/build.log"; exit 1; }
           app="$RUNNER_TEMP/derived/Build/Products/Release-iphoneos/NightlineRush.app"
           test ! -f "$app/embedded.mobileprovision"
-          test "$(plutil -extract CFBundleVersion raw "$app/Info.plist")" = "23"
-          test "$(plutil -extract CFBundleShortVersionString raw "$app/Info.plist")" = "1.0.1"
+          test "$(plutil -extract CFBundleVersion raw "$app/Info.plist")" = "24"
+          test "$(plutil -extract CFBundleShortVersionString raw "$app/Info.plist")" = "1.0.2"
           test "$(plutil -extract NightlineFrameProbe raw "$app/Info.plist")" = true
           test -z "$(plutil -extract NightlineSite raw "$app/Info.plist")"
           mkdir Payload
@@ -80,7 +80,7 @@ jobs:
             release/ios/unsigned.sha256
 
   retail:
-    if: inputs.kind == 'retail' && github.event.repository.private == false && github.ref == 'refs/heads/qa/black-21'
+    if: inputs.kind == 'retail' && github.event.repository.private == false && github.ref == 'refs/heads/qa/v24'
     runs-on: macos-26-intel
     timeout-minutes: 30
     env:
@@ -134,8 +134,8 @@ jobs:
           xcodebuild -project NightlineRush.xcodeproj -scheme NightlineRush -configuration Release -destination 'generic/platform=iOS' -derivedDataPath "$RUNNER_TEMP/derived" CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO COMPILER_INDEX_STORE_ENABLE=NO build > "$RUNNER_TEMP/build.log" 2>&1 || { grep -E 'error:|failed|fatal' "$RUNNER_TEMP/build.log" | cut -c1-240 | tail -36; tail -6 "$RUNNER_TEMP/build.log"; exit 1; }
           app="$RUNNER_TEMP/derived/Build/Products/Release-iphoneos/NightlineRush.app"
           test ! -f "$app/embedded.mobileprovision"
-          test "$(plutil -extract CFBundleVersion raw "$app/Info.plist")" = "23"
-          test "$(plutil -extract CFBundleShortVersionString raw "$app/Info.plist")" = "1.0.1"
+          test "$(plutil -extract CFBundleVersion raw "$app/Info.plist")" = "24"
+          test "$(plutil -extract CFBundleShortVersionString raw "$app/Info.plist")" = "1.0.2"
           for key in NightlineFrameProbe NightlineDeviceLab NightlineTestFlight MarsLabOnly GADApplicationIdentifier NightlineAdUnit; do
             if plutil -extract "$key" raw "$app/Info.plist" >/dev/null 2>&1; then exit 1; fi
           done
@@ -164,7 +164,7 @@ jobs:
       matrix:
         device: [phone, tablet]
     runs-on: macos-26-intel
-    timeout-minutes: 75
+    timeout-minutes: 38
     env:
       DEVICE: ${{ matrix.device }}
       NIGHTLINE_DISPOSABLE: '1'
@@ -260,7 +260,7 @@ jobs:
             out="proof/$k$phase.png"
             xcrun simctl launch --stdout="$log" --stderr="$log.err" "$id" org.example.nightlinerush --rendering-method gl_compatibility --rendering-driver opengl3
             good=0
-            for n in 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16; do
+            for n in 1 2 3 4 5 6 7 8 9 10 11 12 13 14; do   # 雲端沒有顯示卡，載入要好幾分鐘
               sleep 14
               xcrun simctl io "$id" screenshot "$out"
               echo "$k$phase image size $(stat -f %z "$out")"

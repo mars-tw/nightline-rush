@@ -8,8 +8,8 @@
       "license": "CC-BY-SA-4.0",
       "author": "Nightline Rush / mars-tw",
       "rebuild": "Original generated raster, no additional layers. Edit the PNG directly. Reimport with Godot 4.7.2.",
-      "sha256": "84ac1a8d680583738d9abaf476564f19dd10e09203c40fb5f59f274adc634d04",
-      "sourceSha256": "84ac1a8d680583738d9abaf476564f19dd10e09203c40fb5f59f274adc634d04"
+      "sha256": "49fe4e3f6c44af15d08cbc8ab2b894b0ee48e9d64749844524ed26a6ca4158b2",
+      "sourceSha256": "49fe4e3f6c44af15d08cbc8ab2b894b0ee48e9d64749844524ed26a6ca4158b2"
     },
     {
       "path": "app/art/harbor.png",
@@ -48,8 +48,8 @@
       "license": "CC-BY-SA-4.0",
       "author": "Nightline Rush / mars-tw",
       "rebuild": "Original generated raster, no additional layers. Edit the PNG directly. Reimport with Godot 4.7.2.",
-      "sha256": "f2a4c8f11d40fe2e14ea39b2238fd0eacd26981abeccf024ea3744718e547e47",
-      "sourceSha256": "f2a4c8f11d40fe2e14ea39b2238fd0eacd26981abeccf024ea3744718e547e47"
+      "sha256": "08fb5bff57ae67b764e5c932e4f01064f51650411d68846c0e5ca02d691f733b",
+      "sourceSha256": "08fb5bff57ae67b764e5c932e4f01064f51650411d68846c0e5ca02d691f733b"
     },
     {
       "path": "app/art/terrain/ridge.png",
@@ -75,7 +75,7 @@
       "author": "Nightline Rush / mars-tw",
       "source": "skins/source/dock.json",
       "rebuild": "Original raster master plus editable generation and UV recipe. Run node tools/catalog.mjs, then import in Godot.",
-      "sha256": "3a70ed6ecb700ba33b204faa3690eaa97e0b57bc2d29d28c07aac6744fae8c50",
+      "sha256": "8199c89af80a29489386db49bcc3c0aa9b3a0cb20a1923afa57d07d7c5f80546",
       "sourceSha256": "fc81770ced1278e198ff120d7219741553de7545dfed5bc8576e6affdcac5c37"
     },
     {
@@ -1996,15 +1996,6 @@
       "sourceSha256": "7d0ab8d88ab41ce30d4c0a8be0ae2211effe46b006686e3d329d1dd11d8f71a9"
     },
     {
-      "path": "app/motors/platform/Race/c01.glb",
-      "license": "CC-BY-SA-4.0",
-      "author": "Nightline Rush / mars-tw",
-      "source": "tools/modules/modules.py",
-      "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
-      "sha256": "a41992e900e482a90405bf77ec500460ced6b3231597886a66b1769b1e727c16",
-      "sourceSha256": "7d0ab8d88ab41ce30d4c0a8be0ae2211effe46b006686e3d329d1dd11d8f71a9"
-    },
-    {
       "path": "app/motors/platform/Race/c02.glb",
       "license": "CC-BY-SA-4.0",
       "author": "Nightline Rush / mars-tw",
@@ -2730,7 +2721,7 @@
       "author": "Nightline Rush / mars-tw",
       "source": "tools/modules/modules.py",
       "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
-      "sha256": "9aa0ede9fe3305ff930c146431ae6c7ee54abce09f214608d6baaef98067df7d",
+      "sha256": "ce9f508060b8843f78587638aeefdf4f02f7e9537f5b96f09eb341552b24bc72",
       "sourceSha256": "7d0ab8d88ab41ce30d4c0a8be0ae2211effe46b006686e3d329d1dd11d8f71a9"
     },
     {
@@ -2739,7 +2730,7 @@
       "author": "Nightline Rush / mars-tw",
       "source": "tools/modules/modules.py",
       "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
-      "sha256": "095edaee5e36f0efe7f1b73638606befe73284661288088b76eab1909bb46261",
+      "sha256": "1dbd63f35462eeccb8c414ecebf068af3b7ad82a66106aac5fe4b790b87df63c",
       "sourceSha256": "7d0ab8d88ab41ce30d4c0a8be0ae2211effe46b006686e3d329d1dd11d8f71a9"
     },
     {
@@ -2748,7 +2739,7 @@
       "author": "Nightline Rush / mars-tw",
       "source": "tools/modules/modules.py",
       "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
-      "sha256": "7a7616b890998720bbfa0be347116bb576fd8117040169174982e1700156805f",
+      "sha256": "e5acdaae002e246d5d8970cc465c65aa816e012202bb4c94155950164c10cb6a",
       "sourceSha256": "7d0ab8d88ab41ce30d4c0a8be0ae2211effe46b006686e3d329d1dd11d8f71a9"
     },
     {
@@ -2766,7 +2757,7 @@
       "author": "Nightline Rush / mars-tw",
       "source": "tools/modules/modules.py",
       "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
-      "sha256": "27d22692cc02ab8d3749f84862db1e52059efac9cfe82bbd0dc52adce900d622",
+      "sha256": "d9d7239cc8a720d06a08dab570bfee22a449f8fd9cb3506e3e49a7a541ca8c14",
       "sourceSha256": "7d0ab8d88ab41ce30d4c0a8be0ae2211effe46b006686e3d329d1dd11d8f71a9"
     },
     {
@@ -2784,7 +2775,7 @@
       "author": "Nightline Rush / mars-tw",
       "source": "tools/modules/modules.py",
       "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
-      "sha256": "31058108fc69dd5cc1848083adbd6505a0f17a7bf26097c07bfe3ccac880f496",
+      "sha256": "b8b321a7b69f086ba95e0768303532741dd7d2f2f0d85db9cd19c7e0396581d6",
       "sourceSha256": "7d0ab8d88ab41ce30d4c0a8be0ae2211effe46b006686e3d329d1dd11d8f71a9"
     },
     {
@@ -2811,7 +2802,7 @@
       "author": "Nightline Rush / mars-tw",
       "source": "tools/modules/modules.py",
       "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
-      "sha256": "d0c6d1a8c3722b3bcc95a881413270852bf58cdef1e07e6be83244bf4c55df21",
+      "sha256": "436170df9807455f7021f84a1c23a02984ca8b94aa0bea2928b7134cfd321b8e",
       "sourceSha256": "7d0ab8d88ab41ce30d4c0a8be0ae2211effe46b006686e3d329d1dd11d8f71a9"
     },
     {
@@ -2838,7 +2829,7 @@
       "author": "Nightline Rush / mars-tw",
       "source": "tools/modules/modules.py",
       "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
-      "sha256": "d30ae2d99752472eaf746711e097d7f2505952135d5f2bfce877f2f2e6a1f38e",
+      "sha256": "0b647690583d93a88724eb6e40ed4aab075e36943b5ad051cee7d34b1224e808",
       "sourceSha256": "7d0ab8d88ab41ce30d4c0a8be0ae2211effe46b006686e3d329d1dd11d8f71a9"
     },
     {
@@ -2847,7 +2838,7 @@
       "author": "Nightline Rush / mars-tw",
       "source": "tools/modules/modules.py",
       "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
-      "sha256": "13512867f391b8d56993ad05a23db27434eccb4abcf72d2104adc10d59ec46cd",
+      "sha256": "f505d6fd4fa6a34d1a28dd2d0377ae88e14b984c42e01063a6215583e698bb5d",
       "sourceSha256": "7d0ab8d88ab41ce30d4c0a8be0ae2211effe46b006686e3d329d1dd11d8f71a9"
     },
     {
@@ -2856,7 +2847,7 @@
       "author": "Nightline Rush / mars-tw",
       "source": "tools/modules/modules.py",
       "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
-      "sha256": "16cbe9bb732deccb2f4cd59f69857001250e3e6cd01155c361016258d2645b76",
+      "sha256": "ed0fc05f3ec6cee7289bdfc1a31f64fc6ca0bc9d75597084ba14fc87441b1f15",
       "sourceSha256": "7d0ab8d88ab41ce30d4c0a8be0ae2211effe46b006686e3d329d1dd11d8f71a9"
     },
     {
@@ -2865,7 +2856,7 @@
       "author": "Nightline Rush / mars-tw",
       "source": "tools/modules/modules.py",
       "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
-      "sha256": "22763fb6e0a21c7265a98e49b8c584bf0ee939aaa80c72a02f487135425f8d76",
+      "sha256": "a7c21ca4c6f14a77f5fc60a3bd5904260e54fbdfe9e43208a20e153959c9987e",
       "sourceSha256": "7d0ab8d88ab41ce30d4c0a8be0ae2211effe46b006686e3d329d1dd11d8f71a9"
     },
     {
@@ -2874,7 +2865,7 @@
       "author": "Nightline Rush / mars-tw",
       "source": "tools/modules/modules.py",
       "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
-      "sha256": "cc904558ff20cfc9126ce462853bc056fbe2f370e6fdcd4f6095cafb4586db07",
+      "sha256": "ccb0e40b8171f5031e2af2a14cfd7227763aa3c6707a2357524c08ad90774abe",
       "sourceSha256": "7d0ab8d88ab41ce30d4c0a8be0ae2211effe46b006686e3d329d1dd11d8f71a9"
     },
     {
@@ -2892,7 +2883,7 @@
       "author": "Nightline Rush / mars-tw",
       "source": "tools/modules/modules.py",
       "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
-      "sha256": "8b43577927d74f22200405dbdfee867680906cee7d8ff2cc6bb203a99ff627bf",
+      "sha256": "f1e555966c18303bcf8fa952ebf092929ea553a10df9f593637a53eed72675bf",
       "sourceSha256": "7d0ab8d88ab41ce30d4c0a8be0ae2211effe46b006686e3d329d1dd11d8f71a9"
     },
     {
@@ -2901,7 +2892,7 @@
       "author": "Nightline Rush / mars-tw",
       "source": "tools/modules/modules.py",
       "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
-      "sha256": "f3314d8095dc28b9647a360f286cfeb137bd74b77a0eb310912c56500f65c0e2",
+      "sha256": "457db0822b0b86c1053f9fd981782743cd993ce0e34f2a9eb5ed5835727094be",
       "sourceSha256": "7d0ab8d88ab41ce30d4c0a8be0ae2211effe46b006686e3d329d1dd11d8f71a9"
     },
     {
@@ -2928,7 +2919,7 @@
       "author": "Nightline Rush / mars-tw",
       "source": "tools/modules/modules.py",
       "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
-      "sha256": "10f1e7d1bb3d018e814b77b3a91ec9d202386d8c7ed968a8dae240d2c655540d",
+      "sha256": "4905a372a529deb9830a1de85c02081d4ef4f5a8ea65589ed80917c18a01af77",
       "sourceSha256": "7d0ab8d88ab41ce30d4c0a8be0ae2211effe46b006686e3d329d1dd11d8f71a9"
     },
     {
@@ -2955,7 +2946,7 @@
       "author": "Nightline Rush / mars-tw",
       "source": "tools/modules/modules.py",
       "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
-      "sha256": "969d82e34c626769b60397e705d9ad1e48851aed4eabc5f1467bc7fe4bf04649",
+      "sha256": "bfdd8d0460496267dbcdaf7803fc7ba1eb23bcabb803c7e8cfb3e82e347418bf",
       "sourceSha256": "7d0ab8d88ab41ce30d4c0a8be0ae2211effe46b006686e3d329d1dd11d8f71a9"
     },
     {
@@ -2964,7 +2955,7 @@
       "author": "Nightline Rush / mars-tw",
       "source": "tools/modules/modules.py",
       "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
-      "sha256": "ade3a5fce1a3980e35d201d1bcdd7afa60327b68ebbd02b13e124ad45457f83a",
+      "sha256": "69120a269b38a30922b72027c504729a44ed40a994cb6990f0d867525591ad21",
       "sourceSha256": "7d0ab8d88ab41ce30d4c0a8be0ae2211effe46b006686e3d329d1dd11d8f71a9"
     },
     {
@@ -2973,7 +2964,7 @@
       "author": "Nightline Rush / mars-tw",
       "source": "tools/modules/modules.py",
       "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
-      "sha256": "47c271467b59eea2db820e03427531f272b80fd40a730fc0d3ce62e369ec5457",
+      "sha256": "d5bc91b3e751686d599f5d907f6d44ca816f061bee74a9fbdc48b144d166e231",
       "sourceSha256": "7d0ab8d88ab41ce30d4c0a8be0ae2211effe46b006686e3d329d1dd11d8f71a9"
     },
     {
@@ -2991,7 +2982,7 @@
       "author": "Nightline Rush / mars-tw",
       "source": "tools/modules/modules.py",
       "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
-      "sha256": "0c9a413ea30b3abad924955a281004cfc57eff0f3ee9f3fb3c93c63876a86bf0",
+      "sha256": "9630cc5b7b216b3d01a3a8732a6786bca5e601688d2a7093a761b8a345517d16",
       "sourceSha256": "7d0ab8d88ab41ce30d4c0a8be0ae2211effe46b006686e3d329d1dd11d8f71a9"
     },
     {
@@ -3000,7 +2991,7 @@
       "author": "Nightline Rush / mars-tw",
       "source": "tools/modules/modules.py",
       "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
-      "sha256": "1ba2733a8921210998223bbb7581d9440516115198baa4f9639f8f181ab7a0c2",
+      "sha256": "64b5f95dc12836967ef296429a986b6f29d87407208524c7a080e7b3734b534c",
       "sourceSha256": "7d0ab8d88ab41ce30d4c0a8be0ae2211effe46b006686e3d329d1dd11d8f71a9"
     },
     {
@@ -3036,7 +3027,7 @@
       "author": "Nightline Rush / mars-tw",
       "source": "tools/modules/modules.py",
       "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
-      "sha256": "16c4c64da4b38545eb67e9a9e5aa98611bb8dc713052c322a9157c658063ee60",
+      "sha256": "afdd7eb918d8a95be2e045278cb7a21878e9b16e4543269642a5657f690d2d7d",
       "sourceSha256": "7d0ab8d88ab41ce30d4c0a8be0ae2211effe46b006686e3d329d1dd11d8f71a9"
     },
     {
@@ -3063,7 +3054,7 @@
       "author": "Nightline Rush / mars-tw",
       "source": "tools/modules/modules.py",
       "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
-      "sha256": "2b7dc83fa92a735939b7009a9c7fe3cad9edef1ab068f251a6435dddce06f904",
+      "sha256": "ed298e3d47c48ec41b735cfc94fc3d0c22621f8f54b9c3a30a5201a2b8bb235a",
       "sourceSha256": "7d0ab8d88ab41ce30d4c0a8be0ae2211effe46b006686e3d329d1dd11d8f71a9"
     },
     {
@@ -3072,7 +3063,7 @@
       "author": "Nightline Rush / mars-tw",
       "source": "tools/modules/modules.py",
       "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
-      "sha256": "752312775897f37ae1e3dd354c2f118857d718a695630eefcb291f2086a75037",
+      "sha256": "2b87f3381e7ad030bbbf69a679db41c9a015a935fa69aaa0d026911efaf876a2",
       "sourceSha256": "7d0ab8d88ab41ce30d4c0a8be0ae2211effe46b006686e3d329d1dd11d8f71a9"
     },
     {
@@ -3081,7 +3072,7 @@
       "author": "Nightline Rush / mars-tw",
       "source": "tools/modules/modules.py",
       "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
-      "sha256": "95d6d3963d2d65ecbf136e1b4a212147fe489a19857c989dcd3d0cd60e05826c",
+      "sha256": "ff2f5ce55ee778658ca4cead33a3c285411a5c965db7cf381da557eed13526c0",
       "sourceSha256": "7d0ab8d88ab41ce30d4c0a8be0ae2211effe46b006686e3d329d1dd11d8f71a9"
     },
     {
@@ -3108,7 +3099,7 @@
       "author": "Nightline Rush / mars-tw",
       "source": "tools/modules/modules.py",
       "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
-      "sha256": "2e43b0592beee0d9fbaac077d32cf238f0bfb91c93206b103bd1df2093ef66bf",
+      "sha256": "e17ff47f45ff980b740d43b158deb21cb2c5400a035646872f6a58dbdecddeb1",
       "sourceSha256": "7d0ab8d88ab41ce30d4c0a8be0ae2211effe46b006686e3d329d1dd11d8f71a9"
     },
     {
@@ -3117,7 +3108,7 @@
       "author": "Nightline Rush / mars-tw",
       "source": "tools/modules/modules.py",
       "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
-      "sha256": "7cac7914b1e675c3a9c29e54f713cd49f8e706c3f4671462ecb92264f8249aaf",
+      "sha256": "12b71d5e8d7b32d2e8752ff7c08e9c879fbb63d4733ef5d73859286097720478",
       "sourceSha256": "7d0ab8d88ab41ce30d4c0a8be0ae2211effe46b006686e3d329d1dd11d8f71a9"
     },
     {
@@ -3126,7 +3117,7 @@
       "author": "Nightline Rush / mars-tw",
       "source": "tools/modules/modules.py",
       "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
-      "sha256": "e14108ae15191431c863f5ceedeee464165b658946f9986af314f12b1437450d",
+      "sha256": "05f4bc3e47c4dd542ca4f1a94862fed6e11502a059d8afdba7c136681e99f4dc",
       "sourceSha256": "7d0ab8d88ab41ce30d4c0a8be0ae2211effe46b006686e3d329d1dd11d8f71a9"
     },
     {
@@ -3144,7 +3135,7 @@
       "author": "Nightline Rush / mars-tw",
       "source": "tools/modules/modules.py",
       "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
-      "sha256": "74cda5bb2c91f4e745411fc142900777f7d4cba428d599c6f362fe4ff8e48d65",
+      "sha256": "b68d9e7bab5b944e55d2dfbc5e2403f84f23ad1c4590f8a9e8225058efa38139",
       "sourceSha256": "7d0ab8d88ab41ce30d4c0a8be0ae2211effe46b006686e3d329d1dd11d8f71a9"
     },
     {
@@ -3153,7 +3144,7 @@
       "author": "Nightline Rush / mars-tw",
       "source": "tools/modules/modules.py",
       "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
-      "sha256": "34690311b3a51276408221e8442b67e359942b715ce144da7a11dd5748c85840",
+      "sha256": "f1caab6417e5be320f0a1a4baa09440877cc251959fea3b60927054d6dd31eb1",
       "sourceSha256": "7d0ab8d88ab41ce30d4c0a8be0ae2211effe46b006686e3d329d1dd11d8f71a9"
     },
     {
@@ -3162,7 +3153,7 @@
       "author": "Nightline Rush / mars-tw",
       "source": "tools/modules/modules.py",
       "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
-      "sha256": "0e56b3311df4ec26ff2c7ebd360556602a3a890e0854ac00e9a3207c084a4408",
+      "sha256": "0bb9c01bc748b165f30823de1add4cf4b16943d8a04bb359698827a4f15b5080",
       "sourceSha256": "7d0ab8d88ab41ce30d4c0a8be0ae2211effe46b006686e3d329d1dd11d8f71a9"
     },
     {
@@ -3171,7 +3162,7 @@
       "author": "Nightline Rush / mars-tw",
       "source": "tools/modules/modules.py",
       "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
-      "sha256": "7cac824976235a82ba0990f073a6f91d0468a793d78c8ae18b563886bb4ab80b",
+      "sha256": "055951dad647e25a32160923b480f1515973528b536897688a2b3efb330eb71c",
       "sourceSha256": "7d0ab8d88ab41ce30d4c0a8be0ae2211effe46b006686e3d329d1dd11d8f71a9"
     },
     {
@@ -3207,7 +3198,7 @@
       "author": "Nightline Rush / mars-tw",
       "source": "tools/modules/modules.py",
       "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
-      "sha256": "0b3069d456b7afe444792e4c3efa0dd99c074901a297f1d61c2cdd5a79ecb561",
+      "sha256": "3a510dae1b94ba4259447e8c29918e89d5acc63c2ea101b29fccbc519153b007",
       "sourceSha256": "7d0ab8d88ab41ce30d4c0a8be0ae2211effe46b006686e3d329d1dd11d8f71a9"
     },
     {
@@ -3216,7 +3207,7 @@
       "author": "Nightline Rush / mars-tw",
       "source": "tools/modules/modules.py",
       "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
-      "sha256": "88d6dd3f48ed2b1b142a877646e5cc3bc83e9aa2856a3004e1fc473084ba3c59",
+      "sha256": "560b05894d1a8a0aa8dde2ded0217324dd848efb462f3cc03231118260b4e6c3",
       "sourceSha256": "7d0ab8d88ab41ce30d4c0a8be0ae2211effe46b006686e3d329d1dd11d8f71a9"
     },
     {
@@ -3234,7 +3225,7 @@
       "author": "Nightline Rush / mars-tw",
       "source": "tools/modules/modules.py",
       "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
-      "sha256": "77f3b56fdc2ad09cddf01069245c8c34ddd0dc58e4481ffae2fcc56b18e513b6",
+      "sha256": "5e6cd5cdef83d637bb474e35a91ea3e078145bf7d4f22b086054736f54aea55b",
       "sourceSha256": "7d0ab8d88ab41ce30d4c0a8be0ae2211effe46b006686e3d329d1dd11d8f71a9"
     },
     {
@@ -3279,7 +3270,7 @@
       "author": "Nightline Rush / mars-tw",
       "source": "tools/modules/modules.py",
       "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
-      "sha256": "8fcbe0d440fa91d81a2030d83106e4f1651c278c5138f3af6a9454b937d0617b",
+      "sha256": "08495cb8695d3db0ad272ebd656a2246a2afda37cba75f8160d807d12953509e",
       "sourceSha256": "7d0ab8d88ab41ce30d4c0a8be0ae2211effe46b006686e3d329d1dd11d8f71a9"
     },
     {
@@ -3315,7 +3306,7 @@
       "author": "Nightline Rush / mars-tw",
       "source": "tools/modules/modules.py",
       "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
-      "sha256": "98a4d26c0eca41bd1fd4c83011cce2d2366a2d70b5de47ee80cd6308f07dd1ad",
+      "sha256": "8343255cc840314c7c08a07047988bac0db5171613d7e673e8fd36c47a767ca5",
       "sourceSha256": "7d0ab8d88ab41ce30d4c0a8be0ae2211effe46b006686e3d329d1dd11d8f71a9"
     },
     {
@@ -3324,7 +3315,7 @@
       "author": "Nightline Rush / mars-tw",
       "source": "tools/modules/modules.py",
       "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
-      "sha256": "9f165a9248712f88c3c4fb7d8f4542883eefc8c09055a118da56b35f1500e62d",
+      "sha256": "e5d63dac4d92a248da12a74bcd543256ba9292a1d03c6e356ae0afc095fd360c",
       "sourceSha256": "7d0ab8d88ab41ce30d4c0a8be0ae2211effe46b006686e3d329d1dd11d8f71a9"
     },
     {
@@ -3333,7 +3324,7 @@
       "author": "Nightline Rush / mars-tw",
       "source": "tools/modules/modules.py",
       "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
-      "sha256": "04ab5106e667bfdaf811290d64a235ff2fb86b3f071bda4b6ebad93d99e62cdc",
+      "sha256": "e8f21d38dffd65a1cb401498b36c8189523152d6884222b93b2d1170d609553d",
       "sourceSha256": "7d0ab8d88ab41ce30d4c0a8be0ae2211effe46b006686e3d329d1dd11d8f71a9"
     },
     {
@@ -3360,7 +3351,7 @@
       "author": "Nightline Rush / mars-tw",
       "source": "tools/modules/modules.py",
       "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
-      "sha256": "cfa2c1d8c37559ee0de549c35ff68d76b79f8381d674852f30561cf5d5050794",
+      "sha256": "d10709bb536b65e081989b60c16c456b3e68845044b2c4727f7c30352dab514c",
       "sourceSha256": "7d0ab8d88ab41ce30d4c0a8be0ae2211effe46b006686e3d329d1dd11d8f71a9"
     },
     {
@@ -3378,7 +3369,7 @@
       "author": "Nightline Rush / mars-tw",
       "source": "tools/modules/modules.py",
       "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
-      "sha256": "4945217e442ae36a03ff6cf4d2dd402c0039da0be0e87f25c2a3128befaed3c0",
+      "sha256": "42de23ee77ae3956dfe99275a887174d126c2b37be6286da1ca68c056ffcd2bc",
       "sourceSha256": "7d0ab8d88ab41ce30d4c0a8be0ae2211effe46b006686e3d329d1dd11d8f71a9"
     },
     {
@@ -3405,7 +3396,7 @@
       "author": "Nightline Rush / mars-tw",
       "source": "tools/modules/modules.py",
       "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
-      "sha256": "a5e4c4bc1cbf0e5a9fa3b7632dedcd701bfe12aba9f61fbcebb8257adada58d8",
+      "sha256": "d03720d9cb68887737783caf55b45f814fab65ec3a6c8a50da6946fd649fb9b4",
       "sourceSha256": "7d0ab8d88ab41ce30d4c0a8be0ae2211effe46b006686e3d329d1dd11d8f71a9"
     },
     {
@@ -3414,7 +3405,7 @@
       "author": "Nightline Rush / mars-tw",
       "source": "tools/modules/modules.py",
       "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
-      "sha256": "bccbd88b985134d69572cddafe7c14450450c348d17739c71123e5fd4c0f7811",
+      "sha256": "67ccaacf11c6b3e4a299c648c09c4481429a0b0691a212f6823fc36f5b82dfb8",
       "sourceSha256": "7d0ab8d88ab41ce30d4c0a8be0ae2211effe46b006686e3d329d1dd11d8f71a9"
     },
     {
@@ -3432,7 +3423,7 @@
       "author": "Nightline Rush / mars-tw",
       "source": "tools/modules/modules.py",
       "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
-      "sha256": "357e145eaa59adf9e3b7cce0f2af46f79d2026df7d2703e587f7731257ad8ef6",
+      "sha256": "9d7fef2de68d745c23f58c5c427c9aaa44f339a3dd54265ef2d18f7cbf47d3a1",
       "sourceSha256": "7d0ab8d88ab41ce30d4c0a8be0ae2211effe46b006686e3d329d1dd11d8f71a9"
     },
     {
@@ -3441,7 +3432,7 @@
       "author": "Nightline Rush / mars-tw",
       "source": "tools/modules/modules.py",
       "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
-      "sha256": "453d4e15d304e0869f87ad3a8f462fda956fbfb0e7a245a7b12f87172f621cd8",
+      "sha256": "c63caad85a03d05a9ff560ff0512539faeb6bb49bce09d3f8c437abd906f1c7f",
       "sourceSha256": "7d0ab8d88ab41ce30d4c0a8be0ae2211effe46b006686e3d329d1dd11d8f71a9"
     },
     {
@@ -3450,7 +3441,7 @@
       "author": "Nightline Rush / mars-tw",
       "source": "tools/modules/modules.py",
       "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
-      "sha256": "1823d522fd9b967e3e2646fc6a335be7bc607c0fd27ed48da92db6cbc4468c94",
+      "sha256": "160df06cd329257a6069c93e562284354775f586462f350fe24875fec3ada3bb",
       "sourceSha256": "7d0ab8d88ab41ce30d4c0a8be0ae2211effe46b006686e3d329d1dd11d8f71a9"
     },
     {
@@ -3459,7 +3450,7 @@
       "author": "Nightline Rush / mars-tw",
       "source": "tools/modules/modules.py",
       "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
-      "sha256": "22c0398823747efa9f1f92ec87272f538a23785f4bdc6717f869e2399b08bc29",
+      "sha256": "99063397e41bd128d6a5c55a1f429de9a133d3023c3595b426e7cd5e6479e9e3",
       "sourceSha256": "7d0ab8d88ab41ce30d4c0a8be0ae2211effe46b006686e3d329d1dd11d8f71a9"
     },
     {
@@ -3486,7 +3477,7 @@
       "author": "Nightline Rush / mars-tw",
       "source": "tools/modules/modules.py",
       "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
-      "sha256": "dda6e1645f590efb4f2d8d40de20e071ab792609ac09a3e71f667e8415cd0b86",
+      "sha256": "abda6796ecd30f25f46ab90eeecc5a6c2f7eddc1c7f1b30c05da90d1cfb300d1",
       "sourceSha256": "7d0ab8d88ab41ce30d4c0a8be0ae2211effe46b006686e3d329d1dd11d8f71a9"
     },
     {
@@ -3495,7 +3486,7 @@
       "author": "Nightline Rush / mars-tw",
       "source": "tools/modules/modules.py",
       "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
-      "sha256": "0aaa4686879f0671b7e63e93eacd7e2c74db821f426872b29298b7a1a5a76261",
+      "sha256": "5a9172c5668d2364719555f6035e3d7729457320beaaa9245e17e33f97437759",
       "sourceSha256": "7d0ab8d88ab41ce30d4c0a8be0ae2211effe46b006686e3d329d1dd11d8f71a9"
     },
     {
@@ -3504,7 +3495,7 @@
       "author": "Nightline Rush / mars-tw",
       "source": "tools/modules/modules.py",
       "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
-      "sha256": "1797276442e11ddaf64eb31d8e00480be83b691895ef6480fe268116d0296bbd",
+      "sha256": "a3097db1f8d19d3fbc3adc600a1434a7350d9735e84f5c05f5e29ebe7ba99d95",
       "sourceSha256": "7d0ab8d88ab41ce30d4c0a8be0ae2211effe46b006686e3d329d1dd11d8f71a9"
     },
     {
@@ -3522,7 +3513,7 @@
       "author": "Nightline Rush / mars-tw",
       "source": "tools/modules/modules.py",
       "rebuild": "Assemble from Fleet 18 and original accessory geometry as in docs/MODULES.md",
-      "sha256": "d04d2084dec56c5cb910abeebc75227b97ab2a2068c177fd0f089bf5a06d4eb6",
+      "sha256": "ae2e95c76d0cc320ff15b8c1bac469d21f29d25380a88ab9419d4b32c34fcf67",
       "sourceSha256": "7d0ab8d88ab41ce30d4c0a8be0ae2211effe46b006686e3d329d1dd11d8f71a9"
     },
     {
@@ -3603,7 +3594,7 @@
       "author": "Nightline Rush / mars-tw",
       "license": "CC-BY-SA-4.0",
       "rebuild": "Run tools/black21/bake.py and tools/black21/rigs.py after Blender GLB export.",
-      "sha256": "bb83395495f0e5f6df6fbba4effc8ec19203e7974ef9e0feac3454071a21cfcd",
+      "sha256": "45c435022cd94171a3108c429dcdc66a15640035c48d5c82b4132eb6638c09ad",
       "sourceSha256": "0e505b39a01d38692715272fa1783108bd3126d0737b3eb36f4686d7b1a2995d"
     },
     {
@@ -3639,7 +3630,7 @@
       "author": "Nightline Rush / mars-tw",
       "license": "CC-BY-SA-4.0",
       "rebuild": "Run tools/black21/bake.py and tools/black21/rigs.py after Blender GLB export.",
-      "sha256": "8295f32e26a858fcd34f9021ca9a7c2352f3cd07129125e46019b6f743ade4cf",
+      "sha256": "1a5a3f7320457a663fe0d3879ca0aa5027e54963f5abe7cd2c5a86219d276047",
       "sourceSha256": "0e505b39a01d38692715272fa1783108bd3126d0737b3eb36f4686d7b1a2995d"
     },
     {
@@ -3711,7 +3702,7 @@
       "author": "Nightline Rush / mars-tw",
       "license": "CC-BY-SA-4.0",
       "rebuild": "Run tools/black21/bake.py and tools/black21/rigs.py after Blender GLB export.",
-      "sha256": "6d7c487f3f75ef76d7ab309070e66e15d99fe8f6dddfca658c9eeff714fd60fd",
+      "sha256": "f8453dd62be55b56ef3282d48aecc7d063653b27eac37f94459b80909136d04b",
       "sourceSha256": "0e505b39a01d38692715272fa1783108bd3126d0737b3eb36f4686d7b1a2995d"
     },
     {
@@ -3747,7 +3738,7 @@
       "author": "Nightline Rush / mars-tw",
       "license": "CC-BY-SA-4.0",
       "rebuild": "Run tools/black21/bake.py and tools/black21/rigs.py after Blender GLB export.",
-      "sha256": "6753cd9a722c229d42e8057d508e88549ceec7fe8e03b2da57c2804f42550f1b",
+      "sha256": "6fd6e7f704ffd0669453cfcbb0a2a47df19301308dd1aa51b327690f84251edf",
       "sourceSha256": "0e505b39a01d38692715272fa1783108bd3126d0737b3eb36f4686d7b1a2995d"
     },
     {
@@ -3783,7 +3774,7 @@
       "author": "Nightline Rush / mars-tw",
       "license": "CC-BY-SA-4.0",
       "rebuild": "Run tools/black21/bake.py and tools/black21/rigs.py after Blender GLB export.",
-      "sha256": "49d128d3839b6bd3fcd74f1af5dd7479aa44354b591b7ea47a4ee738eee40d2d",
+      "sha256": "26d93c6b95fcf4fd35e0453e4b2bf43614c4679864337dca7dcf074736a794b2",
       "sourceSha256": "0e505b39a01d38692715272fa1783108bd3126d0737b3eb36f4686d7b1a2995d"
     },
     {
@@ -3855,7 +3846,7 @@
       "author": "Nightline Rush / mars-tw",
       "license": "CC-BY-SA-4.0",
       "rebuild": "Run tools/black21/bake.py and tools/black21/rigs.py after Blender GLB export.",
-      "sha256": "91b21930e98348e9e2203f1f7613d3cdbc569995318fda45f06d12257296c780",
+      "sha256": "3cf97cad14720cfb503c0302a88363cc293f8cd006906572cd9fa8852385015a",
       "sourceSha256": "0e505b39a01d38692715272fa1783108bd3126d0737b3eb36f4686d7b1a2995d"
     },
     {
@@ -4433,6 +4424,1176 @@
       "rebuild": "Measured from the showroom models with tools/ui/lamps.py.",
       "sha256": "f104a6ee4a997d38c37942d16cc288e0200678ff759be3e4920eef5d6d15d9c6",
       "sourceSha256": "af92f28de92ec84321eb51395fd80ddcdb9fbe241ec490143e39b35ec5aec83d"
+    },
+    {
+      "path": "app/audio/night/audio.json",
+      "source": "skins/source/sounds.json",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw, with CC0 recordings by Kenney and Joseph SARDIN",
+      "rebuild": "Layered from the CC0 recordings, EzAudio clips and synthesis steps listed per sound in skins/source/sounds.json.",
+      "sha256": "bc91aa3d1486c047c23cd704e2e2d3ceff33c19096abcc97da455290fedc5ecb",
+      "sourceSha256": "47a2cbbe0b8f842cdd10df47ba899e4ed5925879c0fab19c1b28dca95555cfc1"
+    },
+    {
+      "path": "app/audio/night/backfire_1.ogg",
+      "source": "skins/source/sounds.json",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw, with CC0 recordings by Kenney and Joseph SARDIN",
+      "rebuild": "Layered from the CC0 recordings, EzAudio clips and synthesis steps listed per sound in skins/source/sounds.json.",
+      "sha256": "4c9da8c960ace6193adb75c5f3140ecbe7e42391db3e8188e430dad78bf7c96f",
+      "sourceSha256": "47a2cbbe0b8f842cdd10df47ba899e4ed5925879c0fab19c1b28dca95555cfc1"
+    },
+    {
+      "path": "app/audio/night/backfire_2.ogg",
+      "source": "skins/source/sounds.json",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw, with CC0 recordings by Kenney and Joseph SARDIN",
+      "rebuild": "Layered from the CC0 recordings, EzAudio clips and synthesis steps listed per sound in skins/source/sounds.json.",
+      "sha256": "4ce697381d3df7ef6679637a304d1d72a4c2b8cadf8a740dac1b97e29d7b5ebe",
+      "sourceSha256": "47a2cbbe0b8f842cdd10df47ba899e4ed5925879c0fab19c1b28dca95555cfc1"
+    },
+    {
+      "path": "app/audio/night/backfire_3.ogg",
+      "source": "skins/source/sounds.json",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw, with CC0 recordings by Kenney and Joseph SARDIN",
+      "rebuild": "Layered from the CC0 recordings, EzAudio clips and synthesis steps listed per sound in skins/source/sounds.json.",
+      "sha256": "7022aab9edae6ef30e8c8f644f9dc29d4e5f297165c75e2fbc2be00e47d97856",
+      "sourceSha256": "47a2cbbe0b8f842cdd10df47ba899e4ed5925879c0fab19c1b28dca95555cfc1"
+    },
+    {
+      "path": "app/audio/night/backfire_4.ogg",
+      "source": "skins/source/sounds.json",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw, with CC0 recordings by Kenney and Joseph SARDIN",
+      "rebuild": "Layered from the CC0 recordings, EzAudio clips and synthesis steps listed per sound in skins/source/sounds.json.",
+      "sha256": "b3bb90df408dce9d18c478e1bcbf480b4ef78558a58ea50e42c5166f9dcb08cf",
+      "sourceSha256": "47a2cbbe0b8f842cdd10df47ba899e4ed5925879c0fab19c1b28dca95555cfc1"
+    },
+    {
+      "path": "app/audio/night/boost_1.ogg",
+      "source": "skins/source/sounds.json",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw, with CC0 recordings by Kenney and Joseph SARDIN",
+      "rebuild": "Layered from the CC0 recordings, EzAudio clips and synthesis steps listed per sound in skins/source/sounds.json.",
+      "sha256": "32341b20d0e615ffe31fc81c154a06b4efee9a9dbfc7babfa39a41eb65994f0b",
+      "sourceSha256": "47a2cbbe0b8f842cdd10df47ba899e4ed5925879c0fab19c1b28dca95555cfc1"
+    },
+    {
+      "path": "app/audio/night/boost_2.ogg",
+      "source": "skins/source/sounds.json",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw, with CC0 recordings by Kenney and Joseph SARDIN",
+      "rebuild": "Layered from the CC0 recordings, EzAudio clips and synthesis steps listed per sound in skins/source/sounds.json.",
+      "sha256": "cbbfff869d64a99842071499a3ed728d2bc9717d0e2cb5ecb09e2aae23dea163",
+      "sourceSha256": "47a2cbbe0b8f842cdd10df47ba899e4ed5925879c0fab19c1b28dca95555cfc1"
+    },
+    {
+      "path": "app/audio/night/boost_3.ogg",
+      "source": "skins/source/sounds.json",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw, with CC0 recordings by Kenney and Joseph SARDIN",
+      "rebuild": "Layered from the CC0 recordings, EzAudio clips and synthesis steps listed per sound in skins/source/sounds.json.",
+      "sha256": "a9006d1acaf8d570897d39d16f44acce92fd200024cb6761e2db01d7dd977cb7",
+      "sourceSha256": "47a2cbbe0b8f842cdd10df47ba899e4ed5925879c0fab19c1b28dca95555cfc1"
+    },
+    {
+      "path": "app/audio/night/brake_1.ogg",
+      "source": "skins/source/sounds.json",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw, with CC0 recordings by Kenney and Joseph SARDIN",
+      "rebuild": "Layered from the CC0 recordings, EzAudio clips and synthesis steps listed per sound in skins/source/sounds.json.",
+      "sha256": "a69aa2f2b683c3377b4437ee9ff190f8d9620cc2e3338b8ecd9743b704a2e2db",
+      "sourceSha256": "47a2cbbe0b8f842cdd10df47ba899e4ed5925879c0fab19c1b28dca95555cfc1"
+    },
+    {
+      "path": "app/audio/night/brake_2.ogg",
+      "source": "skins/source/sounds.json",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw, with CC0 recordings by Kenney and Joseph SARDIN",
+      "rebuild": "Layered from the CC0 recordings, EzAudio clips and synthesis steps listed per sound in skins/source/sounds.json.",
+      "sha256": "9ab20fafb65ac313a7ed6e5402adea07443018160299f9b33ff2104c34a7d470",
+      "sourceSha256": "47a2cbbe0b8f842cdd10df47ba899e4ed5925879c0fab19c1b28dca95555cfc1"
+    },
+    {
+      "path": "app/audio/night/brake_3.ogg",
+      "source": "skins/source/sounds.json",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw, with CC0 recordings by Kenney and Joseph SARDIN",
+      "rebuild": "Layered from the CC0 recordings, EzAudio clips and synthesis steps listed per sound in skins/source/sounds.json.",
+      "sha256": "d304a1d72320c00ad8552de7b2e300224b608a4516ec5fbec899ce6553a845a2",
+      "sourceSha256": "47a2cbbe0b8f842cdd10df47ba899e4ed5925879c0fab19c1b28dca95555cfc1"
+    },
+    {
+      "path": "app/audio/night/car_door_1.ogg",
+      "source": "skins/source/sounds.json",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw, with CC0 recordings by Kenney and Joseph SARDIN",
+      "rebuild": "Layered from the CC0 recordings, EzAudio clips and synthesis steps listed per sound in skins/source/sounds.json.",
+      "sha256": "10858de287ac50472775f30c74dd20a3e7b18302abaef09fcaf79c15fc47d681",
+      "sourceSha256": "47a2cbbe0b8f842cdd10df47ba899e4ed5925879c0fab19c1b28dca95555cfc1"
+    },
+    {
+      "path": "app/audio/night/car_door_2.ogg",
+      "source": "skins/source/sounds.json",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw, with CC0 recordings by Kenney and Joseph SARDIN",
+      "rebuild": "Layered from the CC0 recordings, EzAudio clips and synthesis steps listed per sound in skins/source/sounds.json.",
+      "sha256": "e39a1fad78649be117ed6de1e8cb4663f576227ade65e902c3e16e601fa975ac",
+      "sourceSha256": "47a2cbbe0b8f842cdd10df47ba899e4ed5925879c0fab19c1b28dca95555cfc1"
+    },
+    {
+      "path": "app/audio/night/car_door_3.ogg",
+      "source": "skins/source/sounds.json",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw, with CC0 recordings by Kenney and Joseph SARDIN",
+      "rebuild": "Layered from the CC0 recordings, EzAudio clips and synthesis steps listed per sound in skins/source/sounds.json.",
+      "sha256": "f082349de3de48289cb838ceea12e78962faf9c608cf4ef8b01bc40efb3a7fa9",
+      "sourceSha256": "47a2cbbe0b8f842cdd10df47ba899e4ed5925879c0fab19c1b28dca95555cfc1"
+    },
+    {
+      "path": "app/audio/night/charge_1_1.ogg",
+      "source": "skins/source/sounds.json",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw, with CC0 recordings by Kenney and Joseph SARDIN",
+      "rebuild": "Layered from the CC0 recordings, EzAudio clips and synthesis steps listed per sound in skins/source/sounds.json.",
+      "sha256": "215bd36f2411c1a5853aa4f9a14dece434226ac5a25f514997e42e1f48d89401",
+      "sourceSha256": "47a2cbbe0b8f842cdd10df47ba899e4ed5925879c0fab19c1b28dca95555cfc1"
+    },
+    {
+      "path": "app/audio/night/charge_1_2.ogg",
+      "source": "skins/source/sounds.json",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw, with CC0 recordings by Kenney and Joseph SARDIN",
+      "rebuild": "Layered from the CC0 recordings, EzAudio clips and synthesis steps listed per sound in skins/source/sounds.json.",
+      "sha256": "433b7538cc66496ece427c0c43392945d45019af788d509a322aecfa42e26248",
+      "sourceSha256": "47a2cbbe0b8f842cdd10df47ba899e4ed5925879c0fab19c1b28dca95555cfc1"
+    },
+    {
+      "path": "app/audio/night/charge_1_3.ogg",
+      "source": "skins/source/sounds.json",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw, with CC0 recordings by Kenney and Joseph SARDIN",
+      "rebuild": "Layered from the CC0 recordings, EzAudio clips and synthesis steps listed per sound in skins/source/sounds.json.",
+      "sha256": "d531862a62378ed8f99b3fb7cf1a4c5750495655bdc4bc9f1839d7f67d1f6f66",
+      "sourceSha256": "47a2cbbe0b8f842cdd10df47ba899e4ed5925879c0fab19c1b28dca95555cfc1"
+    },
+    {
+      "path": "app/audio/night/charge_2_1.ogg",
+      "source": "skins/source/sounds.json",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw, with CC0 recordings by Kenney and Joseph SARDIN",
+      "rebuild": "Layered from the CC0 recordings, EzAudio clips and synthesis steps listed per sound in skins/source/sounds.json.",
+      "sha256": "dfc0ecce0f96094a0151eee2e4bbc7bf29e1f8985ab2e9b6c8b5abd7c0e33919",
+      "sourceSha256": "47a2cbbe0b8f842cdd10df47ba899e4ed5925879c0fab19c1b28dca95555cfc1"
+    },
+    {
+      "path": "app/audio/night/charge_2_2.ogg",
+      "source": "skins/source/sounds.json",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw, with CC0 recordings by Kenney and Joseph SARDIN",
+      "rebuild": "Layered from the CC0 recordings, EzAudio clips and synthesis steps listed per sound in skins/source/sounds.json.",
+      "sha256": "28344ec3c5539d3f19e9f2d38650fbd9e1c6408805924a335b5374d2fb619666",
+      "sourceSha256": "47a2cbbe0b8f842cdd10df47ba899e4ed5925879c0fab19c1b28dca95555cfc1"
+    },
+    {
+      "path": "app/audio/night/charge_2_3.ogg",
+      "source": "skins/source/sounds.json",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw, with CC0 recordings by Kenney and Joseph SARDIN",
+      "rebuild": "Layered from the CC0 recordings, EzAudio clips and synthesis steps listed per sound in skins/source/sounds.json.",
+      "sha256": "ffd3439a54ff3e497fffea6c360495413053cbf6139ce7c48f851c9c62107c61",
+      "sourceSha256": "47a2cbbe0b8f842cdd10df47ba899e4ed5925879c0fab19c1b28dca95555cfc1"
+    },
+    {
+      "path": "app/audio/night/charge_3_1.ogg",
+      "source": "skins/source/sounds.json",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw, with CC0 recordings by Kenney and Joseph SARDIN",
+      "rebuild": "Layered from the CC0 recordings, EzAudio clips and synthesis steps listed per sound in skins/source/sounds.json.",
+      "sha256": "fe94b35462b4592008c4d5beec62c3f621f9ed4fd6022957d6df56174d65ce18",
+      "sourceSha256": "47a2cbbe0b8f842cdd10df47ba899e4ed5925879c0fab19c1b28dca95555cfc1"
+    },
+    {
+      "path": "app/audio/night/charge_3_2.ogg",
+      "source": "skins/source/sounds.json",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw, with CC0 recordings by Kenney and Joseph SARDIN",
+      "rebuild": "Layered from the CC0 recordings, EzAudio clips and synthesis steps listed per sound in skins/source/sounds.json.",
+      "sha256": "35a390d85a504807ac76e8ad6d96169e1069e8e7a23a46dcbbca8c81a5bed015",
+      "sourceSha256": "47a2cbbe0b8f842cdd10df47ba899e4ed5925879c0fab19c1b28dca95555cfc1"
+    },
+    {
+      "path": "app/audio/night/charge_3_3.ogg",
+      "source": "skins/source/sounds.json",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw, with CC0 recordings by Kenney and Joseph SARDIN",
+      "rebuild": "Layered from the CC0 recordings, EzAudio clips and synthesis steps listed per sound in skins/source/sounds.json.",
+      "sha256": "5cdffdb399d0d52d57e323bb7e1ddb658f710aa580797d25f8e4a699c4c7fa01",
+      "sourceSha256": "47a2cbbe0b8f842cdd10df47ba899e4ed5925879c0fab19c1b28dca95555cfc1"
+    },
+    {
+      "path": "app/audio/night/coin_1.ogg",
+      "source": "skins/source/sounds.json",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw, with CC0 recordings by Kenney and Joseph SARDIN",
+      "rebuild": "Layered from the CC0 recordings, EzAudio clips and synthesis steps listed per sound in skins/source/sounds.json.",
+      "sha256": "9135f7a6838dd872c2d8095381af456f9a0583a4465fed8fb4d0513519143dc9",
+      "sourceSha256": "47a2cbbe0b8f842cdd10df47ba899e4ed5925879c0fab19c1b28dca95555cfc1"
+    },
+    {
+      "path": "app/audio/night/coin_2.ogg",
+      "source": "skins/source/sounds.json",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw, with CC0 recordings by Kenney and Joseph SARDIN",
+      "rebuild": "Layered from the CC0 recordings, EzAudio clips and synthesis steps listed per sound in skins/source/sounds.json.",
+      "sha256": "501ca343f480fd5e92f8a3b9fba4cd645f4d25758c063cde21aa39cc076dde34",
+      "sourceSha256": "47a2cbbe0b8f842cdd10df47ba899e4ed5925879c0fab19c1b28dca95555cfc1"
+    },
+    {
+      "path": "app/audio/night/coin_3.ogg",
+      "source": "skins/source/sounds.json",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw, with CC0 recordings by Kenney and Joseph SARDIN",
+      "rebuild": "Layered from the CC0 recordings, EzAudio clips and synthesis steps listed per sound in skins/source/sounds.json.",
+      "sha256": "2f09fa0969e07bd6f9bbffb53906ad720fbbf3bf81f93755c7778808a2c69e59",
+      "sourceSha256": "47a2cbbe0b8f842cdd10df47ba899e4ed5925879c0fab19c1b28dca95555cfc1"
+    },
+    {
+      "path": "app/audio/night/coin_4.ogg",
+      "source": "skins/source/sounds.json",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw, with CC0 recordings by Kenney and Joseph SARDIN",
+      "rebuild": "Layered from the CC0 recordings, EzAudio clips and synthesis steps listed per sound in skins/source/sounds.json.",
+      "sha256": "c60a6601e7d27c68865e77305b0373a780440fc0626bcd3cdf59a7acd50deff0",
+      "sourceSha256": "47a2cbbe0b8f842cdd10df47ba899e4ed5925879c0fab19c1b28dca95555cfc1"
+    },
+    {
+      "path": "app/audio/night/coin_5.ogg",
+      "source": "skins/source/sounds.json",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw, with CC0 recordings by Kenney and Joseph SARDIN",
+      "rebuild": "Layered from the CC0 recordings, EzAudio clips and synthesis steps listed per sound in skins/source/sounds.json.",
+      "sha256": "39e03574b02be91fc86cb9e09b28cb8e412ae1a812d8521a310a3806bbb11e6e",
+      "sourceSha256": "47a2cbbe0b8f842cdd10df47ba899e4ed5925879c0fab19c1b28dca95555cfc1"
+    },
+    {
+      "path": "app/audio/night/cone_1.ogg",
+      "source": "skins/source/sounds.json",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw, with CC0 recordings by Kenney and Joseph SARDIN",
+      "rebuild": "Layered from the CC0 recordings, EzAudio clips and synthesis steps listed per sound in skins/source/sounds.json.",
+      "sha256": "2e5e756fed0eefb4a01af0fec8a3c9b505c46fedde97ea6a313a70da0a598228",
+      "sourceSha256": "47a2cbbe0b8f842cdd10df47ba899e4ed5925879c0fab19c1b28dca95555cfc1"
+    },
+    {
+      "path": "app/audio/night/cone_2.ogg",
+      "source": "skins/source/sounds.json",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw, with CC0 recordings by Kenney and Joseph SARDIN",
+      "rebuild": "Layered from the CC0 recordings, EzAudio clips and synthesis steps listed per sound in skins/source/sounds.json.",
+      "sha256": "f4180ff2474013cb8f517219334784cbf2d4a0e23eeed5a58fbdce23e19c68d0",
+      "sourceSha256": "47a2cbbe0b8f842cdd10df47ba899e4ed5925879c0fab19c1b28dca95555cfc1"
+    },
+    {
+      "path": "app/audio/night/cone_3.ogg",
+      "source": "skins/source/sounds.json",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw, with CC0 recordings by Kenney and Joseph SARDIN",
+      "rebuild": "Layered from the CC0 recordings, EzAudio clips and synthesis steps listed per sound in skins/source/sounds.json.",
+      "sha256": "65d7a60e2682783f5e60c4f18b3e2b69b938d219d4affdf9ad0f2f9af37dda81",
+      "sourceSha256": "47a2cbbe0b8f842cdd10df47ba899e4ed5925879c0fab19c1b28dca95555cfc1"
+    },
+    {
+      "path": "app/audio/night/count_go_1.ogg",
+      "source": "skins/source/sounds.json",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw, with CC0 recordings by Kenney and Joseph SARDIN",
+      "rebuild": "Layered from the CC0 recordings, EzAudio clips and synthesis steps listed per sound in skins/source/sounds.json.",
+      "sha256": "077c1025cfea151aa64d417ed17ddec1e0a4669ace4b327d53e6212b5daeeb4c",
+      "sourceSha256": "47a2cbbe0b8f842cdd10df47ba899e4ed5925879c0fab19c1b28dca95555cfc1"
+    },
+    {
+      "path": "app/audio/night/count_go_2.ogg",
+      "source": "skins/source/sounds.json",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw, with CC0 recordings by Kenney and Joseph SARDIN",
+      "rebuild": "Layered from the CC0 recordings, EzAudio clips and synthesis steps listed per sound in skins/source/sounds.json.",
+      "sha256": "ea8f0f364618bc6c7847bce4af72fa3a2dfb325169dfa210342cb3a5009d639b",
+      "sourceSha256": "47a2cbbe0b8f842cdd10df47ba899e4ed5925879c0fab19c1b28dca95555cfc1"
+    },
+    {
+      "path": "app/audio/night/count_go_3.ogg",
+      "source": "skins/source/sounds.json",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw, with CC0 recordings by Kenney and Joseph SARDIN",
+      "rebuild": "Layered from the CC0 recordings, EzAudio clips and synthesis steps listed per sound in skins/source/sounds.json.",
+      "sha256": "c67f5c4c345b635d2772696d12bc01844a5a8738c5677deea30a38432c5ddb1c",
+      "sourceSha256": "47a2cbbe0b8f842cdd10df47ba899e4ed5925879c0fab19c1b28dca95555cfc1"
+    },
+    {
+      "path": "app/audio/night/count_tick_1.ogg",
+      "source": "skins/source/sounds.json",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw, with CC0 recordings by Kenney and Joseph SARDIN",
+      "rebuild": "Layered from the CC0 recordings, EzAudio clips and synthesis steps listed per sound in skins/source/sounds.json.",
+      "sha256": "9ca3e3bcc5a6b633f16e08ee6fc2ccb0576a1f3aa63b7f814438b7d6b1c690d8",
+      "sourceSha256": "47a2cbbe0b8f842cdd10df47ba899e4ed5925879c0fab19c1b28dca95555cfc1"
+    },
+    {
+      "path": "app/audio/night/count_tick_2.ogg",
+      "source": "skins/source/sounds.json",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw, with CC0 recordings by Kenney and Joseph SARDIN",
+      "rebuild": "Layered from the CC0 recordings, EzAudio clips and synthesis steps listed per sound in skins/source/sounds.json.",
+      "sha256": "b45d276ea15f8c13c8041fcdd3b4238c2b981e4531562459cc64af7f9a5c420e",
+      "sourceSha256": "47a2cbbe0b8f842cdd10df47ba899e4ed5925879c0fab19c1b28dca95555cfc1"
+    },
+    {
+      "path": "app/audio/night/count_tick_3.ogg",
+      "source": "skins/source/sounds.json",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw, with CC0 recordings by Kenney and Joseph SARDIN",
+      "rebuild": "Layered from the CC0 recordings, EzAudio clips and synthesis steps listed per sound in skins/source/sounds.json.",
+      "sha256": "cd8c4a27a9e6f8a63a1c2283db4d7a0172a5644703efefbfe8906cb9e5887119",
+      "sourceSha256": "47a2cbbe0b8f842cdd10df47ba899e4ed5925879c0fab19c1b28dca95555cfc1"
+    },
+    {
+      "path": "app/audio/night/crash_heavy_1.ogg",
+      "source": "skins/source/sounds.json",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw, with CC0 recordings by Kenney and Joseph SARDIN",
+      "rebuild": "Layered from the CC0 recordings, EzAudio clips and synthesis steps listed per sound in skins/source/sounds.json.",
+      "sha256": "c53e208fc6e211c70d292a48d13510a326f1cea70578ae3a6cfacc8a42962a70",
+      "sourceSha256": "47a2cbbe0b8f842cdd10df47ba899e4ed5925879c0fab19c1b28dca95555cfc1"
+    },
+    {
+      "path": "app/audio/night/crash_heavy_2.ogg",
+      "source": "skins/source/sounds.json",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw, with CC0 recordings by Kenney and Joseph SARDIN",
+      "rebuild": "Layered from the CC0 recordings, EzAudio clips and synthesis steps listed per sound in skins/source/sounds.json.",
+      "sha256": "23dfb14e20229dfc8d84e6d6008dea389c59f2e4a6161406b49eb6a9b7c17f97",
+      "sourceSha256": "47a2cbbe0b8f842cdd10df47ba899e4ed5925879c0fab19c1b28dca95555cfc1"
+    },
+    {
+      "path": "app/audio/night/crash_heavy_3.ogg",
+      "source": "skins/source/sounds.json",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw, with CC0 recordings by Kenney and Joseph SARDIN",
+      "rebuild": "Layered from the CC0 recordings, EzAudio clips and synthesis steps listed per sound in skins/source/sounds.json.",
+      "sha256": "35ab67ef5bef09b86cdd4141024cd921198aa5fc3b29feea85ec9e203d194020",
+      "sourceSha256": "47a2cbbe0b8f842cdd10df47ba899e4ed5925879c0fab19c1b28dca95555cfc1"
+    },
+    {
+      "path": "app/audio/night/crash_heavy_4.ogg",
+      "source": "skins/source/sounds.json",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw, with CC0 recordings by Kenney and Joseph SARDIN",
+      "rebuild": "Layered from the CC0 recordings, EzAudio clips and synthesis steps listed per sound in skins/source/sounds.json.",
+      "sha256": "e4c4d6c5da4946be578cfd32c0c46c362141101ce3c354cb1dbd40fd563939fb",
+      "sourceSha256": "47a2cbbe0b8f842cdd10df47ba899e4ed5925879c0fab19c1b28dca95555cfc1"
+    },
+    {
+      "path": "app/audio/night/crash_light_1.ogg",
+      "source": "skins/source/sounds.json",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw, with CC0 recordings by Kenney and Joseph SARDIN",
+      "rebuild": "Layered from the CC0 recordings, EzAudio clips and synthesis steps listed per sound in skins/source/sounds.json.",
+      "sha256": "5104b43f3b48b0b0e105261cf83c6a5ff3a7bc852508ee23fe94ee2a0d9e826d",
+      "sourceSha256": "47a2cbbe0b8f842cdd10df47ba899e4ed5925879c0fab19c1b28dca95555cfc1"
+    },
+    {
+      "path": "app/audio/night/crash_light_2.ogg",
+      "source": "skins/source/sounds.json",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw, with CC0 recordings by Kenney and Joseph SARDIN",
+      "rebuild": "Layered from the CC0 recordings, EzAudio clips and synthesis steps listed per sound in skins/source/sounds.json.",
+      "sha256": "2e6ebdc72319806dc04666abb2d4f7924bffd1daa2ec9e5fe2e8d2d1e31c47ab",
+      "sourceSha256": "47a2cbbe0b8f842cdd10df47ba899e4ed5925879c0fab19c1b28dca95555cfc1"
+    },
+    {
+      "path": "app/audio/night/crash_light_3.ogg",
+      "source": "skins/source/sounds.json",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw, with CC0 recordings by Kenney and Joseph SARDIN",
+      "rebuild": "Layered from the CC0 recordings, EzAudio clips and synthesis steps listed per sound in skins/source/sounds.json.",
+      "sha256": "e24020aa7b3d17d14a4e3bb11a2912e9f760a2b4ea245c346fe34dd0a71d225c",
+      "sourceSha256": "47a2cbbe0b8f842cdd10df47ba899e4ed5925879c0fab19c1b28dca95555cfc1"
+    },
+    {
+      "path": "app/audio/night/crash_light_4.ogg",
+      "source": "skins/source/sounds.json",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw, with CC0 recordings by Kenney and Joseph SARDIN",
+      "rebuild": "Layered from the CC0 recordings, EzAudio clips and synthesis steps listed per sound in skins/source/sounds.json.",
+      "sha256": "ed3c20012b8d29e809dbb34452704772fc850a2e4d7eaa4128892d544f50df23",
+      "sourceSha256": "47a2cbbe0b8f842cdd10df47ba899e4ed5925879c0fab19c1b28dca95555cfc1"
+    },
+    {
+      "path": "app/audio/night/drift_end_1.ogg",
+      "source": "skins/source/sounds.json",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw, with CC0 recordings by Kenney and Joseph SARDIN",
+      "rebuild": "Layered from the CC0 recordings, EzAudio clips and synthesis steps listed per sound in skins/source/sounds.json.",
+      "sha256": "b9ab320d0e177d3b84de4ff0b00babe48f5aa632b4373a7a33506de0172833d8",
+      "sourceSha256": "47a2cbbe0b8f842cdd10df47ba899e4ed5925879c0fab19c1b28dca95555cfc1"
+    },
+    {
+      "path": "app/audio/night/drift_end_2.ogg",
+      "source": "skins/source/sounds.json",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw, with CC0 recordings by Kenney and Joseph SARDIN",
+      "rebuild": "Layered from the CC0 recordings, EzAudio clips and synthesis steps listed per sound in skins/source/sounds.json.",
+      "sha256": "d7c43b5dda1873cd8dfbcb112a36045fa93bcb3c5a640fca781342598ce5954c",
+      "sourceSha256": "47a2cbbe0b8f842cdd10df47ba899e4ed5925879c0fab19c1b28dca95555cfc1"
+    },
+    {
+      "path": "app/audio/night/drift_end_3.ogg",
+      "source": "skins/source/sounds.json",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw, with CC0 recordings by Kenney and Joseph SARDIN",
+      "rebuild": "Layered from the CC0 recordings, EzAudio clips and synthesis steps listed per sound in skins/source/sounds.json.",
+      "sha256": "f6133bf09ce197020c91769e040aa0a7c61e5db7bef916d6445ebfee83879aee",
+      "sourceSha256": "47a2cbbe0b8f842cdd10df47ba899e4ed5925879c0fab19c1b28dca95555cfc1"
+    },
+    {
+      "path": "app/audio/night/drift_loop.ogg",
+      "source": "skins/source/sounds.json",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw, with CC0 recordings by Kenney and Joseph SARDIN",
+      "rebuild": "Layered from the CC0 recordings, EzAudio clips and synthesis steps listed per sound in skins/source/sounds.json.",
+      "sha256": "6c149eafbd100267b09134e8faf71c8fb82aba0bb6975201ac1309324891b4f3",
+      "sourceSha256": "47a2cbbe0b8f842cdd10df47ba899e4ed5925879c0fab19c1b28dca95555cfc1"
+    },
+    {
+      "path": "app/audio/night/drift_start_1.ogg",
+      "source": "skins/source/sounds.json",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw, with CC0 recordings by Kenney and Joseph SARDIN",
+      "rebuild": "Layered from the CC0 recordings, EzAudio clips and synthesis steps listed per sound in skins/source/sounds.json.",
+      "sha256": "8ced8b3216a949a4d4683379c0b333785acc3cc1ead17469dd7e85bd646d4ebb",
+      "sourceSha256": "47a2cbbe0b8f842cdd10df47ba899e4ed5925879c0fab19c1b28dca95555cfc1"
+    },
+    {
+      "path": "app/audio/night/drift_start_2.ogg",
+      "source": "skins/source/sounds.json",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw, with CC0 recordings by Kenney and Joseph SARDIN",
+      "rebuild": "Layered from the CC0 recordings, EzAudio clips and synthesis steps listed per sound in skins/source/sounds.json.",
+      "sha256": "0f26dcb7814932b325825bff717e054d9b7df4a58a8de000611cfe5e3e4a8c40",
+      "sourceSha256": "47a2cbbe0b8f842cdd10df47ba899e4ed5925879c0fab19c1b28dca95555cfc1"
+    },
+    {
+      "path": "app/audio/night/drift_start_3.ogg",
+      "source": "skins/source/sounds.json",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw, with CC0 recordings by Kenney and Joseph SARDIN",
+      "rebuild": "Layered from the CC0 recordings, EzAudio clips and synthesis steps listed per sound in skins/source/sounds.json.",
+      "sha256": "a1cc566edf16db4a423955489cc4733398713052c1d07158e3d60ced0e8958d1",
+      "sourceSha256": "47a2cbbe0b8f842cdd10df47ba899e4ed5925879c0fab19c1b28dca95555cfc1"
+    },
+    {
+      "path": "app/audio/night/drift_start_4.ogg",
+      "source": "skins/source/sounds.json",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw, with CC0 recordings by Kenney and Joseph SARDIN",
+      "rebuild": "Layered from the CC0 recordings, EzAudio clips and synthesis steps listed per sound in skins/source/sounds.json.",
+      "sha256": "69c3ada7f1522de1b4f4a1064adcde508e54e4dfa63667c3c4dc34a552545154",
+      "sourceSha256": "47a2cbbe0b8f842cdd10df47ba899e4ed5925879c0fab19c1b28dca95555cfc1"
+    },
+    {
+      "path": "app/audio/night/engine_high.ogg",
+      "source": "skins/source/sounds.json",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw, with CC0 recordings by Kenney and Joseph SARDIN",
+      "rebuild": "Layered from the CC0 recordings, EzAudio clips and synthesis steps listed per sound in skins/source/sounds.json.",
+      "sha256": "82ddb588751d5fd4f2eff89388f2a32896fb3e0fd294359cb87096b5340f49e0",
+      "sourceSha256": "47a2cbbe0b8f842cdd10df47ba899e4ed5925879c0fab19c1b28dca95555cfc1"
+    },
+    {
+      "path": "app/audio/night/engine_low.ogg",
+      "source": "skins/source/sounds.json",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw, with CC0 recordings by Kenney and Joseph SARDIN",
+      "rebuild": "Layered from the CC0 recordings, EzAudio clips and synthesis steps listed per sound in skins/source/sounds.json.",
+      "sha256": "e45909b6a591289b62851952938365245740b5a987ab9bd55810670fbd945a26",
+      "sourceSha256": "47a2cbbe0b8f842cdd10df47ba899e4ed5925879c0fab19c1b28dca95555cfc1"
+    },
+    {
+      "path": "app/audio/night/engine_mid.ogg",
+      "source": "skins/source/sounds.json",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw, with CC0 recordings by Kenney and Joseph SARDIN",
+      "rebuild": "Layered from the CC0 recordings, EzAudio clips and synthesis steps listed per sound in skins/source/sounds.json.",
+      "sha256": "fde9ea30d92aa364a02c39060bb9e6a17699e6ea8193ec20417b56dacaf6fc3e",
+      "sourceSha256": "47a2cbbe0b8f842cdd10df47ba899e4ed5925879c0fab19c1b28dca95555cfc1"
+    },
+    {
+      "path": "app/audio/night/engine_start_1.ogg",
+      "source": "skins/source/sounds.json",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw, with CC0 recordings by Kenney and Joseph SARDIN",
+      "rebuild": "Layered from the CC0 recordings, EzAudio clips and synthesis steps listed per sound in skins/source/sounds.json.",
+      "sha256": "c3cb7e5b1a995e8f82d491426a1cb09ab117fe5136e94c8d47f10eaa131276db",
+      "sourceSha256": "47a2cbbe0b8f842cdd10df47ba899e4ed5925879c0fab19c1b28dca95555cfc1"
+    },
+    {
+      "path": "app/audio/night/engine_start_2.ogg",
+      "source": "skins/source/sounds.json",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw, with CC0 recordings by Kenney and Joseph SARDIN",
+      "rebuild": "Layered from the CC0 recordings, EzAudio clips and synthesis steps listed per sound in skins/source/sounds.json.",
+      "sha256": "b76aea1814d0e81b134e94356e89c3e35aec0725bc0f3321c52d59d5484ec8f3",
+      "sourceSha256": "47a2cbbe0b8f842cdd10df47ba899e4ed5925879c0fab19c1b28dca95555cfc1"
+    },
+    {
+      "path": "app/audio/night/engine_start_3.ogg",
+      "source": "skins/source/sounds.json",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw, with CC0 recordings by Kenney and Joseph SARDIN",
+      "rebuild": "Layered from the CC0 recordings, EzAudio clips and synthesis steps listed per sound in skins/source/sounds.json.",
+      "sha256": "f1924f718adc7a1bfb2badc7a01dfdc74c62f66f37f9f411d1d33e0ffbf309c9",
+      "sourceSha256": "47a2cbbe0b8f842cdd10df47ba899e4ed5925879c0fab19c1b28dca95555cfc1"
+    },
+    {
+      "path": "app/audio/night/lap_1.ogg",
+      "source": "skins/source/sounds.json",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw, with CC0 recordings by Kenney and Joseph SARDIN",
+      "rebuild": "Layered from the CC0 recordings, EzAudio clips and synthesis steps listed per sound in skins/source/sounds.json.",
+      "sha256": "8b2f829859bce9445ba82bd00526c6d73509aaab23eba4662541d1e9596380e6",
+      "sourceSha256": "47a2cbbe0b8f842cdd10df47ba899e4ed5925879c0fab19c1b28dca95555cfc1"
+    },
+    {
+      "path": "app/audio/night/lap_2.ogg",
+      "source": "skins/source/sounds.json",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw, with CC0 recordings by Kenney and Joseph SARDIN",
+      "rebuild": "Layered from the CC0 recordings, EzAudio clips and synthesis steps listed per sound in skins/source/sounds.json.",
+      "sha256": "505c3c24a6ee21e649cf2c70722fe17e5504cdac328954a28230b3a5cbb50238",
+      "sourceSha256": "47a2cbbe0b8f842cdd10df47ba899e4ed5925879c0fab19c1b28dca95555cfc1"
+    },
+    {
+      "path": "app/audio/night/lap_3.ogg",
+      "source": "skins/source/sounds.json",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw, with CC0 recordings by Kenney and Joseph SARDIN",
+      "rebuild": "Layered from the CC0 recordings, EzAudio clips and synthesis steps listed per sound in skins/source/sounds.json.",
+      "sha256": "c7924122cc557f0a94757eb9066706cf56d8d4feb6ac2c7a8d890ab94ba0e8b5",
+      "sourceSha256": "47a2cbbe0b8f842cdd10df47ba899e4ed5925879c0fab19c1b28dca95555cfc1"
+    },
+    {
+      "path": "app/audio/night/lose_1.ogg",
+      "source": "skins/source/sounds.json",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw, with CC0 recordings by Kenney and Joseph SARDIN",
+      "rebuild": "Layered from the CC0 recordings, EzAudio clips and synthesis steps listed per sound in skins/source/sounds.json.",
+      "sha256": "63bd21f731daf6f897700590f8eb5febf53429b4d07f8c5ca2126d444d8b0d46",
+      "sourceSha256": "47a2cbbe0b8f842cdd10df47ba899e4ed5925879c0fab19c1b28dca95555cfc1"
+    },
+    {
+      "path": "app/audio/night/lose_2.ogg",
+      "source": "skins/source/sounds.json",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw, with CC0 recordings by Kenney and Joseph SARDIN",
+      "rebuild": "Layered from the CC0 recordings, EzAudio clips and synthesis steps listed per sound in skins/source/sounds.json.",
+      "sha256": "4d3d3a85a990cce34b8fef27c558722f19d9a30cee36bc091f2616ddff4618e3",
+      "sourceSha256": "47a2cbbe0b8f842cdd10df47ba899e4ed5925879c0fab19c1b28dca95555cfc1"
+    },
+    {
+      "path": "app/audio/night/lose_3.ogg",
+      "source": "skins/source/sounds.json",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw, with CC0 recordings by Kenney and Joseph SARDIN",
+      "rebuild": "Layered from the CC0 recordings, EzAudio clips and synthesis steps listed per sound in skins/source/sounds.json.",
+      "sha256": "abb69b9ea19f6d1762e1c0fa689475d67c9efd165c92d74156131f45ab14f9c2",
+      "sourceSha256": "47a2cbbe0b8f842cdd10df47ba899e4ed5925879c0fab19c1b28dca95555cfc1"
+    },
+    {
+      "path": "app/audio/night/near_miss_1.ogg",
+      "source": "skins/source/sounds.json",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw, with CC0 recordings by Kenney and Joseph SARDIN",
+      "rebuild": "Layered from the CC0 recordings, EzAudio clips and synthesis steps listed per sound in skins/source/sounds.json.",
+      "sha256": "e15913613aaf758f7a65c0c378e90def2146ba5da2dece17338c876b3c341d79",
+      "sourceSha256": "47a2cbbe0b8f842cdd10df47ba899e4ed5925879c0fab19c1b28dca95555cfc1"
+    },
+    {
+      "path": "app/audio/night/near_miss_2.ogg",
+      "source": "skins/source/sounds.json",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw, with CC0 recordings by Kenney and Joseph SARDIN",
+      "rebuild": "Layered from the CC0 recordings, EzAudio clips and synthesis steps listed per sound in skins/source/sounds.json.",
+      "sha256": "94bc33abf69368ce94baf7de4af72fcc63cf65c4157d25ef2c6e83ebbca913f5",
+      "sourceSha256": "47a2cbbe0b8f842cdd10df47ba899e4ed5925879c0fab19c1b28dca95555cfc1"
+    },
+    {
+      "path": "app/audio/night/near_miss_3.ogg",
+      "source": "skins/source/sounds.json",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw, with CC0 recordings by Kenney and Joseph SARDIN",
+      "rebuild": "Layered from the CC0 recordings, EzAudio clips and synthesis steps listed per sound in skins/source/sounds.json.",
+      "sha256": "1af0b1bcfe01435016bc8506dacf5b6c574edddea16e3129fb41656d3f483813",
+      "sourceSha256": "47a2cbbe0b8f842cdd10df47ba899e4ed5925879c0fab19c1b28dca95555cfc1"
+    },
+    {
+      "path": "app/audio/night/rain.ogg",
+      "source": "skins/source/sounds.json",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw, with CC0 recordings by Kenney and Joseph SARDIN",
+      "rebuild": "Layered from the CC0 recordings, EzAudio clips and synthesis steps listed per sound in skins/source/sounds.json.",
+      "sha256": "65e7ea6a0e2a5be05f76662226f8b5273bca5393d3ad15b0aad4b0f8c086d5bc",
+      "sourceSha256": "47a2cbbe0b8f842cdd10df47ba899e4ed5925879c0fab19c1b28dca95555cfc1"
+    },
+    {
+      "path": "app/audio/night/rain_roof.ogg",
+      "source": "skins/source/sounds.json",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw, with CC0 recordings by Kenney and Joseph SARDIN",
+      "rebuild": "Layered from the CC0 recordings, EzAudio clips and synthesis steps listed per sound in skins/source/sounds.json.",
+      "sha256": "93e11c940082226d3b0949dadfb87da701838f333971262f8f9cf02950f1c868",
+      "sourceSha256": "47a2cbbe0b8f842cdd10df47ba899e4ed5925879c0fab19c1b28dca95555cfc1"
+    },
+    {
+      "path": "app/audio/night/rival_pass_1.ogg",
+      "source": "skins/source/sounds.json",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw, with CC0 recordings by Kenney and Joseph SARDIN",
+      "rebuild": "Layered from the CC0 recordings, EzAudio clips and synthesis steps listed per sound in skins/source/sounds.json.",
+      "sha256": "34b0d31b588a97a6667018608e2b64103a717b047eac53c189d5e98d910bdaa7",
+      "sourceSha256": "47a2cbbe0b8f842cdd10df47ba899e4ed5925879c0fab19c1b28dca95555cfc1"
+    },
+    {
+      "path": "app/audio/night/rival_pass_2.ogg",
+      "source": "skins/source/sounds.json",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw, with CC0 recordings by Kenney and Joseph SARDIN",
+      "rebuild": "Layered from the CC0 recordings, EzAudio clips and synthesis steps listed per sound in skins/source/sounds.json.",
+      "sha256": "3c1245e605a3c76127b4cd6046caaed7badb5920a264247f1ece9d45e835432a",
+      "sourceSha256": "47a2cbbe0b8f842cdd10df47ba899e4ed5925879c0fab19c1b28dca95555cfc1"
+    },
+    {
+      "path": "app/audio/night/rival_pass_3.ogg",
+      "source": "skins/source/sounds.json",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw, with CC0 recordings by Kenney and Joseph SARDIN",
+      "rebuild": "Layered from the CC0 recordings, EzAudio clips and synthesis steps listed per sound in skins/source/sounds.json.",
+      "sha256": "7713a82d19ebb80d545ef785fc55ce0dbfbeab6a0058ac74f2c4865197fcd01f",
+      "sourceSha256": "47a2cbbe0b8f842cdd10df47ba899e4ed5925879c0fab19c1b28dca95555cfc1"
+    },
+    {
+      "path": "app/audio/night/road_wet.ogg",
+      "source": "skins/source/sounds.json",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw, with CC0 recordings by Kenney and Joseph SARDIN",
+      "rebuild": "Layered from the CC0 recordings, EzAudio clips and synthesis steps listed per sound in skins/source/sounds.json.",
+      "sha256": "8a3df76f8ad4ad19aa83cd60650d29c8fb5632dacedcdfd452480726176bfea3",
+      "sourceSha256": "47a2cbbe0b8f842cdd10df47ba899e4ed5925879c0fab19c1b28dca95555cfc1"
+    },
+    {
+      "path": "app/audio/night/scrape_1.ogg",
+      "source": "skins/source/sounds.json",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw, with CC0 recordings by Kenney and Joseph SARDIN",
+      "rebuild": "Layered from the CC0 recordings, EzAudio clips and synthesis steps listed per sound in skins/source/sounds.json.",
+      "sha256": "7d611ad152143a914f51f54e3d0ea3e4898194f50c80ac66f97a6edc31332bc5",
+      "sourceSha256": "47a2cbbe0b8f842cdd10df47ba899e4ed5925879c0fab19c1b28dca95555cfc1"
+    },
+    {
+      "path": "app/audio/night/scrape_2.ogg",
+      "source": "skins/source/sounds.json",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw, with CC0 recordings by Kenney and Joseph SARDIN",
+      "rebuild": "Layered from the CC0 recordings, EzAudio clips and synthesis steps listed per sound in skins/source/sounds.json.",
+      "sha256": "d8cd47a6a690b5999aa4103de53b99105a1b2e8d7ca82597697b0fec752fcfd2",
+      "sourceSha256": "47a2cbbe0b8f842cdd10df47ba899e4ed5925879c0fab19c1b28dca95555cfc1"
+    },
+    {
+      "path": "app/audio/night/scrape_3.ogg",
+      "source": "skins/source/sounds.json",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw, with CC0 recordings by Kenney and Joseph SARDIN",
+      "rebuild": "Layered from the CC0 recordings, EzAudio clips and synthesis steps listed per sound in skins/source/sounds.json.",
+      "sha256": "270baa87f5629516e21fc9c6505205ecf5a32acba44176bebbb4b66e64785a5d",
+      "sourceSha256": "47a2cbbe0b8f842cdd10df47ba899e4ed5925879c0fab19c1b28dca95555cfc1"
+    },
+    {
+      "path": "app/audio/night/scrape_loop.ogg",
+      "source": "skins/source/sounds.json",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw, with CC0 recordings by Kenney and Joseph SARDIN",
+      "rebuild": "Layered from the CC0 recordings, EzAudio clips and synthesis steps listed per sound in skins/source/sounds.json.",
+      "sha256": "1ca054d4fa3599f7ab5be740b290d7ecdfd9ba0e0479ff9cbaba362123d76e1c",
+      "sourceSha256": "47a2cbbe0b8f842cdd10df47ba899e4ed5925879c0fab19c1b28dca95555cfc1"
+    },
+    {
+      "path": "app/audio/night/shift_down_1.ogg",
+      "source": "skins/source/sounds.json",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw, with CC0 recordings by Kenney and Joseph SARDIN",
+      "rebuild": "Layered from the CC0 recordings, EzAudio clips and synthesis steps listed per sound in skins/source/sounds.json.",
+      "sha256": "dfca4a8fb4721cead8f173197bd5629006ee68244d24880b17c388a098fcf7bb",
+      "sourceSha256": "47a2cbbe0b8f842cdd10df47ba899e4ed5925879c0fab19c1b28dca95555cfc1"
+    },
+    {
+      "path": "app/audio/night/shift_down_2.ogg",
+      "source": "skins/source/sounds.json",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw, with CC0 recordings by Kenney and Joseph SARDIN",
+      "rebuild": "Layered from the CC0 recordings, EzAudio clips and synthesis steps listed per sound in skins/source/sounds.json.",
+      "sha256": "f4b2566ac700648fa5f672a9bb1df22b018aace59ae798c47dc225fd9c2f2444",
+      "sourceSha256": "47a2cbbe0b8f842cdd10df47ba899e4ed5925879c0fab19c1b28dca95555cfc1"
+    },
+    {
+      "path": "app/audio/night/shift_down_3.ogg",
+      "source": "skins/source/sounds.json",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw, with CC0 recordings by Kenney and Joseph SARDIN",
+      "rebuild": "Layered from the CC0 recordings, EzAudio clips and synthesis steps listed per sound in skins/source/sounds.json.",
+      "sha256": "6e6e04307f0b27a7239ae0904cf71b4fb82b5817309bdbb18f996b3bb05cc652",
+      "sourceSha256": "47a2cbbe0b8f842cdd10df47ba899e4ed5925879c0fab19c1b28dca95555cfc1"
+    },
+    {
+      "path": "app/audio/night/shift_up_1.ogg",
+      "source": "skins/source/sounds.json",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw, with CC0 recordings by Kenney and Joseph SARDIN",
+      "rebuild": "Layered from the CC0 recordings, EzAudio clips and synthesis steps listed per sound in skins/source/sounds.json.",
+      "sha256": "3e75873115baf5cd15e2cd18c17823c4f384886be04b365a72da0e83efbd1a02",
+      "sourceSha256": "47a2cbbe0b8f842cdd10df47ba899e4ed5925879c0fab19c1b28dca95555cfc1"
+    },
+    {
+      "path": "app/audio/night/shift_up_2.ogg",
+      "source": "skins/source/sounds.json",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw, with CC0 recordings by Kenney and Joseph SARDIN",
+      "rebuild": "Layered from the CC0 recordings, EzAudio clips and synthesis steps listed per sound in skins/source/sounds.json.",
+      "sha256": "8186e5316c8fc7fa46b0b978fd624cf9783ecf67f4d9cd2515d9def735f03047",
+      "sourceSha256": "47a2cbbe0b8f842cdd10df47ba899e4ed5925879c0fab19c1b28dca95555cfc1"
+    },
+    {
+      "path": "app/audio/night/shift_up_3.ogg",
+      "source": "skins/source/sounds.json",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw, with CC0 recordings by Kenney and Joseph SARDIN",
+      "rebuild": "Layered from the CC0 recordings, EzAudio clips and synthesis steps listed per sound in skins/source/sounds.json.",
+      "sha256": "af43e6e45f418444ea9845f52cf3d0d3a4216da93a2c472a48a68c0ca97efca4",
+      "sourceSha256": "47a2cbbe0b8f842cdd10df47ba899e4ed5925879c0fab19c1b28dca95555cfc1"
+    },
+    {
+      "path": "app/audio/night/shift_up_4.ogg",
+      "source": "skins/source/sounds.json",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw, with CC0 recordings by Kenney and Joseph SARDIN",
+      "rebuild": "Layered from the CC0 recordings, EzAudio clips and synthesis steps listed per sound in skins/source/sounds.json.",
+      "sha256": "a597a02a547ea876146653e85fc3c629a7fb233fa22afa6dac848125fba46067",
+      "sourceSha256": "47a2cbbe0b8f842cdd10df47ba899e4ed5925879c0fab19c1b28dca95555cfc1"
+    },
+    {
+      "path": "app/audio/night/splash_1.ogg",
+      "source": "skins/source/sounds.json",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw, with CC0 recordings by Kenney and Joseph SARDIN",
+      "rebuild": "Layered from the CC0 recordings, EzAudio clips and synthesis steps listed per sound in skins/source/sounds.json.",
+      "sha256": "70d7fe62be145b6f63b2fbaafdb73f1ee2a320298600c31e59862225fd9751e5",
+      "sourceSha256": "47a2cbbe0b8f842cdd10df47ba899e4ed5925879c0fab19c1b28dca95555cfc1"
+    },
+    {
+      "path": "app/audio/night/splash_2.ogg",
+      "source": "skins/source/sounds.json",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw, with CC0 recordings by Kenney and Joseph SARDIN",
+      "rebuild": "Layered from the CC0 recordings, EzAudio clips and synthesis steps listed per sound in skins/source/sounds.json.",
+      "sha256": "ea85c80024150de4da3e8dbefd393fae0c4e1c8651e5ea0ce3cdfd6c4487615a",
+      "sourceSha256": "47a2cbbe0b8f842cdd10df47ba899e4ed5925879c0fab19c1b28dca95555cfc1"
+    },
+    {
+      "path": "app/audio/night/splash_3.ogg",
+      "source": "skins/source/sounds.json",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw, with CC0 recordings by Kenney and Joseph SARDIN",
+      "rebuild": "Layered from the CC0 recordings, EzAudio clips and synthesis steps listed per sound in skins/source/sounds.json.",
+      "sha256": "9d71546ce1ab916a34f0e5892dd6e37ffae4fdc894f3b58714382eea1370b53f",
+      "sourceSha256": "47a2cbbe0b8f842cdd10df47ba899e4ed5925879c0fab19c1b28dca95555cfc1"
+    },
+    {
+      "path": "app/audio/night/splash_4.ogg",
+      "source": "skins/source/sounds.json",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw, with CC0 recordings by Kenney and Joseph SARDIN",
+      "rebuild": "Layered from the CC0 recordings, EzAudio clips and synthesis steps listed per sound in skins/source/sounds.json.",
+      "sha256": "c33375537b35a285e6fe1231c6c57bda41c7c43641c2993c7dea2dd1ad65b582",
+      "sourceSha256": "47a2cbbe0b8f842cdd10df47ba899e4ed5925879c0fab19c1b28dca95555cfc1"
+    },
+    {
+      "path": "app/audio/night/thunder_1.ogg",
+      "source": "skins/source/sounds.json",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw, with CC0 recordings by Kenney and Joseph SARDIN",
+      "rebuild": "Layered from the CC0 recordings, EzAudio clips and synthesis steps listed per sound in skins/source/sounds.json.",
+      "sha256": "44245b429fc1827d2f09aa7f478f86f8dbfc77925d4fe779ff1f34642d0e833f",
+      "sourceSha256": "47a2cbbe0b8f842cdd10df47ba899e4ed5925879c0fab19c1b28dca95555cfc1"
+    },
+    {
+      "path": "app/audio/night/thunder_2.ogg",
+      "source": "skins/source/sounds.json",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw, with CC0 recordings by Kenney and Joseph SARDIN",
+      "rebuild": "Layered from the CC0 recordings, EzAudio clips and synthesis steps listed per sound in skins/source/sounds.json.",
+      "sha256": "fcda1715c4e8da88324f91476417c8d21809f82d9f1bd8f4c3c7e04d76745267",
+      "sourceSha256": "47a2cbbe0b8f842cdd10df47ba899e4ed5925879c0fab19c1b28dca95555cfc1"
+    },
+    {
+      "path": "app/audio/night/thunder_3.ogg",
+      "source": "skins/source/sounds.json",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw, with CC0 recordings by Kenney and Joseph SARDIN",
+      "rebuild": "Layered from the CC0 recordings, EzAudio clips and synthesis steps listed per sound in skins/source/sounds.json.",
+      "sha256": "b1c71ea0d638ec529ff2773665934b13b9ccbba27f41900b2f892c9385f4a27c",
+      "sourceSha256": "47a2cbbe0b8f842cdd10df47ba899e4ed5925879c0fab19c1b28dca95555cfc1"
+    },
+    {
+      "path": "app/audio/night/top_high.ogg",
+      "source": "skins/source/sounds.json",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw, with CC0 recordings by Kenney and Joseph SARDIN",
+      "rebuild": "Layered from the CC0 recordings, EzAudio clips and synthesis steps listed per sound in skins/source/sounds.json.",
+      "sha256": "6980dd3d3737a8dd8759c9eb57b57b0b212b0c2feed52ad2d12a7ed6c352d768",
+      "sourceSha256": "47a2cbbe0b8f842cdd10df47ba899e4ed5925879c0fab19c1b28dca95555cfc1"
+    },
+    {
+      "path": "app/audio/night/top_low.ogg",
+      "source": "skins/source/sounds.json",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw, with CC0 recordings by Kenney and Joseph SARDIN",
+      "rebuild": "Layered from the CC0 recordings, EzAudio clips and synthesis steps listed per sound in skins/source/sounds.json.",
+      "sha256": "c24d77969e3b2ab3d2f895bc21ee01dec1851e5480b58f79ffcc3340fbb97da0",
+      "sourceSha256": "47a2cbbe0b8f842cdd10df47ba899e4ed5925879c0fab19c1b28dca95555cfc1"
+    },
+    {
+      "path": "app/audio/night/top_mid.ogg",
+      "source": "skins/source/sounds.json",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw, with CC0 recordings by Kenney and Joseph SARDIN",
+      "rebuild": "Layered from the CC0 recordings, EzAudio clips and synthesis steps listed per sound in skins/source/sounds.json.",
+      "sha256": "1a886c53060c6212290f24505d28a6303043737d3e59fd891a5ec1f1f9c0b2ae",
+      "sourceSha256": "47a2cbbe0b8f842cdd10df47ba899e4ed5925879c0fab19c1b28dca95555cfc1"
+    },
+    {
+      "path": "app/audio/night/top_start_1.ogg",
+      "source": "skins/source/sounds.json",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw, with CC0 recordings by Kenney and Joseph SARDIN",
+      "rebuild": "Layered from the CC0 recordings, EzAudio clips and synthesis steps listed per sound in skins/source/sounds.json.",
+      "sha256": "927243d17b5c71479161b3c400f92c99f5ff4c4636df38b2e4349c8ef8a6ef8c",
+      "sourceSha256": "47a2cbbe0b8f842cdd10df47ba899e4ed5925879c0fab19c1b28dca95555cfc1"
+    },
+    {
+      "path": "app/audio/night/top_start_2.ogg",
+      "source": "skins/source/sounds.json",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw, with CC0 recordings by Kenney and Joseph SARDIN",
+      "rebuild": "Layered from the CC0 recordings, EzAudio clips and synthesis steps listed per sound in skins/source/sounds.json.",
+      "sha256": "ed312004d5b5ac2505b7b825ae764b04888c42e88552fa84e29ec0064991748c",
+      "sourceSha256": "47a2cbbe0b8f842cdd10df47ba899e4ed5925879c0fab19c1b28dca95555cfc1"
+    },
+    {
+      "path": "app/audio/night/top_start_3.ogg",
+      "source": "skins/source/sounds.json",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw, with CC0 recordings by Kenney and Joseph SARDIN",
+      "rebuild": "Layered from the CC0 recordings, EzAudio clips and synthesis steps listed per sound in skins/source/sounds.json.",
+      "sha256": "d7c5a9aed2ab0e71f314721bfb8fd52de1e1d7c508d49d97ea27549ac42d46fd",
+      "sourceSha256": "47a2cbbe0b8f842cdd10df47ba899e4ed5925879c0fab19c1b28dca95555cfc1"
+    },
+    {
+      "path": "app/audio/night/ui_back_1.ogg",
+      "source": "skins/source/sounds.json",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw, with CC0 recordings by Kenney and Joseph SARDIN",
+      "rebuild": "Layered from the CC0 recordings, EzAudio clips and synthesis steps listed per sound in skins/source/sounds.json.",
+      "sha256": "0f21955f072a359c04313c9f02aef08bdeee258784c4fa956b6354271bcb79a7",
+      "sourceSha256": "47a2cbbe0b8f842cdd10df47ba899e4ed5925879c0fab19c1b28dca95555cfc1"
+    },
+    {
+      "path": "app/audio/night/ui_back_2.ogg",
+      "source": "skins/source/sounds.json",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw, with CC0 recordings by Kenney and Joseph SARDIN",
+      "rebuild": "Layered from the CC0 recordings, EzAudio clips and synthesis steps listed per sound in skins/source/sounds.json.",
+      "sha256": "2fbe2b7324a909e5c80a3d647fa98d61e75ac830e493862155975a62ba49caf3",
+      "sourceSha256": "47a2cbbe0b8f842cdd10df47ba899e4ed5925879c0fab19c1b28dca95555cfc1"
+    },
+    {
+      "path": "app/audio/night/ui_back_3.ogg",
+      "source": "skins/source/sounds.json",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw, with CC0 recordings by Kenney and Joseph SARDIN",
+      "rebuild": "Layered from the CC0 recordings, EzAudio clips and synthesis steps listed per sound in skins/source/sounds.json.",
+      "sha256": "cc95b300f770038316548ec9a7f4306cadb3c13d2e7ded059c362ad7a20f2d84",
+      "sourceSha256": "47a2cbbe0b8f842cdd10df47ba899e4ed5925879c0fab19c1b28dca95555cfc1"
+    },
+    {
+      "path": "app/audio/night/ui_confirm_1.ogg",
+      "source": "skins/source/sounds.json",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw, with CC0 recordings by Kenney and Joseph SARDIN",
+      "rebuild": "Layered from the CC0 recordings, EzAudio clips and synthesis steps listed per sound in skins/source/sounds.json.",
+      "sha256": "ec0521d45f588e2c5d22f5823281fec4020e89c20de8384ae1fb62aebb6590fa",
+      "sourceSha256": "47a2cbbe0b8f842cdd10df47ba899e4ed5925879c0fab19c1b28dca95555cfc1"
+    },
+    {
+      "path": "app/audio/night/ui_confirm_2.ogg",
+      "source": "skins/source/sounds.json",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw, with CC0 recordings by Kenney and Joseph SARDIN",
+      "rebuild": "Layered from the CC0 recordings, EzAudio clips and synthesis steps listed per sound in skins/source/sounds.json.",
+      "sha256": "6ea5015be01dfe4b5c045bf383d393845d2749becb51332ed7141f65f871a3c7",
+      "sourceSha256": "47a2cbbe0b8f842cdd10df47ba899e4ed5925879c0fab19c1b28dca95555cfc1"
+    },
+    {
+      "path": "app/audio/night/ui_confirm_3.ogg",
+      "source": "skins/source/sounds.json",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw, with CC0 recordings by Kenney and Joseph SARDIN",
+      "rebuild": "Layered from the CC0 recordings, EzAudio clips and synthesis steps listed per sound in skins/source/sounds.json.",
+      "sha256": "df549a0e95de291eae25b5066ed0d75e942d40035e28c10c09f1e6c8c9825f01",
+      "sourceSha256": "47a2cbbe0b8f842cdd10df47ba899e4ed5925879c0fab19c1b28dca95555cfc1"
+    },
+    {
+      "path": "app/audio/night/ui_no_1.ogg",
+      "source": "skins/source/sounds.json",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw, with CC0 recordings by Kenney and Joseph SARDIN",
+      "rebuild": "Layered from the CC0 recordings, EzAudio clips and synthesis steps listed per sound in skins/source/sounds.json.",
+      "sha256": "164ee0e217b3afb4da4b241c447cb60a6be4352f5c7c8a92cabecb420c66176c",
+      "sourceSha256": "47a2cbbe0b8f842cdd10df47ba899e4ed5925879c0fab19c1b28dca95555cfc1"
+    },
+    {
+      "path": "app/audio/night/ui_no_2.ogg",
+      "source": "skins/source/sounds.json",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw, with CC0 recordings by Kenney and Joseph SARDIN",
+      "rebuild": "Layered from the CC0 recordings, EzAudio clips and synthesis steps listed per sound in skins/source/sounds.json.",
+      "sha256": "5e5f3d6f671f6f713e3a27e584a6ed2d7c707f9a3c2fc5972b1545b7f2f1e4ef",
+      "sourceSha256": "47a2cbbe0b8f842cdd10df47ba899e4ed5925879c0fab19c1b28dca95555cfc1"
+    },
+    {
+      "path": "app/audio/night/ui_no_3.ogg",
+      "source": "skins/source/sounds.json",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw, with CC0 recordings by Kenney and Joseph SARDIN",
+      "rebuild": "Layered from the CC0 recordings, EzAudio clips and synthesis steps listed per sound in skins/source/sounds.json.",
+      "sha256": "9ca6e3c488cd6b4129b39a20969118deb5e3884f8660bd6e26a613db54a2df23",
+      "sourceSha256": "47a2cbbe0b8f842cdd10df47ba899e4ed5925879c0fab19c1b28dca95555cfc1"
+    },
+    {
+      "path": "app/audio/night/ui_tap_1.ogg",
+      "source": "skins/source/sounds.json",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw, with CC0 recordings by Kenney and Joseph SARDIN",
+      "rebuild": "Layered from the CC0 recordings, EzAudio clips and synthesis steps listed per sound in skins/source/sounds.json.",
+      "sha256": "52a4af24f264996342cab5955981b824a6135c1603978866dd7acfab9a483d67",
+      "sourceSha256": "47a2cbbe0b8f842cdd10df47ba899e4ed5925879c0fab19c1b28dca95555cfc1"
+    },
+    {
+      "path": "app/audio/night/ui_tap_2.ogg",
+      "source": "skins/source/sounds.json",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw, with CC0 recordings by Kenney and Joseph SARDIN",
+      "rebuild": "Layered from the CC0 recordings, EzAudio clips and synthesis steps listed per sound in skins/source/sounds.json.",
+      "sha256": "d20320850d4a67d8304e17f11c73d5a883a7b55de40912e5c93e54d246364273",
+      "sourceSha256": "47a2cbbe0b8f842cdd10df47ba899e4ed5925879c0fab19c1b28dca95555cfc1"
+    },
+    {
+      "path": "app/audio/night/ui_tap_3.ogg",
+      "source": "skins/source/sounds.json",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw, with CC0 recordings by Kenney and Joseph SARDIN",
+      "rebuild": "Layered from the CC0 recordings, EzAudio clips and synthesis steps listed per sound in skins/source/sounds.json.",
+      "sha256": "45c32232e2312afbba428b4a018329c368d884ea424af1c6d5dd1e386b08f072",
+      "sourceSha256": "47a2cbbe0b8f842cdd10df47ba899e4ed5925879c0fab19c1b28dca95555cfc1"
+    },
+    {
+      "path": "app/audio/night/unlock_1.ogg",
+      "source": "skins/source/sounds.json",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw, with CC0 recordings by Kenney and Joseph SARDIN",
+      "rebuild": "Layered from the CC0 recordings, EzAudio clips and synthesis steps listed per sound in skins/source/sounds.json.",
+      "sha256": "76c8585f10ea08f820bfed853ec78d1228ea5491c4939ea65bd4b12d09c8748f",
+      "sourceSha256": "47a2cbbe0b8f842cdd10df47ba899e4ed5925879c0fab19c1b28dca95555cfc1"
+    },
+    {
+      "path": "app/audio/night/unlock_2.ogg",
+      "source": "skins/source/sounds.json",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw, with CC0 recordings by Kenney and Joseph SARDIN",
+      "rebuild": "Layered from the CC0 recordings, EzAudio clips and synthesis steps listed per sound in skins/source/sounds.json.",
+      "sha256": "42f309bd7dda5950f71ef1652d74932d3de8abb0608586d22dd6672b386b4b93",
+      "sourceSha256": "47a2cbbe0b8f842cdd10df47ba899e4ed5925879c0fab19c1b28dca95555cfc1"
+    },
+    {
+      "path": "app/audio/night/unlock_3.ogg",
+      "source": "skins/source/sounds.json",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw, with CC0 recordings by Kenney and Joseph SARDIN",
+      "rebuild": "Layered from the CC0 recordings, EzAudio clips and synthesis steps listed per sound in skins/source/sounds.json.",
+      "sha256": "4d4f8311626e28e2f1fc9da4a17007774ff52cd87c4b21bfbcf7e7253fc2b7d4",
+      "sourceSha256": "47a2cbbe0b8f842cdd10df47ba899e4ed5925879c0fab19c1b28dca95555cfc1"
+    },
+    {
+      "path": "app/audio/night/win_1.ogg",
+      "source": "skins/source/sounds.json",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw, with CC0 recordings by Kenney and Joseph SARDIN",
+      "rebuild": "Layered from the CC0 recordings, EzAudio clips and synthesis steps listed per sound in skins/source/sounds.json.",
+      "sha256": "e982a9f44b5b0130e6d45d3f30b5d656c950bb27b74dfe6d6a4044bacacdf306",
+      "sourceSha256": "47a2cbbe0b8f842cdd10df47ba899e4ed5925879c0fab19c1b28dca95555cfc1"
+    },
+    {
+      "path": "app/audio/night/win_2.ogg",
+      "source": "skins/source/sounds.json",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw, with CC0 recordings by Kenney and Joseph SARDIN",
+      "rebuild": "Layered from the CC0 recordings, EzAudio clips and synthesis steps listed per sound in skins/source/sounds.json.",
+      "sha256": "44b4b8494d703c735dfc866b8a3a3e54875f8fc12cd9e2a0b66a4d31eca13a45",
+      "sourceSha256": "47a2cbbe0b8f842cdd10df47ba899e4ed5925879c0fab19c1b28dca95555cfc1"
+    },
+    {
+      "path": "app/audio/night/win_3.ogg",
+      "source": "skins/source/sounds.json",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw, with CC0 recordings by Kenney and Joseph SARDIN",
+      "rebuild": "Layered from the CC0 recordings, EzAudio clips and synthesis steps listed per sound in skins/source/sounds.json.",
+      "sha256": "27bfcf831cfc8bea88826b64b4763d1d64dc4edc7fd8af49851768b4aa6dc590",
+      "sourceSha256": "47a2cbbe0b8f842cdd10df47ba899e4ed5925879c0fab19c1b28dca95555cfc1"
+    },
+    {
+      "path": "app/audio/night/wind_fast.ogg",
+      "source": "skins/source/sounds.json",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw, with CC0 recordings by Kenney and Joseph SARDIN",
+      "rebuild": "Layered from the CC0 recordings, EzAudio clips and synthesis steps listed per sound in skins/source/sounds.json.",
+      "sha256": "601726ddc078d181852e1e516a83e4bfedd3593328d15de5893fd6d6a4d7fa31",
+      "sourceSha256": "47a2cbbe0b8f842cdd10df47ba899e4ed5925879c0fab19c1b28dca95555cfc1"
+    },
+    {
+      "path": "app/audio/night/wrench_1.ogg",
+      "source": "skins/source/sounds.json",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw, with CC0 recordings by Kenney and Joseph SARDIN",
+      "rebuild": "Layered from the CC0 recordings, EzAudio clips and synthesis steps listed per sound in skins/source/sounds.json.",
+      "sha256": "17816ee010ef5500aef5356b7d74f2699644d84f90a23c1408120165278f8b07",
+      "sourceSha256": "47a2cbbe0b8f842cdd10df47ba899e4ed5925879c0fab19c1b28dca95555cfc1"
+    },
+    {
+      "path": "app/audio/night/wrench_2.ogg",
+      "source": "skins/source/sounds.json",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw, with CC0 recordings by Kenney and Joseph SARDIN",
+      "rebuild": "Layered from the CC0 recordings, EzAudio clips and synthesis steps listed per sound in skins/source/sounds.json.",
+      "sha256": "f3fe9a9243e189d1acebc4837052276a149bfd3045919feeb0374c24e32bbca0",
+      "sourceSha256": "47a2cbbe0b8f842cdd10df47ba899e4ed5925879c0fab19c1b28dca95555cfc1"
+    },
+    {
+      "path": "app/audio/night/wrench_3.ogg",
+      "source": "skins/source/sounds.json",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw, with CC0 recordings by Kenney and Joseph SARDIN",
+      "rebuild": "Layered from the CC0 recordings, EzAudio clips and synthesis steps listed per sound in skins/source/sounds.json.",
+      "sha256": "1f3296870fa64943be0dd2322ecd8fb4a56bb7923782721867462a827108ddbb",
+      "sourceSha256": "47a2cbbe0b8f842cdd10df47ba899e4ed5925879c0fab19c1b28dca95555cfc1"
+    },
+    {
+      "path": "app/art/terrain/puddles.png",
+      "source": "tools/ui/puddles.py",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "rebuild": "Run tools/ui/puddles.py. Change the seed for another set of shapes.",
+      "sha256": "a0840c44b7ee9dbf540fa1a9da289ab49768ff0effa62884ef90fc1720b54a78",
+      "sourceSha256": "ee14d1fda77ac87a6c3dd6d8d28e9bd7b1be28a640857078c786d404094263df"
+    },
+    {
+      "path": "app/street24/keelung.png",
+      "source": "skins/source/street24.json",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "rebuild": "How each file was made, including which images were AI generated, is listed in skins/source/street24.json.",
+      "sha256": "bd0ad84a8d92688e36e7945c1f8a689eb208051bb79ad882900fc2adb45167c6",
+      "sourceSha256": "cf6c412f0bb02ff0d7a1ff0a855d2e0331c3552707d2ad84601f40d83e1399cb"
+    },
+    {
+      "path": "app/street24/keelung_sky.png",
+      "source": "skins/source/street24.json",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "rebuild": "How each file was made, including which images were AI generated, is listed in skins/source/street24.json.",
+      "sha256": "42a449048b37c5efdcf5ba4c9ac2e5e285c75fd28c7539f78d5874b14404995c",
+      "sourceSha256": "cf6c412f0bb02ff0d7a1ff0a855d2e0331c3552707d2ad84601f40d83e1399cb"
+    },
+    {
+      "path": "app/street24/jet.png",
+      "source": "skins/source/street24.json",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "rebuild": "How each file was made, including which images were AI generated, is listed in skins/source/street24.json.",
+      "sha256": "525fe2441f274c4d5be34351d1c41136c8701fa944fbeec852273269640794be",
+      "sourceSha256": "cf6c412f0bb02ff0d7a1ff0a855d2e0331c3552707d2ad84601f40d83e1399cb"
+    },
+    {
+      "path": "app/street24/rims.png",
+      "source": "skins/source/street24.json",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "rebuild": "How each file was made, including which images were AI generated, is listed in skins/source/street24.json.",
+      "sha256": "ba59d3cd11e9e219a1763177c4c2bd7d316f0b6f9efbb0d9422a755be929c7ad",
+      "sourceSha256": "cf6c412f0bb02ff0d7a1ff0a855d2e0331c3552707d2ad84601f40d83e1399cb"
+    },
+    {
+      "path": "app/data/street24.json",
+      "source": "skins/source/street24.json",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "rebuild": "How each file was made, including which images were AI generated, is listed in skins/source/street24.json.",
+      "sha256": "1c6a6eafb88990b6a6158c0e137faf168de2b7874f6cad713e2a0389307a247c",
+      "sourceSha256": "cf6c412f0bb02ff0d7a1ff0a855d2e0331c3552707d2ad84601f40d83e1399cb"
+    },
+    {
+      "path": "app/data/street24_keelung.bin",
+      "source": "skins/source/street24.json",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "rebuild": "How each file was made, including which images were AI generated, is listed in skins/source/street24.json.",
+      "sha256": "2562239b0cb4809f6ebdd26281cba3ccf2a91580dabb776641f7e6208069a684",
+      "sourceSha256": "cf6c412f0bb02ff0d7a1ff0a855d2e0331c3552707d2ad84601f40d83e1399cb"
+    },
+    {
+      "path": "app/motors/tail24/c01_map.png",
+      "source": "skins/source/street24.json",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "rebuild": "How each file was made, including which images were AI generated, is listed in skins/source/street24.json.",
+      "sha256": "8db5382f21f70860ee4c70179b71c30c3847de52777e8433916e01f1c5489bc4",
+      "sourceSha256": "cf6c412f0bb02ff0d7a1ff0a855d2e0331c3552707d2ad84601f40d83e1399cb"
+    },
+    {
+      "path": "app/motors/tail24/c01_nrm.png",
+      "source": "skins/source/street24.json",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "rebuild": "How each file was made, including which images were AI generated, is listed in skins/source/street24.json.",
+      "sha256": "4b4af161279c613ed50a6c9cb9d4024902cad2615eca348f84b2a4752f0b2da5",
+      "sourceSha256": "cf6c412f0bb02ff0d7a1ff0a855d2e0331c3552707d2ad84601f40d83e1399cb"
+    },
+    {
+      "path": "app/motors/platform/Race/c01.glb",
+      "source": "skins/source/street24.json",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "rebuild": "How each file was made, including which images were AI generated, is listed in skins/source/street24.json.",
+      "sha256": "25c0d2a322ed962219bae766cfd2ef5397659a4e151ef0b4570fde37aea66b00",
+      "sourceSha256": "cf6c412f0bb02ff0d7a1ff0a855d2e0331c3552707d2ad84601f40d83e1399cb"
     }
   ],
   "styles": {

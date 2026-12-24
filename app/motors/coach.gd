@@ -78,6 +78,8 @@ static func coat(key:String,c:Dictionary,studio:bool):
 	var gt=int(c.tier)>=4||c.source=="rival"
 	var vals=ALLOY.get(key,["344155",.64,.7])
 	if key=="rolling":key="rim"
+	var tail=key=="tail24"
+	if tail:key="paint"
 	if key=="paint":
 		vals=["171922" if boss else ("ff411a" if c.id=="c01" else c.color),.92,.36]
 	elif key=="accent":
@@ -140,14 +142,18 @@ static func coat(key:String,c:Dictionary,studio:bool):
 	out.set_shader_parameter("part",16 if batch else int(PART.get(key,0)))
 	out.set_shader_parameter("clay",bool(c.get("clay",false)))
 	if key=="paint":out.set_shader_parameter("brdf",response())
+	if tail:
+		out.set_shader_parameter("part",17)
+		out.set_shader_parameter("tail_map",load("res://motors/tail24/"+c.id+"_map.png"))
+		out.set_shader_parameter("tail_nrm",load("res://motors/tail24/"+c.id+"_nrm.png"))
 	if batch:out.set_shader_parameter("caliper_color",Color("ef991b" if boss||c.shell.shape in ["prototype","crown","bridge"] else ("2472c5" if c.shell.shape in ["estate","saloon"] else "e32513")))
 	if key=="paint":film_on(out,c)
 	out.set_shader_parameter("enamel",1.0 if key=="paint" else 0.0)
-	out.set_shader_parameter("pigment",Color(vals[0]))
+	out.set_shader_parameter("pigment",Color("d9180c") if !studio&&c.id=="c01"&&key=="paint"&&int(c.get("fit",[0])[0])==0 else Color(vals[0]))
 	out.set_shader_parameter("studio",load("res://art/garage.png" if studio else "res://art/harbor.png"))
 	out.set_shader_parameter("gloss",vals[1])
 	out.set_shader_parameter("metal",vals[2])
-	out.set_shader_parameter("lamp",vals[3] if vals.size()>3 else 0.0)
+	out.set_shader_parameter("lamp",.72 if tail else (vals[3] if vals.size()>3 else 0.0))
 	out.set_shader_parameter("weave",1.0 if key=="carbon" else 0.0)
 	out.set_shader_parameter("glazing",1.0 if key=="glass" else 0.0)
 	out.set_shader_parameter("race",0.0 if studio else 1.0)
@@ -221,6 +227,7 @@ static func assemble(c:Dictionary,high:bool,studio:bool,tires:Array):
 		var disk=spoke.duplicate(0) if nm!="RearR" else spoke
 		disk.rotation.y=PI if nm.ends_with("L") else 0.
 		hub.add_child(disk)
+		if reduced:disk.set_meta("spokes",true)
 		var knuckle=Node3D.new()
 		knuckle.name="Upright"
 		hub.add_child(knuckle)
@@ -228,9 +235,24 @@ static func assemble(c:Dictionary,high:bool,studio:bool,tires:Array):
 		caliper.scale=Vector3(-1. if nm.ends_with("L") else 1.,1.,1. if nm.begins_with("Front") else -1.)
 		if nm.begins_with("Rear"):caliper.scale*=Vector3(1.,.91,.91)
 		knuckle.add_child(caliper)
+		if reduced&&!neutral:
+			var whirl=MeshInstance3D.new()
+			whirl.name="Whirl"
+			whirl.mesh=QuadMesh.new();whirl.mesh.size=Vector2(.6,.6)
+			var spin=ShaderMaterial.new()
+			spin.shader=load("res://rim24.gdshader")
+			spin.set_shader_parameter("sheet",load("res://street24/rims.png"))
+			spin.set_shader_parameter("cell",Vector2(style%4,style/4))
+			spin.set_shader_parameter("pigment",Color(ALLOY.get("rim",["8d95a3"])[0]))
+			whirl.material_override=spin
+			whirl.position.x=-.151 if nm.ends_with("L") else .151
+			whirl.rotation.y=-PI*.5 if nm.ends_with("L") else PI*.5
+			whirl.visible=false
+			knuckle.add_child(whirl)
 	hardware.free()
 	var dict={}
 	for node in root.find_children("*","MeshInstance3D",true,false):
+		if node.name=="Whirl":continue   # 輪框轉動的圓盤自己帶材質
 		if studio:node.lod_bias=3.
 		for i in node.mesh.get_surface_count():
 			var key=node.mesh.surface_get_material(i).resource_name
@@ -252,10 +274,14 @@ static func assemble(c:Dictionary,high:bool,studio:bool,tires:Array):
 		if list.size():
 			dict.trim.set_shader_parameter("wires",list)
 			dict.trim.set_shader_parameter("wire_count",mini(12,list.size()))
+	for whirl in root.find_children("Whirl","",true,false):
+		var finish=dict.get("rim",dict.get("milled"))
+		if finish:whirl.material_override.set_shader_parameter("pigment",finish.get_shader_parameter("pigment"))
 	root.set_meta("coats",dict.values())
 	root.set_meta("moving_paint",dict.get("paint"))
 	root.set_meta("tire_finish",dict.get("rolling"))
-	root.set_meta("stop_lamp",dict.get("led"))
+	if dict.has("tail24"):root.set_meta("tail_coat",dict.tail24)
+	root.set_meta("stop_lamp",dict.get("tail24",dict.get("led")))
 	if neutral||c.get("clay",false):return root
 	var code="000" if special else str(int(c.get("number",int(c.model)+1))).pad_zeros(2)
 	if c.source=="tour":code={"r01":"31","r02":"42","r03":"07"}[c.id]

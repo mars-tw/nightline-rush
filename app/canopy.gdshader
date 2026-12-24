@@ -3,7 +3,10 @@ render_mode unshaded,cull_disabled;
 uniform sampler2D trees:source_color,filter_linear_mipmap,repeat_disable;
 uniform vec3 haze:source_color;
 varying float depth;
-void vertex(){depth=length((MODELVIEW_MATRIX*vec4(VERTEX,1.)).xyz);}
+#include "res://underside.gdshaderinc"
+void vertex(){
+ VERTEX=above_road(VERTEX,MODEL_MATRIX,CAMERA_VISIBLE_LAYERS);
+ depth=length((MODELVIEW_MATRIX*vec4(VERTEX,1.)).xyz);}
 void fragment(){
  vec4 leaf=texture(trees,UV);
  if(leaf.a<.34)discard;

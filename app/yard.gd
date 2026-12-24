@@ -47,7 +47,9 @@ func car_page():
 	for i in 6:
 		var value=g.ctx.setup.stats[i] if mine else car.stats[i]
 		k.meter(v,names[i],value,125.,"%.0f"%value)
-	k.key(box,t("改裝配件","Tune parts") if mine else t("開這台","Drive this car"),tuning if mine else func():g.act({"op":"drive","id":id},garage),"main",18,50)
+	k.key(box,t("改裝配件","Tune parts") if mine else t("開這台","Drive this car"),tuning if mine else func():
+		g.sound.play("car_door")
+		g.act({"op":"drive","id":id},garage),"main",18,50)
 	var low=k.line(box)
 	k.key(low,t("外觀","Looks"),begin_kit.bind(id))
 	k.key(low,t("貼紙","Decals"),paint_editor if mine else null)
@@ -86,7 +88,9 @@ func tuning():
 	var names=t("起步|出彎|濕地|轉向|制動|氮氣|甩尾","Launch|Exit|Rain|Steering|Braking|Nitro|Drift").split("|")
 	for i in z.mods.size():
 		k.key(top,names[z.mods[i][0]]+"   +%.1f"%(minf(z.mods[i][1],9.)/10.)+("   "+t("鎖住","locked") if lock==i else ""),func():lock=-1 if lock==i else i;tuning(),"on" if lock==i else "plain",15)
-	var use=func(action):g.act({"op":"tune","id":z.id,"mode":action,"lock":lock},tuning)
+	var use=func(action):
+		g.sound.play("wrench")
+		g.act({"op":"tune","id":z.id,"mode":action,"lock":lock},tuning)
 	var on_car=int(p.equip.get(str(slot),-1))==int(z.id)
 	var cost=int(z.level*250)
 	var can=int(z.level)<10&&p.gold>=cost&&p.metal>=2

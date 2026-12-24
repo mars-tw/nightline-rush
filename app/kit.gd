@@ -96,7 +96,11 @@ func frame(title,back=null,tab=-1,money=true,bar_color=Color("080e1bf2")):
 # 圖都是 Blender 算的（tools/ui/render.py），做成三倍大，畫的時候縮三分之一。
 const ART="res://art/ui/"
 const FINE=1./3.
-func art(name):return load(ART+name+".png")
+# 介面圖讀過就留著。每次換頁重讀，光導覽那排就要三十毫秒。
+var shelf={}
+func art(name):
+	if !shelf.has(name):shelf[name]=load(ART+name+".png")
+	return shelf[name]
 func tile(name,rect,parent=null):
 	var v=TextureRect.new()
 	v.texture=art(name)

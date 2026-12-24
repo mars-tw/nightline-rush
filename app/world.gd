@@ -168,6 +168,7 @@ func build_car(c:Dictionary,high=false,paint={},fit=[],number=-1):
 			finish.set_shader_parameter("studio",course.vista.panorama)
 			finish.set_shader_parameter("horizon",course.vista.params)
 			finish.set_shader_parameter("air",course.vista.mist)
+			finish.set_shader_parameter("street",1. if course.vista.street else 0.)
 	if !is_garage&&!ride:
 		shadow(root,c.shell.width*.0148,c.shell.length*.0125,.015,.65)
 		if high:shadow(root,c.shell.width*.0113,c.shell.length*.0103,.023,.81)
@@ -484,6 +485,7 @@ func race(data):
 			tag.font=load("res://art/Speed.ttf")
 			tag.font_size=32
 			tag.name="RacerTag"
+			tag.layers=4
 			tag.no_depth_test=true
 			tag.render_priority=6;tag.outline_render_priority=5
 			tag.modulate=Color("f5ff63") if info.get("lead",false) else (Color("fcda83") if !info.h else Color("bafd41"))

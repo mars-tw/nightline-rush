@@ -155,10 +155,11 @@ func tarmac():
 	else:mat.shader=ROAD
 	mat.set_shader_parameter("grit",tex)
 	mat.set_shader_parameter("atlas",vista.materials)
+	if !compact:mat.set_shader_parameter("puddles",load("res://art/terrain/puddles.png"))
 	mat.set_shader_parameter("haze",vista.mist)
 	mat.set_shader_parameter("open_air",float(cfg.track>=9&&int(cfg.track) not in [13,17]))
 	mat.set_shader_parameter("accent",color)
-	mat.set_shader_parameter("wet",1.0 if cfg.wet else .23)
+	mat.set_shader_parameter("wet",damp())
 	mat.set_shader_parameter("subway",metro)
 	for batch in range(0,positions.size()-1,96):
 		var builder=SurfaceTool.new()
@@ -172,6 +173,7 @@ func tarmac():
 		var part=MeshInstance3D.new()
 		part.mesh=builder.commit()
 		part.material_override=mat
+		part.layers=4   # 倒影鏡頭不看路面自己
 		part.visibility_range_end=350
 		root.add_child(part)
 
@@ -232,74 +234,94 @@ func build(parent):
 	commit(0)
 	extend(192)
 
+# 一段 96 公尺。一口氣蓋完要好幾十毫秒，會卡一格，所以平常每格只蓋一點點（grow），
+# 看得到的地方還沒蓋好才一次補完（extend）。順序不變，蓋出來的東西每次都一樣。
+const STRIDE=96
+var job={}
 func extend(ahead:float):
-	var stride=96
-	while section<ahead&&section<cfg.length+216:
-		var batch=section
-		vista.begin()
-		section+=stride
-		current_section=Node3D.new()
-		root.add_child(current_section)
-		stream_nodes.append([section,current_section])
-		begin()
-		for d in range(batch,section,4):
-			var a=center(d)
-			var b=center(d+4)
-			var r=right(d)
-			var t=right(d+4)
-			var y=Vector3.UP
-			var f=(b-a).normalized()
-			var tunnel=underground(d)
-			var curve_here=curve(d)
-			if cfg.has("challenge"):challenge_marks(d,cfg.challenge)
-			if cfg.has("black21"):campaign_gates(d,cfg.black21)
-			for s in [-1,1]:
-				vista.stretch(self,d,s,a,b,r,t,f,tunnel,rng)
-				if tunnel:
-					long_panel(a,b,r,t,8.34*s,-.8,8.34*s,4.7,Color("182137") if d%8 else Color("22314b"))
-					long_panel(a,b,r,t,8.34*s,4.7,6.43*s,6.84,Color("29384b"))
-					long_panel(a,b,r,t,8.26*s,1.65,8.26*s,2.10,led)
-					long_panel(a,b,r,t,8.26*s,2.16,8.26*s,2.24,Color("ccd5ed"))
-					long_panel(a,b,r,t,7.99*s,4.67,7.83*s,4.86,color)
-					if d%8==0:
-						var start=a+r*(s*8.24)
-						plane(start,start+f*.42,start+f*.42+y*4.8,start+y*4.8,Color("091227"))
-						plane(start+y*4.8,start+f*.42+y*4.8,a+s*6.29*r+y*6.8+f*.42,a+s*6.29*r+y*6.8,Color("121521"))
-				else:
-					long_panel(a,b,r,t,7.56*s,-.31,10.1*s,-.31,Color("131f2e"))
-					long_panel(a,b,r,t,7.64*s,-.33,7.64*s,-3.4,Color("080e20"))
-					if d%20==0&&((d%40==0)==(s>0)||int(cfg.track)==11):
-						var base=a+s*8.94*r
-						var high=base+y*8.0
-						var lamp=high-r*s*4.68
-						plane(base-r*.12,base+r*.12,high+r*.11,high-r*.11,Color("414b61"))
-						plane(high,high+y*.21,lamp+y*.21,lamp,Color("617288"))
-						plane(high-y*2,high-2.0*s*r,high-1.81*s*r,high-y*1.67,Color("243040"))
-						plane(lamp,lamp+r*s*2.62,lamp+r*s*2.62-y*.18,lamp-y*.18,LIGHT if d%60 else WHITE)
-						plane(lamp-y*.18,lamp+r*s*2.62-y*.18,lamp+r*s*2.62-y*.18+f*.55,lamp-y*.18+f*.55,LIGHT)
-						vista.beam(base,high,.071,Color("778996"))
-						vista.beam(high,lamp,.081,Color("a7a9b3"))
-				if s*curve_here<-.0034&&d%16==0:arrow(d,s,7.25,2.11)
-			if tunnel:
-				long_panel(a,b,r,t,-6.6,6.83,6.6,6.83,Color("0c1628"))
-				long_panel(a,b,r,t,-.17,6.68,.17,6.68,Color("32445c"))
-				if d%8==0:
-					for side in [-1,1]:
-						var cross=a+y*6.47+side*r*1.45
-						plane(cross,cross+side*r*4.5,cross+side*r*4.5+f*.47,cross+f*.47,WHITE if (d%24)>0 else color)
-					var near=a+y*6.75
-					plane(near-r*6.56,near+r*6.56,near+r*6.56-y*.25,near-r*6.56-y*.25,Color("1b2b48"))
-			elif d>42&&d<cfg.length-35:
-				if d%356==0:girder(d,2 if d%712==0 else 3)
-			if cfg.items&&d%320==288:
-				for lane in [-4,0,4]:
-					var pad=a+r*lane+y*.06
-					for j in 3:
-						var st=pad+f*j*.79
-						for sign2 in [-1,1]:
-							plane(st+r*1.22*sign2,st+f*.62,st+f*.88,st+r*1.22*sign2+f*.26,color)
-		commit(225 if compact else 350)
-		vista.finish(current_section)
+	while !job.is_empty()||section<ahead&&section<cfg.length+216:
+		if job.is_empty():open_job()
+		while !work_job():pass
+func grow(ahead:float,budget=1200):
+	if job.is_empty():
+		if section>=ahead||section>=cfg.length+216:return
+		open_job();return
+	var t=Time.get_ticks_usec()
+	while !job.is_empty()&&Time.get_ticks_usec()-t<budget:if work_job():return
+func open_job():
+	job={"from":section,"d":section,"to":section+STRIDE,"step":0}
+	vista.begin()
+	current_section=Node3D.new()
+	root.add_child(current_section)
+	begin()
+# 做一小步，整段完成回傳 true
+func work_job():
+	if job.d<job.to:
+		build_at(job.d);job.d+=4
+		return false
+	if job.step==0:
+		job.step=1;commit(225 if compact else 350)
+		return false
+	if vista.street&&!vista.street.step(current_section):return false
+	vista.finish(current_section)
+	section=job.to;stream_nodes.append([section,current_section]);job={}
+	return true
+func build_at(d):
+	var a=center(d)
+	var b=center(d+4)
+	var r=right(d)
+	var t=right(d+4)
+	var y=Vector3.UP
+	var f=(b-a).normalized()
+	var tunnel=underground(d)
+	var curve_here=curve(d)
+	if cfg.has("challenge"):challenge_marks(d,cfg.challenge)
+	if cfg.has("black21"):campaign_gates(d,cfg.black21)
+	for s in [-1,1]:
+		vista.stretch(self,d,s,a,b,r,t,f,tunnel,rng)
+		if tunnel:
+			long_panel(a,b,r,t,8.34*s,-.8,8.34*s,4.7,Color("182137") if d%8 else Color("22314b"))
+			long_panel(a,b,r,t,8.34*s,4.7,6.43*s,6.84,Color("29384b"))
+			long_panel(a,b,r,t,8.26*s,1.65,8.26*s,2.10,led)
+			long_panel(a,b,r,t,8.26*s,2.16,8.26*s,2.24,Color("ccd5ed"))
+			long_panel(a,b,r,t,7.99*s,4.67,7.83*s,4.86,color)
+			if d%8==0:
+				var start=a+r*(s*8.24)
+				plane(start,start+f*.42,start+f*.42+y*4.8,start+y*4.8,Color("091227"))
+				plane(start+y*4.8,start+f*.42+y*4.8,a+s*6.29*r+y*6.8+f*.42,a+s*6.29*r+y*6.8,Color("121521"))
+		else:
+			long_panel(a,b,r,t,7.56*s,-.31,10.1*s,-.31,Color("131f2e"))
+			long_panel(a,b,r,t,7.64*s,-.33,7.64*s,-3.4,Color("080e20"))
+			if d%20==0&&((d%40==0)==(s>0)||int(cfg.track)==11):
+				var base=a+s*8.94*r
+				var high=base+y*8.0
+				var lamp=high-r*s*4.68
+				plane(base-r*.12,base+r*.12,high+r*.11,high-r*.11,Color("414b61"))
+				plane(high,high+y*.21,lamp+y*.21,lamp,Color("617288"))
+				plane(high-y*2,high-2.0*s*r,high-1.81*s*r,high-y*1.67,Color("243040"))
+				plane(lamp,lamp+r*s*2.62,lamp+r*s*2.62-y*.18,lamp-y*.18,LIGHT if d%60 else WHITE)
+				plane(lamp-y*.18,lamp+r*s*2.62-y*.18,lamp+r*s*2.62-y*.18+f*.55,lamp-y*.18+f*.55,LIGHT)
+				vista.beam(base,high,.071,Color("778996"))
+				vista.beam(high,lamp,.081,Color("a7a9b3"))
+		if s*curve_here<-.0034&&d%16==0:arrow(d,s,7.25,2.11)
+	if tunnel:
+		long_panel(a,b,r,t,-6.6,6.83,6.6,6.83,Color("0c1628"))
+		long_panel(a,b,r,t,-.17,6.68,.17,6.68,Color("32445c"))
+		if d%8==0:
+			for side in [-1,1]:
+				var cross=a+y*6.47+side*r*1.45
+				plane(cross,cross+side*r*4.5,cross+side*r*4.5+f*.47,cross+f*.47,WHITE if (d%24)>0 else color)
+			var near=a+y*6.75
+			plane(near-r*6.56,near+r*6.56,near+r*6.56-y*.25,near-r*6.56-y*.25,Color("1b2b48"))
+	elif d>42&&d<cfg.length-35:
+		if d%356==0:girder(d,2 if d%712==0 else 3)
+	if cfg.items&&d%320==288:
+		for lane in [-4,0,4]:
+			var pad=a+r*lane+y*.06
+			for j in 3:
+				var st=pad+f*j*.79
+				for sign2 in [-1,1]:
+					plane(st+r*1.22*sign2,st+f*.62,st+f*.88,st+r*1.22*sign2+f*.26,color)
 
 func challenge_marks(d,test):
 	for gate in test.marks:
@@ -325,6 +347,10 @@ func challenge_marks(d,test):
 		var name=("Gate" if english else "通過") if test.goal=="gate" else (("Drift" if english else "甩尾區") if test.goal=="zone" else "%d km/h"%int(test.speed))
 		text_sign(at_d-.25,middle,4.76,name,.011,tint)
 
+# 路面看起來多濕，只管畫面，抓地照 cfg.wet。有街景的城市夜裡一直帶著潮氣，招牌才映得出來。
+func damp():return 1. if cfg.wet else (.62 if vista&&vista.street else .23)
+# 夠濕才值得多拍一次倒影
+func shiny():return night||damp()>.4
 func wetness(d:float):
 	if !night:return 1. if cfg.wet else 0.
 	var a=storm_profile
@@ -337,7 +363,9 @@ func update(car: Array,inputs:int):
 	if night:
 		mat.set_shader_parameter("wet",moisture)
 		sky.material_override.set_shader_parameter("shower",rainfall)
-	extend(car[0]+(214 if compact else 350))
+	var need=car[0]+(214 if compact else 350)
+	if section<need-40.:extend(need)
+	else:grow(need+STRIDE)
 	while stream_nodes.size()&&stream_nodes[0][0]<car[0]-90:
 		var old=stream_nodes.pop_front()
 		old[1].queue_free()

@@ -25,7 +25,7 @@ test('fleet 18 bodies, per-vehicle sockets and interchangeable kit mounts',()=>{
    assert.equal(g.extras.sourceSha256,c[tier].source)
    assert(g.meshes[body.mesh].primitives.every(p=>Object.hasOwn(p.attributes,'TEXCOORD_0')))
    assert(!g.nodes.some(n=>n.name===(tier==='Race'?'Coachwork':'RoadBody')))
-   for(const [name,point] of Object.entries(c.sockets))assert.deepEqual(g.nodes.find(n=>n.name===name).translation,point)
+   for(const [name,point] of Object.entries({...c.sockets,...c[tier].sockets}))assert.deepEqual(g.nodes.find(n=>n.name===name).translation,point)
   }
   assert(c.Race.triangles<c.Showroom.triangles)
  }

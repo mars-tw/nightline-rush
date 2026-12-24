@@ -6,7 +6,7 @@
 m01|許岑把鑰匙丟過來。「煞車我換好了，油錢你自己出。」港區選拔只剩一個名額，先完整跑一趟回來給她看。~Cen tosses you the keys. “Brakes are done. Fuel’s on you.” One berth is left in the harbour trials. Start by bringing the car home.
 m02|港邊的計時器 · 二檔在喘~Dockside timer · Wheezing in second|許岑自己也開一台，跟在後面聽你換檔。「二檔拉太長，聽起來像在喘。」直線上開一次氮氣，讓她抓齒比。~Cen drives behind you just to listen. “You hold second so long it’s wheezing.” Fire the nitro once on a straight so she can set the gears.
 m03|林曜搖下車窗。「新來的喔？這碼頭我從小騎腳踏車騎到大欸。」擠進前三，名次會替你回答他。~Yao rolls his window down. “New here? I learned to ride a bike on this pier.” Let a top-three finish answer him.
-m04|排位賽決定下一場誰站內線。Lukas 已經把六個人的圈速印成表格，你那欄寫著「待確認」。跑進前三，逼他改掉。~Qualifying decides who gets the inside line. Lukas has printed everyone’s lap times. Yours says “to be confirmed.” Finish top three and make him fix it.
+m04|資格賽決定下一場誰站內線。Lukas 已經把六個人的圈速印成表格，你那欄寫著「待確認」。跑進前三，逼他改掉。~Qualifying decides who gets the inside line. Lukas has printed everyone’s lap times. Yours says “to be confirmed.” Finish top three and make him fix it.
 m05|Oliver 借你一本手抄路書，扉頁寫著「護欄很貴」。照他的線走，碰撞別超過兩次。~Oliver lends you his handwritten pace notes. Page one reads “Guardrails are expensive.” Follow his line and keep it to two hits.
 m06|港邊的計時器 · 基隆又下雨~Dockside timer · Raining again|基隆又下雨了，沒有人覺得意外。白天留的胎痕全部沖光，煞車點自己重新抓，先把車開回來。~It’s raining in Keelung again. Nobody is surprised. Your marks have washed away, so find new braking points and bring the car back.
 m07|看台上有個穿西裝的在遞名片，說只簽「會甩的」。合約先別管，甩給他看，讓他知道你開價不便宜。~A man in a suit is handing out cards, signing only drivers who can slide. Forget the contract. Drift, and let him see you won’t come cheap.
@@ -42,7 +42,7 @@ m30a|監視器拍到了。那台黑金車的車窗伸出一隻手，戴著暗金
 m21b|蒼穹的迎新包有三份保密協議和一本手冊，沒有外套。昨晚收攤後有台黑金跑車快了兩秒，工程師說是「資料異常」。照原廠設定跑完一趟。~Skyline’s welcome pack is three NDAs and a manual. No jacket. A black coupe went two seconds quicker after closing. “Anomalous data,” says engineering. Finish a run on factory settings.
 m22b|無燈試跑 · 第十四項打勾~After hours · Tick item fourteen|測試表第 14 項：氮氣噴射一次，時機自選。林曜在旁邊偷看。「開賽車還要填表喔，笑死。」幫它打勾。~Test sheet, item 14. One nitro burst at the driver’s discretion. Yao reads over your shoulder. “You fill in forms to race? I’m dying.” Tick the box.
 m23b|Maya 以前也替蒼穹開過車，現在停在你對面。「他們會叫你保第三就收油，省輪胎。別聽。但是至少先給我進前三。」~Maya used to drive for Skyline. Now she’s parked across from you. “They’ll tell you to settle for third and save tyres. Don’t. But get to third first.”
-m24b|排位順序由公式決定，公式由名次決定。Sofia 優雅地翻了個白眼。「講那麼久，不就是要你跑進前三嗎？」~Grid order comes from a formula, and the formula comes from finishing order. Sofia rolls her eyes beautifully. “All that to say top three?”
+m24b|起跑順序由公式決定，公式由名次決定。Sofia 優雅地翻了個白眼。「講那麼久，不就是要你跑進前三嗎？」~Grid order comes from a formula, and the formula comes from finishing order. Sofia rolls her eyes beautifully. “All that to say top three?”
 m25b|隊友的儀表掛了，只能看著你的尾燈跑。直線上用氮氣拉一段，讓他抓節奏。神谷蓮說他會讓出右邊，他說話算話。~Your teammate’s dash is dead, so he’s driving off your tail lights. Give him one boost on the straight to follow. Ren promised to leave the right side open, and he keeps promises.
 m26b|無燈試跑 · 會議讓他們開~After hours · Let them meet|雨量超過手冊上限，蒼穹還在開會。Adrian 塞給你一條乾毛巾。「會讓他們開，你把車好好開回來。」~The rain is past the limit in the manual and Skyline is still in a meeting. Adrian hands you a dry towel. “Let them meet. You just bring it home.”
 m27b|蒼穹想把合約延長三年，附件是一張氮氣壓力曲線。Lukas 說：「更正，那不是附件，那是門檻。」噴一次，給他們量。~Skyline offers three more years, with a nitro pressure curve attached. “Correction,” says Lukas. “That is not an attachment. That is the bar.” Boost once for the sensors.
@@ -54,7 +54,7 @@ m30b|工程師把畫面放大四十倍，黑金車裡只看得清一隻暗金色
 m21c|逆光的維修站是一個貨櫃，冷氣是電風扇。四條胎要撐完整個週末，先把一趟跑完，順便看那台黑金跑車昨晚從哪裡多搶兩秒。~Afterlight’s garage is a shipping container. The air con is a fan. One set of tyres has to last the weekend, so finish a run, and look for where that black coupe found two seconds last night.
 m22c|無燈試跑 · 配了一晚的齒輪~After hours · A matching pair|齒輪是從報廢車上拆的，大家配了一個晚上才配成對。碰撞最多兩次，撞壞了沒有第二副。~The gears came off a scrapped car, and it took all night to find a matching pair. Two hits at most. There is no second set.
 m23c|Adrian 路過，留下一箱水和兩個便當，沒說是給誰的。吃飽就跑進前三，貨櫃這個月的租金靠你了。~Adrian walks past and leaves a crate of water and two lunch boxes. Doesn’t say who for. Eat, then finish top three. This month’s container rent is on you.
-m24c|Lukas 說你的輪胎只剩 37%。逆光的人說，那叫「還有」37%。排位跑進前三，今晚就不用睡貨櫃。~Lukas says you only have 37% of your tyres. Afterlight says you still have 37%. Finish top three and nobody sleeps in the container tonight.
+m24c|Lukas 說你的輪胎只剩 37%。逆光的人說，那叫「還有」37%。資格賽跑進前三，今晚就不用睡貨櫃。~Lukas says you only have 37% of your tyres. Afterlight says you still have 37%. Finish top three and nobody sleeps in the container tonight.
 m25c|星野凜開在前面，煞車燈總是比別人早亮一點點。她說不是在等你，是輪胎聲音不對。跟著她走，最多碰兩次。~Rin runs ahead, braking a touch earlier than everyone else. She isn’t waiting for you, she says. The tyres sound wrong. Follow her. Two hits at most.
 m26c|無燈試跑 · 垃圾袋包電瓶~After hours · Battery in a bin bag|許岑看著你們拿垃圾袋包電瓶，忍了三秒。「讓開，我來。」包好了，免錢。雨裡跑完，回來給她檢查。~Cen watches you wrap the battery in a bin bag. She lasts three seconds. “Move. Let me.” Done, no charge. Finish in the rain and bring it back for inspection.
 m27c|大車隊來挖角，開的價夠逆光吃三年泡麵。Oliver 委婉地說，現在撞車的話，對方會殺價。碰撞最多兩次。~A big team wants to poach you for enough money to buy Afterlight noodles for three years. Oliver gently notes that crashing now would hurt your price. Two hits at most.
@@ -78,7 +78,7 @@ m40a|許岑認出軒割手上那只錶，話只講了一半，就轉身去搬輪
 m31b|蒼穹替你準備了西裝和八題標準答案。贊助商軒割一題都沒問，只說：「第三個彎，你早踩了半秒煞車。」答案本裡沒有這題。再跑一趟，找出來。~Skyline gives you a suit and eight prepared answers. The sponsor, Xuan, asks none of them. “Turn three. You braked half a second early.” That one isn’t on the sheet. Run it again and find out.
 m32b|贊助人的晚宴 · 桌腳下的表格~The patron · Under the table leg|許岑把蒼穹的原廠設定表折好，拿去墊桌腳。「城裡直線短，氮氣噴一口就收。表格？桌子比較需要它。」~Cen folds Skyline’s setup sheet and wedges it under a table leg. “City straights are short. One puff of nitro, then off. The sheet? The table needs it more.”
 m33b|Oliver 客氣地提醒，前面那段石板路會咬輪胎。蒼穹回他「已知悉」。沒有人真的知悉，路你自己看，跑進前三。~Oliver politely warns that the cobbles ahead eat tyres. “Noted,” Skyline replies. No one has noted anything. Watch the road yourself and finish top three.
-m34b|Ethan 在起跑格跟觀眾自拍，綠燈前一秒才戴好安全帽。這種人最危險，因為他真的很快。排位跑進前三。~Ethan takes selfies on the grid and gets his helmet on with one second to spare. That sort is dangerous, because he really is fast. Finish top three.
+m34b|Ethan 在起跑格跟觀眾自拍，綠燈前一秒才戴好安全帽。這種人最危險，因為他真的很快。資格賽跑進前三。~Ethan takes selfies on the grid and gets his helmet on with one second to spare. That sort is dangerous, because he really is fast. Finish top three.
 m35b|隊友的無線電只收得到婚禮樂團。林曜幫忙比手勢：你先開氮氣，他看火光跟上。比得很像在趕蚊子，不過大家都懂了。~Your teammate’s radio only picks up a wedding band. Yao signs it out for you. Boost first, he’ll follow the flame. It looks like he’s swatting flies, but everyone gets it.
 m36b|贊助人的晚宴 · 四十頁剩一句~The patron · Forty pages, one line|蒼穹的雨天守則有四十頁。Maya 幫你撕到剩一句：「先把車開回來。」跑完就算數。~Skyline’s wet weather policy runs to forty pages. Maya tears it down to one line. “Bring the car back.” Finishing is enough.
 m37b|蒼穹想在合約裡加一條「禁止私下試車」。Sofia 端著咖啡看完。「他們怕你知道自己有多快。」直線噴一次，數字留給自己。~Skyline wants a clause banning private test runs. Sofia reads it over her coffee. “They’re afraid you’ll learn how quick you are.” Boost once and keep the number to yourself.
@@ -102,7 +102,7 @@ m40c|許岑幫逆光搬完輪胎，抬頭剛好看見軒割的手腕。那只錶
 m41a|Lukas 挖出三年前的測試檔。許岑記得自己簽過停賽建議，翻到那裡，頁碼直接跳號。赤弦只關心彎道紀錄。先跑完一趟，晚上再來數頁數。~Lukas digs up the test file from three years ago. Right where Cen signed a request to stop the race, the page numbers skip. Crimson only cares about its record. Finish a run. Count pages tonight.
 m42a|缺頁的報告 · 不要想，甩就對了~The missing page · Don’t think, slide|松林環道的彎，長到可以想人生。Maya 打斷你：「不要想，甩就對了。」~The bends here are long enough to think about your life. “Don’t,” says Maya. “Just slide.”
 m43a|Sofia 說松林裡有迷迭香的味道，林曜說那是你的煞車皮。兩個人都對。赤弦要前三，煞車省著用。~Sofia smells rosemary in the pines. Yao says it’s your brake pads. They’re both right. Crimson wants a top three, so go easy on the pedal.
-m44a|神谷蓮進場前先去跟賽道主任道謝，道了十分鐘。你剛好多暖一圈胎。排位跑進前三，記得也去道謝。~Ren thanks the track manager before the session. For ten minutes. You get an extra warm-up lap out of it. Finish top three, and go say thanks too.
+m44a|神谷蓮進場前先去跟賽道主任道謝，道了十分鐘。你剛好多暖一圈胎。資格賽跑進前三，記得也去道謝。~Ren thanks the track manager before the session. For ten minutes. You get an extra warm-up lap out of it. Finish top three, and go say thanks too.
 m45a|隊友怕這裡的連續右彎。Adrian 說他以前也怕，怕的時候會早收油，車就更不穩。「甩給他看一次，他就懂了。」~Your teammate dreads the double right. So did I, says Adrian. Fear makes you lift early, and lifting unsettles the car. “Show him one good slide. He’ll get it.”
 m46a|缺頁的報告 · 百分之百會下雨~The missing page · One hundred percent|Lukas 報告：「降雨機率百分之百，因為已經在下了。」他以為這是笑話。沒有人笑，你先把這趟濕的跑完。~Lukas reports. “Chance of rain, one hundred percent. It is already raining.” He believes this is a joke. Nobody laughs. Go finish the wet run.
 m47a|赤弦願意出錢請律師查那份缺頁的報告，條件是你續約兩年。星野凜把耳機遞過來。「先聽引擎，不要聽他們。」甩完再回答。~Crimson will pay a lawyer to look into the missing page if you sign for two more years. Rin hands you her headphones. “Listen to the engine. Not to them.” Drift first, answer after.
@@ -114,7 +114,7 @@ m50a|Lukas 把報告頁尾的印章和你的合約疊在一起，對著光看。
 m41b|許岑記得三年前簽過停賽建議。Lukas 只問了一句「少掉的那頁呢」，蒼穹的檔案管理員就起身去倒咖啡了。先跑完測試，別打草驚蛇。~Cen signed a request to stop a race three years ago. Lukas asks Skyline’s archivist, “Where is that page?” and the man gets up to make coffee. Finish your test. Don’t tip them off.
 m42b|缺頁的報告 · 跟樹很熟~The missing page · Old friends with a tree|這裡的直線長到樹都數不完。Adrian 提醒你，噴完氮氣記得收油，他年輕的時候忘過一次。「後來我跟那棵樹很熟。」~The straight here runs past more trees than you can count. Lift after the boost, says Adrian. He forgot once when he was young. “That tree and I are old friends now.”
 m43b|Lukas 在賽前會議指出簡報第七頁的小數點錯了，會議多開一小時。沒時間暖車，直接上，跑進前三。~Lukas spots a misplaced decimal on slide seven and the briefing runs an hour over. No time to warm up. Go straight out and finish top three.
-m44b|星野凜把手貼在柏油上。「三十一度，你的胎會喜歡。」十分鐘後，蒼穹的感測器給出一樣的答案。排位跑進前三。~Rin lays a palm on the asphalt. “Thirty-one degrees. Your tyres will like it.” Ten minutes later Skyline’s sensors agree. Finish top three.
+m44b|星野凜把手貼在柏油上。「三十一度，你的胎會喜歡。」十分鐘後，蒼穹的感測器給出一樣的答案。資格賽跑進前三。~Rin lays a palm on the asphalt. “Thirty-one degrees. Your tyres will like it.” Ten minutes later Skyline’s sensors agree. Finish top three.
 m45b|隊友的車燒了一顆繼電器，許岑拿蒼穹的識別證當隔熱片。「會動了，叫他跟著你的氮氣走。識別證再去補辦。」~A relay burns out on your teammate’s car. Cen uses a Skyline ID card as a heat shield. “It runs. Tell him to follow your boost. He can get a new card.”
 m46b|缺頁的報告 · 用喊的路書~The missing page · Shouted pace notes|雨大到 Oliver 要用喊的唸路書，喊完還補一句「不好意思，太大聲了」。照他的口令，把這趟跑完。~It’s raining so hard Oliver has to shout his pace notes. “Terribly sorry for shouting,” he shouts. Follow his calls and finish.
 m47b|蒼穹提議：別再問那一頁，明年的原型車就給你開。Ethan 愣住。「那台很帥欸……不行，不能簽。」噴一次氮氣，把會議室甩在後面。~Skyline’s offer. Stop asking about that page and next year’s prototype is yours. Ethan wavers. “That thing’s gorgeous... no. Don’t sign.” Boost once and leave the boardroom behind.
@@ -126,7 +126,7 @@ m50b|Lukas 用蒼穹自己的掃描機比對。報告頁尾的「黑峰」印章
 m41c|Lukas 把三年前的測試檔攤在折疊桌上，泡麵先移開。許岑翻了兩遍，她簽停賽建議的那頁不見了。你先去跑一趟，讓她靜一下。~Lukas spreads the three-year-old test file on the folding table, moving the noodles first. Cen goes through it twice. The page where she asked to suspend the race is gone. Go do a run. Give her a minute.
 m42c|缺頁的報告 · 借了一下午的扳手~The missing page · Borrowed wrench|許岑借逆光的扳手用了一下午，一句話都沒說。出發前她才開口。「煞車我重做了，不准拿牆壁試。」最多碰兩次。~Cen borrows a wrench all afternoon and doesn’t say a word. Just before you leave she does. “I redid the brakes. Don’t test them on a wall.” Two hits at most.
 m43c|Oliver 幫逆光寫了一本路書，封底寫著「請以咖啡支付」。照著跑進前三，回來買一杯給他。~Oliver has written Afterlight a set of pace notes. The back cover says “payable in coffee.” Follow them to the top three, then settle up.
-m44c|逆光用氣泡紙包零件，Ethan 忍不住捏了一顆。「抱歉，再一顆就好。」趁他還在捏，排位先跑進前三。~Afterlight wraps its parts in bubble wrap. Ethan can’t help popping one. “Sorry. One more.” While he’s busy, finish top three.
+m44c|逆光用氣泡紙包零件，Ethan 忍不住捏了一顆。「抱歉，再一顆就好。」趁他還在捏，資格賽先跑進前三。~Afterlight wraps its parts in bubble wrap. Ethan can’t help popping one. “Sorry. One more.” While he’s busy, finish top three.
 m45c|林曜自願帶路，條件是拍片要標記他。他帶得其實很好，只是話很多。跟著走，最多碰兩次。~Yao offers to lead you round if you tag him in the video. He’s actually good at it. He just never stops talking. Follow him. Two hits at most.
 m46c|缺頁的報告 · 半新的雨胎~The missing page · Half-worn wets|雨打在鐵皮貨櫃上像打鼓。Maya 丟來一組半新的雨胎。「前東家淘汰的，丟掉多浪費。」裝上去，跑完全程。~Rain drums on the container. Maya drops off a set of half-worn wets. “My old team was binning them. What a waste.” Fit them and finish.
 m47c|有人出錢要買那份缺頁的報告，夠逆光換四組新胎。大家看著桌上的數字，沒人伸手。Sofia 把湯端過來。「先吃，再跑。」最多碰兩次。~Someone will pay four sets of tyres’ worth for the report with the missing page. Everyone looks at the figure. Nobody reaches for it. Sofia brings soup. “Eat, then drive.” Two hits at most.
@@ -138,7 +138,7 @@ m50c|貨櫃的燈泡下，Lukas 把報告的印章和你手上的邀約疊在一
 m51a|Selena 撐著黑傘站在赤弦的棚子下。「備份給我，明年的合約給你。第一條，今天答覆。」隊友沒撐傘，在終點等你的答案。先跑完再說。~Selena waits under Crimson’s awning with a black umbrella. “The backup for next year’s contract. I need an answer today.” Your teammate is at the finish with no umbrella. Drive first.
 m52a|雨中的隊友 · 理論上不建議~Rain check · In theory|霧灣的雨會從下面往上噴。Oliver 說：「理論上，這裡不建議甩尾。」赤弦的經理問他理論上是誰說的。甩吧。~In Mist Bay the rain comes up at you. “In theory,” says Oliver, “one shouldn’t drift here.” Crimson’s manager asks whose theory. So, drift.
 m53a|Ethan 的擋風玻璃起霧，用袖子擦，越擦越霧。「兄弟，我現在靠信仰在開。」別離他太近，跑進前三。~Ethan’s windscreen fogs up. He wipes it with his sleeve and makes it worse. “I’m driving on faith right now.” Keep your distance and finish top three.
-m54a|林曜帶了三雙襪子，已經濕了三雙。「傻眼，我連備胎都沒帶這麼多。」排位跑進前三，收工就有暖氣。~Yao packed three pairs of socks. All three are soaked. “I don’t even carry this many spare tyres.” Finish top three and there’s a heater waiting.
+m54a|林曜帶了三雙襪子，已經濕了三雙。「傻眼，我連備胎都沒帶這麼多。」資格賽跑進前三，收工就有暖氣。~Yao packed three pairs of socks. All three are soaked. “I don’t even carry this many spare tyres.” Finish top three and there’s a heater waiting.
 m55a|隊友剛跟你吵完備份要不要交，上了車還是幫你看右邊。Maya 在無線電裡嘆氣。「吵歸吵，線要走好。」帶他甩過海堤。~You and your teammate just fought over the backup, and he’s still watching your right side. Maya sighs on the radio. “Fight all you like. Hold your line.” Slide him along the sea wall.
 m56a|雨中的隊友 · 鹽味剛好~Rain check · Perfectly salted|海水打上路面，Sofia 說今天的賽道鹽味剛好。她的車已經在吃鹽了，你的也是。跑完全程，回來先沖車底。~The sea is breaking over the road. Perfectly salted, says Sofia. Her car is already eating it, and so is yours. Finish, then hose the underside down.
 m57a|Selena 送來第二版合約，多了一條「不得提及隊友」。神谷蓮看完，把紙還你。「請不要簽會讓您睡不好的東西。」甩一趟，想清楚。~Selena’s second draft adds a clause. You may not mention your teammate. Ren reads it and hands it back. “Please don’t sign anything that will cost you sleep.” Drift, and think it over.
@@ -150,7 +150,7 @@ m60a|隊友另外拷了一份備份，藏在那件會掉色的紅外套裡。裡
 m51b|Selena 直接走進蒼穹的會議室，把明年的合約推過來。「用備份換。我方只等今天。」隊友聽完，一個人走進雨裡。先跑完，回來得給他一個答案。~Selena walks into Skyline’s boardroom and slides next year’s contract over. “For the backup. Today only.” Your teammate walks out into the rain. Finish the run. You owe him an answer.
 m52b|雨中的隊友 · 半瓶氮氣~Rain check · Half a bottle|蒼穹規定雨天氮氣只能用半瓶。Maya 說：「寫這條的人，一定沒在雨裡開過車。」找一段直線噴一次，車身先打直。~Skyline’s wet limit is half a bottle of nitro. “Whoever wrote that never drove in rain,” says Maya. Find a straight, square the car up and boost once.
 m53b|Sofia 說，跟著她的雨刷數拍，就知道什麼時候該放煞車。蒼穹想把這招寫進手冊。你先跑進前三。~Count the beats of my wipers, says Sofia, and you’ll know when to come off the brake. Skyline wants to put it in the manual. You go and finish top three.
-m54b|霧太濃，主辦請神谷蓮先開一圈探路。他回來把每個積水的位置都告訴大家，連對手也說。排位跑進前三。~The fog is so thick they ask Ren to scout a lap. He comes back and tells everyone where the puddles are, rivals included. Finish top three.
+m54b|霧太濃，主辦請神谷蓮先開一圈探路。他回來把每個積水的位置都告訴大家，連對手也說。資格賽跑進前三。~The fog is so thick they ask Ren to scout a lap. He comes back and tells everyone where the puddles are, rivals included. Finish top three.
 m55b|隊友看不到彎，只看得到你的氮氣火光。Adrian 說，以前他們也是這樣帶人回家的。直線上噴一次，替他點燈。~Your teammate can’t see the bends, only the flame of your nitro. That’s how we used to bring people home, says Adrian. Boost once on the straight. Light the way.
 m56b|雨中的隊友 · 以及，請小心~Rain check · Also, please be careful|Lukas 報完雨量、胎壓、能見度，停了一下。「以及，請小心。」他平常不會講這句。跑完全程。~Lukas reads out rainfall, tyre pressure and visibility. Then he pauses. “Also, please be careful.” He never says that. Finish the course.
 m57b|Selena 的合約附了一張照片，是隊友簽好的離隊單。星野凜拿起來看。「假的。簽名的影子跟燈的方向不一樣。」噴一次氮氣，先離開這裡。~Selena’s contract comes with a photo of your teammate’s signed resignation. Rin picks it up. “Fake. The shadow on the signature doesn’t match the light.” Boost once and get out of here.
@@ -162,7 +162,7 @@ m60b|隊友早就把備份多存一份，檔名叫「午餐報帳」，全公司
 m51c|Selena 看了看漏水的貨櫃，把合約放在唯一一張乾的椅子上。「一份備份，換你們明年不用再漏水。」隊友站在雨裡沒進來。先跑完，再回答。~Selena looks round the leaking container and sets her contract on the only dry chair. “One backup, and next year your roof won’t leak.” Your teammate stays out in the rain. Finish first, then answer.
 m52c|雨中的隊友 · 三個車隊湊的胎~Rain check · Tyres from three teams|雨胎是跟三個車隊湊來的，花紋都不一樣。Adrian 蹲下來看了看。「至少顏色一樣。」開溫柔一點，最多碰兩次。~Your wets are borrowed from three teams and no two treads match. Adrian crouches for a look. “At least they’re the same colour.” Be gentle. Two hits at most.
 m53c|Lukas 問逆光的雨天策略。你們說有兩個，第一個是祈禱，第二個也是。他認真寫下來了。跑進前三，讓他補第三個。~Lukas asks about Afterlight’s wet strategy. You have two. The first is prayer. So is the second. He writes that down. Finish top three and give him a third.
-m54c|星野凜塞給你一包暖暖包，動作很快，像在丟證據。「不要謝，吵。」排位跑進前三。~Rin shoves a hand warmer at you as if she’s dumping evidence. “Don’t thank me. It’s noisy.” Finish top three.
+m54c|星野凜塞給你一包暖暖包，動作很快，像在丟證據。「不要謝，吵。」資格賽跑進前三。~Rin shoves a hand warmer at you as if she’s dumping evidence. “Don’t thank me. It’s noisy.” Finish top three.
 m55c|隊友整晚沒睡，跟許岑把事故車的線路重畫了一遍。天亮還要上場。你開前面，挑平的路走，最多碰兩次。~Your teammate was up all night with Cen, redrawing the wiring of the car that crashed. He still has to race. You lead. Pick the smooth road. Two hits at most.
 m56c|雨中的隊友 · 能見度三公尺~Rain check · Three metres of view|Oliver 說：「好消息，能見度有三公尺。壞消息是，剛剛那句就是好消息。」慢慢開，跑完全程。~“Good news,” says Oliver. “Visibility is three metres. The bad news is that was the good news.” Take it slowly and finish.
 m57c|Selena 加碼到新廠房、新貨車。Ethan 幫你把合約折成紙船。「放水裡看它會不會浮。」它沉了。把這趟乾淨跑完，最多碰兩次。~Selena raises it to a new workshop and a new truck. Ethan folds the contract into a paper boat. “See if it floats.” It sinks. Keep this one clean. Two hits at most.
@@ -174,7 +174,7 @@ m60c|隊友渾身濕透走進貨櫃，從便當盒底下拿出備份。事故車
 m61|Maya 拉開檔案櫃，灰塵比獎盃還多。往屆冠軍賽後都收到同一座島的座標。「少來，哪有這麼多人剛好去度假。」先跑一趟，她邊開邊講。~Maya opens the archive. More dust than trophies. Every champion was sent coordinates for the same island. “They can’t all have gone on holiday.” Do a run. She’ll talk while she drives.
 m62|第零號席位 · 八條一樣的曲線~Grid zero · Eight identical curves|Lukas 疊了八屆冠軍的氮氣曲線，像同一個人調的車。「統計上不可能。」直線噴一次，拿你的跟他們比。~Lukas overlays the nitro curves of eight champions. They look tuned by one person. “Statistically impossible.” Boost once and compare yours.
 m63|高架每隔一段就有一道接縫，Oliver 說像搭一班很趕的火車。許岑說那是避震在哭。忍一下，跑進前三。~The viaduct has a joint every few metres. Like a train in a hurry, says Oliver. That’s your dampers crying, says Cen. Grit your teeth and finish top three.
-m64|Maya 的車頭貼著你的後保桿。「我沒有要撞你，我在看你的車號，寫得好醜。」排位先跑進前三，回去再重畫。~Maya is on your bumper. “I’m not going to hit you. I’m reading your number. It’s hideous.” Finish top three, then go repaint it.
+m64|Maya 的車頭貼著你的後保桿。「我沒有要撞你，我在看你的車號，寫得好醜。」資格賽先跑進前三，回去再重畫。~Maya is on your bumper. “I’m not going to hit you. I’m reading your number. It’s hideous.” Finish top three, then go repaint it.
 m65|Adrian 帶你走一遍他第一次奪冠的路線。每個彎都有故事，有些還講了兩次。跟好，最多碰兩次。~Adrian takes you round the route of his first title. Every corner has a story. Some get told twice. Stay close. Two hits at most.
 m66|第零號席位 · 手套上的水坑~Grid zero · Puddles on a glove|許岑蹲在匝道口看積水。「這裡的排水孔是裝飾品。」她把兩個水坑畫在你的手套上。跑完，手套要還。~Cen crouches at the ramp, watching water pool. “These drains are decorative.” She draws the two big puddles on your glove. Finish, and give the glove back.
 m67|經紀公司送來代言合約，林曜幫你唸：「需配合甩尾拍攝，髮型不得自行決定。」他笑到唸不下去。先甩給他們看，頭髮之後再談。~An agency sends an endorsement deal. Yao reads it aloud. “Talent will drift on request and may not choose own haircut.” He can’t finish for laughing. Drift now. Discuss hair later.
@@ -186,7 +186,7 @@ m70|衛冕冠軍把座標寫在你手上，用的是簽名筆，洗不掉。「�
 m71|許岑把完整的報告塞進你安全帽的內襯。「會有點擠，忍一下。這次你自己選，要替誰跑。」戴好，先跑完一趟。~Cen tucks the full report into the lining of your helmet. “It’ll be snug. Live with it. This time you choose who you race for.” Put it on and finish a run.
 m72|最後一圈 · 用下巴指路~The final lap · Pointing with her chin|冷空氣會讓引擎變兇。星野凜把兩隻手都塞進暖風口，只用下巴比方向。「那裡，噴。」~Cold air makes engines mean. Rin has both hands in the heater vent and points with her chin. “There. Boost.”
 m73|Ethan 說極光是他訂的，問大家氣氛到了沒有。沒人理他，都在抬頭看。趁現在，跑進前三。~Ethan claims he ordered the aurora and wants to know if it’s romantic enough. No one answers. They’re all looking up. Now’s your chance. Finish top three.
-m74|Sofia 的保溫瓶裝著濃縮咖啡，一人一小口，輪到你剛好喝完。「想喝？那就排在我前面。」排位跑進前三。~Sofia’s flask of espresso goes round, one sip each. It runs out at you. “Want some? Then start ahead of me.” Finish top three.
+m74|Sofia 的保溫瓶裝著濃縮咖啡，一人一小口，輪到你剛好喝完。「想喝？那就排在我前面。」資格賽跑進前三。~Sofia’s flask of espresso goes round, one sip each. It runs out at you. “Want some? Then start ahead of me.” Finish top three.
 m75|路肩結了薄冰。Lukas 在每個彎插了螢光旗，還貼了公告：「撞倒要賠。」最多碰兩次。~There’s thin ice on the shoulder. Lukas has planted a neon flag at every bend and announced that breakages will be billed. Two hits at most.
 m76|最後一圈 · 那百分之三~The final lap · That three percent|Oliver 查過，極光谷今天下雨的機率是百分之三。說完他撐開傘。「我人生大部分的日子，都落在那百分之三。」跑完全程。~Oliver checked. There’s a three percent chance of rain in Aurora Valley today. He opens his umbrella. “I have spent most of my life in that three percent.” Finish the course.
 m77|黑峰的正式合約到了，條件好得不像話。Maya 說：「不像話的，通常真的不是人話。」甩一趟給他們看，字先別簽。~The official BLACK APEX contract is here, and it’s too good to be true. “Then it isn’t,” says Maya. Give them a drift. Don’t give them a signature.
@@ -216,9 +216,9 @@ x3|軒割盃整季只認一個數字，就是你最快的那一次。跑完黑�
 x4|許岑翻出第一代的黑金車貼，邊角都翹起來了，還是捨不得丟。紀念賽跑完就送紀念章。「貼歪了不給換喔。」~Cen has dug out the first black and gold decals. The corners are curling and she still can’t throw them away. Finish the race for an anniversary badge. “Stick it on crooked and that’s your problem.”
 
 # 單場
-play0|自由練習。車自己挑，賽道按「切換賽道」就能換。撞了也沒人笑你，頂多林曜會笑。~Free practice. Pick any car, and tap “Next track” to change the road. Nobody laughs if you crash. Well, Yao might.
+play0|自由練習。車自己挑，賽道按左右箭頭換。撞了也沒人笑你，頂多林曜會笑。~Free practice. Pick any car and use the arrows to change track. Nobody laughs if you crash. Except Yao.
 play1|山道上一對一，沒有第三台車可以怪。車自己挑。~One on one in the mountains, with no third car to blame. Pick your own ride.
-play2|六台車排位，空位由電腦車手補上。車自己挑，名次自己扛。~Six cars, ranked, with computer drivers in any empty slot. Choose the car. Own the result.
+play2|六台車同場，沒有真人的位子由電腦車手補上。車自己挑，名次自己扛。~Six cars, one grid. Computer drivers take any place without a player. Choose the car. Own the result.
 play3|六人道具賽。衝刺、護盾、干擾，撿到就能用。朋友可以再交，道具不要浪費。~Six cars with items. Dash, shield, slow. Use whatever you pick up. You can make new friends. Don’t waste the items.
 play4|跟零號的紀錄車跑同一條路。軒割不會等你，也不會嘴你，他只會先到。~Run the same road as Zero’s record car. Xuan won’t wait and won’t gloat. He’ll just get there first.
 play5|六台車性能完全一樣，都是 600，輸了不能怪車。跟在前車後面可以蓄氮氣，出彎前先想好要從哪邊超，跑進前三名。~Six identical cars, all rated 600, so don’t blame the machine. Tuck in behind to build nitro, and pick your passing side before the exit. Finish in the top three.

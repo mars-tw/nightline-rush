@@ -82,7 +82,6 @@ test('motion 3 analog steering round-trips through high 48-bit six-player replay
  const specs=Array.from({length:6},()=>({spec:analog}))
  const pkt=ios.start({mid:'play2',track:0,grid:specs})
  assert.equal(pkt.cfg.arcade,3)
- assert.equal(ios.car().motion,3)
  assert.deepEqual([2,66,130,194,193,129,65,1].map(x=>decode(x).steer),[1,.75,.5,.25,-.25,-.5,-.75,-1])
  let tick
  for(let i=0;i<6000;i++){

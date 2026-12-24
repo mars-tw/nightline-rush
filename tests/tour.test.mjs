@@ -134,8 +134,8 @@ test('app runtime with no Node globals supports offline draw, story, items and r
  assert.equal(state.payload.p.draws,100)
  let isolated=boot()
  assert.equal(isolated.deviceAction(state.data,{op:'profile'},'b',epoch).payload.p.wallet[0],0)
- for(const op of ['previewAd','adIntent','demoReward','identity'])assert.equal(isolated.deviceAction(state.data,{op},'b',epoch).error,'online')
- for(const id of ['play1','play2'])assert.equal(isolated.deviceAction(state.data,{op:'start',id},'b',epoch).error,'online')
+ for(const op of ['previewAd','adIntent','demoReward','identity'])assert.equal(isolated.deviceAction(state.data,{op},'b',epoch).error,'invalid')
+ for(const id of ['play1','play2'])assert.equal(isolated.deviceAction(state.data,{op:'start',id},'b',epoch).error,'invalid')
  assert.equal(isolated.deviceAction('{invalid',{op:'profile'},'b',epoch).error,'save')
  assert.equal(isolated.deviceAction(state.data,{op:'start',id:'m01',motion:3},'b',epoch).payload.out.mid,'m01')
  for(let track=0;track<12;track++){

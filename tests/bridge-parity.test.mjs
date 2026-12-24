@@ -4,13 +4,27 @@ const swift=readFileSync(process.env.NL_SWIFT||'ios/Nightline.swift','utf8'),gam
 const body=(text,start)=>{const i=text.indexOf(start);assert.notEqual(i,-1,start);let depth=0;for(let k=text.indexOf('{',i);k<text.length;k++){if(text[k]==='{')depth++;if(text[k]==='}'&&!--depth)return text.slice(i,k+1)}}
 test('leaving a race keeps saved results and ad events',()=>{
  const stop=body(swift,'func stop()');assert.doesNotMatch(stop,/pending\s*=\s*\[\]/);assert.match(stop,/pending\.removeAll \{ raceTypes/)
- assert.match(swift,/raceTypes: Set<String> = \["state", "start", "replay", "wait", "practice", "error"\]/)
+ assert.match(swift,/raceTypes: Set<String> = \["state", "start", "replay", "error"\]/)
  if(java){const s=body(java,'private void stop()');assert.doesNotMatch(s,/pending\.clear/);assert.match(s,/pending\.removeIf\(packet -> packet\.kind != KEEP\)/)}
 })
 test('every request the game sends is handled on both platforms',()=>{
- const ops=new Set([...game.matchAll(/native\(\{"op":"(\w+)"/g)].map(m=>m[1])),online=new Set(['auth','pair','betaGarage','betaDraw','report'])
- assert.ok(ops.has('hold')&&ops.has('stop')&&ops.has('race'))
- for(const op of ops){if(op==='report')continue;assert.match(swift,new RegExp('case "'+op+'"'),'iPhone '+op);if(java&&!online.has(op))assert.match(java,new RegExp('case "'+op+'"'),'Android '+op)}
+ const scripts=['main','menu','yard','tour','black21','driver_book'].map(f=>readFileSync('app/'+f+'.gd','utf8')).join('\n'),ops=new Set([...scripts.matchAll(/native\(\{"op":"(\w+)"/g)].map(m=>m[1]))
+ for(const op of ['config','deviceCareer','race','input','pause','hold','stop','prepareAd','ad','privacy'])assert.ok(ops.has(op),op)
+ for(const op of ops){assert.match(swift,new RegExp('case "'+op+'"'),'iPhone '+op);if(java)assert.match(java,new RegExp('case "'+op+'"'),'Android '+op)}
+})
+test('pausing stops the race clock and leaving clears it, on both platforms',()=>{
+ assert.match(swift,/case "pause": paused = true/);assert.match(swift,/!self\.waitingForScene,!self\.paused else \{return\}/);assert.match(body(swift,'func stop()'),/paused=false/)
+ if(java){assert.match(java,/stepping \|\| paused\) return;/);assert.match(body(java,'private void stop()'),/paused = false/)}
+})
+test('the game runs without any server: no sign-in, no matchmaking, no requests of its own',()=>{
+ const all=swift+['main','menu','yard','tour','kit','black21','driver_book','body_atlas'].map(f=>readFileSync('app/'+f+'.gd','utf8')).join('\n')+(java||'')
+ for(const word of ['GameKit','GKMatch','GKLocalPlayer','Game Center','HTTPRequest','WebSocket','URLSession','HttpURLConnection','ServerSideVerification','/api"'])assert(!all.includes(word),word)
+ assert.match(readFileSync('app/export_presets.cfg','utf8'),/entitlements\/game_center=false/)
+})
+test('nothing about ads starts before the player asks for one',()=>{
+ assert.equal((swift.match(/requestConsentInfoUpdate/g)||[]).length,1);assert.equal((swift.match(/refreshConsent\(\)/g)||[]).length,3)
+ assert(!/refreshConsent|prepareAd\(\)|MobileAds/.test(body(swift,'func install()')))
+ assert.equal((swift.match(/"op":"adReward"/g)||[]).length,1);assert.match(body(swift,'func showAd()'),/lastBonus==receipt[\s\S]*lastBonus=nil[\s\S]*"op":"adReward"/)
 })
 test('a full phone is reported as such, never as a broken save',()=>{
  assert.match(body(swift,'func deviceCareer('),/catch \{\s*emit\(\["type":"deviceResult","payload":\["error":"space"\]\]\)/)

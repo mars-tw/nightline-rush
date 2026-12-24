@@ -4,6 +4,11 @@ const HUBS=["FrontL","FrontR","RearL","RearR"]
 const PAINT=preload("res://motors/lacquer.gdshader")
 const FONT=preload("res://art/Speed.ttf")
 
+# 燈片、燈條離車殼的高度不同，各自往下貼。位置表由 tools/ui/lamps.py 量出來。
+const SINK={"lens":.009,"reflector":.013,"optic":.021,"day":.025,"drl":.028}
+# 這幾台前保桿已經有一組頭燈，引擎蓋上多出來的那組收進車殼裡。
+const SINGLE=["c01"]
+static var lamp_spots={}
 static var compat_shader:Shader
 static var finish_map:ImageTexture
 static var footprints:PackedByteArray
@@ -13,6 +18,10 @@ static func response():
 		assert(footprints.size()==65536)
 		finish_map=ImageTexture.create_from_image(Image.create_from_data(128,128,false,Image.FORMAT_RGBA8,footprints))
 	return finish_map
+
+static func spots():
+	if lamp_spots.is_empty():lamp_spots=JSON.parse_string(FileAccess.get_file_as_string("res://data/lamps.json"))
+	return lamp_spots
 
 static func contact_size(load_fraction:float)->float:
 	if footprints.is_empty():response()
@@ -220,6 +229,22 @@ static func assemble(c:Dictionary,high:bool,studio:bool,tires:Array):
 			var key=node.mesh.surface_get_material(i).resource_name
 			if !dict.has(key):dict[key]=coat(key,c,studio)
 			node.set_surface_override_material(i,dict[key])
+	if studio:
+		var spot=spots().lamps.get(c.id,[])
+		if spot.size()==9:
+			for key in SINK:
+				if !dict.has(key):continue
+				dict[key].set_shader_parameter("sink",.3 if c.id in SINGLE else SINK[key])
+				dict[key].set_shader_parameter("lamp_low",Vector3(spot[0],spot[1],spot[2]))
+				dict[key].set_shader_parameter("lamp_high",Vector3(spot[3],spot[4],spot[5]))
+				dict[key].set_shader_parameter("lamp_slope",Vector3(spot[6],spot[7],spot[8]))
+	elif dict.has("trim"):
+		var rows=spots().wires.get(c.id,[])
+		var list=PackedVector3Array()
+		for row in rows:list.append(Vector3(row[0],row[1],row[2]))
+		if list.size():
+			dict.trim.set_shader_parameter("wires",list)
+			dict.trim.set_shader_parameter("wire_count",mini(12,list.size()))
 	root.set_meta("coats",dict.values())
 	root.set_meta("moving_paint",dict.get("paint"))
 	root.set_meta("tire_finish",dict.get("rolling"))

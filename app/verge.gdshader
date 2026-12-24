@@ -7,7 +7,10 @@ uniform vec3 sky_params;
 varying float depth;
 varying vec3 point;
 varying vec3 sun;
+// 每棟樓一個固定的亂數。內插過的值每個像素差一點點，拿去算亂數就會變成整片閃爍的雜點。
+varying flat float block;
 void vertex(){
+ block=floor(UV2.y*16.+.5)/16.;
  point=(MODEL_MATRIX*vec4(VERTEX,1.)).xyz;
  depth=length(point-CAMERA_POSITION_WORLD);
  sun=vec3(-.48,.75,-.44);
@@ -68,12 +71,19 @@ void fragment(){
   surface+=vec3(.003,.013,.026);
  }else if(kind<5.5){
   vec2 unit=st*vec2(.64,.34);
-  float id=rand2(floor(unit)+UV2.y);
+  float id=rand2(floor(unit)+block);
   vec2 ledge=abs(fract(unit)-.5);
-  float glass=(1.-smoothstep(.38,.45,ledge.x))*(1.-smoothstep(.21,.28,ledge.y));
+  // 窗戶小到快要和一個像素一樣大時，先糊開窗框，再換成整片樓的平均亮度，開車時才不會閃。
+  vec2 span=max(fwidth(st*vec2(.64,.34)),vec2(.0001));
+  float tiny=max(span.x,span.y);
+  vec2 soft=min(span*.7,vec2(.3));
+  float glass=(1.-smoothstep(.38-soft.x,.45+soft.x,ledge.x))*(1.-smoothstep(.21-soft.y,.28+soft.y,ledge.y));
   float shine=step(.63,id)*glass;
-  surface=vec3(.007,.014,.026)*(.67+.5*glass+.35*sin(floor(st.x*.14)));
-  surface+=shine*mix(vec3(.37,.48,.68),vec3(.74,.48,.22),step(.77,id))*(id-.6)*1.9;
+  vec3 wall=vec3(.007,.014,.026)*(.67+.35*sin(floor(st.x*.14)));
+  vec3 windows=vec3(.007,.014,.026)*.5*glass+shine*mix(vec3(.37,.48,.68),vec3(.74,.48,.22),step(.77,id))*(id-.6)*1.9;
+  float floors=.45+1.1*rand2(floor(unit/vec2(5.,4.))+block);
+  vec3 far_glow=(vec3(.37,.48,.68)*.011+vec3(.74,.48,.22)*.051)*mix(floors,1.,smoothstep(1.4,3.4,tiny));
+  surface=wall+mix(windows,far_glow,smoothstep(.32,.85,tiny));
   surface*=.65+.28*abs(facing);
  }else{
   float wet=sample_tile(st*.32,vec2(1.)).g;

@@ -58,7 +58,7 @@ for(const row of readFileSync(new URL('./briefings.txt',import.meta.url),'utf8')
  briefings.set(id,{story:text.at(-1),title:text.length>1?text[0]:null})
 }
 // 空的兩格每一關都有自己的關名，寫在 briefings.txt。
-const stages=split('試車日||地方挑戰|六車排位|隊友領航||合約抉擇|積分衝刺|宿敵之戰|分站決賽')
+const stages=split('試車日||地方挑戰|六車資格賽|隊友領航||合約抉擇|積分衝刺|宿敵之戰|分站決賽')
 const stageEN=split('Shakedown||Local rival|Qualifying|Team run||The offer|Points race|Rival duel|Final')
 const goals=split('finish|boost|podium|podium|clean|finish|drift|podium|win|win')
 function mission(id,kind,ch,stage,title,goal,extras={}){
@@ -92,7 +92,7 @@ for(const c of Object.values(cars).filter(c=>['rookie','weekly'].includes(c.sour
 for(const w of weeks)for(let j=0;j<8;j++)mission('a'+pad(w.id)+j,'event',[1,2,5,7][(w.id-1)%4],j,
  w.theme.map((x,k)=>x+' · '+(k?['Trials','Challenge','Boss']:['活動賽','高手賽','首領賽'])[j===7?2:j>=5?1:0]+' '+(j+1)),
  ['finish','podium','boost','drift','clean','win','clean','win'][j],{week:w.id,...(j===7?{rivals:[10+w.id%6]}:{})})
-for(const [i,t] of ['Sprint','Duel','Grid','Items','Trial'].entries())mission('play'+i,'open',i,0,[['自由練習','山道決戰','巔峰排位','道具狂飆','零號計時'][i],t],'finish',{rivals:i===1?[2]:i===4?[15]:[1,2,3,4,5],length:2300})
+for(const [i,t] of ['Sprint','Duel','Six-car race','Items','Trial'].entries())mission('play'+i,'open',i,0,[['自由練習','山道決戰','六車賽','道具狂飆','零號計時'][i],t],'finish',{rivals:i===1?[2]:i===4?[15]:[1,2,3,4,5],length:2300})
 mission('play5','open',0,0,['同級追逐','Spec challenge'],'podium',{rivals:[2,1,4,3,15],length:2100,pi:600,skill:91,miss:6})
 const endings=split('世界甩尾冠軍|雙王牌車隊|獨立挑戰者|原廠首席車手|世界車隊總冠軍|創立新車隊|平民車隊奇蹟|重建傳奇車隊|下一代車隊經理|帝王繼承者|自由的車手|真相重現').map((z,i)=>[z,split('Drift champion|Twin aces|Independent|Factory lead|Team champion|New garage|Miracle team|Legacy restored|Next manager|Heir to the throne|Free driver|Truth uncovered')[i]])
 // One extra championship, two weekly trials, a monthly officers' race and the anniversary.
@@ -118,6 +118,8 @@ import {chronicles} from './chronicles.mjs'
 const stories=chronicles(cars,npc,missions)
 // New circuits append only. Save files and records retain every older index.
 places.push(['高雄・星港跨海橋','Kaohsiung · Starport'],['花蓮・斷崖霧線','Hualien · Mistline'],['大阪・環灣隧道','Osaka · Bayside'])
+// The route map on the briefing pages draws the same bends the race uses. The rules live in server/arcade.mjs.
+import {roads} from '../server/arcade.mjs'
 import {fleet21} from './black21/fleet.mjs'
 fleet21(cars)
 const blueprints=JSON.parse(readFileSync(new URL('../skins/source/coachwork.json',import.meta.url))).cars
@@ -148,7 +150,7 @@ for(const c of Object.values(cars)){
  c.shell={belt:plan.belt,hood:plan.base*.5+plan.fore+plan.windshield,name:plan.name,shape:plan.shape,base:plan.base,fore:plan.fore,aft:plan.aft,width:plan.width,height:plan.height,length:plan.base+plan.fore+plan.aft,head:plan.head,tail:plan.lamps,feature:plan.feature}
 }
 import {campaign} from './black21/story.mjs'
-const data={black21:campaign(),stories,league,teams,places,slots,tiers,cars,missions,weeks,decals,npc,endings,tour,scenery}
+const data={black21:campaign(),stories,league,roads,teams,places,slots,tiers,cars,missions,weeks,decals,npc,endings,tour,scenery}
 writeFileSync(new URL('../app/data/catalog.json',import.meta.url),JSON.stringify(data,null,1)+'\n')
 console.log('missions',missions.length,'cars',Object.keys(cars).length)
 

@@ -50,8 +50,8 @@ func prompt(k,en):
 	var side=("right" if en else "右") if b[3]>0 else ("left" if en else "左")
 	if !inside:
 		var lead=("Next bend" if en else "下個彎") if !result else (("Clean" if en else "成功") if result>0 else ("Try the next one" if en else "下一彎再來"))
-		return ("%s: %s in %d m" if en else "%s     往%s   %d 公尺")%[lead,side,maxi(0,int(b[0]-k[0]))]
-	if dirty:return "Hit the wall. Set up the next bend" if en else "碰牆了，準備下一彎"
+		return ("%s: %s in %d m" if en else "%s   往%s %d 公尺")%[lead,side,maxi(0,int(b[0]-k[0]))]
+	if dirty:return "Hit the wall. Next bend" if en else "碰牆了，準備下一彎"
 	if mode==1:
 		if boost:return "Hold your line" if en else "穩住路線"
 		if k[10]-mark>=24.&&k[0]>b[0]+.48*b[1]:return "Off the brake, nitro now" if en else "鬆煞車，接氮氣"

@@ -67,7 +67,7 @@ test('one million target draws, including hard pity',()=>{
  assert(Math.abs(raw/rolls-.12)<.002);assert(Math.abs(hits/1e6-.12/(1-.88**8))<.002)
  assert.equal(p.wallet[3],0)
 })
-test('ordinary car and part pity, affix rerolls, 2% / 3% aggregate limits',()=>{
+test('ordinary car and part pity, affix rerolls, no bonus on top of the rating cap',()=>{
  const p=player();p.wallet=[0,60,30,100]
  for(const [pool,n] of [[1,6],[2,3]])for(let i=0;i<n;i++)draw(p,{pool,count:10},c,worst)
  assert.equal(C.cars[p.cars.at(-1)].tier,4)
@@ -83,7 +83,7 @@ test('ordinary car and part pity, affix rerolls, 2% / 3% aggregate limits',()=>{
  const item=p.parts.at(-1),first=item.mods[0]
  apply(p,{op:'tune',mode:'roll',id:item.id,lock:0},c,epoch,worst)
  assert.deepEqual(item.mods[0],first);assert.notDeepEqual(item.mods[1],first)
- assert.equal(setup(p).delta,.03);assert.equal(setup(p,true).delta,.02)
+ assert.equal(setup(p).delta,0);assert(setup(p).pi<=1000);assert.deepEqual(setup(p),setup(p,true))
  assert.throws(()=>apply(p,{op:'tune',mode:'scrap',id:item.id},c,epoch))
 })
 test('cooldown, verified receipts, daily limit, expiry and tampering',()=>{

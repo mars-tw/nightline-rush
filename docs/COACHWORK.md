@@ -36,6 +36,5 @@ node --test tests/coachwork.test.mjs
 ./tools/build.ps1 -Target Studio
 ```
 
-[造型測試](../tests/coachwork.test.mjs) 分開讀取兩種精度的車體頂點，檢查車身、輪軸、貼圖、外觀存檔及碰撞。圖鑑操作測試在 tests/atlas.gd。tests/body-studio.gd 可輸出車庫畫面，存入 release/coach15/images 後執行 `node tools/coach-view.mjs` 建立離線圖鑑。影片及驗證紀錄另存於同一資料夾。
 
 程式採 AGPL-3.0-only。專案可授權的造型採 CC BY-SA 4.0，署名 Nightline Rush / mars-tw。

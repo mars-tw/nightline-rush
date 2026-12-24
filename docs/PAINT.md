@@ -34,8 +34,6 @@ node --test tests/coachwork.test.mjs
 ./tools/build.ps1 -Target Paint
 ```
 
-使用 Godot 4.7.2 執行 `tests/atlas.gd` 檢查圖鑑和改裝介面。`tests/body-studio.gd` 會驗證各模型實際使用的彩繪及素色模式。將其截圖存入 release/paint16/images，執行 `node tools/coach-view.mjs` 建立離線圖鑑。影片、三張車款總覽及測試紀錄另存於同一目錄。
 
-`tests/paint-audit.gd` 讀取匯出後的圖片，將每幅畫的明暗分布取樣為 40 × 10 格，移除亮度和對比差異，再逐對檢查正向、鏡像與反相的相關性。絕對值高於 0.96 時提出警示，仍須人工檢視車門、引擎蓋和輪拱。`tests/body-grid.mjs` 與 `tests/body-grid.gd` 可使用 `--prints` 測試全車系試駕與六車回放。
 
 程式採 AGPL-3.0-only。專案可授權的造型採 CC BY-SA 4.0，署名 Nightline Rush / mars-tw。

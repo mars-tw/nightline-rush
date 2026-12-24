@@ -7,7 +7,6 @@ var colour=0
 var lights=false
 var close_view=0
 var view=0
-var temporary=false
 var groups=[]
 var last_id=""
 const CATEGORIES=[["legend"],["standard"],["rookie","story","rival","apex"],["weekly"],["season","tour","signature","black21"]]
@@ -16,12 +15,10 @@ const NIGHT=Color("061323e9")
 
 func t(zh,en):return game.tr2(zh,en)
 
-func open(g,initial="",demo=false):
+func open(g,initial=""):
 	game=g
-	temporary=demo
 	close_view=0
 	colour=0;lights=false
-	g.in_sprint=false
 	groups=[]
 	for tags in CATEGORIES:
 		var ids=g.C.cars.keys().filter(func(id):return g.C.cars[id].source in tags)
@@ -58,12 +55,7 @@ func shine(hero):
 	for finish in hero.get_meta("coats"):
 		var glow=finish.get_shader_parameter("lamp")
 		if glow!=null&&glow>0.:finish.set_shader_parameter("lamp",glow*2.4)
-	var fade=Gradient.new()
-	fade.offsets=PackedFloat32Array([0.,.12,.38,1.])
-	fade.colors=PackedColorArray([Color(1.,1.,1.,.96),Color(1.,1.,1.,.62),Color(1.,1.,1.,.17),Color(1.,1.,1.,0.)])
-	var soft=GradientTexture2D.new()
-	soft.gradient=fade;soft.fill=GradientTexture2D.FILL_RADIAL
-	soft.fill_from=Vector2(.5,.5);soft.fill_to=Vector2(1.,.5)
+	var soft=preload("res://art/ui/flare.png")
 	var mesh=hero.get_node("Coachwork").mesh
 	for i in mesh.get_surface_count():
 		var front=mesh.surface_get_material(i).resource_name=="day"
@@ -77,7 +69,7 @@ func shine(hero):
 		for side in [-1.,1.]:
 			var halo=Sprite3D.new()
 			halo.texture=soft
-			halo.pixel_size=(1.25 if front else .82)/64.
+			halo.pixel_size=(2.2 if front else 1.4)/256.
 			halo.modulate=Color("e6f1ff") if front else Color("ff2a36")
 			halo.billboard=BaseMaterial3D.BILLBOARD_ENABLED
 			halo.position=at*Vector3(side,1.,1.)
@@ -85,7 +77,7 @@ func shine(hero):
 		var pool=Sprite3D.new()
 		pool.texture=soft
 		pool.axis=Vector3.AXIS_Y
-		pool.pixel_size=1./64.
+		pool.pixel_size=1.6/256.
 		pool.scale=Vector3(2.5,1.,3.4) if front else Vector3(2.1,1.,1.5)
 		pool.modulate=Color(.9,.95,1.,.5) if front else Color(1.,.12,.16,.42)
 		pool.position=Vector3(0.,.012,at.z+(-1.35 if front else .55))
@@ -95,27 +87,12 @@ func leave():
 	if close_view:
 		angle(view)
 		return
-	if temporary:game.arcade_menu()
-	else:game.garage()
+	game.garage()
 
 func choose():
 	if game.busy||!game.p.cars.has(last_id):return
-	var save_id=last_id
-	if temporary:game.act({"op":"drive","id":save_id},game.arcade_menu)
-	else:
-		game.current_car=game.p.cars.find(save_id)
-		game.car_page()
-
-func key(code):
-	match code:
-		KEY_LEFT,KEY_A:cycle(-1)
-		KEY_RIGHT,KEY_D:cycle(1)
-		KEY_TAB:select_group((group+1)%groups.size())
-		KEY_SPACE:repaint()
-		KEY_P:switch_lights()
-		KEY_F:magnify()
-		KEY_V:angle((view+1)%ANGLES.size())
-		KEY_ENTER:choose()
+	game.yard.car_index=game.p.cars.find(last_id)
+	game.yard.car_page()
 
 func draw():
 	var g=game
@@ -151,38 +128,26 @@ func draw():
 		g.world.hero.rotation.y=0.
 		cam.position=target+offset
 		cam.look_at(target,Vector3.UP)
-	g.block(-1200,-420,3880,522,NIGHT)
-	g.btn(42,18,140,67,t("返回","Back"),leave,g.PANEL,23)
-	var tabs=t("車手限定|街道跑車|特別車款|週限定|賽季與巡迴","Drivers|Street|Special|Weekly|Season").split("|")
-	for i in tabs.size():
-		var selected=i==group
-		g.btn(208+i*239,18,226,67,tabs[i]+"   "+str(groups[i].size()),select_group.bind(i),g.LIME if selected else g.PANEL,22)
-	if close_view:g.block(-1200,99,3900,131,Color("050c17be"))
-	g.block(52,129,5,94,g.AQUA)
-	g.txt(75,117,720,66,g.namecar(id),46,g.WHITE,true)
-	var owner=""
-	if car.source=="legend"||car.source=="signature":owner=g.l(g.C.npc[car.owner].name)+"     "
-	var label=owner+g.l(plan.name)
-	label+="    ·    "+(g.paint_names()[colour] if colour else g.l(car.livery.name))
-	g.txt(76,180,564,45,label,21,g.AQUA)
-	var labels=t("輪組特寫|頭燈特寫|尾燈特寫|返回整車","Wheel detail|Headlights|Tail lights|Full car").split("|")
-	g.btn(643,133,196,79,labels[close_view],magnify,g.PANEL,22,g.AQUA)
-	g.txt(848,123,527,50,"%d / %d"%[index+1,ids.size()],36,g.LIME,true,2)
-	g.txt(839,179,536,43,t("軸距 %d 公分    ·    車長 %d 公分"%[int(plan.base),int(plan.length)],"Wheelbase %d mm    ·    Length %d mm"%[int(plan.base)*10,int(plan.length)*10]),22,g.WHITE,false,2)
-	g.btn(49,345,104,115,"‹",cycle.bind(-1),NIGHT,52,g.AQUA)
-	g.btn(1287,345,104,115,"›",cycle.bind(1),NIGHT,52,g.AQUA)
-	g.block(-1200,634,3900,580,NIGHT)
-	var actions=t("前側|正側|後側|車尾","Front ¾|Side|Rear ¾|Rear").split("|")
-	for i in 4:
-		var here=view==i&&!close_view
-		g.btn(52+121*i,651,112,77,actions[i],angle.bind(i),g.AQUA if here else g.PANEL,22,g.INK if here else g.WHITE)
-	g.btn(543,651,240,77,t("換個顏色看看","Try a colour")+("   %d / %d"%[colour,g.C.league.palette.size()-1] if colour else ""),repaint,g.PANEL,22,g.AQUA)
-	g.btn(797,651,145,77,t("關燈","Lights off") if lights else t("開燈","Lights on"),switch_lights,g.GOLD if lights else g.PANEL,23)
+	var k=g.kit
+	k.frame(t("車身圖鑑   %d / %d","Car index   %d / %d")%[index+1,ids.size()],leave,-1,false)
+	var names=t("車手限定|街道跑車|特別車款|每週限定|賽季巡迴","Drivers|Street|Special|Weekly|Season").split("|")
+	var top=k.column(Rect2(k.body.position,Vector2(k.body.size.x,k.HIT)))
+	k.tabs(top,names,group,select_group,14)
+	var y=k.body.position.y+k.HIT+6
+	var owner=g.l(g.C.npc[car.owner].name)+"   " if car.source=="legend"||car.source=="signature" else ""
+	var words=k.column(Rect2(k.body.position.x,y,k.body.size.x*.62,60),0)
+	k.say(words,g.namecar(id),20)
+	k.say(words,owner+g.l(plan.name)+"   "+(g.paint_names()[colour] if colour else g.l(car.livery.name)),13,g.AQUA)
+	var foot=k.body.end.y-50
+	var mid=(y+foot)*.5
+	k.place("‹",cycle.bind(-1),Rect2(k.body.position.x,mid-10,56,56),"plain",26)
+	k.place("›",cycle.bind(1),Rect2(k.body.end.x-56,mid-10,56,56),"plain",26)
+	var row=k.line(k.column(Rect2(k.body.position.x,foot,k.body.size.x,50)))
+	k.key(row,t("換角度","Angle"),func():angle((view+1)%ANGLES.size()),"plain",15,50)
+	k.key(row,t("輪組|頭燈|尾燈|整車","Wheels|Front|Rear|Full car").split("|")[close_view],magnify,"plain",15,50)
+	k.key(row,t("換顏色","Colour"),repaint,"plain",15,50)
+	k.key(row,t("關燈","Lights off") if lights else t("開燈","Lights on"),switch_lights,"on" if lights else "plain",15,50)
 	var held=g.p.cars.has(id)
-	var call=t("選車試駕","Select to drive") if temporary else (t("查看這台車","View in garage") if held else t("尚未收藏","Not owned"))
-	if !held&&car.source=="legend":call=t("前往車手列傳","Driver story")
-	g.btn(960,651,425,77,call,choose if held else (g.book.select.bind(int(car.owner)) if car.source=="legend"&&g.ctx.has("chronicle") else null),g.LIME if held else g.PANEL,23)
-	var msg=t("拖著車身就能轉。看到喜歡的顏色，到車庫的外觀改裝就能換上。","Drag the car to turn it. If you like a colour, fit it in the Body workshop from your garage.")
-	if temporary:msg=t("試駕車庫不存檔。方向鍵換車，Tab 換組，V 換視角，空白鍵換顏色，P 開燈。","Demo garage. Arrows change car, Tab selects group, V changes view, Space changes colour, P switches the lights.")
-	if close_view:msg=t("左右切換車款，保留相同特寫角度。選下方任一視角返回整車。","Switch cars to compare details. Select any camera below to see the whole car.")
-	g.txt(58,735,1312,46,msg,20,g.HINT,false,1)
+	if held:k.key(row,t("看這台","In garage"),choose,"main",16,50)
+	elif car.source=="legend":k.key(row,t("去列傳","Story"),g.book.select.bind(int(car.owner)),"gold",16,50)
+	else:k.key(row,t("還沒有","Not owned"),null,"plain",15,50)

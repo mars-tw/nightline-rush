@@ -22,12 +22,7 @@
 在專案根目錄執行。先匯入 Godot 資源，再執行前兩行。其餘步驟需要已匯出的 iOS 測試專案。
 
 ```sh
-godot --headless --path app --script ../tests/touch.gd
-godot --headless --path app --script ../tests/thumb-matrix.gd
-node tests/tour-fixture.mjs .cache/tour
-node tests/thumb-film.mjs release/ios/NightlineRush/dummy.swift .cache/tour
-godot --headless --main-pack release/ios/NightlineRush.pck --script "$PWD/tests/thumb-film.gd" -- --showroom --verify "$PWD/.cache/tour"
-godot --main-pack release/ios/NightlineRush.pck --script "$PWD/tests/thumb-film.gd" --fixed-fps 60 --write-movie "$PWD/.cache/tour/run.avi" -- --showroom "$PWD/.cache/tour"
+node tests/layout.mjs
 ```
 
 測試會把轉向幅度、煞車與氮氣轉成模擬觸控，再與實際輸入指令比對。影片使用每秒 20 次的比賽狀態，遊戲以每秒 60 格呈現。錄影時請讓遊戲視窗維持焦點。切換視窗會觸發放開手指的保護機制，測試會回報指令不符。

@@ -6680,6 +6680,536 @@
    4
   ]
  },
+ "roads": {
+  "layouts": [
+   [
+    [
+     104,
+     132,
+     52
+    ],
+    [
+     40,
+     166,
+     -29
+    ],
+    [
+     44,
+     104,
+     -64
+    ],
+    [
+     105,
+     195,
+     40
+    ],
+    [
+     23,
+     125,
+     9
+    ],
+    [
+     138,
+     135,
+     -46
+    ],
+    [
+     22,
+     137,
+     13
+    ],
+    [
+     80,
+     118,
+     0
+    ]
+   ],
+   [
+    [
+     78,
+     106,
+     -49
+    ],
+    [
+     25,
+     156,
+     46
+    ],
+    [
+     31,
+     119,
+     4
+    ],
+    [
+     16,
+     96,
+     -35
+    ],
+    [
+     24,
+     153,
+     67
+    ],
+    [
+     58,
+     192,
+     -51
+    ],
+    [
+     35,
+     130,
+     13
+    ],
+    [
+     69,
+     100,
+     0
+    ]
+   ],
+   [
+    [
+     118,
+     170,
+     -39
+    ],
+    [
+     45,
+     136,
+     17
+    ],
+    [
+     135,
+     184,
+     71
+    ],
+    [
+     72,
+     210,
+     -30
+    ],
+    [
+     68,
+     152,
+     5
+    ],
+    [
+     48,
+     112,
+     -45
+    ],
+    [
+     57,
+     145,
+     0
+    ]
+   ],
+   [
+    [
+     72,
+     124,
+     51
+    ],
+    [
+     24,
+     130,
+     -14
+    ],
+    [
+     28,
+     106,
+     33
+    ],
+    [
+     52,
+     176,
+     -64
+    ],
+    [
+     23,
+     120,
+     -6
+    ],
+    [
+     38,
+     115,
+     39
+    ],
+    [
+     42,
+     94,
+     0
+    ]
+   ],
+   [
+    [
+     104,
+     124,
+     38
+    ],
+    [
+     34,
+     167,
+     -42
+    ],
+    [
+     97,
+     145,
+     29
+    ],
+    [
+     38,
+     122,
+     -16
+    ],
+    [
+     46,
+     158,
+     -56
+    ],
+    [
+     85,
+     183,
+     24
+    ],
+    [
+     32,
+     152,
+     53
+    ],
+    [
+     48,
+     116,
+     0
+    ]
+   ],
+   [
+    [
+     64,
+     140,
+     -58
+    ],
+    [
+     18,
+     159,
+     47
+    ],
+    [
+     24,
+     125,
+     -12
+    ],
+    [
+     27,
+     117,
+     46
+    ],
+    [
+     26,
+     170,
+     -51
+    ],
+    [
+     24,
+     145,
+     14
+    ],
+    [
+     16,
+     96,
+     54
+    ],
+    [
+     19,
+     134,
+     -18
+    ],
+    [
+     45,
+     126,
+     0
+    ]
+   ],
+   [
+    [
+     135,
+     138,
+     38
+    ],
+    [
+     81,
+     150,
+     -21
+    ],
+    [
+     89,
+     148,
+     31
+    ],
+    [
+     76,
+     157,
+     -42
+    ],
+    [
+     42,
+     128,
+     7
+    ],
+    [
+     125,
+     146,
+     48
+    ],
+    [
+     85,
+     160,
+     -28
+    ],
+    [
+     91,
+     150,
+     0
+    ]
+   ],
+   [
+    [
+     164,
+     180,
+     32
+    ],
+    [
+     82,
+     144,
+     -30
+    ],
+    [
+     26,
+     168,
+     49
+    ],
+    [
+     190,
+     155,
+     6
+    ],
+    [
+     61,
+     149,
+     -49
+    ],
+    [
+     80,
+     164,
+     0
+    ]
+   ],
+   [
+    [
+     70,
+     133,
+     -62
+    ],
+    [
+     24,
+     126,
+     28
+    ],
+    [
+     24,
+     125,
+     -27
+    ],
+    [
+     54,
+     155,
+     72
+    ],
+    [
+     28,
+     168,
+     -43
+    ],
+    [
+     78,
+     122,
+     3
+    ],
+    [
+     26,
+     118,
+     0
+    ]
+   ],
+   [
+    [
+     98,
+     155,
+     55
+    ],
+    [
+     56,
+     160,
+     -19
+    ],
+    [
+     106,
+     135,
+     -69
+    ],
+    [
+     74,
+     153,
+     27
+    ],
+    [
+     29,
+     116,
+     66
+    ],
+    [
+     97,
+     174,
+     -9
+    ],
+    [
+     40,
+     146,
+     0
+    ]
+   ],
+   [
+    [
+     72,
+     123,
+     35
+    ],
+    [
+     19,
+     140,
+     -32
+    ],
+    [
+     42,
+     158,
+     46
+    ],
+    [
+     84,
+     180,
+     -12
+    ],
+    [
+     26,
+     147,
+     -63
+    ],
+    [
+     40,
+     154,
+     8
+    ],
+    [
+     96,
+     132,
+     0
+    ]
+   ],
+   [
+    [
+     64,
+     108,
+     -43
+    ],
+    [
+     27,
+     159,
+     55
+    ],
+    [
+     30,
+     142,
+     -47
+    ],
+    [
+     40,
+     97,
+     -8
+    ],
+    [
+     29,
+     128,
+     57
+    ],
+    [
+     36,
+     167,
+     -55
+    ],
+    [
+     52,
+     124,
+     0
+    ]
+   ],
+   [
+    [
+     146,
+     193,
+     27
+    ],
+    [
+     47,
+     115,
+     -26
+    ],
+    [
+     25,
+     147,
+     38
+    ],
+    [
+     130,
+     183,
+     -46
+    ],
+    [
+     35,
+     107,
+     -8
+    ],
+    [
+     24,
+     114,
+     44
+    ],
+    [
+     135,
+     173,
+     0
+    ]
+   ]
+  ],
+  "pick": [
+   0,
+   1,
+   2,
+   3,
+   2,
+   3,
+   0,
+   1,
+   1,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ]
+ },
  "teams": [
   [
    "赤弦",
@@ -11811,11 +12341,11 @@
    "ch": 0,
    "stage": 3,
    "title": [
-    "港邊的計時器 · 六車排位",
+    "港邊的計時器 · 六車資格賽",
     "Dockside timer · Qualifying"
    ],
    "story": [
-    "排位賽決定下一場誰站內線。Lukas 已經把六個人的圈速印成表格，你那欄寫著「待確認」。跑進前三，逼他改掉。",
+    "資格賽決定下一場誰站內線。Lukas 已經把六個人的圈速印成表格，你那欄寫著「待確認」。跑進前三，逼他改掉。",
     "Qualifying decides who gets the inside line. Lukas has printed everyone’s lap times. Yours says “to be confirmed.” Finish top three and make him fix it."
    ],
    "goal": "podium",
@@ -12107,7 +12637,7 @@
    "ch": 1,
    "stage": 3,
    "title": [
-    "空白的榜首 · 六車排位",
+    "空白的榜首 · 六車資格賽",
     "The missing name · Qualifying"
    ],
    "story": [
@@ -12403,7 +12933,7 @@
    "ch": 2,
    "stage": 3,
    "title": [
-    "無燈試跑 · 六車排位",
+    "無燈試跑 · 六車資格賽",
     "After hours · Qualifying"
    ],
    "story": [
@@ -12699,11 +13229,11 @@
    "ch": 2,
    "stage": 3,
    "title": [
-    "無燈試跑 · 六車排位",
+    "無燈試跑 · 六車資格賽",
     "After hours · Qualifying"
    ],
    "story": [
-    "排位順序由公式決定，公式由名次決定。Sofia 優雅地翻了個白眼。「講那麼久，不就是要你跑進前三嗎？」",
+    "起跑順序由公式決定，公式由名次決定。Sofia 優雅地翻了個白眼。「講那麼久，不就是要你跑進前三嗎？」",
     "Grid order comes from a formula, and the formula comes from finishing order. Sofia rolls her eyes beautifully. “All that to say top three?”"
    ],
    "goal": "podium",
@@ -12995,11 +13525,11 @@
    "ch": 2,
    "stage": 3,
    "title": [
-    "無燈試跑 · 六車排位",
+    "無燈試跑 · 六車資格賽",
     "After hours · Qualifying"
    ],
    "story": [
-    "Lukas 說你的輪胎只剩 37%。逆光的人說，那叫「還有」37%。排位跑進前三，今晚就不用睡貨櫃。",
+    "Lukas 說你的輪胎只剩 37%。逆光的人說，那叫「還有」37%。資格賽跑進前三，今晚就不用睡貨櫃。",
     "Lukas says you only have 37% of your tyres. Afterlight says you still have 37%. Finish top three and nobody sleeps in the container tonight."
    ],
    "goal": "podium",
@@ -13291,7 +13821,7 @@
    "ch": 3,
    "stage": 3,
    "title": [
-    "贊助人的晚宴 · 六車排位",
+    "贊助人的晚宴 · 六車資格賽",
     "The patron · Qualifying"
    ],
    "story": [
@@ -13587,11 +14117,11 @@
    "ch": 3,
    "stage": 3,
    "title": [
-    "贊助人的晚宴 · 六車排位",
+    "贊助人的晚宴 · 六車資格賽",
     "The patron · Qualifying"
    ],
    "story": [
-    "Ethan 在起跑格跟觀眾自拍，綠燈前一秒才戴好安全帽。這種人最危險，因為他真的很快。排位跑進前三。",
+    "Ethan 在起跑格跟觀眾自拍，綠燈前一秒才戴好安全帽。這種人最危險，因為他真的很快。資格賽跑進前三。",
     "Ethan takes selfies on the grid and gets his helmet on with one second to spare. That sort is dangerous, because he really is fast. Finish top three."
    ],
    "goal": "podium",
@@ -13883,7 +14413,7 @@
    "ch": 3,
    "stage": 3,
    "title": [
-    "贊助人的晚宴 · 六車排位",
+    "贊助人的晚宴 · 六車資格賽",
     "The patron · Qualifying"
    ],
    "story": [
@@ -14179,11 +14709,11 @@
    "ch": 4,
    "stage": 3,
    "title": [
-    "缺頁的報告 · 六車排位",
+    "缺頁的報告 · 六車資格賽",
     "The missing page · Qualifying"
    ],
    "story": [
-    "神谷蓮進場前先去跟賽道主任道謝，道了十分鐘。你剛好多暖一圈胎。排位跑進前三，記得也去道謝。",
+    "神谷蓮進場前先去跟賽道主任道謝，道了十分鐘。你剛好多暖一圈胎。資格賽跑進前三，記得也去道謝。",
     "Ren thanks the track manager before the session. For ten minutes. You get an extra warm-up lap out of it. Finish top three, and go say thanks too."
    ],
    "goal": "podium",
@@ -14475,11 +15005,11 @@
    "ch": 4,
    "stage": 3,
    "title": [
-    "缺頁的報告 · 六車排位",
+    "缺頁的報告 · 六車資格賽",
     "The missing page · Qualifying"
    ],
    "story": [
-    "星野凜把手貼在柏油上。「三十一度，你的胎會喜歡。」十分鐘後，蒼穹的感測器給出一樣的答案。排位跑進前三。",
+    "星野凜把手貼在柏油上。「三十一度，你的胎會喜歡。」十分鐘後，蒼穹的感測器給出一樣的答案。資格賽跑進前三。",
     "Rin lays a palm on the asphalt. “Thirty-one degrees. Your tyres will like it.” Ten minutes later Skyline’s sensors agree. Finish top three."
    ],
    "goal": "podium",
@@ -14771,11 +15301,11 @@
    "ch": 4,
    "stage": 3,
    "title": [
-    "缺頁的報告 · 六車排位",
+    "缺頁的報告 · 六車資格賽",
     "The missing page · Qualifying"
    ],
    "story": [
-    "逆光用氣泡紙包零件，Ethan 忍不住捏了一顆。「抱歉，再一顆就好。」趁他還在捏，排位先跑進前三。",
+    "逆光用氣泡紙包零件，Ethan 忍不住捏了一顆。「抱歉，再一顆就好。」趁他還在捏，資格賽先跑進前三。",
     "Afterlight wraps its parts in bubble wrap. Ethan can’t help popping one. “Sorry. One more.” While he’s busy, finish top three."
    ],
    "goal": "podium",
@@ -15067,11 +15597,11 @@
    "ch": 5,
    "stage": 3,
    "title": [
-    "雨中的隊友 · 六車排位",
+    "雨中的隊友 · 六車資格賽",
     "Rain check · Qualifying"
    ],
    "story": [
-    "林曜帶了三雙襪子，已經濕了三雙。「傻眼，我連備胎都沒帶這麼多。」排位跑進前三，收工就有暖氣。",
+    "林曜帶了三雙襪子，已經濕了三雙。「傻眼，我連備胎都沒帶這麼多。」資格賽跑進前三，收工就有暖氣。",
     "Yao packed three pairs of socks. All three are soaked. “I don’t even carry this many spare tyres.” Finish top three and there’s a heater waiting."
    ],
    "goal": "podium",
@@ -15363,11 +15893,11 @@
    "ch": 5,
    "stage": 3,
    "title": [
-    "雨中的隊友 · 六車排位",
+    "雨中的隊友 · 六車資格賽",
     "Rain check · Qualifying"
    ],
    "story": [
-    "霧太濃，主辦請神谷蓮先開一圈探路。他回來把每個積水的位置都告訴大家，連對手也說。排位跑進前三。",
+    "霧太濃，主辦請神谷蓮先開一圈探路。他回來把每個積水的位置都告訴大家，連對手也說。資格賽跑進前三。",
     "The fog is so thick they ask Ren to scout a lap. He comes back and tells everyone where the puddles are, rivals included. Finish top three."
    ],
    "goal": "podium",
@@ -15659,11 +16189,11 @@
    "ch": 5,
    "stage": 3,
    "title": [
-    "雨中的隊友 · 六車排位",
+    "雨中的隊友 · 六車資格賽",
     "Rain check · Qualifying"
    ],
    "story": [
-    "星野凜塞給你一包暖暖包，動作很快，像在丟證據。「不要謝，吵。」排位跑進前三。",
+    "星野凜塞給你一包暖暖包，動作很快，像在丟證據。「不要謝，吵。」資格賽跑進前三。",
     "Rin shoves a hand warmer at you as if she’s dumping evidence. “Don’t thank me. It’s noisy.” Finish top three."
    ],
    "goal": "podium",
@@ -15955,11 +16485,11 @@
    "ch": 6,
    "stage": 3,
    "title": [
-    "第零號席位 · 六車排位",
+    "第零號席位 · 六車資格賽",
     "Grid zero · Qualifying"
    ],
    "story": [
-    "Maya 的車頭貼著你的後保桿。「我沒有要撞你，我在看你的車號，寫得好醜。」排位先跑進前三，回去再重畫。",
+    "Maya 的車頭貼著你的後保桿。「我沒有要撞你，我在看你的車號，寫得好醜。」資格賽先跑進前三，回去再重畫。",
     "Maya is on your bumper. “I’m not going to hit you. I’m reading your number. It’s hideous.” Finish top three, then go repaint it."
    ],
    "goal": "podium",
@@ -16251,11 +16781,11 @@
    "ch": 7,
    "stage": 3,
    "title": [
-    "最後一圈 · 六車排位",
+    "最後一圈 · 六車資格賽",
     "The final lap · Qualifying"
    ],
    "story": [
-    "Sofia 的保溫瓶裝著濃縮咖啡，一人一小口，輪到你剛好喝完。「想喝？那就排在我前面。」排位跑進前三。",
+    "Sofia 的保溫瓶裝著濃縮咖啡，一人一小口，輪到你剛好喝完。「想喝？那就排在我前面。」資格賽跑進前三。",
     "Sofia’s flask of espresso goes round, one sip each. It runs out at you. “Want some? Then start ahead of me.” Finish top three."
    ],
    "goal": "podium",
@@ -24155,8 +24685,8 @@
     "Sprint"
    ],
    "story": [
-    "自由練習。車自己挑，賽道按「切換賽道」就能換。撞了也沒人笑你，頂多林曜會笑。",
-    "Free practice. Pick any car, and tap “Next track” to change the road. Nobody laughs if you crash. Well, Yao might."
+    "自由練習。車自己挑，賽道按左右箭頭換。撞了也沒人笑你，頂多林曜會笑。",
+    "Free practice. Pick any car and use the arrows to change track. Nobody laughs if you crash. Except Yao."
    ],
    "goal": "finish",
    "seed": 48828,
@@ -24205,12 +24735,12 @@
    "ch": 2,
    "stage": 0,
    "title": [
-    "巔峰排位",
-    "Grid"
+    "六車賽",
+    "Six-car race"
    ],
    "story": [
-    "六台車排位，空位由電腦車手補上。車自己挑，名次自己扛。",
-    "Six cars, ranked, with computer drivers in any empty slot. Choose the car. Own the result."
+    "六台車同場，沒有真人的位子由電腦車手補上。車自己挑，名次自己扛。",
+    "Six cars, one grid. Computer drivers take any place without a player. Choose the car. Own the result."
    ],
    "goal": "finish",
    "seed": 48830,

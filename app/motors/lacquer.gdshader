@@ -20,10 +20,25 @@ uniform bool clay=false;
 uniform sampler2D brdf : filter_linear, repeat_disable;
 uniform vec3 caliper_color:source_color=vec3(.7,.02,.01);
 uniform float patch_length=.087;
+// 引擎蓋頭燈：這個範圍裡的燈具往下貼回車殼
+uniform float sink=0.;
+uniform vec3 lamp_low;
+uniform vec3 lamp_high;
+uniform vec3 lamp_slope;
+// 比賽時收掉的除霧線：z、最低 y、最高 y
+uniform int wire_count=0;
+uniform vec3 wires[12];
 varying float spindle_y;
 varying vec3 local_pos;
 varying float depth;
 void vertex(){
+ if(sink>0.){
+  vec3 at=vec3(abs(VERTEX.x),VERTEX.yz);
+  if(all(greaterThanEqual(at,lamp_low))&&all(lessThanEqual(at,lamp_high))&&at.y>=dot(lamp_slope,vec3(at.x,at.z,1.)))VERTEX.y-=sink;
+ }
+ for(int i=0;i<wire_count;i++){
+  if(abs(VERTEX.z-wires[i].x)<.007&&VERTEX.y>wires[i].y&&VERTEX.y<wires[i].z){VERTEX=vec3(0.,.5,0.);break;}
+ }
  local_pos=VERTEX;
  spindle_y=(MODEL_MATRIX*vec4(VERTEX,0.)).y;
  // Preserve the loaded radius at the contact centre. Flatten only the bottom arc in world space.

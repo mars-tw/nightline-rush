@@ -19,25 +19,14 @@ for(const name of ['dummy.swift','dummy.cpp']){
 }
 for(const name of ['GoogleMobileAds','GoogleUserMessagingPlatform'])assert(pb.includes('productName = '+name+';'))
 assert.equal(pb.match(/\/\* Nightline SPM \*\//g).length,1)
-const beta=process.argv.includes('--testflight')
-assert.equal(plist.includes('<key>NightlineTestFlight</key><true/>'),beta)
-assert(plist.includes(beta?'ca-app-pub-3940256099942544/1712485313':ad.unit)&&plist.includes(ad.applicationId))
-assert.match(read('NightlineRush/NightlineRush.entitlements'),/<key>com.apple.developer.game-center<\/key>\s*<true\/>/)
+assert(!/NightlineTestFlight|NightlineEndpoint|NightlineAdUnit/.test(plist)&&plist.includes('<key>NightlineSite</key>')&&plist.includes(ad.applicationId))
+assert(!/game-center/.test(read('NightlineRush/NightlineRush.entitlements'))&&!/GameKit/.test(swift))
 assert.match(read('NightlineRush/dummy.cpp'),/void godot_apple_embedded_plugins_initialize\(\) \{\s+nightline_init\(\);/)
 const compiled=Buffer.from(swift.match(/compiledSimulation = "([A-Za-z0-9+/=]+)"/)[1],'base64').toString()
 const ctx={}
 runInNewContext(compiled,ctx,{timeout:5000})
-if(beta){
- const init=ctx.NL.betaGarage()
- assert.equal(init.tickets,0)
- const target=init.targets[0]
- for(let i=0;i<8;i++){assert.equal(ctx.NL.betaCredit().tickets,1);assert.equal(ctx.NL.betaDraw(target).tickets,0)}
- assert(ctx.NL.betaGarage().cars.includes(target))
- assert.equal(ctx.NL.car(target).id,target)
-}
-const trial=ctx.NL.guest()
-assert.deepEqual([...trial.allowed],['play0'])
-const start=ctx.NL.start({mid:'play0',track:0,grid:[{spec:ctx.NL.car()}]})
+const first=ctx.NL.deviceAction('',{op:'start',id:'m01',loan:false,motion:3,tour:1,series:1,chronicle:1,hull:1,handling:20},'read',Date.now()).payload.out
+const start=ctx.NL.start({mid:'m01',track:0,grid:[first]})
 assert.equal(start.grid.length,6)
 let tick
 for(let i=0;i<6000;i++){tick=ctx.NL.advance([0]);if(tick.end)break}

@@ -21,6 +21,11 @@ var scene_t=0.0
 var hero: Node3D
 var detail={}
 var garage_angle=0.0
+# 首頁的展示：車慢慢轉、燈會亮、濕地板有倒影
+var show_time=-1.
+var lamps=[]
+var flares=[]
+var twin_camera:Camera3D
 var accel_fx=[]
 var builder=SurfaceTool.new()
 const ART=preload("res://art/livery.png")
@@ -62,6 +67,8 @@ func clear():
 	tires.clear()
 	accel_fx.clear()
 	hero=null
+	show_time=-1.;lamps=[];flares=[]
+	camera.h_offset=0.;camera.cull_mask=0xFFFFF
 
 func mat(col:Color,glow=false):
 	var key=col.to_html()+str(glow)
@@ -222,11 +229,131 @@ func garage(c,paint={},zoom=false,fit=[],wrap_id=0):
 			finish.set_shader_parameter("contact_map",Coach.response())
 			finish.set_shader_parameter("footprint",Vector4(plan.width*.005,plan.base*.005,plan.fore*.01,plan.aft*.01))
 			finish.set_shader_parameter("half_track",Vector2(absf(tires[0].position.x),absf(tires[2].position.x)))
+		floor_pass.name="FloorMirror" if reverse else "FloorShade"
 		floor_pass.material_override=finish
 		floor_pass.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		hero.add_child(floor_pass)
 	garage_angle=.07
 	hero.rotation.y=garage_angle
+
+# 首頁主角。tx 是車子中心的左右位置，ty 是輪胎著地的高度，wide 是車佔畫面寬度的比例（都是 0 到 1）。
+const SHOW_FOV=26.
+const EYE=1.22
+func showpiece(c,paint,fit,wrap_id,ratio,tx,ty,wide):
+	garage(c,paint,false,fit,wrap_id)
+	var plan=c.shell
+	var span=plan.length*.01*.80+plan.width*.01*.56
+	var lens=2.*tan(deg_to_rad(SHOW_FOV*.5))
+	var far=span/(wide*lens*ratio)
+	# 眼睛離地 1.22 公尺，像蹲在車旁邊看。
+	var sky=ty-EYE/(lens*far)
+	camera.fov=SHOW_FOV
+	camera.position=Vector3(far,EYE,0.)
+	camera.rotation=Vector3(-atan((.5-sky)*lens),PI*.5,0.)
+	camera.h_offset=-(tx-.5)*lens*ratio*far
+	garage_angle=-.80
+	hero.rotation.y=garage_angle
+	show_time=0.
+	light_up()
+	return sky
+# 倒影用的第二台車：同一份模型上下顛倒，只給倒影鏡頭看。
+func mirror(eye:Camera3D):
+	var twin=hero.duplicate()
+	for part in twin.get_children():
+		if part.name in ["FloorMirror","FloorShade"]:part.free()
+	twin.transform=Transform3D(Basis.from_scale(Vector3(1.,-1.,1.)),Vector3.ZERO)
+	twin.name="Twin"
+	hero.add_child(twin)
+	for part in twin.find_children("*","VisualInstance3D",true,false):
+		part.layers=2
+		if part.has_meta("front"):flares.append(part)
+	var fake=hero.get_node_or_null("FloorMirror")
+	if fake:fake.visible=false
+	camera.cull_mask=0xFFFFF&~2
+	twin_camera=eye
+	eye.cull_mask=2
+	eye.environment=camera.environment
+	follow_eye()
+func drop_mirror():
+	if !hero:return
+	var twin=hero.get_node_or_null("Twin")
+	if twin:
+		flares=flares.filter(func(f):return !twin.is_ancestor_of(f))
+		twin.free()
+	twin_camera=null
+	camera.cull_mask=0xFFFFF
+	var fake=hero.get_node_or_null("FloorMirror")
+	if fake:fake.visible=true
+func follow_eye():
+	if !is_instance_valid(twin_camera):return
+	twin_camera.fov=camera.fov;twin_camera.near=camera.near;twin_camera.far=camera.far
+	twin_camera.h_offset=camera.h_offset
+	twin_camera.transform=camera.transform
+# 燈具材質調亮，再在車身模型真正的燈位放鏡頭眩光。
+func light_up():
+	for finish in hero.get_meta("coats"):
+		var glow=finish.get_shader_parameter("lamp")
+		if glow!=null&&glow>0.:lamps.append([finish,float(glow)])
+	var shell=hero.get_node_or_null("Coachwork")
+	if !shell:return
+	var mesh=shell.mesh
+	for i in mesh.get_surface_count():
+		var kind=mesh.surface_get_material(i).resource_name
+		if kind not in ["day","led"]:continue
+		# 車頭有好幾條燈，取最前面那一組，光才會從大燈出來。
+		var front=kind=="day"
+		var points=[]
+		var tip=INF if front else -INF
+		for p in mesh.surface_get_arrays(i)[Mesh.ARRAY_VERTEX]:
+			if p.x>0.:points.append(p);tip=minf(tip,p.z) if front else maxf(tip,p.z)
+		var wide=0.
+		for p in points:
+			if absf(p.z-tip)<.10:wide=maxf(wide,p.x)
+		var at=Vector3.ZERO
+		var n=0
+		for p in points:
+			if absf(p.z-tip)<.10&&p.x>wide*.66:at+=p;n+=1
+		if !n:continue
+		at=at/n+Vector3(0.,0.,-.02 if front else .02)
+		for side in [-1.,1.]:
+			var flare=MeshInstance3D.new()
+			var glass=StandardMaterial3D.new()
+			glass.shading_mode=BaseMaterial3D.SHADING_MODE_UNSHADED
+			glass.transparency=BaseMaterial3D.TRANSPARENCY_ALPHA
+			glass.blend_mode=BaseMaterial3D.BLEND_MODE_ADD
+			glass.billboard_mode=BaseMaterial3D.BILLBOARD_ENABLED
+			glass.billboard_keep_scale=true
+			glass.no_depth_test=true
+			glass.albedo_texture=preload("res://art/ui/flare.png")
+			glass.albedo_color=Color("dfeeff") if front else Color("ff2430")
+			flare.mesh=QuadMesh.new()
+			flare.material_override=glass
+			flare.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+			flare.position=at*Vector3(side,1.,1.)
+			flare.set_meta("size",2.7 if front else 1.6)
+			flare.set_meta("front",front)
+			hero.add_child(flare)
+			flares.append(flare)
+# 進首頁半秒後燈閃兩下再亮，之後輕輕呼吸。
+func lamp_level(t):
+	if t<.45:return 0.
+	if t<.56:return 1.3
+	if t<.68:return .12
+	return minf(1.,.4+(t-.68)*2.4)*(1.+.07*sin(t*1.5))
+func show_step(dt):
+	show_time+=dt
+	var level=lamp_level(show_time)
+	for x in lamps:x[0].set_shader_parameter("lamp",x[1]*(.35+1.75*level))
+	hero.rotation.y=garage_angle-.42*sin(show_time*.17)
+	var toward=(hero.global_basis*Vector3.FORWARD).dot((camera.global_position-hero.global_position).normalized())
+	for flare in flares:
+		# 燈正對著鏡頭才會眩光，側面看就收掉。
+		var facing=smoothstep(.05,.62,toward if flare.get_meta("front") else -toward)
+		var glow=level*minf(1.,facing*2.)
+		flare.material_override.albedo_color.a=minf(1.,glow)*.86
+		flare.scale=Vector3.ONE*flare.get_meta("size")*(.35+.65*facing)
+		flare.visible=glow>.03
+	follow_eye()
 
 func path(d):
 	return Vector3(cfg.a*sin(d/cfg.f+cfg.phase)+cfg.b*sin(d/cfg.g),1.7*sin(d/104.0+cfg.phase)+.63*sin(d/48.0),-d)
@@ -357,6 +484,8 @@ func race(data):
 			tag.font=load("res://art/Speed.ttf")
 			tag.font_size=32
 			tag.name="RacerTag"
+			tag.no_depth_test=true
+			tag.render_priority=6;tag.outline_render_priority=5
 			tag.modulate=Color("f5ff63") if info.get("lead",false) else (Color("fcda83") if !info.h else Color("bafd41"))
 			if info.get("ally",false):tag.modulate=Color("5af9ff")
 			if info.get("police",false):tag.modulate=Color("8fcaff")
@@ -406,6 +535,7 @@ func drive(cars,idx,dt,inputs):
 	camera.fov=lerpf(camera.fov,62+me[2]*.092+(7.0 if boost else 0.0),min(1,dt*6))
 
 func _process(dt):
+	if is_garage&&hero&&show_time>=0.:show_step(minf(dt,.1));return
 	if is_garage&&hero:
 		scene_t+=dt
 		hero.rotation.y=garage_angle+.062*sin(scene_t*.59)

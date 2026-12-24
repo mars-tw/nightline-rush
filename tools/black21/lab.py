@@ -1,65 +1,52 @@
-"""Public, unsigned instrumented target. No credentials or publishing operations."""
-import sys,re,plistlib,ast,shutil
+# SPDX-License-Identifier: AGPL-3.0-only
+"""實機驗收包：正式遊戲程式原封不動，外面包一層 lab.gd 自動操作和錄影，Swift 只多一個「錄完了」的通知。不含帳號、廣告和上傳。
+雲端：lab.py stage 改匯出前的 app，lab.py bridge 改匯出後的 Xcode 專案。本機驗收流程由 device-lab/scenario.py 呼叫同一套函式。
+"""
+import re,sys,plistlib,subprocess
 from pathlib import Path
 qa=Path(__file__).resolve().parent
-def text(p):return Path(p).read_text('utf-8')
-def put(p,s):Path(p).write_bytes(s.encode())
-def stage():
-    main=text('app/main.gd')
-    # This synthetic save exists only inside the unsigned Test Lab build.
-    fixture=text(qa/'probe.mjs')
-    js=text('ios/engine.mjs')
-    assert js.count('export function car(')==1
-    put('ios/engine.mjs', js[:js.index('export function car(')]+fixture+'\n'+js[js.index('// A permanent device career'):])
-    main=main.replace('15 if meter.lab else track','13 if meter.lab else track')
-    main=main.replace('var row=snap.cars[player]\n\tvar d=float(row[0])','var row=snap.cars[player]\n\tif snap.tick<12:\n\t\tpad.contact(42,pad.brake,true);return\n\tvar d=float(row[0])')
-    src=ast.parse(text('tools/stage-capture.py'))
-    markers={n.targets[0].id:n.value.value for n in src.body if isinstance(n,ast.Assign) and isinstance(n.value,ast.Constant)}
-    assert main.count(markers['old'])==1
-    capture=text('tools/lab-capture.gd.include')
-    assert capture.count('var summary=')==1
-    capture=capture.replace('var summary=', '''var raw_ticks=FileAccess.open(record_root+"/intervals.json",FileAccess.WRITE)
-		if !raw_ticks:return
-		raw_ticks.store_string(JSON.stringify({"microseconds":Array(meter.intervals)}))
-		raw_ticks.close()
-		measured["stage"]=int(packet.cfg.black21.i)
-		measured["player_car"]=packet.grid[player].id
-		measured["mode"]=packet.cfg.black21.mode
-		measured["route"]=int(packet.cfg.track)
-		measured["distance_m"]=pos[player][0]
-		measured["drift_m"]=pos[player][10]
-		measured["boost_ticks"]=pos[player][12]
-		measured["contacts"]=pos[player][11]
-		var summary=''').replace('var report=FileAccess','''meter.last_report["capture"]=true
-		meter.last_report["device"]=OS.get_model_name()
-		meter.last_report["mode"]=packet.cfg.black21.mode
-		meter.last_report["stage"]=int(packet.cfg.black21.i)
-		meter.last_report["player_car"]=packet.grid[player].id
-		meter.last_report["route"]=int(packet.cfg.track)
-		meter.last_report["drift_m"]=pos[player][10]
-		meter.last_report["distance_m"]=pos[player][0]
-		meter.last_report["contacts"]=pos[player][11]
-		var report=FileAccess''')
-    put('app/main.gd',main.replace(markers['old'],markers['new'])+'\n'+capture)
-    put('app/frame_probe.gd',text('app/frame_probe.gd').replace('t>33334','t*30>1000000'))
+def install(app):
+    (app/'lab.gd').write_bytes((qa/'lab.gd').read_bytes())
+    (app/'lab.tscn').write_text('[gd_scene load_steps=2 format=3]\n[ext_resource path="res://lab.gd" type="Script" id="1"]\n[node name="Lab" type="Node"]\nscript = ExtResource("1")\n','utf8',newline='\n')
+    cfg=app/'project.godot';text=cfg.read_text('utf8');main='run/main_scene="res://main.tscn"'
+    if text.count(main)!=1:raise ValueError('main scene changed')
+    cfg.write_text(text.replace(main,'run/main_scene="res://lab.tscn"'),'utf8',newline='\n')
+    # 幀率門檻用整數微秒比，和收件程式的算法一致
+    probe=app/'frame_probe.gd';text=probe.read_text('utf8')
+    if text.count('t>33334')!=1:raise ValueError('frame probe changed')
+    probe.write_text(text.replace('t>33334','t*30>1000000'),'utf8',newline='\n')
+def bridge_source(root):
+    js=subprocess.check_output(['node','-e',"const e=require('esbuild');process.stdout.write(Buffer.from(e.buildSync({entryPoints:['ios/engine.mjs'],bundle:true,write:false,globalName:'NL',format:'iife',target:'safari16',minify:true}).outputFiles[0].contents).toString('base64'))"],cwd=root)
+    swift=(root/'ios/Nightline.swift').read_text('utf8')
+    # 驗收包不碰廣告 SDK，也不連網
+    for name in ('GoogleMobileAds','UserMessagingPlatform'):swift=swift.replace('import '+name+'\n','')
+    swift=swift.replace('private final class Nightline: NSObject, FullScreenContentDelegate {','private final class Nightline: NSObject {').replace('    var currentAd: RewardedAd?\n','')
+    i=swift.index('    // The consent status is asked for only when');j=swift.index('    func invoke(_ name:String')
+    swift=swift[:i]+'    func prepareAd() { emit(["type":"adUnavailable"]) }\n    func showAd() { emit(["type":"adUnavailable"]) }\n    func privacyOptions() { message("privacy_network") }\n'+swift[j:]
+    if re.search(r'MobileAds|RewardedAd|ConsentInformation|ConsentForm',swift):raise ValueError('ad code left in the lab bridge')
+    if swift.count('"frameProbe":false')!=1:raise ValueError('frame probe hook changed')
+    swift=swift.replace('"frameProbe":false','"frameProbe":true')
+    stop='case "stop": stop()'
+    if swift.count(stop)!=1:raise ValueError('stop hook changed')
+    swift=swift.replace(stop,'''case "stop":
+            stop()
+            // 錄完才有這個檔案，平常離開比賽不會觸發。
+            let results=folder.appendingPathComponent("GameLoopResults")
+            if files.fileExists(atPath:results.appendingPathComponent("capture-index.json").path) {
+                do { try marsIdentify(results) } catch { print("Unable to save lab identity",error) }
+                finishRecordedGameLoop()
+            }''')
+    return swift+'\nprivate let compiledSimulation = "'+js.decode()+'"\n'
 def bridge():
     root=Path('release/ios/NightlineRush')
-    target=root/'dummy.swift'
     pl=root/'NightlineRush-Info.plist'
     info=plistlib.loads(pl.read_bytes())
-    assert info['NightlineEndpoint']=='' and info['NightlineAdUnit']=='ca-app-pub-3940256099942544/1712485313'
-    assert info['GADApplicationIdentifier']=='ca-app-pub-3940256099942544~1458002511'
+    assert info['NightlineSite']=='' and info.pop('GADApplicationIdentifier')=='ca-app-pub-3940256099942544~1458002511'
     info.update(CFBundleURLTypes=[dict(CFBundleURLSchemes=['firebase-game-loop'],CFBundleTypeRole='Editor')],NightlineFrameProbe=True,UIRequiredDeviceCapabilities=['arm64'],MarsLabOnly=True,MarsLabRequiresA12=True)
     pl.write_bytes(plistlib.dumps(info))
-    code=text(target)
-    assert code.count('case "stop": stop()')==1
-    code=code.replace('case "stop": stop()', '''case "stop":
-            stop()
-            if files.fileExists(atPath:folder.appendingPathComponent("GameLoopResults/capture-index.json").path) {
-                runChecks()
-            }''')
-    put(target,code+'\n'+text(qa/'Identity.swift')+'\n'+text(qa/'GameLoopMovie.swift')+'\n'+text(qa/'LabCheck.swift'))
+    parts=[bridge_source(Path('.')),(qa/'Identity.swift').read_text('utf8'),(qa/'GameLoopMovie.swift').read_text('utf8')]
+    (root/'dummy.swift').write_text('\n'.join(parts),'utf8',newline='\n')
 if __name__=='__main__':
-    if sys.argv[1]=='stage':stage()
+    if sys.argv[1]=='stage':install(Path('app'))
     elif sys.argv[1]=='bridge':bridge()
     else:raise SystemExit(2)

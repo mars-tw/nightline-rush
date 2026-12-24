@@ -3875,6 +3875,564 @@
       "rebuild": "Blender background CPU export of the six workshop subassemblies.",
       "sha256": "9ce3bd92fc6c83c415bca41df0bb600f206b13e55694b0f2e871da0f21a59aed",
       "sourceSha256": "053ddbaa47e4980cd64a6c925658dc81b147c3623679ef964520f794ba40f200"
+    },
+    {
+      "path": "app/art/ui/bar.png",
+      "source": "tools/ui/render.py",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "rebuild": "Blender 5.2 Cycles render on the CPU. Run tools/ui/render.py to rebuild.",
+      "sha256": "52115553a3c8f7a1c6f62288be447ccd671091dd3a8d85d24305e2f583391fa9",
+      "sourceSha256": "dd990b49d446d2e4bc8f8a48351868941210fa586f7a6c3dc83e71eefeb03291"
+    },
+    {
+      "path": "app/art/ui/bar_on.png",
+      "source": "tools/ui/render.py",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "rebuild": "Blender 5.2 Cycles render on the CPU. Run tools/ui/render.py to rebuild.",
+      "sha256": "4549a1bffd7c4ff5e2ce8492273e5c536e33fd57c5ecbf1c5e7e20d7bfd259d3",
+      "sourceSha256": "dd990b49d446d2e4bc8f8a48351868941210fa586f7a6c3dc83e71eefeb03291"
+    },
+    {
+      "path": "app/art/ui/brake.png",
+      "source": "tools/ui/render.py",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "rebuild": "Blender 5.2 Cycles render on the CPU. Run tools/ui/render.py to rebuild.",
+      "sha256": "04dcafab909c241f93f19129a1f5fe179764a7555b015f3a0a0cf251677d2c4f",
+      "sourceSha256": "dd990b49d446d2e4bc8f8a48351868941210fa586f7a6c3dc83e71eefeb03291"
+    },
+    {
+      "path": "app/art/ui/brake_on.png",
+      "source": "tools/ui/render.py",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "rebuild": "Blender 5.2 Cycles render on the CPU. Run tools/ui/render.py to rebuild.",
+      "sha256": "6695be36c3e9f24322fcd1c1a1d380cb731105c88bfa065917d744a8c9c38cec",
+      "sourceSha256": "dd990b49d446d2e4bc8f8a48351868941210fa586f7a6c3dc83e71eefeb03291"
+    },
+    {
+      "path": "app/art/ui/check.png",
+      "source": "tools/ui/render.py",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "rebuild": "Blender 5.2 Cycles render on the CPU. Run tools/ui/render.py to rebuild.",
+      "sha256": "7526cc14d028337307cb642e6347492e2d2ef573c21bdb1e8d52914e5ec78976",
+      "sourceSha256": "dd990b49d446d2e4bc8f8a48351868941210fa586f7a6c3dc83e71eefeb03291"
+    },
+    {
+      "path": "app/art/ui/finish.png",
+      "source": "tools/ui/render.py",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "rebuild": "Blender 5.2 Cycles render on the CPU. Run tools/ui/render.py to rebuild.",
+      "sha256": "1a3c3b058df0c1b86092779bcd6bf67ed6d87d85a4c639750bae4a04e80b6112",
+      "sourceSha256": "dd990b49d446d2e4bc8f8a48351868941210fa586f7a6c3dc83e71eefeb03291"
+    },
+    {
+      "path": "app/art/ui/flare.png",
+      "source": "tools/ui/render.py",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "rebuild": "Blender 5.2 Cycles render on the CPU. Run tools/ui/render.py to rebuild.",
+      "sha256": "5a17f6beecac7e97c85a37a965385cd1b493120779ff45dc99c5cc61e477ebfd",
+      "sourceSha256": "dd990b49d446d2e4bc8f8a48351868941210fa586f7a6c3dc83e71eefeb03291"
+    },
+    {
+      "path": "app/art/ui/fuel.png",
+      "source": "tools/ui/render.py",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "rebuild": "Blender 5.2 Cycles render on the CPU. Run tools/ui/render.py to rebuild.",
+      "sha256": "8acd04930dad04be5942a6c6bd815c6d95d62c00c35246a99a7e01d847f09aac",
+      "sourceSha256": "dd990b49d446d2e4bc8f8a48351868941210fa586f7a6c3dc83e71eefeb03291"
+    },
+    {
+      "path": "app/art/ui/fuel_on.png",
+      "source": "tools/ui/render.py",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "rebuild": "Blender 5.2 Cycles render on the CPU. Run tools/ui/render.py to rebuild.",
+      "sha256": "2def45208344367c328ba6512fa39cb111ca6426bcff8dea478eb02523adb099",
+      "sourceSha256": "dd990b49d446d2e4bc8f8a48351868941210fa586f7a6c3dc83e71eefeb03291"
+    },
+    {
+      "path": "app/art/ui/go.png",
+      "source": "tools/ui/render.py",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "rebuild": "Blender 5.2 Cycles render on the CPU. Run tools/ui/render.py to rebuild.",
+      "sha256": "1306b3c75fe8bf47c4577ca6bdd327e8f2a77051d2c1766ac35d687c5da4bec5",
+      "sourceSha256": "dd990b49d446d2e4bc8f8a48351868941210fa586f7a6c3dc83e71eefeb03291"
+    },
+    {
+      "path": "app/art/ui/hud.png",
+      "source": "tools/ui/render.py",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "rebuild": "Blender 5.2 Cycles render on the CPU. Run tools/ui/render.py to rebuild.",
+      "sha256": "e340345fa59c1b8e911ef50079c561c2462dc05872aef6e4eeeed51066466e4f",
+      "sourceSha256": "dd990b49d446d2e4bc8f8a48351868941210fa586f7a6c3dc83e71eefeb03291"
+    },
+    {
+      "path": "app/art/ui/icon_draws.png",
+      "source": "tools/ui/render.py",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "rebuild": "Blender 5.2 Cycles render on the CPU. Run tools/ui/render.py to rebuild.",
+      "sha256": "d70e7f299159b234995ed062503f5338643bd5fa09fd0661099a4a9f236c47e4",
+      "sourceSha256": "dd990b49d446d2e4bc8f8a48351868941210fa586f7a6c3dc83e71eefeb03291"
+    },
+    {
+      "path": "app/art/ui/icon_draws_on.png",
+      "source": "tools/ui/render.py",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "rebuild": "Blender 5.2 Cycles render on the CPU. Run tools/ui/render.py to rebuild.",
+      "sha256": "9d372c18bf2c0ec4f6f2d493a1aa3b8d5aa933360c703b17aab133a96fb3c44b",
+      "sourceSha256": "dd990b49d446d2e4bc8f8a48351868941210fa586f7a6c3dc83e71eefeb03291"
+    },
+    {
+      "path": "app/art/ui/icon_garage.png",
+      "source": "tools/ui/render.py",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "rebuild": "Blender 5.2 Cycles render on the CPU. Run tools/ui/render.py to rebuild.",
+      "sha256": "600b8613cc5feb95cf413ccca22ec52bf7240adf1fd2e6a20b3e3eb19c8cf557",
+      "sourceSha256": "dd990b49d446d2e4bc8f8a48351868941210fa586f7a6c3dc83e71eefeb03291"
+    },
+    {
+      "path": "app/art/ui/icon_garage_on.png",
+      "source": "tools/ui/render.py",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "rebuild": "Blender 5.2 Cycles render on the CPU. Run tools/ui/render.py to rebuild.",
+      "sha256": "a17e8a2bb59b8c5e4d01681ecca79a0efafd87fa88a1301d6b2c7343af24b5fb",
+      "sourceSha256": "dd990b49d446d2e4bc8f8a48351868941210fa586f7a6c3dc83e71eefeb03291"
+    },
+    {
+      "path": "app/art/ui/icon_home.png",
+      "source": "tools/ui/render.py",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "rebuild": "Blender 5.2 Cycles render on the CPU. Run tools/ui/render.py to rebuild.",
+      "sha256": "50561d5c16c98d88a9b0e502070c20b4d90a661addd69141bf5a8570215a209b",
+      "sourceSha256": "dd990b49d446d2e4bc8f8a48351868941210fa586f7a6c3dc83e71eefeb03291"
+    },
+    {
+      "path": "app/art/ui/icon_home_on.png",
+      "source": "tools/ui/render.py",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "rebuild": "Blender 5.2 Cycles render on the CPU. Run tools/ui/render.py to rebuild.",
+      "sha256": "a01a955b58a6b89f9ce82d6e4f4fa28220effbbe8900a356478be159a32c8305",
+      "sourceSha256": "dd990b49d446d2e4bc8f8a48351868941210fa586f7a6c3dc83e71eefeb03291"
+    },
+    {
+      "path": "app/art/ui/icon_pause.png",
+      "source": "tools/ui/render.py",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "rebuild": "Blender 5.2 Cycles render on the CPU. Run tools/ui/render.py to rebuild.",
+      "sha256": "50a1f9b7a1dcbbf4fed821ff39def1b88e7c70b61935532be3c7103400e2df25",
+      "sourceSha256": "dd990b49d446d2e4bc8f8a48351868941210fa586f7a6c3dc83e71eefeb03291"
+    },
+    {
+      "path": "app/art/ui/icon_races.png",
+      "source": "tools/ui/render.py",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "rebuild": "Blender 5.2 Cycles render on the CPU. Run tools/ui/render.py to rebuild.",
+      "sha256": "ba4128d2a4b66cce4481c7d0447bee51eab7502b5d91111d9ae7f9b3caac27e4",
+      "sourceSha256": "dd990b49d446d2e4bc8f8a48351868941210fa586f7a6c3dc83e71eefeb03291"
+    },
+    {
+      "path": "app/art/ui/icon_races_on.png",
+      "source": "tools/ui/render.py",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "rebuild": "Blender 5.2 Cycles render on the CPU. Run tools/ui/render.py to rebuild.",
+      "sha256": "f930407a2d865391cfbceec2afdfcf82949b7ef890a816d32d6af37cd5a2c2a1",
+      "sourceSha256": "dd990b49d446d2e4bc8f8a48351868941210fa586f7a6c3dc83e71eefeb03291"
+    },
+    {
+      "path": "app/art/ui/icon_tasks.png",
+      "source": "tools/ui/render.py",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "rebuild": "Blender 5.2 Cycles render on the CPU. Run tools/ui/render.py to rebuild.",
+      "sha256": "87fac117f94d9c2cc6250e890191f4ff544316c572efe22d5967638710db6dcc",
+      "sourceSha256": "dd990b49d446d2e4bc8f8a48351868941210fa586f7a6c3dc83e71eefeb03291"
+    },
+    {
+      "path": "app/art/ui/icon_tasks_on.png",
+      "source": "tools/ui/render.py",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "rebuild": "Blender 5.2 Cycles render on the CPU. Run tools/ui/render.py to rebuild.",
+      "sha256": "e7ed40802a79c3fed32f06055d62ba50feb6d4f055856f41ca7d560b0600f3e6",
+      "sourceSha256": "dd990b49d446d2e4bc8f8a48351868941210fa586f7a6c3dc83e71eefeb03291"
+    },
+    {
+      "path": "app/art/ui/item.png",
+      "source": "tools/ui/render.py",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "rebuild": "Blender 5.2 Cycles render on the CPU. Run tools/ui/render.py to rebuild.",
+      "sha256": "15c20b53e74cbad3056d7962e1e40c8edf3969a98a556ceafdf756141679911a",
+      "sourceSha256": "dd990b49d446d2e4bc8f8a48351868941210fa586f7a6c3dc83e71eefeb03291"
+    },
+    {
+      "path": "app/art/ui/item_on.png",
+      "source": "tools/ui/render.py",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "rebuild": "Blender 5.2 Cycles render on the CPU. Run tools/ui/render.py to rebuild.",
+      "sha256": "2a48c9706c90e236fd67eda1182f9ab54a62c8995c193f8f44634e07f5fc4c3b",
+      "sourceSha256": "dd990b49d446d2e4bc8f8a48351868941210fa586f7a6c3dc83e71eefeb03291"
+    },
+    {
+      "path": "app/art/ui/key.png",
+      "source": "tools/ui/render.py",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "rebuild": "Blender 5.2 Cycles render on the CPU. Run tools/ui/render.py to rebuild.",
+      "sha256": "cc2db79dd4b69efd1e388001e42fc90e83872a9c37bf02e23fc497892819c84d",
+      "sourceSha256": "dd990b49d446d2e4bc8f8a48351868941210fa586f7a6c3dc83e71eefeb03291"
+    },
+    {
+      "path": "app/art/ui/knob.png",
+      "source": "tools/ui/render.py",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "rebuild": "Blender 5.2 Cycles render on the CPU. Run tools/ui/render.py to rebuild.",
+      "sha256": "ff3e5194af6b29b9b9a5093bd26eeded5b742b301eacce81098b3337cf87c074",
+      "sourceSha256": "dd990b49d446d2e4bc8f8a48351868941210fa586f7a6c3dc83e71eefeb03291"
+    },
+    {
+      "path": "app/art/ui/knob_on.png",
+      "source": "tools/ui/render.py",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "rebuild": "Blender 5.2 Cycles render on the CPU. Run tools/ui/render.py to rebuild.",
+      "sha256": "3838fc360326677493f2a6e004699bcc50adb26957c12a1c67f3c1cb865969d5",
+      "sourceSha256": "dd990b49d446d2e4bc8f8a48351868941210fa586f7a6c3dc83e71eefeb03291"
+    },
+    {
+      "path": "app/art/ui/lamp.png",
+      "source": "tools/ui/render.py",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "rebuild": "Blender 5.2 Cycles render on the CPU. Run tools/ui/render.py to rebuild.",
+      "sha256": "b5a61bc7b454b7c85ed0e04ab92554e761ec5878ef1e9aa21d28c60b6462854c",
+      "sourceSha256": "dd990b49d446d2e4bc8f8a48351868941210fa586f7a6c3dc83e71eefeb03291"
+    },
+    {
+      "path": "app/art/ui/nitro.png",
+      "source": "tools/ui/render.py",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "rebuild": "Blender 5.2 Cycles render on the CPU. Run tools/ui/render.py to rebuild.",
+      "sha256": "5d71e5ae0a1dacb7f4814f208539857928613ee5fb56a22fa2e43415fb7add5c",
+      "sourceSha256": "dd990b49d446d2e4bc8f8a48351868941210fa586f7a6c3dc83e71eefeb03291"
+    },
+    {
+      "path": "app/art/ui/nitro_go.png",
+      "source": "tools/ui/render.py",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "rebuild": "Blender 5.2 Cycles render on the CPU. Run tools/ui/render.py to rebuild.",
+      "sha256": "169b1022e901ff7d8353a55e967bbb56f82a49229da3cd8c06f1ee70c7cd4e3a",
+      "sourceSha256": "dd990b49d446d2e4bc8f8a48351868941210fa586f7a6c3dc83e71eefeb03291"
+    },
+    {
+      "path": "app/art/ui/nitro_on.png",
+      "source": "tools/ui/render.py",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "rebuild": "Blender 5.2 Cycles render on the CPU. Run tools/ui/render.py to rebuild.",
+      "sha256": "cab497f61a0557b6a89faec07042ff973f043ba5a828227a526e27ed5300f73b",
+      "sourceSha256": "dd990b49d446d2e4bc8f8a48351868941210fa586f7a6c3dc83e71eefeb03291"
+    },
+    {
+      "path": "app/art/ui/pin.png",
+      "source": "tools/ui/render.py",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "rebuild": "Blender 5.2 Cycles render on the CPU. Run tools/ui/render.py to rebuild.",
+      "sha256": "e4b00f92df826eb9a9b367db9bfff540de5203ca07ec84e7a74a3e6807bbbbfa",
+      "sourceSha256": "dd990b49d446d2e4bc8f8a48351868941210fa586f7a6c3dc83e71eefeb03291"
+    },
+    {
+      "path": "app/art/ui/plate.png",
+      "source": "tools/ui/render.py",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "rebuild": "Blender 5.2 Cycles render on the CPU. Run tools/ui/render.py to rebuild.",
+      "sha256": "9e9eeae1fca0854bfd1d9f9af14dabf4d164226a08c901cff6a129f1196ec20c",
+      "sourceSha256": "dd990b49d446d2e4bc8f8a48351868941210fa586f7a6c3dc83e71eefeb03291"
+    },
+    {
+      "path": "app/art/ui/plate_on.png",
+      "source": "tools/ui/render.py",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "rebuild": "Blender 5.2 Cycles render on the CPU. Run tools/ui/render.py to rebuild.",
+      "sha256": "cb84619eb27a67475a62eaa98c365b8405c3fd7e9108ad98125f23c1d5eb0799",
+      "sourceSha256": "dd990b49d446d2e4bc8f8a48351868941210fa586f7a6c3dc83e71eefeb03291"
+    },
+    {
+      "path": "app/art/ui/rain.png",
+      "source": "tools/ui/render.py",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "rebuild": "Blender 5.2 Cycles render on the CPU. Run tools/ui/render.py to rebuild.",
+      "sha256": "dfb5432df407171ff1a48484a2b8bcb5c4e29c25f225179c700a248743a476e8",
+      "sourceSha256": "dd990b49d446d2e4bc8f8a48351868941210fa586f7a6c3dc83e71eefeb03291"
+    },
+    {
+      "path": "app/art/ui/road.png",
+      "source": "tools/ui/render.py",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "rebuild": "Blender 5.2 Cycles render on the CPU. Run tools/ui/render.py to rebuild.",
+      "sha256": "3f293ad9818ae6c49af973d022f6917c16a6392f923bca6b8f42db593c5190ec",
+      "sourceSha256": "dd990b49d446d2e4bc8f8a48351868941210fa586f7a6c3dc83e71eefeb03291"
+    },
+    {
+      "path": "app/art/ui/star.png",
+      "source": "tools/ui/render.py",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "rebuild": "Blender 5.2 Cycles render on the CPU. Run tools/ui/render.py to rebuild.",
+      "sha256": "b12cf7001251a5dc2ea58629ee9eb4c3d786060bdc1b0db343108a5126150b03",
+      "sourceSha256": "dd990b49d446d2e4bc8f8a48351868941210fa586f7a6c3dc83e71eefeb03291"
+    },
+    {
+      "path": "app/art/ui/star_off.png",
+      "source": "tools/ui/render.py",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "rebuild": "Blender 5.2 Cycles render on the CPU. Run tools/ui/render.py to rebuild.",
+      "sha256": "0dc2e833c195220f5a019609d33d15a1761b6cdb310293c9b2feace2ed03eed8",
+      "sourceSha256": "dd990b49d446d2e4bc8f8a48351868941210fa586f7a6c3dc83e71eefeb03291"
+    },
+    {
+      "path": "app/art/ui/stick.png",
+      "source": "tools/ui/render.py",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "rebuild": "Blender 5.2 Cycles render on the CPU. Run tools/ui/render.py to rebuild.",
+      "sha256": "cc975e71473e61fae06c5c86f38f12dbfecf1e55a5510129ce212cc064303e71",
+      "sourceSha256": "dd990b49d446d2e4bc8f8a48351868941210fa586f7a6c3dc83e71eefeb03291"
+    },
+    {
+      "path": "app/art/ui/stick_on.png",
+      "source": "tools/ui/render.py",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "rebuild": "Blender 5.2 Cycles render on the CPU. Run tools/ui/render.py to rebuild.",
+      "sha256": "119c4684e79f7c360944be7e5c222f22706c3f5739fbbe72d095024b38d08781",
+      "sourceSha256": "dd990b49d446d2e4bc8f8a48351868941210fa586f7a6c3dc83e71eefeb03291"
+    },
+    {
+      "path": "app/art/ui/tick.png",
+      "source": "tools/ui/render.py",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "rebuild": "Blender 5.2 Cycles render on the CPU. Run tools/ui/render.py to rebuild.",
+      "sha256": "6caa5d77e61edc55ee49ffbd2b43b319d9e8f3c03ae779fa88e33b9b354ef53f",
+      "sourceSha256": "dd990b49d446d2e4bc8f8a48351868941210fa586f7a6c3dc83e71eefeb03291"
+    },
+    {
+      "path": "app/art/ui/trim.png",
+      "source": "tools/ui/render.py",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "rebuild": "Blender 5.2 Cycles render on the CPU. Run tools/ui/render.py to rebuild.",
+      "sha256": "04304136a4d3cfd2e818103ac3e33c060bf7c5544a87bba1709b1f3cc9ca6cfd",
+      "sourceSha256": "dd990b49d446d2e4bc8f8a48351868941210fa586f7a6c3dc83e71eefeb03291"
+    },
+    {
+      "path": "app/art/ui/weave.png",
+      "source": "tools/ui/render.py",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "rebuild": "Blender 5.2 Cycles render on the CPU. Run tools/ui/render.py to rebuild.",
+      "sha256": "164d4738fa0148ebe90e3284ca8d09a102a9c62c038583b17fe2e2c81d5cb92d",
+      "sourceSha256": "dd990b49d446d2e4bc8f8a48351868941210fa586f7a6c3dc83e71eefeb03291"
+    },
+    {
+      "path": "app/art/start/0.jpg",
+      "source": "tools/ui/cards.py",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "rebuild": "In-game track scenery captured with tests/look.py and cut with tools/ui/cards.py.",
+      "sha256": "19296d24b16c645dffa5f3a206622f2da734a5d39a66320edf0610d029cd3260",
+      "sourceSha256": "97728e83f3f00ec04ef99b493c7ea3aca6994ecde995953fd79c6af86440e5cc"
+    },
+    {
+      "path": "app/art/start/1.jpg",
+      "source": "tools/ui/cards.py",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "rebuild": "In-game track scenery captured with tests/look.py and cut with tools/ui/cards.py.",
+      "sha256": "584de88e0b4bbf3f94e851e239d67806f5b54284be748a2ff33ab7321e7a25e5",
+      "sourceSha256": "97728e83f3f00ec04ef99b493c7ea3aca6994ecde995953fd79c6af86440e5cc"
+    },
+    {
+      "path": "app/art/start/10.jpg",
+      "source": "tools/ui/cards.py",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "rebuild": "In-game track scenery captured with tests/look.py and cut with tools/ui/cards.py.",
+      "sha256": "70b2c55d4435b5e2b2936e22a31a5ab1bc7b2caea5872c342b2f0b314cc5eabf",
+      "sourceSha256": "97728e83f3f00ec04ef99b493c7ea3aca6994ecde995953fd79c6af86440e5cc"
+    },
+    {
+      "path": "app/art/start/11.jpg",
+      "source": "tools/ui/cards.py",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "rebuild": "In-game track scenery captured with tests/look.py and cut with tools/ui/cards.py.",
+      "sha256": "5887468d45ca1cfd1151929fb4a0cd4b2f44f664b7ca78872d2849da8a136672",
+      "sourceSha256": "97728e83f3f00ec04ef99b493c7ea3aca6994ecde995953fd79c6af86440e5cc"
+    },
+    {
+      "path": "app/art/start/12.jpg",
+      "source": "tools/ui/cards.py",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "rebuild": "In-game track scenery captured with tests/look.py and cut with tools/ui/cards.py.",
+      "sha256": "1f5e3cfa69aa9777df0e5854025470cde0d66a4a79522b1a2affdf40b15ec512",
+      "sourceSha256": "97728e83f3f00ec04ef99b493c7ea3aca6994ecde995953fd79c6af86440e5cc"
+    },
+    {
+      "path": "app/art/start/13.jpg",
+      "source": "tools/ui/cards.py",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "rebuild": "In-game track scenery captured with tests/look.py and cut with tools/ui/cards.py.",
+      "sha256": "e6e63058e64bd2066fda9d940d6c76682d8a587cd7435a6a2b77274e819554b8",
+      "sourceSha256": "97728e83f3f00ec04ef99b493c7ea3aca6994ecde995953fd79c6af86440e5cc"
+    },
+    {
+      "path": "app/art/start/14.jpg",
+      "source": "tools/ui/cards.py",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "rebuild": "In-game track scenery captured with tests/look.py and cut with tools/ui/cards.py.",
+      "sha256": "0498af123d88aa33c57f8ae6b6884360aa1936dcca87c8ada5fbdd51ea0887e8",
+      "sourceSha256": "97728e83f3f00ec04ef99b493c7ea3aca6994ecde995953fd79c6af86440e5cc"
+    },
+    {
+      "path": "app/art/start/15.jpg",
+      "source": "tools/ui/cards.py",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "rebuild": "In-game track scenery captured with tests/look.py and cut with tools/ui/cards.py.",
+      "sha256": "c8dd2864717073e27339a4390352b99a127943e690dfb14af055be2716ed5c01",
+      "sourceSha256": "97728e83f3f00ec04ef99b493c7ea3aca6994ecde995953fd79c6af86440e5cc"
+    },
+    {
+      "path": "app/art/start/16.jpg",
+      "source": "tools/ui/cards.py",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "rebuild": "In-game track scenery captured with tests/look.py and cut with tools/ui/cards.py.",
+      "sha256": "41799885f5118910b8c2f7b0f036c228f7a053524ba282edce0df6820ad08c5c",
+      "sourceSha256": "97728e83f3f00ec04ef99b493c7ea3aca6994ecde995953fd79c6af86440e5cc"
+    },
+    {
+      "path": "app/art/start/17.jpg",
+      "source": "tools/ui/cards.py",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "rebuild": "In-game track scenery captured with tests/look.py and cut with tools/ui/cards.py.",
+      "sha256": "702e5b5f8d322f497af36d8a9488790e551f7faec103df2b7d634f50682ed102",
+      "sourceSha256": "97728e83f3f00ec04ef99b493c7ea3aca6994ecde995953fd79c6af86440e5cc"
+    },
+    {
+      "path": "app/art/start/2.jpg",
+      "source": "tools/ui/cards.py",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "rebuild": "In-game track scenery captured with tests/look.py and cut with tools/ui/cards.py.",
+      "sha256": "f33f398f4ee6af55a606be632dd0dc5de1490ddb9ae13d0ba0b4d8f7d71d4bf3",
+      "sourceSha256": "97728e83f3f00ec04ef99b493c7ea3aca6994ecde995953fd79c6af86440e5cc"
+    },
+    {
+      "path": "app/art/start/3.jpg",
+      "source": "tools/ui/cards.py",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "rebuild": "In-game track scenery captured with tests/look.py and cut with tools/ui/cards.py.",
+      "sha256": "31939c6bd8b58a9fd8264b04d081080c7d0f201aef2a388a3a759978f6da7fbb",
+      "sourceSha256": "97728e83f3f00ec04ef99b493c7ea3aca6994ecde995953fd79c6af86440e5cc"
+    },
+    {
+      "path": "app/art/start/4.jpg",
+      "source": "tools/ui/cards.py",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "rebuild": "In-game track scenery captured with tests/look.py and cut with tools/ui/cards.py.",
+      "sha256": "db748c4bfc34bb2e35bd6c5d192eaeb33f72ab3c22e6098f617e60cf2aecf0da",
+      "sourceSha256": "97728e83f3f00ec04ef99b493c7ea3aca6994ecde995953fd79c6af86440e5cc"
+    },
+    {
+      "path": "app/art/start/5.jpg",
+      "source": "tools/ui/cards.py",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "rebuild": "In-game track scenery captured with tests/look.py and cut with tools/ui/cards.py.",
+      "sha256": "57955d3833f76cdb5b2bb5a7f6d9e29751494ab7bb3f1d91e7061b02bc7c5352",
+      "sourceSha256": "97728e83f3f00ec04ef99b493c7ea3aca6994ecde995953fd79c6af86440e5cc"
+    },
+    {
+      "path": "app/art/start/6.jpg",
+      "source": "tools/ui/cards.py",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "rebuild": "In-game track scenery captured with tests/look.py and cut with tools/ui/cards.py.",
+      "sha256": "1fd5625f952aa5322e7c5a96ce66c2c9c4a4164fd20f1788d0f1ada7d485fa76",
+      "sourceSha256": "97728e83f3f00ec04ef99b493c7ea3aca6994ecde995953fd79c6af86440e5cc"
+    },
+    {
+      "path": "app/art/start/7.jpg",
+      "source": "tools/ui/cards.py",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "rebuild": "In-game track scenery captured with tests/look.py and cut with tools/ui/cards.py.",
+      "sha256": "9f39207a4b2caefd367df6151720f13eb755fc412c4fe47c258e49fb556a9739",
+      "sourceSha256": "97728e83f3f00ec04ef99b493c7ea3aca6994ecde995953fd79c6af86440e5cc"
+    },
+    {
+      "path": "app/art/start/8.jpg",
+      "source": "tools/ui/cards.py",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "rebuild": "In-game track scenery captured with tests/look.py and cut with tools/ui/cards.py.",
+      "sha256": "197bcb9cee73d6085ff691d3dc435d78c602894c9d80c4bf5bfe738371a5a429",
+      "sourceSha256": "97728e83f3f00ec04ef99b493c7ea3aca6994ecde995953fd79c6af86440e5cc"
+    },
+    {
+      "path": "app/art/start/9.jpg",
+      "source": "tools/ui/cards.py",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "rebuild": "In-game track scenery captured with tests/look.py and cut with tools/ui/cards.py.",
+      "sha256": "2ca1efd332a6442a6cef3e6535b3856a261f98ab11b38c593722fd19f8aaa91f",
+      "sourceSha256": "97728e83f3f00ec04ef99b493c7ea3aca6994ecde995953fd79c6af86440e5cc"
+    },
+    {
+      "path": "app/data/lamps.json",
+      "source": "tools/ui/lamps.py",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "rebuild": "Measured from the showroom models with tools/ui/lamps.py.",
+      "sha256": "f104a6ee4a997d38c37942d16cc288e0200678ff759be3e4920eef5d6d15d9c6",
+      "sourceSha256": "af92f28de92ec84321eb51395fd80ddcdb9fbe241ec490143e39b35ec5aec83d"
     }
   ],
   "styles": {
@@ -3882,7 +4440,7 @@
     "author": "Nightline Rush / mars-tw",
     "source": "tools/catalog.mjs",
     "rebuild": "node tools/catalog.mjs",
-    "sourceSha256": "2cbb1d87b3ccabdd26092cc9a1b0d5e4b0b35c2b08ac0cc4471d2aa886cba7b5",
+    "sourceSha256": "66ca87fe515c905bbbb32f5cb81ec12ab50f0d149503c4c762b966d2570eae66",
     "cars": {
       "c01": "0f3299926d6977e90232337bdfe899e31118faaebb42d617585ea4ee72b59822",
       "c02": "45898be9b989d42d988560d63c9579322c014bdf86fc0e84726e7ba6ef61570f",

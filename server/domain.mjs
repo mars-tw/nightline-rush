@@ -18,13 +18,14 @@ export function clock(now,epoch){
 }
 export function profile(){
  return {version:2,bodykits:{},tour:{},car:'c01',cars:['c01'],gold:5000,metal:20,xp:0,rating:1000,
-  wallet:[100,3,5,0],pity:[0,0,0,0,0,0],draws:0,parts:[],serial:0,equip:{},paint:{},decals:[],ink:0,
+  wallet:[100,3,5,0],pity:[0,0,0,0,0,0],draws:0,parts:[],serial:0,equip:{},paint:{},decals:[],
   wins:{},bests:{},trust:0,points:0,team:-1,cursor:1,ex:1,choice:0,endings:[],badges:[],
   ads:{d:-1,n:0,last:0},daily:{},weekly:{},season:{},grants:[],run:null}
 }
 function grant(p,id){if(!owned(p,id))p.cars.push(id);else p.metal+=12}
 function badge(p,id){if(!p.badges.includes(id))p.badges.push(id)}
-function modifier(t,r){let lo=[0,1,3,3,4,6][t],hi=[0,3,5,7,9,10][t];return [Math.floor(r()*7),lo+Math.floor(r()*(hi-lo+1))]}
+// SS+ parts (t 5) only come from ad tickets, so they roll exactly like SS parts.
+function modifier(t,r){let lo=[0,1,3,3,4,4][t],hi=[0,3,5,7,9,9][t];return [Math.floor(r()*7),lo+Math.floor(r()*(hi-lo+1))]}
 function part(p,t,slot,src,r,model=''){
  const id=++p.serial,mods=list([0,1,1,2,3,3][t],()=>modifier(t,r))
  const o={id,t,slot,src,model,mods,level:1}
@@ -49,30 +50,48 @@ export function refresh(p,c){
  if(weekly==='back')p.weekly.id=c.cycle
  if(season==='new')p.season={id:c.season,points:0}
  if(season==='back')p.season.id=c.season
+ // Older builds paid missed draws in a pigment nothing could spend. Swap it for materials, one for one, and drop the field.
+ if(p.ink>0)p.metal+=Math.floor(p.ink)
+ delete p.ink
+}
+// A save that arrives as text can be cut short or edited. Accept it only when every field the game relies on makes sense.
+export function restore(text){
+ let p
+ try{p=JSON.parse(text)}catch{throw Error('backup')}
+ const ok=(v)=>guard(v,'backup'),whole=(v,hi=1e12)=>Number.isSafeInteger(v)&&v>=0&&v<=hi,plain=v=>!!v&&typeof v==='object'&&!Array.isArray(v)
+ ok(plain(p));guard(!(p.version>2),'backup_new')
+ ok([1,2].includes(p.version)&&Array.isArray(p.cars)&&p.cars.length>0&&p.cars.length<=Object.keys(C.cars).length&&new Set(p.cars).size===p.cars.length&&p.cars.every(id=>typeof id==='string'&&Object.hasOwn(C.cars,id))&&p.cars.includes(p.car))
+ ok([p.gold,p.metal,p.xp,p.draws,p.serial,p.trust,p.points].every(v=>whole(v))&&whole(p.cursor,82)&&p.cursor>0&&whole(p.ex,14)&&Number.isInteger(p.team)&&p.team>=-1&&p.team<3)
+ ok(Array.isArray(p.wallet)&&p.wallet.length===4&&p.wallet.every(v=>whole(v,1e6))&&Array.isArray(p.pity)&&p.pity.length===6&&p.pity.every(v=>whole(v,100)))
+ ok(Array.isArray(p.parts)&&p.parts.length<20000&&p.parts.every(z=>plain(z)&&whole(z.id)&&whole(z.t,5)&&whole(z.slot,8)&&whole(z.level,10)&&z.level>0&&Array.isArray(z.mods)&&z.mods.length<=3&&z.mods.every(m=>Array.isArray(m)&&whole(m[0],6)&&whole(m[1],10)))&&new Set(p.parts.map(z=>z.id)).size===p.parts.length&&p.parts.every(z=>z.id<=p.serial))
+ ok([p.wins,p.bests,p.equip,p.paint,p.ads,p.daily,p.weekly,p.season].every(plain)&&Object.entries(p.wins).every(([id,n])=>Object.hasOwn(byId,id)&&whole(n)))
+ ok([p.decals,p.endings,p.badges,p.grants].every(Array.isArray)&&p.decals.every(id=>Object.hasOwn(C.decals,id)))
+ // An unfinished race belongs to the other phone.
+ p.run=null
+ return p
 }
 export function adCredit(p,c,now,transaction){
  guard(typeof transaction==='string'&&transaction.length>0&&!p.grants.includes(transaction),'duplicate')
  guard(p.ads.n<5&&now-p.ads.last>=120000,'cooldown')
  p.ads.n++;p.ads.last=now;p.wallet[3]++;p.grants=[transaction,...p.grants.slice(0,19)]
 }
+// Ad-only cars and SS+ parts follow the same formula and ceiling as everything else.
+// `ranked` and the zero `delta` stay for the online service and builds already installed.
 export function setup(p,ranked=false,loan=0){
  const car=C.cars[p.car],s=(loan?[83,83,83,83,83,83]:car.stats).slice()
- let extra=loan?0:car.source==='weekly'?0.008:0, power=0
+ let power=0
  if(!loan)for(const item of p.parts){
   const {id,slot,t,level,mods}=item
   if(p.equip[slot]!==id)continue
   const base=(bonus[slot]-[6,5,4,2,0,0][t])*(.5+level*.05)
   s[stats[slot]]+=base;power+=base
-  if(t===5)extra+=.005*(.5+level*.05)
   for(const [k,v]of mods){
    const q= Math.min(v,9)*.1
    s[[1,1,3,2,3,5,4][k]]+=q;power+=q
-   if(v>9)extra+=.001
   }
  }
- const cap=maxPi[car.tier], normal=loan||Math.min(cap,Math.round(car.pi+(cap-car.pi)*power/60))
- const delta=Math.min(ranked?.02:.03,extra)
- return {id:loan?'loan':p.car,pi:Math.floor(normal*(1+delta)),base:normal,delta,stats:s.map(x=>+(x*(1+delta)).toFixed(3))}
+ const cap=maxPi[car.tier], pi=Math.floor(loan||Math.min(cap,Math.round(car.pi+(cap-car.pi)*power/60)))
+ return {id:loan?'loan':p.car,pi,base:pi,delta:0,stats:s.map(x=>+x.toFixed(3))}
 }
 // Only verified wins advance an opponent. Snapshot this on start so replay is stable.
 export function storyProgress(p){
@@ -135,10 +154,11 @@ export function draw(p,a,c,r=rand){
     p.pity[b]=0
     if(b===3)grant(p,target)
     if(b===4){results.push(part(p,5,week.parts.find(x=>x.id===target).slot,'weekly',r,target));continue}
-    if(b===5){if(p.decals.includes(target))p.ink+=5;else p.decals.push(target)}
+    if(b===5&&p.decals.includes(target)){p.metal+=5;results.push('metal5');continue}
+    if(b===5)p.decals.push(target)
     results.push(target)
-   }else if(b===4){p.metal+=5;results.push('metal')}
-   else{p.ink+=3;results.push('ink')}
+   }else if(b===4){p.metal+=5;results.push('metal5')}
+   else{p.metal+=3;results.push('metal3')}
   }
  }
  return results

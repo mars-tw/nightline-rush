@@ -19,8 +19,10 @@ const layouts=[
  [[64,108,-43],[27,159,55],[30,142,-47],[40,97,-8],[29,128,57],[36,167,-55],[52,124,0]],
  [[146,193,27],[47,115,-26],[25,147,38],[130,183,-46],[35,107,-8],[24,114,44],[135,173,0]]
 ]
+const pick=[0,1,2,3,2,3,0,1,1,4,5,6,7,8,9,10,11,12]
+export const roads={layouts,pick}
 export function design(cfg){
- const seq=layouts[[0,1,2,3,2,3,0,1,1,4,5,6,7,8,9,10,11,12][cfg.track]]
+ const seq=layouts[pick[cfg.track]]
  if(!seq)throw Error('unknown circuit')
  const distanceScale=1+(cfg.seed%5-2)*.025
  const flip=cfg.track===0?1:cfg.seed%2===0?1:-1
@@ -189,13 +191,15 @@ export function integrate(s,k,o,input,ai){
  k.gas=boost?1:k.thrust>0?.9:k.exit>0?.62:0
  if(boost)k.boost++
  k.n=clamp(k.n+(boost?-1.43:loaded?.64:.14+.21*k.drafting),0,100)
- const vbase=40+o.pi*.040+st[0]*.115
+ // A tuned car should feel tuned: rating above the field adds pull and pace, and shrugs off a brush with the wall.
+ const edge=o.edge||0
+ const vbase=(40+o.pi*.040+st[0]*.115)*(1+.045*edge)
  let top=vbase*(1+k.gas*(.186+st[5]*.001)+k.drafting*.046)
  if(ai&&!q.specRace)top*=(.693+.245*(o.skill||60)/100+(o.style==='speed'?.012:0))*(input.err?.82:1)
  const turnLoad=Math.max(0,Math.abs(angleDemand)-(14+slide*16)*grip)
  top*=1-clamp(turnLoad*.0075,0,.37)
  if(k.slow>0)top*=.67
- const throttle=(6.3+o.pi*.005+st[1]*.052)*(1+.44*(1-fast))*(ai&&!q.specRace?.89:1)
+ const throttle=(6.3+o.pi*.005+st[1]*.052)*(1+.3*edge)*(1+.44*(1-fast))*(ai&&!q.specRace?.89:1)
  const releasePush=sport&&k.exit>0&&boost?4.5:0
  const push=throttle*(k.shift>0?.46:1)+k.gas*14+2.8*k.drafting+releasePush
  k.v=clamp(k.v+(input.brake?-Math.min(k.v,1.66+.003*st[3]):clamp(top-k.v,-1.36,push*.05)),0,125)
@@ -204,7 +208,7 @@ export function integrate(s,k,o,input,ai){
   const signWall=sign(k.x)
   k.x=signWall*6.14;k.side=-signWall*Math.max(1.25,Math.abs(k.side)*.32)
   if(!k.shield&&!k.lock){
-   k.v*=.56;k.hits++;k.impact=signWall;k.lock=9
+   k.v*=.56+.17*edge;k.hits++;k.impact=signWall;k.lock=9
   }else if(!k.shield)k.v*=.95
   k.exit=0;k.slideFor=0;k.charge=0;k.slip*=.28
  }

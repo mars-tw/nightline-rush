@@ -36,6 +36,12 @@ var rolling=0.
 var withdrawn21=[]
 var drift_pull=0.
 var exit_lens=0.
+# 畫面高度幾點，名牌用它換算成固定大小
+var field_height=390.
+const TAG_POINTS=13.
+# 倒數的大數字在畫面正中間，那時候先不掛名字
+var names=true
+const TAG_REACH=26.
 
 func vessel(additive:bool):
 	var draw=MeshInstance3D.new()
@@ -126,6 +132,8 @@ func follow(cars,idx,dt,input,vehicles,tires):
 		c.visible=gap>-8.0&&gap<187.&&i not in withdrawn21
 		# A chasing rival behind our bumper must never pass through the chase lens.
 		if i!=idx&&gap< -2.5&&absf(k[1]-side)<1.92:c.visible=false
+		# 已經落到後面、只剩車尾貼在鏡頭邊的，不畫出來擋住搖桿和按鍵。
+		if i!=idx&&gap< -1.8&&absf(k[1]-side)<4.6:c.visible=false
 		if !c.visible:continue
 		var stop_lamp=c.get_meta("stop_lamp")
 		var braking=(input&12)!=0 if i==idx else k[2]<c.get_meta("last_pace",k[2])-dt*5.
@@ -145,9 +153,14 @@ func follow(cars,idx,dt,input,vehicles,tires):
 			clearcoat.set_shader_parameter("light_bank",Vector4(hue.r,hue.g,hue.b,water))
 		if i!=idx:
 			var tag=c.get_node("RacerTag")
-			tag.visible=gap>2.45&&gap<72.0
-			tag.pixel_size=clampf((gap+6.0)*.00089,.004,.019)
-			tag.position.y=1.85
+			# 名字只給近的車，字固定 13 點，不會縮到看不清楚。
+			tag.visible=names&&gap>2.45&&gap<TAG_REACH
+			if tag.visible:
+				var reach=-camera.to_local(tag.global_position).z
+				tag.pixel_size=TAG_POINTS/tag.font_size*reach*2.*tan(deg_to_rad(camera.fov*.5))/field_height
+				# 越遠字相對越高，整行抬到車頂上面，才不會被車身或路面切掉。
+				tag.position.y=1.42+.62*tag.font_size*tag.pixel_size
+				tag.modulate.a=clampf((TAG_REACH-gap)/5.,0.,1.);tag.outline_modulate.a=tag.modulate.a
 		seat(c,k,i,tires,dt,i==idx)
 	occlusion.surface_end()
 	if !route.compact:

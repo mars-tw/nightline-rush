@@ -4,7 +4,12 @@ const UI=preload("res://art/Noto.otf")
 const LIME=Color("d5fa43")
 const ICE=Color("68edff")
 const AMBER=Color("ffca50")
-const INK=Color("071125d7")
+const BOX_ART=preload("res://art/ui/hud.png")
+const BAR=preload("res://art/ui/bar.png")
+const BAR_ON=preload("res://art/ui/bar_on.png")
+const DROPS=preload("res://art/ui/rain.png")
+const TICK=preload("res://art/ui/tick.png")
+var box:StyleBoxTexture
 const WHITE=Color("f6faff")
 var car=[]
 var bits=0
@@ -13,7 +18,6 @@ var turn=0.
 var clock=0.
 var drift_start=0.
 var was_sliding=false
-var mobile=false
 var english=false
 var countdown=0.
 var rain=0.
@@ -22,7 +26,15 @@ var circuit=-1
 
 func _ready():
 	mouse_filter=MOUSE_FILTER_IGNORE
-	size=Vector2(1440,810)
+	texture_filter=TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
+	box=StyleBoxTexture.new()
+	box.texture=BOX_ART
+	box.set_texture_margin_all(30)
+	box.axis_stretch_horizontal=StyleBoxTexture.AXIS_STRETCH_MODE_TILE_FIT
+	box.axis_stretch_vertical=StyleBoxTexture.AXIS_STRETCH_MODE_TILE_FIT
+var k
+func fit(kit):
+	k=kit;size=kit.size
 
 func display(k,input,dt,ride,eta):
 	car=k;bits=input;boost=ride.dash;clock+=dt;countdown=eta
@@ -37,8 +49,16 @@ func display(k,input,dt,ride,eta):
 	turn=lerpf(turn,b-a,1.-exp(-dt*12.))
 	queue_redraw()
 
-func plate(x,y,w,h,c,lean=9):
-	draw_colored_polygon(PackedVector2Array([Vector2(x+lean,y),Vector2(x+w+lean,y),Vector2(x+w,y+h),Vector2(x,y+h)]),c)
+# 儀表框。圖是三倍大，畫的時候縮回來。
+func panel(x,y,w,h):
+	draw_set_transform(Vector2(x,y),0.,Vector2.ONE/3.)
+	draw_style_box(box,Rect2(0.,0.,w*3.,h*3.))
+	draw_set_transform(Vector2.ZERO,0.,Vector2.ONE)
+# 燈條：一格一格亮。cells 是整條幾格（圖裡有三十格），from 到 to 亮。
+func strip(x,y,w,h,cells):draw_texture_rect_region(BAR,Rect2(x,y,w,h),Rect2(0.,0.,cells*20.,24.))
+func shine(x,y,w,h,cells,from,to,tint):
+	if to<=from:return
+	draw_texture_rect_region(BAR_ON,Rect2(x+w*from/cells,y,w*(to-from)/cells,h),Rect2(from*20.,0.,(to-from)*20.,24.),tint)
 
 func say(zh,en):return en if english else zh
 
@@ -47,70 +67,56 @@ func word(x,y,t,s,c,font=FAST):
 	draw_string(font,Vector2(x,y),t,HORIZONTAL_ALIGNMENT_LEFT,-1,s,c)
 
 func _draw():
-	if car.is_empty():return
+	if car.is_empty()||!k:return
 	var velocity=clampf((car[2]-32.)/43.,0.,1.)
-	var power=minf(1.,velocity*.41+boost*.61+.31*sweep)
+	var w=size.x
+	var h=size.y
+	# 雨：算好的水滴圖往下捲，兩層速度不同。畫面中間留空，不擋視線。
 	if rain>.12:
-		# Thin rain stays outside the central sight line. No particle scene or extra render pass.
-		for i in int(78*rain):
-			var seed_x=fposmod(float(i)*.618034,1.)
-			var phase=fposmod(i*.31416+clock*(1.41+seed_x*.9+velocity*.83),1.)
-			var dx=(seed_x-.5)*1750.
-			var h=phase*880.-40.
-			if absf(dx)<260.&&h>243.&&h<687.:continue
-			var drop=Vector2(720.+dx+turn*68.,h)
-			draw_line(drop,drop+Vector2(dx*.027*velocity-turn*9.,10.+14.*velocity),Color(.73,.86,1.,.14*rain),1.45)
+		for layer in 2:
+			var cell=Vector2(128.,256.)*(1.+.45*layer)
+			var fall=fposmod(clock*(620.+260.*layer+380.*velocity),cell.y)
+			for column in ceili(w/cell.x)+1:
+				var at=column*cell.x
+				if absf(at+cell.x*.5-w*.5)<w*.17:continue
+				for row in ceili(h/cell.y)+1:draw_texture_rect(DROPS,Rect2(Vector2(at,row*cell.y+fall-cell.y),cell),false,Color(1.,1.,1.,(.34-.10*layer)*rain))
+	# 右上：檔位、時速、轉速
+	var x=k.right()-50.-8.-124.
+	var y=k.safe.y+8.
+	panel(x-2,y,124,48)
+	word(x+8,y+32,str(int(car[19])),26,LIME)
+	var speed=str(int(car[2]*3.6))
+	word(x+80-FAST.get_string_size(speed,0,-1,32).x,y+33,speed,32,WHITE)
+	word(x+85,y+32,"km/h",13,ICE)
+	var rev=clampi(ceili(car[18]*20.),0,20)
+	strip(x+6,y+37,108,7,20)
+	shine(x+6,y+37,108,7,20,0,mini(rev,12),ICE)
+	shine(x+6,y+37,108,7,20,12,mini(rev,16),LIME)
+	shine(x+6,y+37,108,7,20,16,rev,Color("ff5b48"))
 	if circuit>=15&&countdown<=0.:
-		plate(974,156,284,35,INK,7)
-		var road=[["星港","Starport"],["霧線","Mistline"],["環灣","Bayside"]][circuit-15]
-		var sky=["下雨","rain"] if rain>.51 else (["路面微濕","damp road"] if rain>.10 else ["路面乾","dry road"])
-		word(993,181,say(road[0],road[1])+"   "+say(sky[0],sky[1]),18,ICE)
-	if power>.03:
-		for i in range(42):
-			var q=fposmod(i*.618033,1.)
-			var ray=Vector2(774. if i%2 else -774.,q*1030.-486.)
-			var t=fposmod(i*.437+clock*(1.74+q*1.12),1.)
-			var tip=Vector2(720+turn*90,347)+ray*(.71+.41*t)
-			draw_line(tip-ray*(.047+power*.187),tip,Color(.65,.9,1.,power*.29*sin(PI*t)),1.+2.*q,true)
-	plate(1050,33,254,113,INK,22)
-	plate(1050,129,248,12,Color("263244"),2)
-	for i in 24:
-		if i<car[18]*24:
-			var c=ICE if i<15 else (LIME if i<20 else Color("ff5b48"))
-			plate(1051+i*10.3,129,8,12,c,2)
-	plate(1072,52,45,53,LIME,9)
-	draw_string(FAST,Vector2(1086,92),str(int(car[19])),HORIZONTAL_ALIGNMENT_LEFT,-1,38,Color("081026"))
-	word(1077,123,"km/h",17,ICE)
+		var sky=["下雨","Rain"] if rain>.51 else (["路面微濕","Damp road"] if rain>.10 else ["路面乾","Dry road"])
+		word(x+8,y+66,say(sky[0],sky[1]),13,ICE,FAST if english else UI)
 	if absf(turn)>.174&&countdown<0.:
-		var sign_turn=signf(turn)
+		var way=signf(turn)
 		var tint=Color("ff9d50") if absf(turn)>.68 else AMBER
-		plate(656,125,123,42,INK)
 		for j in range(-1,2):
-			var v=Vector2(720+j*29,146)
-			draw_polyline(PackedVector2Array([v+Vector2(-sign_turn*7,-13),v+Vector2(sign_turn*7,0),v+Vector2(-sign_turn*7,13)]),tint,6.,true)
-	plate(516,698,400,65,INK,12)
+			draw_set_transform(Vector2(w*.5+j*19,h*.30),0. if way>0. else PI,Vector2.ONE)
+			draw_texture_rect(TICK,Rect2(-12.,-12.,24.,24.),false,tint)
+		draw_set_transform(Vector2.ZERO,0.,Vector2.ONE)
+	# 下面中間：氮氣和甩尾
+	var gw=minf(210.,w*.26)
+	var gx=w*.5-gw*.5
+	var gy=h-maxf(k.safe.w,6.)-38.
+	panel(gx-10,gy,gw+20,36)
 	var caption=say("氮氣","Nitro")
 	var tint=ICE
 	if car[21]>0:caption=say("出彎加速","Exit boost");tint=LIME
-	elif was_sliding&&car[24]>0.:
-		caption=say("甩尾   %d 公尺","Drift   %d m")%maxf(0,car[10]-drift_start);tint=AMBER
+	elif was_sliding&&car[24]>0.:caption=say("甩尾 %d 公尺","Drift %d m")%maxf(0,car[10]-drift_start);tint=AMBER
 	elif car[16]>.78:caption=say("氮氣噴射中","Nitro on")
 	elif car[22]>.26:caption=say("跟車省力中","Slipstream");tint=LIME
 	elif bits&4:caption=say("煞車","Brake");tint=AMBER
-	word(544,730,caption,26,tint)
-	word(842,730,"%03d"%roundi(car[5]),25,WHITE)
-	plate(541,741,354,9,Color("394663"),3)
-	if car[5]>.4:plate(541,741,3.54*car[5],9,ICE,3)
-	if car[24]>0.:
-		for i in 10:plate(708+i*10,716,7,13,AMBER if car[24]*10>i else Color("404450"),3)
-	if !mobile:
-		for pair in [[1,50,60,"A"],[2,118,60,"D"],[4,981,83,"S"],[8,1072,152,say("空白鍵","Space")],[16,1232,142,"Shift"]]:
-			var active=bits&pair[0]
-			var x=pair[1]
-			plate(x,712,pair[2],43,Color("182b38f1") if active else INK,8)
-			if active:plate(x,752,pair[2],4,LIME,1)
-			var w=FAST.get_string_size(pair[3],0,-1,22).x
-			word(x+(pair[2]-w)*.5+4,741,pair[3],22,LIME if active else WHITE)
-		for a in [[78,"轉向","Steer"],[1005,"煞車","Brake"],[1130,"甩尾","Drift"],[1285,"氮氣","Nitro"]]:
-			word(a[0],700,a[2] if english else a[1],18,WHITE,FAST if english else UI)
-
+	word(gx+2,gy+17,caption,14,tint)
+	word(gx+gw-26,gy+17,str(roundi(car[5])),14,WHITE)
+	strip(gx,gy+20,gw,8,30)
+	shine(gx,gy+20,gw,8,30,0,clampi(roundi(car[5]*.3),0,30),LIME if car[21]>0 else ICE)
+	if car[24]>0.:shine(gx,gy+27,gw,6,30,0,clampi(ceili(30.*minf(1.,car[24])),0,30),AMBER)

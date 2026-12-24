@@ -17,7 +17,7 @@ export function start(p,a,c,now,ranked=false,newKey=()=>crypto.randomUUID()){
  if(m.kind==='chronicle')guard(a.chronicle===1&&a.motion===3&&a.series===1&&a.tour===1&&!a.loan)
  if(m.kind==='contract'||m.kind==='open'&&a.track>=12)guard(a.series===1&&a.motion===3&&a.tour===1,'invalid')
  if(m.kind==='car')guard(m.car===p.car&&!a.loan&&(m.stage!==1||p.wins['v'+m.car+0]>=3),'car')
- const loan=m.id==='x0'||m.id==='play4'?1000:a.loan&&['main','apex','tech','side','event','special','tour'].includes(m.kind)?Math.min(1000,m.pi+50):0
+ const loan=m.id==='x0'||m.id==='play4'?1000:a.loan&&['main','apex','tech','side','event','special','tour'].includes(m.kind)?Math.min(1000,m.pi):0
  const track=m.kind==='open'&&Number.isInteger(a.track)&&a.track>=0&&a.track<C.places.length?a.track:m.ch
  const spec=setup(p,ranked,loan)
  // Existing online queues keep their negotiated physics until every peer has upgraded.

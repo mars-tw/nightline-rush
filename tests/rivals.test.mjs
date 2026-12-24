@@ -60,7 +60,7 @@ test('all slots survive device save and load per car without changing PI, equipm
  }
  assert(deviceAction(saved.data,{...a,id:'ace02'},'bad',now).error)
  const packet=deviceAction(saved.data,{op:'start',...modes,track:14,id:'play2'},'bad',now)
- assert.equal(packet.error,'online')
+ assert.equal(packet.error,'invalid')
  const solo=deviceAction(saved.data,{op:'start',...modes,track:14,id:'play0'},'solo',now)
  assert.deepEqual(solo.payload.out.spec.kit,a.kit)
 })

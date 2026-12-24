@@ -44,7 +44,4 @@
 node tools/catalog.mjs
 node tools/check-skins.mjs --tracked
 node --test tests/*.test.mjs
-node tests/rival-career.mjs --stories
-node tests/stories-fixture.mjs .cache/stories release/ios/NightlineRush/dummy.swift
-godot --main-pack release/ios/NightlineRush.pck --script "$PWD/tests/stories.gd" -- --showroom "$PWD/.cache/stories"
 ```

@@ -17,5 +17,3 @@
 - [建模原檔](../tools/coachwork.py) 與 [87 台車身規格](../skins/source/coachwork.json) 產生展示和賽道用網格。輪胎外徑 710 mm，19 吋輪圈，前後煞車碟直徑分別為 390 與 362 mm。軸距及車體碰撞資料沿用前版。五種原廠設計搭配三款可換輪圈。近距離可見胎肩切紋、胎壁字樣、鑽孔和螺帽，遠處對手改用簡化輪組。
 - [輪組與燈具裝配](../app/motors/coach.gd) 負責轉向、輪軸與卡鉗。[材質](../app/motors/lacquer.gdshader) 分出橡膠、輪圈、煞車碟、燈殼、透鏡與車漆。車庫才啟用[地面反射](../app/motors/polished_floor.gdshader)和[影調調整](../app/motors/showroom.gdshader)，比賽時沿用原渲染解析度。行動裝置保留原本的抗鋸齒設定。
 - 使用 Blender 5.2 在專案根目錄執行 `blender --background --factory-startup --threads 3 --python-exit-code 3 --python tools/coachwork.py`。僅重建輪組時，最後加上 `-- running_gear`。審核原檔及授權後再執行 `node tools/skin-hashes.mjs` 與 `node tools/check-skins.mjs --tracked`。Windows 建置目標為 `./tools/build.ps1 -Target Detail`。
-- `node --test tests/coachwork.test.mjs` 讀取 GLB，檢查輪組尺寸、網格及車體。[改裝測試](../tests/kit-all.gd) 檢查四種輪圈設定、改裝件與卡鉗運動。[車庫驗證](../tests/body-studio.gd) 加上 `--parts` 可輸出三種特寫，截圖放在 release/detail17/images 後，執行 `node tools/coach-view.mjs` 產生離線圖鑑。若本機有 release/paint16/images，也會顯示舊版對照。影片、特寫總覽和測試紀錄另存於圖鑑同層。
-- 以模擬車庫產生 `tests/body-grid.mjs` 的 `--prints` 回放，再用 `tests/body-grid.gd` 的 `--hardware` 檢查煞車、比賽畫面設定及接地。實機記憶體峰值、溫度及持續幀率須用裝置測量。

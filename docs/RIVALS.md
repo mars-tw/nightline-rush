@@ -26,10 +26,6 @@ Windows 建置使用 `tools/build.ps1 -Target Rivals`。執行 `Play-Rivals.cmd`
 node tools/catalog.mjs
 node tools/check-skins.mjs --tracked
 node --test tests/*.test.mjs
-node tests/rival-career.mjs
-node tests/rivals-fixture.mjs .cache/rivals
-godot --headless --path app --script ../tests/kit-all.gd
-godot --path app --script "$PWD/tests/rivals.gd" -- --showroom "$PWD/.cache/rivals"
 ```
 
 影片為實際輸入回放的節錄。每區顯示決賽前十秒和完整比賽結算。驗證 iOS 專案時，可將匯出的 `NightlineRush/dummy.swift` 作為 `rivals-fixture.mjs` 第二個參數，並用 `--main-pack` 載入相對應的遊戲包。

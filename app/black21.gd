@@ -11,6 +11,8 @@ const DIM=Color("93a9c6")
 const BRICK=Color("4d2630")
 const CREAM=Color("f4f6fd")
 var g
+var k:
+	get:return g.kit
 var ch=0
 var index=0
 var job=-1
@@ -31,6 +33,7 @@ var style=0
 var outro=-1
 var in_gallery=false
 var last_reply={}
+var met=false
 var db:
 	get:return g.C.black21
 var save:
@@ -56,106 +59,84 @@ func can(i):
 	return i%10<=4||val(save.choice,floori(i/10.))>0
 func unlocked_movie(which):
 	return can(ch*10+[0,4,9,9][which])&&(which<3||has(save.built,ch))
-func plate(x,y,w,h,text,call,color=NAVY,sz=23,fg=CREAM):
-	var bright=color==LIME||color==GOLD
-	var control=g.btn(x,y,w,h,text,call,color,sz,INK if bright else fg)
-	if bright:
-		for state in ["font_color","font_hover_color","font_pressed_color","font_focus_color","font_hover_pressed_color"]:
-			control.add_theme_color_override(state,INK)
-	return control
+func portrait(who,emotion):
+	var sprite=AtlasTexture.new()
+	sprite.atlas=load("res://art/black21/cast%d.png"%floori(who/4.))
+	var box=Vector2(sprite.atlas.get_size())*.25
+	sprite.region=Rect2(box*Vector2(emotion,who%4)+Vector2.ONE*2.,box-Vector2.ONE*4.)
+	sprite.filter_clip=true
+	return sprite
+func face(parent,who,emotion,size):return k.picture(parent,portrait(who,emotion),size)
 func title(page,text,exit_to):
 	speaking=false
 	g.clear(page,true)
-	g.block(-1400,-220,4300,303,INK)
-	g.block(54,24,6,38,GOLD)
-	g.txt(80,14,875,57,text,32,CREAM)
-	g.txt(928,18,238,50,"★   %d / 240"%sum_stars(),23,LIME,false,2)
-	plate(1196,11,184,62,t("返回","Back"),exit_to,NAVY,22)
-func face(who,emotion,x,y,size):
-	var tex=load("res://art/black21/cast%d.png"%floori(who/4.))
-	var sprite=AtlasTexture.new()
-	sprite.atlas=tex
-	var box=Vector2(tex.get_size())*.25
-	sprite.region=Rect2(box*Vector2(emotion,who%4)+Vector2.ONE*2.,box-Vector2.ONE*4.)
-	sprite.filter_clip=true
-	var view=TextureRect.new()
-	view.expand_mode=TextureRect.EXPAND_IGNORE_SIZE
-	view.texture=sprite
-	view.position=Vector2(x,y)
-	view.size=Vector2.ONE*size
-	view.mouse_filter=Control.MOUSE_FILTER_IGNORE
-	g.ui.add_child(view)
-	return view
+	k.frame(text,exit_to)
+# 還沒過的第一關。全部過完回傳 80。
+func frontier():
+	for i in 80:
+		if val(save.stars,i)==0:return i
+	return 80
+func stage_name(i):return t("第 %d 章第 %d 關   ","Chapter %d, stage %d   ")%[int(i/10.)+1,int(i)%10+1]+l(db.stages[i].title)
+func resume(i):
+	index=i;ch=floori(i/10.);elite=false;job=-1;loan=true;pair=["c01","c04"]
+	if can(i):launch()
+	else:choose()
 func enter():
-	if !(g.local||g.device_save)||!g.p.has("campaign21"):return
 	running=false
-	if save.stars.is_empty():
+	if save.stars.is_empty()&&save.seen.is_empty()&&!met:
+		met=true
 		talk(db.prologue,hub)
 	else:hub()
 func hub():
 	job=-1;elite=false;outro=-1;running=false;in_gallery=false
-	title("bp_hub",t("黑峰密令：第十秒","Black Apex: the tenth second"),g.home)
-	g.txt(58,96,910,45,t("過關   %d / 80      證據   %d / 8      組好的車   %d / 8","Stages   %d / 80       Clues   %d / 8       Cars built   %d / 8")%[save.stars.size(),save.evidence.size(),save.built.size()],23,DIM)
-	g.txt(914,96,461,45,t("離線就能玩，進度存在這台裝置","Plays offline, saved on this device"),19,CYAN,false,2)
-	for n in 8:
-		var x=58+n%4*333
-		var y=153+floori(n/4.)*231
-		var open=can(n*10)
-		var act=db.acts[n]
-		var amount=count(n)
-		g.block(x,y,319,214,NAVY if open else Color("0c1629"))
-		face(n*2+1,3 if amount==10 else 0,x+180,y+1,136).modulate.a=1. if open else .45
-		g.txt(x+15,y+11,146,44,t("第 %d 章","Chapter %d")%(n+1),25,GOLD if open else DIM,true)
-		g.txt(x+15,y+63,164,46,l(act.mode),19,CYAN if open else DIM)
-		g.txt(x+15,y+101,144,30,"%d / 10"%amount,19,CREAM,true)
-		g.block(x,y+137,319,4,Color("223047"))
-		if amount>0:g.block(x,y+137,31.9*amount,4,LIME)
-		plate(x,y+143,319,71,l(act.name) if open else t("先過上一章","Clear prior chapter"),chapter.bind(n) if open else null,Color("1b3546") if open else INK,20)
-	plate(58,625,316,73,t("午夜委託   %d / 3","Night jobs   %d / 3")%save.daily.won.size(),daily,LIME)
-	plate(391,625,316,73,t("組裝工坊","Workshop"),workshop.bind(mini(7,floori(save.stars.size()/10.))),NAVY,23,GOLD)
-	plate(724,625,316,73,t("證物與過場","Clues & scenes"),gallery)
-	plate(1057,625,319,73,t("最終決定","Final call"),endings if val(save.stars,79)>0 else null,BRICK)
-	g.txt(60,717,1325,51,t("每關第一次過關送一件組件，集滿十件就能組一台車。精英挑戰只掉改裝配件。","Your first clear of each stage gives one component. Ten build a car. Elite races only drop tuning parts."),20,DIM)
+	title("bp_hub",t("黑峰密令   過 %d / 80","Black Apex   %d / 80")%save.stars.size(),g.menu.route)
+	var box=k.scroll(null,k.GAP,k.body)
+	var n=frontier()
+	if n<80:k.card(box,t("接著跑","Continue"),stage_name(n),select.bind(n,false,-1),null,"","main",20,62)
+	var list=k.grid(box,2 if k.body.size.x<760 else 4)
+	for i in 8:
+		var act=db.acts[i]
+		var open=can(i*10)
+		k.card(list,t("第 %d 章   ","Chapter %d   ")%(i+1)+(l(act.name) if open else t("先過上一章","Clear the last one")),l(act.mode),chapter.bind(i) if open else null,LIME if count(i)==10 else CYAN,"%d / 10"%count(i),"plain",15,58)
+	var row=k.grid(box,2 if k.body.size.x<760 else 4)
+	k.key(row,t("午夜委託 %d / 3","Night jobs %d / 3")%save.daily.won.size(),daily,"gold" if save.daily.won.size()<3&&save.stars.size()>0&&n==80 else "plain",15)
+	k.key(row,t("組裝工坊","Workshop"),workshop.bind(mini(7,floori(save.stars.size()/10.))),"plain",15)
+	k.key(row,t("證物與過場","Clues and scenes"),gallery,"plain",15)
+	k.key(row,t("最終決定","Final call"),endings if val(save.stars,79)>0 else null,"plain",15)
 func chapter(n):
 	ch=n;job=-1;elite=false;in_gallery=false
 	var act=db.acts[ch]
-	title("bp_chapter",t("第 %d 章     ","Chapter %d     ")%(ch+1)+l(act.name),hub)
+	title("bp_chapter",t("第 %d 章   ","Chapter %d   ")%(ch+1)+l(act.name),hub)
+	var r=k.side(.40,240.)
+	var list=k.scroll(null,k.GAP,k.rest(r))
 	for j in 10:
 		var i=ch*10+j
-		var x=54+(j%2)*411
-		var y=115+floori(j/2.)*106
 		var stars=val(save.stars,i)
-		plate(x,y,394,88,"",select.bind(i,false,-1) if can(i) else null,Color("1b3549") if can(i) else INK)
-		g.txt(x+12,y+3,49,80,g.num(j+1),24,GOLD if can(i) else DIM,true)
-		g.txt(x+69,y+4,315,46,l(db.stages[i].title),21,CREAM if can(i) else DIM)
-		g.txt(x+69,y+48,307,30,("★".repeat(stars)+"   "+l(db.pieces[j])) if stars>0 else (t("過關送：","Clear for: ")+l(db.pieces[j]) if can(i) else t("尚未解鎖","Locked")),17,LIME if stars>0 else DIM)
-	g.block(898,115,485,511,NAVY)
-	face(2*ch,0,918,133,144);face(2*ch+1,1,1073,133,144)
-	g.txt(918,284,448,48,g.namecar(act.car),26,CREAM,true)
-	g.txt(918,335,448,40,t("零件收集   %d / 10","Parts collected   %d / 10")%count(ch),21,GOLD)
-	plate(918,384,443,69,t("檢查組件","View assembly"),workshop.bind(ch),Color("21374b"))
-	var decided=val(save.choice,ch)
-	plate(918,464,443,70,(t("路線：","Lead: ")+l(act.options[decided-1])) if decided else t("過了第 5 關再選","Choose after stage 5"),choose if val(save.stars,ch*10+4)>0 else null,BRICK,20)
-	g.txt(918,547,441,62,l(act.proof) if has(save.evidence,ch) else t("第 8 關穿過金色掃描門，就會拿到證據","Drive through the gold gate in stage 8 for a clue"),19,CYAN)
+		k.card(list,"%d   "%(j+1)+l(db.stages[i].title),(k.stars(stars)+"   "+l(db.pieces[j])) if stars>0 else (t("過關送：","Clear for: ")+l(db.pieces[j]) if can(i) else t("還沒開","Locked")),select.bind(i,false,-1) if can(i) else null,LIME if stars>0 else CYAN,"","plain",15,54)
+	k.say(list,t("十關都過了，就開放三場精英挑戰","Clear all ten to open three elite trials"),13,DIM)
 	for h in 3:
 		var i=ch*10+[3,7,9][h]
-		var label=t("精英第 %d 關     ","Elite stage %d     ")%(i%10+1)+l(db.parts[3*ch+h].name)
-		plate(54+h*445,666,430,80,label,select.bind(i,true,-1) if count(ch)==10 else null,Color("293352"),20,GOLD)
-	g.txt(54,625,835,37,t("十關都過了，就開放三場精英挑戰","Three elite trials open after all ten stages."),19,DIM)
+		k.card(list,t("精英第 %d 關","Elite stage %d")%(i%10+1),t("可能掉：","Can drop: ")+l(db.parts[3*ch+h].name),select.bind(i,true,-1) if count(ch)==10 else null,GOLD,t("有了","Owned") if has(save.collection,i) else "","plain",15,54)
+	var box=k.panel(r,8)
+	var row=k.line(box)
+	face(row,2*ch,0,64);face(row,2*ch+1,1,64)
+	var words=k.scroll(box,8)
+	k.say(words,g.namecar(act.car),17)
+	k.say(words,t("零件 %d / 10，集滿就能組這台車","Parts %d / 10. Collect all to build it")%count(ch),14,GOLD)
+	k.say(words,l(act.proof) if has(save.evidence,ch) else t("第 8 關穿過金色掃描門，就會拿到證據","Drive through the gold gate in stage 8 for a clue"),14,CYAN)
+	k.key(box,t("看零件和組車","Parts and build"),workshop.bind(ch),"plain",15)
+	var decided=val(save.choice,ch)
+	k.key(box,(t("線索：","Lead: ")+l(act.options[decided-1])) if decided else t("線索：過第 5 關再選","Lead: choose after stage 5"),choose if val(save.stars,ch*10+4)>0 else null,"plain",14)
 func daily():
-	title("bp_daily",t("午夜委託：每天三場","Night jobs: three a day"),hub)
-	g.txt(75,101,1271,61,t("每天半夜 00:00 換新委託（台灣時間）。每場過關拿 1,700 金幣和 6 份材料。","New jobs at 00:00 Taiwan time. Each one you clear pays 1,700 credits and 6 materials."),23,GOLD)
+	title("bp_daily",t("午夜委託","Night jobs"),hub)
+	var box=k.scroll(null,k.GAP,k.body)
+	k.say(box,t("每天半夜 12 點換三件新委託（台灣時間）。每件過關拿 1,700 金幣和 6 份材料。","Three new jobs at midnight, Taiwan time. Each one you clear pays 1,700 credits and 6 materials."),15,GOLD)
 	for n in 3:
 		var j=save.daily.jobs[n]
 		var i=int(j.level)
-		var y=187+n*159
-		face(i/10*2,1,68,y,136)
-		g.block(204,y,1167,136,NAVY)
-		g.txt(237,y+13,778,57,l(db.acts[i/10].mode)+"     "+l(g.C.places[j.track]),30,CREAM)
-		g.txt(237,y+72,748,41,t("今天只能領一次     ","One reward today     ")+(t("雨天","Rain") if int(j.seed)%2||int(j.track) in [10,13,15,16,17] else t("乾地","Dry")),21,CYAN)
 		var done=has(save.daily.won,n)
-		plate(1060,y+29,280,78,t("已領取","Claimed") if done else t("接受委託","Accept"),null if done else select.bind(i,false,n),NAVY if done else LIME)
-	g.txt(75,687,1290,55,t("每日委託跟故事進度分開算。故事關隨時可以重跑。","Daily jobs don’t touch your story progress. Replay story stages any time."),22,DIM)
+		k.card(box,l(db.acts[i/10].mode)+"   "+l(g.C.places[j.track]),t("雨天","Rain") if int(j.seed)%2||int(j.track) in [10,13,15,16,17] else t("乾地","Dry"),null if done else select.bind(i,false,n),LIME if done else GOLD,t("領過了","Claimed") if done else t("接","Accept"),"plain",17,62)
+	if save.daily.won.size()==3:k.say(box,t("今天的委託都跑完了。","Today’s jobs are done."),16,LIME)
 func select(i,e=false,d=-1):
 	index=i;ch=floori(i/10.);elite=e;job=d;loan=true
 	pair=["c01","c04"]
@@ -163,14 +144,16 @@ func select(i,e=false,d=-1):
 func choose():
 	title("bp_choice",t("選一條線索追","Choose a lead"),chapter.bind(ch))
 	var act=db.acts[ch]
+	var box=k.scroll(null,10,k.body)
+	k.say(box,t("這會決定第 8 關的金色掃描門在左邊還是右邊，之後可以改。","This decides which side the gold gate in stage 8 is on. You can change it later."),14,DIM)
+	var row=k.grid(box,2)
 	for j in 2:
-		var x=74+j*662
-		g.block(x,120,625,513,NAVY)
-		face(ch*2+j,1,x+184,137,244)
-		g.txt(x+30,389,555,49,l(g.C.npc[ch*2+j].name),27,CYAN,false,1)
-		g.para(x+33,446,558,70,l(act.leads[j]),24)
-		plate(x+21,533,586,80,l(act.options[j]),send.bind({"type":"choice","index":ch*10+4,"option":j+1},chapter.bind(ch)),GOLD if j==0 else LIME)
-	g.txt(80,664,1260,58,t("這會決定第八關的金色掃描門在左邊還是右邊。回章節地圖可以改選。","This decides whether the gold scan gate in stage 8 is on the left or the right. You can change it from the chapter map."),22,DIM,false,1)
+		var v=k.panel(row,8)
+		var top=k.line(v)
+		face(top,ch*2+j,1,72)
+		k.say(top,l(g.C.npc[ch*2+j].name),17,CYAN)
+		k.say(v,l(act.leads[j]),15)
+		k.key(v,l(act.options[j]),send.bind({"type":"choice","index":ch*10+4,"option":j+1},chapter.bind(ch) if val(save.stars,ch*10+5)>0 else select.bind(ch*10+5,false,-1)),"plain",16,54)
 func send(req,cb):
 	if g.busy:return
 	req.op="bp"
@@ -196,33 +179,37 @@ func objective():
 		5:return [t("把時速拉到 %d km/h","Reach %d km/h")%(239 if elite else 210),t("時速 80 以上，在直線踩一次煞車。","Tap the brake once on a straight, above 80 km/h."),t("整場甩尾加起來滿 %d 公尺","Drift %d m in total")%(240 if elite else 110),t("測抓地力，整場最多碰 %d 次。","Grip test. No more than %d hits.")%(4 if elite else 7)][index%10%4]
 	return t("一對一，贏過軒割。","One on one. Beat Xuan.") if index==79&&step_index()==2 else (t("拿第一。","Take first place.") if elite else t("衝出黑峰車隊，跑進前三名。","Break through the Black Apex grid. Finish top three."))
 func brief():
-	var m=db.stages[index]
 	var act=db.acts[ch]
-	title("bp_brief",(t("精英挑戰     ","Elite     ") if elite else (t("每日委託     ","Night job     ") if job>=0 else t("第 %d 章 第 %d 關     ","Chapter %d, stage %d     ")%[ch+1,index%10+1]))+l(m.title),daily if job>=0 else chapter.bind(ch))
+	title("bp_brief",(t("精英   ","Elite   ") if elite else (t("午夜委託   ","Night job   ") if job>=0 else ""))+stage_name(index),daily if job>=0 else chapter.bind(ch))
+	g.menu.scene(route())
+	var r=k.side(.44)
+	var left=k.scroll(null,8,k.rest(r))
 	var who=ch*2+1 if ch<7 else [10,11,12,13,14,10,11,13,14,15][index%10]
-	face(who,1,60,112,406)
-	g.block(60,518,406,120,NAVY)
-	g.txt(79,530,372,48,l(g.C.npc[who].name),29,GOLD)
-	g.txt(79,585,372,37,t("%d 號車","Car no. %d")%int(g.C.npc[who].number),21,DIM,true)
-	g.txt(510,102,858,57,l(g.C.places[route()]),33,CREAM)
-	var stage=t("     第 %d 場，共 3 場","     Race %d of 3")%(step_index()+1) if index in [19,79] else ""
-	g.txt(510,163,866,42,l(db.acts[mode()].mode)+stage,24,CYAN)
-	g.para(510,214,863,121,objective(),25)
-	var note=t("第一次過關送","First clear gives")+"  "+l(db.pieces[index%10])
+	var top=k.line(left,12)
+	face(top,who,1,84)
+	var words=k.stack(top,2)
+	k.say(words,l(g.C.npc[who].name)+t("，%d 號車",", car %d")%int(g.C.npc[who].number),16,GOLD)
+	k.say(words,l(g.C.places[route()])+"   "+l(db.acts[mode()].mode)+(t("   第 %d 場，共 3 場","   Race %d of 3")%(step_index()+1) if index in [19,79] else ""),14,CYAN)
+	k.say(left,objective(),16)
+	var note=t("第一次過關送","First clear gives")+" "+l(db.pieces[index%10])
 	if index%10==7&&job<0:note=l(act.leads[maxi(0,val(save.choice,ch)-1)])
 	if elite:
 		var prize=db.parts[ch*3+[3,7,9].find(index%10)]
-		note=l(prize.name)+t("：",": ")+(t("重複轉材料","Duplicates become material") if has(save.collection,index) else t("掉落 25%%，最多再 %d 場一定給","25%% drop, guaranteed within %d more")%(4-val(save.pity,index)))
-	if job>=0:note=t("今天的委託     1,700 金幣和 6 份材料","Tonight’s job     1,700 credits and 6 materials")
-	g.para(510,343,868,74,note,23,GOLD)
-	g.txt(510,420,860,49,t("看到紅色路障就閃。精英挑戰最多只能撞一次。","Dodge the red barricades. Elite runs allow only one hit on them.") if elite||mode() in [0,2] else t("三顆星：過關、最多碰 2 次、跑得夠快","Three stars: clear it, 2 hits or fewer, and be quick"),20,DIM)
+		note=l(prize.name)+t("：",": ")+(t("你有了，重複的換成 12 份材料","you own it, duplicates become 12 materials") if has(save.collection,index) else t("四分之一機會掉落，最多再 %d 場一定給","25%% drop, guaranteed within %d more")%(4-val(save.pity,index)))
+	if job>=0:note=t("過關拿 1,700 金幣和 6 份材料","Clear it for 1,700 credits and 6 materials")
+	k.say(left,note,15,GOLD)
+	k.say(left,t("看到紅色路障就閃，精英挑戰最多撞一次。","Dodge the red barricades. Elite runs allow only one hit.") if elite||mode() in [0,2] else t("三顆星：過關、碰撞 2 次以內、跑得夠快","Three stars: clear it, 2 hits or fewer, and be quick"),14,DIM)
+	var box=k.panel(r,8)
 	if mode()==4:
-		for j in 2:plate(510+440*j,501,418,73,str(j+1)+"   "+g.namecar(pair[j])+"   ›",change_car.bind(j),NAVY,21,CYAN)
-	elif mode()==5:plate(510,501,854,73,t("這場開修復中的 REGALIA LM","You drive the restored REGALIA LM"),workshop.bind(ch))
-	else:plate(510,501,856,73,t("免費借車，性能跟對手一樣","Free loaner, tuned to match your rivals") if loan else g.namecar(g.p.car),func():loan=!loan;brief(),NAVY,24,CYAN)
-	plate(510,603,419,85,t("直接起跑","Race now"),launch,GOLD)
-	plate(949,603,418,85,t("劇情開始","Play story") if job<0 else t("查看今日委託","All dispatches"),story if job<0 else daily,LIME)
-	g.txt(62,712,1310,52,t("左手轉向，右手按住煞車就甩尾，手指滑到氮氣就加速。","Steer with your left thumb. Hold brake while turning to drift, then slide to nitro."),20,DIM)
+		for j in 2:k.card(box,g.namecar(pair[j]),t("第 %d 棒，按一下換車","Leg %d. Tap to change")%(j+1),change_car.bind(j),CYAN,"","plain",16,54)
+	elif mode()==5:k.say(box,t("這場開修復中的 REGALIA LM","You drive the restored REGALIA LM"),15,CYAN)
+	else:
+		var rent=k.card(box,t("借一台車","Borrow a car"),t("性能和對手一樣，免費","Same rating as your rivals. Free"),func():loan=true;brief(),CYAN,"","on" if loan else "plain",16,54)
+		var mine=k.card(box,g.namecar(g.p.car),t("自己的車，","Your car, ")+g.rating(g.ctx.setup.pi),func():loan=false;brief(),CYAN,"","on" if !loan else "plain",16,54)
+		k.done(rent if loan else mine)
+	k.space(box)
+	if job<0:k.key(box,t("先看劇情","Play the story first"),story,"plain",16)
+	k.key(box,t("出賽","Race"),launch,"main",20,58)
 func change_car(slot):
 	var list=g.p.cars.duplicate()
 	for id in ["c01","c04","c05"]:
@@ -235,8 +222,8 @@ func change_car(slot):
 	brief()
 func launch():
 	if g.busy:return
-	g.in_sprint=false;g.training=0;g.room_code="";g.reconnect=0;g.seq=0;g.guest=false
-	g.m=g.missions.play0;g.track=route()
+	g.training=0;g.coach=-1
+	g.m=g.missions.play0;g.mode="open";g.track=route()
 	running=true
 	send({"type":"start","index":index,"elite":elite,"job":job,"loan":loan,"first":pair[0],"second":pair[1]},g.connect_race)
 func story():
@@ -251,7 +238,6 @@ func story():
 	if j in [0,4,9]&&step_index()==0:
 		show_film([0,4,9].find(j),run)
 	else:run.call()
-
 func talk(script,callback):
 	lines=script.duplicate(true)
 	if lines.size()&&lines[0][1]==db.prologue[0][1]:
@@ -264,19 +250,27 @@ func draw_line21():
 	var row=lines[line]
 	var who=int(row[0])
 	var color=GOLD if who==15 else CYAN
-	g.block(-1300,-600,4040,2010,INK)
-	var view=face(who,int(row[2]),66,85,618)
+	g.block(-200,-200,k.size.x+400,k.size.y+400,INK)
+	var side_length=minf(k.size.y,k.size.x*.44)
+	var view=TextureRect.new()
+	view.expand_mode=TextureRect.EXPAND_IGNORE_SIZE
+	view.stretch_mode=TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	view.texture=portrait(who,int(row[2]))
+	view.mouse_filter=Control.MOUSE_FILTER_IGNORE
+	g.ui.add_child(view)
+	view.position=Vector2(k.left(),(k.size.y-side_length)*.5);view.size=Vector2.ONE*side_length
 	view.modulate.a=.36
 	g.create_tween().tween_property(view,"modulate:a",1.,.24)
-	g.block(66,702,618,5,color)
-	g.block(684,85,681,622,NAVY)
-	g.txt(733,128,522,45,t("黑峰密令     %d / %d","Black Apex     %d / %d")%[line+1,lines.size()],20,DIM,true)
-	g.txt(733,202,590,66,l(g.C.npc[who].name),40,color)
-	g.txt(733,276,570,40,t("%d 號車","Car no. %d")%int(g.C.npc[who].number),19,CREAM,true)
-	g.para(733,344,575,193,row[1],30)
-	plate(731,592,148,77,t("略過","Skip"),skip,NAVY,22)
-	plate(890,592,160,77,t("自動","Auto"),toggle_auto,GOLD if auto else NAVY,22)
-	plate(1063,592,257,77,t("繼續   〉","Continue   ›"),forward,LIME,23)
+	var x=k.left()+side_length+18
+	var w=k.right()-x
+	var foot=k.bottom()-58
+	var v=k.scroll(null,8,Rect2(x,k.safe.y+16,w,foot-k.safe.y-26))
+	k.say(v,l(g.C.npc[who].name),22,color)
+	k.say(v,row[1],19)
+	var h=k.line(k.column(Rect2(x,foot,w,56)))
+	k.key(h,t("略過","Skip"),skip,"plain",15,54)
+	k.key(h,t("自動","Auto"),toggle_auto,"on" if auto else "plain",15,54)
+	var on=k.key(h,t("繼續 %d / %d","Next %d / %d")%[line+1,lines.size()],forward,"main",17,54);on.size_flags_stretch_ratio=1.7
 func toggle_auto():
 	auto=!auto;draw_line21()
 func forward():
@@ -301,31 +295,28 @@ func back():
 	match g.current:
 		"bp_dialog":skip()
 		"bp_film":film.finish()
-		"bp_hub":g.home()
-		"bp_brief","bp_choice","bp_result":daily() if job>=0 else chapter(ch)
-		_:hub()
 func gallery():
-	title("bp_gallery",t("證物與過場","Clues and cutscenes"),hub)
+	title("bp_gallery",t("證物與過場","Clues and scenes"),hub)
 	var a=db.acts[ch]
-	plate(60,109,120,75,"‹",change_archive.bind(-1))
-	plate(1258,109,120,75,"›",change_archive.bind(1))
-	g.txt(200,110,1040,72,t("第 %d 章     ","Chapter %d     ")%(ch+1)+l(a.name),33,GOLD,false,1)
+	var box=k.scroll(null,k.GAP,k.body)
+	k.picker(box,"",t("第 %d 章   ","Chapter %d   ")%(ch+1)+l(a.name),change_archive,17)
 	var labels=t("序幕|分歧|首領|交車","Opening|Fork|Rival|Delivery").split("|")
+	var row=k.grid(box,4)
 	for i in 4:
-		var x=62+333*i
-		face(2*ch+i%2,i,x,210,308)
+		var v=k.stack(row,6)
+		face(v,2*ch+i%2,i,84)
 		var ok=unlocked_movie(i)
-		plate(x,522,308,76,labels[i] if ok else t("尚未解鎖","Locked"),show_film.bind(i,gallery) if ok else null,NAVY,22,CYAN)
-	g.txt(69,631,870,62,t("證據：","Clue: ")+(l(a.proof) if has(save.evidence,ch) else t("第 8 關穿過金色掃描門就有","drive through the gold gate in stage 8")),24,LIME)
-	plate(995,635,369,76,t("重看序章","Replay prologue"),talk.bind(db.prologue,gallery),GOLD)
+		k.key(v,labels[i] if ok else t("還沒開","Locked"),show_film.bind(i,gallery) if ok else null,"plain",15)
+	k.say(box,t("證據：","Clue: ")+(l(a.proof) if has(save.evidence,ch) else t("第 8 關穿過金色掃描門就有","drive through the gold gate in stage 8")),15,LIME)
+	k.key(box,t("重看序章","Replay the prologue"),talk.bind(db.prologue,gallery),"plain",15)
 func change_archive(n):
 	ch=posmod(ch+n,8);gallery()
 func workshop(n):
-	ch=n
+	ch=posmod(n,8)
 	var a=db.acts[ch]
 	var owned=has(save.built,ch)
 	var pcs=count(ch)
-	title("bp_studio",t("組裝工坊","Workshop")+"     "+g.namecar(a.car),chapter.bind(ch) if can(ch*10) else hub)
+	title("bp_studio",t("組裝工坊   ","Workshop   ")+g.namecar(a.car),chapter.bind(ch) if can(ch*10) else hub)
 	g.world.garage(g.C.cars[a.car],{},false,g.saved_kit(a.car),g.saved_film(a.car))
 	g.world.garage_angle=.36
 	g.world.camera.fov=36.8
@@ -334,19 +325,20 @@ func workshop(n):
 	if !owned:
 		film.game=g;film.chapter=ch
 		film.reveal(g.world,pcs)
-	g.block(872,102,508,594,Color("071425ec"))
-	plate(61,106,110,65,"‹",workshop.bind(posmod(ch-1,8)))
-	plate(735,106,112,65,"›",workshop.bind((ch+1)%8))
-	g.txt(195,109,510,58,t("第 %d 章     收集 %d 件","Chapter %d     %d parts")%[ch+1,pcs],24,CREAM,false,1)
+	var box=k.panel(k.side(.46),8)
+	k.picker(box,t("第 %d 章","Chapter %d")%(ch+1),t("零件 %d / 10","Parts %d / 10")%pcs,func(d):workshop(ch+d),16)
+	var v=k.scroll(box,3)
 	for j in 10:
-		var y=118+j*43
 		var done=val(save.stars,ch*10+j)>0
-		g.txt(898,y,444,42,("✓   " if done else "—   ")+g.num(j+1)+"    "+l(db.pieces[j]),21,LIME if done else DIM)
-	var name=t("組裝並交車","Build and collect") if pcs==10 else t("還缺 %d 件","Missing %d parts")%(10-pcs)
-	plate(894,587,465,80,t("設為出賽車","Drive this car") if owned else name,equip.bind(a.car) if owned else (build if pcs==10 else null),LIME if pcs==10 else NAVY)
-	plate(68,649,329,77,t("精英配件","Elite parts"),collection,NAVY,22,CYAN)
-	if owned:plate(416,649,425,77,t("輪換三星外觀","Cycle star finishes"),cycle_style,GOLD)
-	if owned&&ch==7&&save.get("imperator",false):plate(412,550,429,76,t("黑金典藏","Imperial black and gold"),set_style.bind(-1),BRICK,22,GOLD)
+		var piece=k.line(v,6)
+		if done:k.picture(piece,k.art("check"),16)
+		k.say(piece,l(db.pieces[j]),14,LIME if done else DIM)
+	k.key(box,t("精英配件","Elite parts"),collection,"plain",15)
+	if owned:
+		var row=k.line(box)
+		k.key(row,t("換三星外觀","Star finish"),cycle_style,"plain",15)
+		if ch==7&&save.get("imperator",false):k.key(row,t("黑金典藏","Black and gold"),set_style.bind(-1),"plain",15)
+	k.key(box,t("開這台","Drive this car") if owned else (t("組裝交車","Build and collect") if pcs==10 else t("還缺 %d 件","%d parts missing")%(10-pcs)),equip.bind(a.car) if owned else (build if pcs==10 else null),"main",18,54)
 func build():
 	send({"type":"build","index":ch*10+9},func():show_film(3,workshop.bind(ch)))
 func equip(id):g.act({"op":"drive","id":id},g.garage)
@@ -360,23 +352,21 @@ func cycle_style():
 func set_style(v):
 	send({"type":"look","index":ch*10,"style":v},workshop.bind(ch))
 func collection():
-	title("bp_collection",t("精英配件     %d / 24","Elite parts     %d / 24")%save.collection.size(),workshop.bind(ch))
-	for n in 8:
-		g.txt(55,106+n*76,314,66,str(n+1)+"    "+l(db.acts[n].name),19,DIM)
-		for j in 3:
-			var p=db.parts[n*3+j]
-			var label=("✓   " if has(save.collection,p.level) else "")+l(p.name)
-			plate(367+j*339,108+n*76,326,65,label,select.bind(int(p.level),true,-1) if count(n)==10 else null,NAVY,19,LIME if has(save.collection,p.level) else CREAM)
-	g.txt(58,718,1310,52,t("每次過關有 25% 機率掉落，連三次沒掉，第四次一定給。重複的換成 12 份材料。","25% on each clear. Miss three times and the fourth is guaranteed. Duplicates become 12 materials."),19,GOLD)
+	title("bp_collection",t("精英配件   %d / 24","Elite parts   %d / 24")%save.collection.size(),workshop.bind(ch))
+	var box=k.scroll(null,k.GAP,k.body)
+	k.say(box,t("章節十關都過了才開放。每次過關四分之一機會掉落，連三次沒掉，第四次一定給。重複的換成 12 份材料。","Opens when a chapter is complete. 25% on each clear, and the fourth is guaranteed after three misses. Duplicates become 12 materials."),14,GOLD)
+	var list=k.grid(box,2 if k.body.size.x<760 else 3)
+	for i in 24:
+		var item=db.parts[i]
+		var n=int(i/3.)
+		k.card(list,l(item.name),t("第 %d 章 精英第 %d 關","Chapter %d, elite stage %d")%[n+1,int(item.level)%10+1],select.bind(int(item.level),true,-1) if count(n)==10 else null,LIME if has(save.collection,item.level) else CYAN,t("有了","Owned") if has(save.collection,item.level) else "","plain",15,54)
 func endings():
 	title("bp_ending",t("衝線之後","After the flag"),hub)
-	face(15,0,56,117,515)
-	g.txt(626,130,749,55,t("想反悔隨時可以重選，收集進度不會不見。","Change your mind any time. Your collection stays."),25,CREAM)
+	var box=k.scroll(null,10,k.body)
+	k.say(box,t("想反悔隨時可以重選，收集進度不會不見。","Change your mind any time. Your collection stays."),15)
 	for n in 3:
 		var ok=n<2||save.built.size()==8&&save.evidence.size()==8&&sum_stars()>=180
-		var title_text=("✓   " if has(save.endings,n) else "")+(l(db.endings[n][0]) if ok else "???")
-		plate(625,211+n*113,734,92,title_text,settle_end.bind(n) if ok else null,GOLD if ok&&n==2 else NAVY,28)
-	g.para(628,580,724,145,t("隱藏結局要湊齊：證據 %d/8、限定車 %d/8、星星 %d/180。\n湊齊之後，X-01 會多一套黑金外觀。","The secret ending needs clues %d/8, cars %d/8 and stars %d/180.\nIt also unlocks a black and gold X-01.")%[save.evidence.size(),save.built.size(),sum_stars()],22,CYAN)
+		k.card(box,l(db.endings[n][0]) if ok else t("隱藏結局","Secret ending"),"" if ok else t("證據 %d / 8、限定車 %d / 8、星星 %d / 180","Clues %d / 8, cars %d / 8, stars %d / 180")%[save.evidence.size(),save.built.size(),sum_stars()],settle_end.bind(n) if ok else null,GOLD if n==2 else CYAN,t("選過","Chosen") if has(save.endings,n) else "","plain",18,58)
 func settle_end(n):
 	outro=n
 	send({"type":"ending","option":n},ending_movie)
@@ -395,10 +385,11 @@ func results():
 	else:summary()
 func summary():
 	var r=last_reply
-	title("bp_result",t("過關了","Cleared") if r.ok else t("這次沒過","Not this time"),daily if job>=0 else chapter.bind(ch))
-	face(2*ch+1,3 if r.ok else 2,63,129,470)
-	g.txt(571,110,796,83,l(db.stages[index].title),40,CREAM)
-	g.txt(576,211,813,65,g.placing(r.place)+t("     %.2f 秒     %d 公尺     +%d 金幣     +%d 材料","     %.2f s     %d m     +%d credits     +%d materials")%[r.time,r.bp.distance,r.gold,r.metal],24,CYAN,true)
+	title("bp_result",stage_name(index),null)
+	g.menu.scene(route())
+	var side=k.side(.46)
+	var left=k.scroll(null,7,k.rest(side))
+	k.say(left,t("過關了","Cleared") if r.ok else t("這次沒過","Not this time"),30,LIME if r.ok else g.CORAL)
 	var note=objective()
 	if !r.ok:
 		var reasons={"boxed":t("被兩台車卡死了","Boxed in"),"escape":t("一道藍門都沒衝過","No blue gate cleared"),"crew":t("我方總分輸了","Outscored"),"cargo":t("貨撞壞了","Cargo damaged"),"time":t("時間到了","Out of time"),"knockout":t("排最後，被淘汰了","Last place, cut"),"barrier":t("撞太多次路障","Too many barriers"),"relay":t("接力的名次不夠前面","Not far enough up"),"speed":t("極速沒拉上去","Not fast enough"),"brake":t("忘了踩煞車","No brake test"),"drift":t("甩得不夠長","Not enough drift"),"grip":t("碰太多次了","Too many hits"),"place":t("名次不夠前面","Not far enough up")}
@@ -408,24 +399,38 @@ func summary():
 	elif elite:
 		note=l(r.part.name) if r.has("part") else (t("這件你有了，換成 12 份材料","You already had this one, so here are 12 materials") if r.get("duplicate",false) else t("這次沒掉，最多再 %d 次一定給。","Nothing this time. Guaranteed within %d more clears.")%(4-val(save.pity,index)))
 	else:
-		note="★".repeat(int(r.stars))+"     "+(t("拿到 ","Collected ")+l(db.pieces[index%10]) if r.first else t("已記錄最佳成績","Personal best saved"))
+		k.star_row(left,r.stars)
+		note=(t("拿到 ","Collected ")+l(db.pieces[index%10]) if r.first else t("已記錄最佳成績","Personal best saved"))
 		if r.has("evidence"):note+="\n"+l(db.acts[ch].proof)
 		if r.has("cosmetic"):note+="\n"+t("工坊已解鎖三星外觀","Workshop finish unlocked")
-	g.para(575,297,778,178,note,26,GOLD)
-	if !r.ok||r.has("next"):plate(575,514,766,83,t("繼續","Continue") if r.ok else t("重試本場","Retry"),brief,LIME)
-	elif job>=0:plate(575,514,766,83,t("返回委託","More jobs"),daily,LIME)
-	elif elite:plate(575,514,766,83,t("重複挑戰","Race again"),brief,LIME)
-	elif index%10==4:plate(575,514,766,83,t("選擇情報","Choose a lead"),choose,LIME)
-	elif index%10==9:plate(575,514,766,83,t("組裝工坊","Workshop"),workshop.bind(ch),LIME)
-	else:plate(575,514,766,83,t("下一關   ›","Next stage   ›"),select.bind(index+1,false,-1),LIME)
-	plate(575,622,369,72,t("章節地圖","Chapters"),hub)
-	if index==79&&val(save.stars,79)>0:plate(971,622,370,72,t("選擇結局","Choose ending"),endings,GOLD)
-	elif !elite&&job<0:plate(971,622,370,72,t("再跑一次","Run again"),brief)
-func create_hud():
+	k.say(left,note,16,GOLD)
+	k.say(left,g.placing(r.place)+t("   %.1f 秒   %d 公尺","   %.1f s   %d m")%[r.time,r.bp.distance],15,CREAM)
+	if r.gold:k.say(left,t("+%s 金幣   +%d 份材料","+%s credits   +%d materials")%[g.comma(r.gold),r.metal],16,GOLD)
+	var row=k.line(left)
+	face(row,2*ch+1,3 if r.ok else 2,84);k.space(row)
+	var box=k.panel(side,8)
+	k.space(box)
+	var after=[]
+	if !r.ok:after=[t("再跑一次","Race again"),t("馬上重新起跑","Straight back to the grid"),launch]
+	elif r.has("next"):after=[t("下一場","Next race"),t("接著跑第 %d 場","On to race %d")%(int(r.next)+1),launch]
+	elif job>=0:after=[t("看其他委託","More jobs"),t("今天過了 %d / 3","%d of 3 today")%save.daily.won.size(),daily]
+	elif elite:after=[t("再跑一次","Race again"),t("精英挑戰可以一直跑","Elite trials can be repeated"),launch]
+	elif index==79:after=[t("選擇結局","Choose an ending"),t("八十關都跑完了","All eighty stages are done"),endings]
+	elif index%10==4&&val(save.choice,ch)==0:after=[t("選一條線索","Choose a lead"),t("選完接著跑第 6 關","Then on to stage 6"),choose]
+	else:after=[t("下一場","Next race"),stage_name(index+1),resume.bind(index+1)]
+	k.card(box,after[0],after[1],after[2],null,"","main",21,68)
+	if r.ok&&!elite&&job<0&&!r.has("next")&&index%10==9:k.key(box,t("去工坊組車","Build the car"),workshop.bind(ch),"gold",16)
+	elif r.ok&&!elite&&job<0&&!r.has("next")&&index<79&&can(index+1):k.key(box,t("先看下一關的劇情","Next stage’s story first"),func():select(index+1);story(),"plain",15)
+	elif r.ok:k.key(box,t("再跑一次","Run it again"),launch,"plain",15)
+	var low=k.line(box)
+	k.key(low,t("章節","Chapter"),chapter.bind(ch),"plain",15)
+	k.key(low,t("回首頁","Home"),g.home,"plain",15)
+func create_hud(mid,under):
 	switched=false
-	g.meta.bp_chip=g.block(485,229,470,43,Color("061020da"))
-	display=g.txt(486,228,468,45,"",19,CYAN,false,1)
-	g.meta.bp_event=g.txt(337,313,766,66,"",29,GOLD,false,1)
+	var w=minf(330.,k.size.x*.46)
+	g.meta.bp_chip=k.glass(Rect2(mid-w*.5,under-1,w,30))
+	display=g.txt(mid-w*.5+4,under,w-8,26,"",14,CYAN,false,1)
+	g.meta.bp_event=g.txt(mid-190,under+28,380,28,"",18,GOLD,false,1)
 	var data=g.packet.cfg.black21
 	if data.mode=="crew":
 		for i in [1,2]:g.world.vehicles[i].get_node("RacerTag").modulate=CYAN
@@ -448,26 +453,26 @@ func update_race():
 	var note=""
 	match b.mode:
 		"hunt":
-			msg=t("警戒 %d 級     衝過 %d 道藍門     %d 秒","Alert %d     Gates %d     %d s")%[int(m.heat),m.escaped,remain]
+			msg=t("警戒 %d 級   衝過 %d 道藍門   %d 秒","Alert %d   Gates %d   %d s")%[int(m.heat),m.escaped,remain]
 			if m.pinned>0:note=t("快衝出去","Break out")+"   %.1f"%(5.-m.pinned/20.)
 		"crew":
-			msg=t("我方 %d 分     對手 %d 分","Us %d     Them %d")%[m.points[0],m.points[1]]
+			msg=t("我方 %d 分   對手 %d 分","Us %d   Them %d")%[m.points[0],m.points[1]]
 		"survive":
-			msg=t("場上剩 %d 台     %.1f 秒後淘汰","%d left     next cut in %.1f s")%[6-m.out.size(),m.remaining]
+			msg=t("場上剩 %d 台   %.1f 秒後淘汰","%d left   next cut in %.1f s")%[6-m.out.size(),m.remaining]
 			if m.remaining<=5.:note=t("最後一名要出局了","Last place goes out")+"    %d"%ceili(m.remaining)
 			g.meta.place.text="%d / %d"%[g.snap.order.find(0.)+1,6-m.out.size()]
 		"cargo":
-			msg=t("貨物 %d%%     最少要 %d%%     %d 秒","Cargo %d%%     keep %d%%     %d s")%[m.integrity,b.minCargo,remain]
+			msg=t("貨物 %d%%   最少要 %d%%   %d 秒","Cargo %d%%   keep %d%%   %d s")%[m.integrity,b.minCargo,remain]
 		"relay":
 			msg=t("換第二台了","Second car") if switched else t("再 %d 公尺換車","Swap in %d m")%maxi(0,int(b.length*.5-dist))
-			if m.switch>0:note=t("換車！     ","Swapped!     ")+g.namecar(b.second.id)
+			if m.switch>0:note=t("換車！   ","Swapped!   ")+g.namecar(b.second.id)
 		"restore":
 			msg={"speed":t("最快時速 %.0f","Top speed %.0f km/h")%m.fast,"brake":t("煞車沒問題","Brakes are good") if m.brake else t("時速 80 以上踩一次煞車","Brake once above 80 km/h"),"drift":t("甩尾 %d 公尺","Drift %d m")%g.pos[0][10],"grip":t("碰撞 %d 次","Hits %d")%g.pos[0][11]}[b.exam]
 		"apex":
-			msg=l(g.C.npc[b.focus].name)+"     "+(t("拿第一","Finish first") if b.duel||b.elite else t("跑進前三名","Finish top three"))
+			msg=l(g.C.npc[b.focus].name)+"   "+(t("拿第一","Finish first") if b.duel||b.elite else t("跑進前三名","Finish top three"))
 	for barrier in b.barriers:
 		if barrier[0]>dist&&barrier[0]-dist<136.:
-			note=("‹   " if barrier[1]<0 else "   ›   ")+t("路障，往這邊閃","Barrier, go this way")+t("     %d 公尺","     %d m")%(barrier[0]-dist)
+			note=("‹   " if barrier[1]<0 else "   ›   ")+t("路障，往這邊閃","Barrier, go this way")+t("   %d 公尺","   %d m")%(barrier[0]-dist)
 	if b.proof>0&&absf(b.proof-dist)<175:
 		if m.proof:note=t("證據掃到了","Clue scanned")
 		elif b.proof>dist:note=t("金色掃描門","Gold gate")+"   "+("›" if b.story==2 else "‹")+t("   %d 公尺","   %d m")%(b.proof-dist)

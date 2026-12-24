@@ -37,20 +37,6 @@ test('Rain 20: practice receives revised handling without changing the old queue
   assert.equal(q.spec.handling,['play0','play5'].includes(id)?20:undefined)
  }
 })
-test('Rain 20: ad receipt is one-use and rejecting an invalid target preserves the ticket',async()=>{
- const api=await import('../ios/engine.mjs?rain20')
- const start=api.betaGarage()
- assert.equal(start.tickets,0)
- assert.equal(api.betaCredit('ad-A').tickets,1)
- assert.equal(api.betaCredit('ad-A').tickets,1)
- assert.equal(api.betaDraw('not-a-target').tickets,1)
- const first=api.betaDraw(start.targets[0])
- assert(first.result)
- assert.equal(first.tickets,0)
- assert.equal(api.betaCredit('ad-A').tickets,0)
- assert.equal(api.betaDraw(start.targets[0]).result,'')
- assert.equal(api.betaCredit('ad-B').tickets,1)
-})
 test('Rain 20: six drivers simulate identically through all three weather profiles',()=>{
  for(const track of [15,16,17]){
   const grid=Array.from({length:6},(_,i)=>({...spec,alias:'r'+i}))

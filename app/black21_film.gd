@@ -42,14 +42,16 @@ func start(g,c,n,callback):
 		g.world.vehicles[1].get_node("RacerTag").modulate=Color.TRANSPARENT
 		g.loop.play_cue(g.loop.XUAN if c==7||n>=4 else g.loop.race_cue(int(cfg.track),{}),true)
 		g.engine.play()
-	g.block(-1000,-1000,4000,1080,Color("040710"))
-	g.block(-1000,691,4000,1010,Color("040710"))
-	g.txt(60,13,960,50,g.tr2("黑峰密令     第 %d 章","Black Apex     Chapter %d")%(c+1),21,g.GOLD,true)
-	heading=g.txt(60,700,894,78,label,34,g.WHITE)
-	caption=g.txt(870,710,505,54,g.l(g.C.places[act.tracks[[0,4,9,9,9,9,9][n]]]),20,g.AQUA,false,2)
-	fade=g.block(-1000,-600,3800,2100,Color.BLACK)
+	var k=g.kit
+	var strip=k.safe.y+40.
+	g.block(-200,-200,k.size.x+400,200+strip,Color("040710"))
+	g.block(-200,k.size.y-56,k.size.x+400,260,Color("040710"))
+	g.txt(k.left(),k.safe.y+4,320,34,g.tr2("黑峰密令   第 %d 章","Black Apex   Chapter %d")%(c+1),14,g.GOLD)
+	heading=g.txt(k.left(),k.size.y-54,k.size.x*.5,46,label,20,g.WHITE)
+	caption=g.txt(k.size.x*.5,k.size.y-54,k.right()-k.size.x*.5,46,g.l(g.C.places[act.tracks[[0,4,9,9,9,9,9][n]]]),14,g.AQUA,false,2)
+	fade=g.block(-200,-200,k.size.x+400,k.size.y+400,Color.BLACK)
 	fade.mouse_filter=Control.MOUSE_FILTER_IGNORE
-	g.btn(1192,10,190,58,g.tr2("略過   ›","Skip    ›"),finish,g.PANEL,21)
+	k.place(g.tr2("略過 ›","Skip ›"),finish,Rect2(k.right()-92,k.safe.y+4,92,48),"quiet",15)
 	tick(.001)
 func frame(d):
 	return [d,0.,24.,0.,0.,65.,0.,0.,0.,0.,0.,0.,0.,0.,0.,0.,0.,0.,.6,3.,0.,0.,0.,0.,0.,0.]

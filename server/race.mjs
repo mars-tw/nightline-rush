@@ -92,6 +92,8 @@ export function makeRace(m,humans,npcs,track){
    o.pi=600;o.stats=[87,91,90,91,91,90];o.style=o.h?'driver':['driver','brake','drift','speed','line','all'][o.slot]
   }
  }
+ // Rating over the course, 0 to 1. A borrowed car matches its rivals and gets none; fixed-car events have none either.
+ if(!episode&&!cfg.contract&&!cfg.specRace)for(const o of grid)if(o.h){const over=clamp((o.pi-(humans[0].bp?.pi??m.pi))/120,0,1);if(over>0)o.edge=+over.toFixed(3)}
  if(hull){
   cfg.hull=1
   for(const o of grid){

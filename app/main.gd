@@ -680,9 +680,33 @@ func boot():
 	if pending:tour.region=int(pending.district)
 	# 第一次打開直接開第一場，跑完才看到首頁。
 	if is_new():
+		await first_look()
 		m=missions.m01;mode="main";coach=0
 		go_race(m)
 	else:home()
+# 新玩家第一次打開直接進比賽，首頁要的著色器都還沒編過，跑完第一場回首頁時手機會當場編，實測停了 1.7 秒。
+# 趁一開始的載入畫面，把真的首頁在幕後畫幾格，之後就不用再編。
+func first_look():
+	if is_compatibility:return
+	var curtain=CanvasLayer.new()
+	curtain.layer=60
+	var shade_rect=ColorRect.new()
+	shade_rect.color=Color("070d19")
+	shade_rect.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	curtain.add_child(shade_rect)
+	var words=Label.new()
+	words.text=tr2("第一次打開，正在準備賽道…","First launch. Getting the track ready…")
+	words.add_theme_font_override("font",UI);words.add_theme_font_size_override("font_size",roundi(17*kit.unit))
+	words.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER;words.vertical_alignment=VERTICAL_ALIGNMENT_CENTER
+	words.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	shade_rect.add_child(words)
+	add_child(curtain)
+	await drawn_frame()
+	home()
+	current="loading"   # 還在幕後，別處不要當成已經到首頁
+	for i in 3:await drawn_frame()
+	loading()
+	curtain.queue_free()
 func is_new():return p.wins.is_empty()&&int(p.xp)==0&&int(p.draws)==0&&int(p.daily.n)==0
 
 # ---- 頁面入口 ----

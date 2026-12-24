@@ -42,6 +42,8 @@ var mirror_vp:SubViewport
 # 首頁太吃力時改成省電畫質：關掉倒影，車子算小一點。每次開遊戲重新判斷。
 var home_lite=false
 var race_lite=false
+# 沒有 Metal 或 Vulkan 的裝置改用相容繪圖。寬螢幕會再縮一點，手機上實際約 540 以上。
+var compat_height=600.
 var race_time=0.
 var race_frames=0
 var home_time=0.
@@ -63,8 +65,15 @@ var outbox=[]
 var unsaved={}
 var inbox_elapsed=0.
 var load_cycle=0
-var tap_guard=250
+# 連點兩下：換頁後半秒內，同一個位置的第二下不算。按別的位置照常，馬上有反應。
+var tap_guard=500
 var tap_from=0
+var tap_spot=Vector2(-999.,-999.)
+var tap_box=Rect2()
+var tap_drawn=0
+var tap_clock=Time.get_ticks_msec
+var tap_seen=Callable()
+const TAP_NEAR=56.
 var msg_serial=0
 var preferences={"style":0,"response":1,"mirrored":false,"layout":1,"haptics":true}
 var drive_config=ConfigFile.new()
@@ -178,7 +187,8 @@ func _ready():
 	if OS.get_name() in ["iOS","Android"]:
 		# The UI and 3D buffers are independent of the Retina framebuffer.
 		get_window().content_scale_mode=Window.CONTENT_SCALE_MODE_VIEWPORT
-		if is_compatibility:get_window().content_scale_size=Vector2i(1200,675)
+		# 相容繪圖把小圖放大時不會柔化，會變成一格一格，所以介面直接用螢幕的解析度畫
+		if is_compatibility:get_window().content_scale_mode=Window.CONTENT_SCALE_MODE_CANVAS_ITEMS
 		get_window().msaa_3d=Viewport.MSAA_DISABLED
 	for part in [kit,menu,yard,tour,book]:part.init(self)
 	black.g=self
@@ -279,8 +289,8 @@ func fit_camera():
 	if !vp:return
 	var area=get_viewport().get_visible_rect().size
 	var ratio=clampf(area.x/maxf(area.y,1.),1.20,2.55)
-	var height=288. if is_compatibility else (720. if native_enabled else 900.)
-	if current=="home":height=288. if is_compatibility else (720. if home_lite else 864.)
+	var height=compat_height if is_compatibility else (720. if native_enabled else 900.)
+	if current=="home":height=compat_height if is_compatibility else (720. if home_lite else 864.)
 	elif current!="race":ratio=16./9.
 	# Preserve subpixel garage shadows across the transparent composite.
 	# Leave the racing resolution and device antialiasing budget unchanged.
@@ -288,7 +298,7 @@ func fit_camera():
 	vp.use_hdr_2d=inspect_car
 	# 車身邊緣和細線要反鋸齒才不會斷成虛線。跟不上的手機自動關掉。
 	var lite=home_lite if current=="home" else race_lite
-	vp.msaa_3d=Viewport.MSAA_DISABLED if is_compatibility||native_enabled&&lite else Viewport.MSAA_4X
+	vp.msaa_3d=Viewport.MSAA_DISABLED if native_enabled&&lite else (Viewport.MSAA_2X if is_compatibility else Viewport.MSAA_4X)
 	if inspect_car:scene_view.material=studio_finish
 	elif scene_view.material==studio_finish:scene_view.material=null
 	var budget=height*height*16./9.
@@ -335,7 +345,7 @@ func watch_home(dt):
 	if slow:lighten()
 # 比賽開跑三秒後看五秒。平均不到 50 格，下一場開始就關掉反鋸齒，正在跑的這場不動，免得頓一下。
 func watch_race(dt):
-	if race_lite||is_compatibility||OS.has_feature("web"):return
+	if race_lite||OS.has_feature("web"):return
 	race_time+=dt
 	if race_time<3.||dt>.25:return
 	race_frames+=1
@@ -456,8 +466,28 @@ func txt(x,y,w,h,s,sz=24,c=WHITE,bold=false,align=0,parent=ui):
 	a.text=latin(s)
 	return a
 # 連點兩下時，第二下會落在剛換好的頁面上，按到不想按的東西。換頁後的一瞬間先不收。
-func press(cb):
-	if Time.get_ticks_msec()>=tap_from:cb.call()
+func press(cb,b=null):
+	var spot=tap_place(b)
+	var box=b.get_global_rect() if is_instance_valid(b) else Rect2()
+	var now=tap_clock.call()
+	# 同一頁重畫後，手指底下換成別的按鈕也不算。還是同一顆（加減、切換）就照常連按。
+	var moved=now<tap_drawn&&(box.position-tap_box.position).length()+(box.size-tap_box.size).length()>4.
+	if tap_guard>0&&(now<tap_from||moved)&&spot.distance_to(tap_spot)<TAP_NEAR:
+		# 連點三四下時，手停下來才算新的一下
+		tap_from=maxi(tap_from,now+300)
+		return
+	tap_spot=spot;tap_box=box
+	if tap_seen.is_valid():tap_seen.call()
+	cb.call()
+# 手指按下去的位置（介面點數），從按下的那一刻記。用程式觸發時沒有手指，拿按鈕中央。
+var tap_down=Vector2(-999.,-999.)
+func note_tap(event):
+	if event is InputEventMouseButton&&event.pressed&&event.button_index==MOUSE_BUTTON_LEFT:tap_down=ui.make_input_local(event).position
+func tap_place(b):
+	if !is_instance_valid(b):return tap_down
+	var box=b.get_global_rect()
+	return tap_down if box.has_point(tap_down*ui.scale) else box.get_center()/ui.scale
+func hold_taps():tap_from=tap_clock.call()+tap_guard
 func toast(s):
 	msg_serial+=1
 	var v=msg_serial
@@ -476,7 +506,9 @@ func clear(page,black_apex=false):
 	if page not in ["wait","race","results"]:training=0;drill=null
 	load_cycle+=1
 	pad=null;sheet=null;paused=false
-	if page!=current:tap_from=Time.get_ticks_msec()+tap_guard
+	tap_drawn=tap_clock.call()+tap_guard
+	# 這幾頁會自己換成同名的另一頁
+	if page!=current||page in ["confirm","list","book"]:hold_taps()
 	current=page
 	if page=="race":
 		loop.play_cue(loop.race_cue(int(packet.cfg.track),m),true)
@@ -504,7 +536,9 @@ func send(a,cb):
 	next_call=cb
 	busy=true
 	native({"op":"deviceCareer","action":a})
-func act(a,cb):send(a,cb)
+# 花錢、花券的動作做完會回到同一頁，按鈕還在原位，連點不能再花一次。
+func act(a,cb):
+	send(a,(func():hold_taps();cb.call()) if a.op in ["tune","draw","rookie"] else cb)
 func received(obj):
 	busy=false
 	if !(obj is Dictionary):obj={"error":"save"}
@@ -533,12 +567,21 @@ func received(obj):
 		if current in ["race","saving","wait"]:leave_race()
 		elif current=="ad_loading":yard.show_pool()
 		toast(l(errors.get(reason,["出了點狀況，再試一次看看。","Something went wrong. Please try again."])));return
+	var finished=unsaved.get("op","")=="finish"
 	unsaved={}
 	reply=obj
 	if obj.has("p"):
+		gained=haul(p,obj.p) if finished&&!p.is_empty() else {}
 		ctx=obj;p=ctx.p
 		if world:world.finishes21=p.get("campaign21",{}).get("finishes",{})
 	if next_call.is_valid():next_call.call()
+# 這場多了什麼：拿存檔前後兩份來比，存檔真的給了什麼，成績頁就寫什麼。
+var gained={}
+func haul(old,now):
+	var had={}
+	for x in old.parts:had[int(x.id)]=true
+	return {"cars":now.cars.filter(func(id):return !old.cars.has(id)),"parts":now.parts.filter(func(x):return !had.has(int(x.id))),
+		"wallet":range(4).map(func(i):return int(now.wallet[i])-int(old.wallet[i])),"metal":int(now.metal)-int(old.metal)}
 # 成績還沒存進去時留著，清出空間後可以再存一次，不用重跑。
 func save_again(space):
 	var request=unsaved
@@ -548,7 +591,7 @@ func save_again(space):
 		send(request,results)
 	,func():
 		unsaved={}
-		leave_race(),tr2("再存一次","Save again"),tr2("放棄這場","Drop this result"))
+		leave_race(),tr2("再存一次","Save again"),tr2("放棄這場","Drop this result"),{"risk":"no"})
 func open_career():
 	loading()
 	send({"op":"profile"},boot)
@@ -572,7 +615,7 @@ func settings():menu.settings()
 func details(v):menu.details(v)
 func garage():yard.garage()
 func collection():yard.collection()
-func confirm(s,yes,no,yes_text="",no_text=""):menu.confirm(s,yes,no,yes_text,no_text)
+func confirm(s,yes,no,yes_text="",no_text="",how={}):menu.confirm(s,yes,no,yes_text,no_text,how)
 func claimable():return !p.is_empty()&&menu.ready_tasks().size()>0
 
 func active_paint(id):
@@ -702,6 +745,7 @@ func pause_race():
 	for s in [engine,road_noise,tires_audio]:s.stream_paused=true
 	pause_sheet()
 func new_sheet():
+	hold_taps()
 	if is_instance_valid(sheet):sheet.queue_free()
 	sheet=Control.new()
 	sheet.size=kit.size
@@ -812,7 +856,9 @@ func build_hud():
 		drill=load("res://corner_school.gd").new().start(training,packet.cfg)
 		kit.glass(Rect2(mid-w*.6,under,w*1.2,30))
 		meta.lesson=txt(mid-w*.6+4,under,w*1.2-8,28,"",14,WHITE,false,1)
-	elif coach<0&&m.goal!="finish"&&!m.has("challenge")&&!packet.cfg.has("black21"):txt(mid-w*.5,under,w,22,goal(m.goal),14,WHITE,false,1)
+	elif coach<0&&m.goal!="finish"&&!m.has("challenge")&&!packet.cfg.has("black21"):
+		meta.goal=txt(mid-w*.5,under,w,22,goal(m.goal),14,WHITE,false,1)
+		meta.goal_left=2.5
 	if world.ride:attach_navigation(x,y+52,under)
 	if packet.cfg.has("black21"):black.create_hud(mid,under)
 	if m.kind=="chronicle"&&!packet.cfg.has("black21"):
@@ -850,6 +896,7 @@ func controls(dt):
 	var k=pos[player]
 	return pad.sample(dt,k[2],k[5],int(k[6]),countdown,k[21])
 func _input(e):
+	note_tap(e)
 	if current in STAGE:
 		if current=="atlas"&&atlas.close_view:return
 		if e is InputEventMouseMotion&&e.button_mask==MOUSE_BUTTON_MASK_LEFT:world.garage_angle+=e.relative.x*.006
@@ -861,7 +908,7 @@ func _process(dt):
 	if native_enabled:flush_outbox()
 	if replaying:return
 	if current.begins_with("bp_"):black.advance(dt)
-	if current=="erase":menu.erase_tick(dt)
+	if current in ["erase","confirm"]:menu.erase_tick(dt)
 	if current=="home":watch_home(dt)
 	if current=="drive_settings"&&pad:pad.sample(dt,50.,75.,1,-1.)
 	if native_enabled&&scene_ready:native_events()
@@ -903,11 +950,20 @@ func follow(dt):
 		for j in range(2,row.size()):
 			if j in [2,3,4,14,15,16,17,18,23,24]:pos[i][j]=lerpf(pos[i][j],row[j],gain)
 			else:pos[i][j]=row[j]
+# 做到一次就算數的目標，做到了就說一聲再收起來。數字和過關判定用的是同一份。
+func goal_met(car):return m.goal=="boost"&&car[12]>=1||m.goal=="drift"&&car[10]>=100
+func watch_goal(car,dt):
+	if !meta.has("goal")||!meta.goal.visible||!goal_met(car):return
+	meta.goal.text=tr2("氮氣用過了","Nitro used") if m.goal=="boost" else tr2("甩滿 100 公尺了","100 m drifted")
+	meta.goal.add_theme_color_override("font_color",LIME)
+	if countdown<=0.:meta.goal_left-=dt
+	if meta.goal_left<=0.:meta.goal.visible=false
 func render_race(dt):
 	if packet.cfg.has("black21"):black.update_race()
 	if world.ride:world.ride.names=countdown<=-.8
 	world.drive(pos,player,dt,mask)
 	var car=pos[player]
+	watch_goal(car,dt)
 	if meta.has("radar"):update_navigation(car)
 	if meta.has("rival_gap")&&pos.size()>1:
 		var gap=car[0]-pos[1][0]

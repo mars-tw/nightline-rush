@@ -1,6 +1,7 @@
 extends Node
 # 只放進實機驗收包：遊戲原封不動，由這支程式像玩家一樣點按鈕、用觸控區開車。
-# 第一輪不錄影：第一次打開直接進第一場，跑完看成績，回首頁停十秒。量比賽和首頁（有倒影）的幀間隔。
+# 第一輪不錄影：第一次打開直接進第一場，跑完看成績，回首頁停十秒量倒影的幀率，
+# 再進第二關（六車同場）量十六秒，量完就離開。新手第一場只看得到三台，另外記在 first_race。
 # 第二輪全程錄影：首頁停十秒 → 按「出發」 → 完整一場比賽，中途暫停再繼續 → 結算 → 回首頁。
 const RESULTS="user://GameLoopResults"
 const STEP_US=92000
@@ -41,10 +42,22 @@ func run():
 	await until(func():return g.current=="race"&&!g.first_race_frame,60.)
 	notes.append("first launch: "+g.current)
 	await until(func():return g.current=="results"&&!g.busy,90.)
-	measured=summary(false)
-	put("intervals.json",{"microseconds":Array(g.meter.intervals)})
+	var first=summary(false)
 	await rest(1.);await tap(g.tr2("回首頁","Home"));await until(func():return g.current=="home")
-	measured.home=await measure_home()
+	var idle=await measure_home()
+	await tap(g.tr2("繼續","Continue"))
+	await until(func():return g.current=="race"&&!g.first_race_frame,60.)
+	await until(func():return g.current!="race"||!g.meter.armed&&!g.meter.last_report.is_empty()&&int(g.snap.tick)>40,60.)
+	measured=summary(false)
+	measured.home=idle;measured.first_race=first
+	put("intervals.json",{"microseconds":Array(g.meter.intervals)})
+	if g.current=="race":
+		await tap(g.tr2("暫停","Pause"));await rest(.7)
+		await tap(g.tr2("離開","Leave"));await rest(.7)
+		await tap(g.tr2("離開這場","Leave race"))
+	else:await tap(g.tr2("回首頁","Home"))
+	await until(func():return g.current!="race",10.)
+	if g.current!="home":g.home()
 	put("unrecorded.json",measured)
 	lap=2;clip=FileAccess.open("user://six-car.mjpg",FileAccess.WRITE)
 	began=Time.get_ticks_usec();due=began

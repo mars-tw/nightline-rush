@@ -82,7 +82,7 @@ func frame(title,back=null,tab=-1,money=true,bar_color=Color("080e1bf2")):
 		limit-=98 if g.lang else 76
 	if money&&!g.p.is_empty():
 		# 標題比較重要，放不下時先收掉金幣和材料。
-		var purse=g.tr2("金幣 ","Credits ")+short(g.p.gold)+"    "+g.tr2("材料 ","Parts ")+short(g.p.metal)
+		var purse=g.tr2("金幣 ","Credits ")+short(g.p.gold)+"    "+g.tr2("材料 ","Materials ")+short(g.p.metal)
 		var w=g.UI.get_string_size(purse,HORIZONTAL_ALIGNMENT_LEFT,-1,14).x+4.
 		if g.UI.get_string_size(title,HORIZONTAL_ALIGNMENT_LEFT,-1,18).x+w+12.<=limit-x:
 			g.txt(limit-w,safe.y+4,w,HIT-4,purse,14,GOLD,false,2)
@@ -327,7 +327,7 @@ func dress(b,look,sz):
 	b.mouse_filter=Control.MOUSE_FILTER_PASS
 	b.set_meta("look",look)
 func wire(b,cb):
-	if cb is Callable:b.pressed.connect(g.press.bind(cb))
+	if cb is Callable:b.pressed.connect(g.press.bind(cb,b))
 	else:b.disabled=true
 func key(parent,text,cb,look="plain",sz=16,h=HIT):
 	var b=Button.new()

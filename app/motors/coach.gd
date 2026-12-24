@@ -106,7 +106,14 @@ static func coat(key:String,c:Dictionary,studio:bool):
 			render_mode unshaded,cull_disabled;
 			#include "res://motors/film.gdshaderinc"
 			varying vec3 fitpos;
-			void vertex(){fitpos=VERTEX;}
+			uniform int wire_count=0;
+			uniform vec3 wires[12];
+			void vertex(){
+				for(int i=0;i<wire_count;i++){
+					if(abs(VERTEX.z-wires[i].x)<.007&&VERTEX.y>wires[i].y&&VERTEX.y<wires[i].z){VERTEX=vec3(0.,.5,0.);break;}
+				}
+				fitpos=VERTEX;
+			}
 			uniform vec3 pigment : source_color;
 			uniform float lamp;
 			uniform vec3 horizon=vec3(.55,.5,3.8);

@@ -24,6 +24,7 @@ var acceleration=0.
 var swing=0.
 var init_done=false
 var last_puff=-1.
+var puff_spot=Vector3.INF
 var last_spark=-1.
 var wheel_marks=[]
 var yaw_angles=[]
@@ -192,6 +193,17 @@ func soft(mesh,p,r,u,c):
 		mesh.surface_add_vertex(p+r*cos(a)+u*sin(a))
 		mesh.surface_add_vertex(p+r*cos(b)+u*sin(b))
 
+# 煙貼著路面：下半部最多只伸到路面，到那裡剛好淡掉，不會被路面切出一條直線。
+func haze(mesh,p,r,u,c,height):
+	var low=minf(1.,maxf(.05,height)/maxf(.01,u.length()))
+	for step in range(12):
+		var a=TAU*step/12.
+		var b=TAU*(step+1)/12.
+		mesh.surface_set_color(c);mesh.surface_add_vertex(p)
+		mesh.surface_set_color(Color(c,0.0))
+		mesh.surface_add_vertex(p+r*cos(a)+u*sin(a)*(1. if sin(a)>0. else low))
+		mesh.surface_add_vertex(p+r*cos(b)+u*sin(b)*(1. if sin(b)>0. else low))
+
 func effects(k,car,inputs,dt,pack,player,vehicles):
 	var d:float=k[0]
 	var skid=clampf(float(k[23]),0.,1.)
@@ -209,7 +221,9 @@ func effects(k,car,inputs,dt,pack,player,vehicles):
 		if wheel_marks&&tyres[0].distance_to(wheel_marks[0])<8:
 			stripes.append([time,wheel_marks,tyres])
 		wheel_marks=tyres
-		if time-last_puff>.036:
+		# 車子停著（暫停後倒數）就不冒煙，不然會在原地堆成一團
+		if time-last_puff>.036&&(puffs.is_empty()||tyres[0].distance_to(puff_spot)>.25):
+			puff_spot=tyres[0]
 			for side in [-1,1]:
 				var patch=tyres[0 if side<0 else 1]
 				puffs.append([time,patch+Vector3.UP*.10,Vector3(0,1.03-route.rainfall*.46,0)+rear*(.76+skid*1.24)+axle*(1.21*side+float(k[4])*1.53+rng.randf_range(-.5,.5)),rng.randf_range(.42,.76),.16+.39*skid])
@@ -247,8 +261,9 @@ func effects(k,car,inputs,dt,pack,player,vehicles):
 			var r=.48+t*2.83
 			var p=puff[1]+t*puff[2]
 			var opacity=maxf(0.,(1.-t/puff[3]))*puff[4]
-			soft(smoke,p,right*r*1.54,up*r*.85,Color(.72,.79,.91,opacity*.74))
-			soft(smoke,p+up*.23+right*r*.40,right*r*.82,up*r*.69,Color(.62,.71,.82,opacity*.49))
+			var height=.08+t*puff[2].y
+			haze(smoke,p,right*r*1.54,up*r*.85,Color(.72,.79,.91,opacity*.74),height)
+			haze(smoke,p+up*.23+right*r*.40,right*r*.82,up*r*.69,Color(.62,.71,.82,opacity*.49),height+.21)
 		smoke.surface_end()
 	glow.clear_surfaces()
 	glow.surface_begin(Mesh.PRIMITIVE_TRIANGLES)

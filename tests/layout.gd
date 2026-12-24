@@ -231,6 +231,8 @@ func walk():
 		for ok in [true,false]:
 			if !g.missions.has(id):continue
 			state("rich");g.m=g.missions[id];g.use_loan=false;g.training=0;g.black.running=false;g.ctx.out=z.merged({"ok":ok,"place":1 if ok else 6,"unlock":g.m.prize if ok&&g.m.get("prize") else ""},true);g.results();await look("成績 %s %s"%[id,ok])
+	# 主線大關：車、券、配件一次拿最多的樣子
+	state("rich");g.m=g.missions.m10;g.ctx.out=z.duplicate();g.gained={"cars":["story0"],"parts":[g.p.parts[0]],"wallet":[0,3,1,0],"metal":4};g.results();await look("成績 拿到新車");g.gained={}
 	for i in [0,4,9,33,79]:
 		for reason in ["","boxed","cargo","drift"]:
 			state("rich");g.black.index=i;g.black.ch=int(i/10.);g.black.elite=false;g.black.job=-1

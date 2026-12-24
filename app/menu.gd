@@ -330,7 +330,11 @@ func results(z):
 	k.say(left,t("過關了","Cleared") if z.ok else t("這次沒過","Not this time"),20)
 	if !z.ok:k.say(left,why(z),15,k.GOLD)
 	k.say(left,t("%.2f 秒   甩尾 %d 公尺   碰撞 %d 次","%.2f s   Drift %d m   Hits %d")%[z.time,z.drift,z.hits],15)
-	k.say(left,t("+%s 金幣","+%s credits")%g.comma(z.gold),17,k.GOLD)
+	var got=g.gained
+	k.say(left,t("+%s 金幣","+%s credits")%g.comma(z.gold)+("   "+t("+%d 份材料","+%d materials")%got.metal if got.get("metal",0)>0 else ""),17,k.GOLD)
+	var won=rewards(got)
+	if won:k.say(left,t("拿到 ","You got ")+t("、",", ").join(won),15,k.AQUA)
+	for id in got.get("cars",[]):k.say(left,t("%s 開回車庫了！","The %s is yours!")%g.namecar(id),18,k.LIME)
 	var box=k.panel(r,8)
 	if g.training&&g.drill:
 		var key="%d_%d"%[g.track,g.training]
@@ -354,8 +358,17 @@ func results(z):
 		k.card(box,t("再跑一次","Race again"),t("馬上重新起跑","Straight back to the grid"),g.again,null,"","main",22,72)
 		if g.m.kind=="open":k.key(box,t("換賽道或玩法","Change track or mode"),free_run)
 	var low=k.line(box)
+	if got.get("cars",[]).size():k.key(low,t("開這台","Drive it"),func():g.act({"op":"drive","id":got.cars[0]},g.garage))
 	k.key(low,t("升級配件","Upgrade"),g.yard.tuning)
 	k.key(low,t("回首頁","Home"),g.home)
+# 這場拿到的券和配件，車另外寫。
+func rewards(got):
+	var out=[]
+	var names=t("新手券 %d 張|車輛券 %d 張|配件券 %d 張|限定券 %d 張","Rookie tickets: %d|Car tickets: %d|Part tickets: %d|Special tickets: %d").split("|")
+	var wallet=got.get("wallet",[0,0,0,0])
+	for i in [2,1,0,3]:if wallet[i]>0:out.append(names[i]%wallet[i])
+	for x in got.get("parts",[]):out.append(t("配件 ","")+g.yard.part_label(x))
+	return out
 # 過關後的下一場。支線和工單接同一類的下一關，沒有了才回到主線。
 func follow_up():
 	if g.m.kind=="open":return []
@@ -365,7 +378,10 @@ func follow_up():
 	return g.next_up()
 
 # ---- 詢問 ----
-func confirm(s,yes,no,yes_text="",no_text=""):
+# how 可以帶 risk（哪一顆會丟東西或播廣告，預設是 yes）和 hold（那一顆要按住幾秒）。
+# 會丟東西的那一顆不會出現在手指剛按過的位置，連點兩下最多按到「不要」。
+func confirm(s,yes,no,yes_text="",no_text="",how={}):
+	var from=g.tap_spot
 	g.clear("confirm")
 	var x=k.left()+14
 	var w=k.right()-x-14
@@ -373,8 +389,16 @@ func confirm(s,yes,no,yes_text="",no_text=""):
 	words.alignment=BoxContainer.ALIGNMENT_CENTER
 	k.say(words,s,17 if s.length()<(110 if !g.lang else 260) else 15)
 	var half=(w-24)*.5
-	k.place(no_text if no_text else t("取消","Cancel"),no,Rect2(x,k.bottom()-64,half,58),"plain",18)
-	k.place(yes_text if yes_text else t("確認","Confirm"),yes,Rect2(x+half+24,k.bottom()-64,half,58),"main",18)
+	var spots=[Rect2(x,k.bottom()-64,half,58),Rect2(x+half+24,k.bottom()-64,half,58)]
+	if spots[0 if how.get("risk","yes")=="no" else 1].grow(g.TAP_NEAR*.5).has_point(from):spots.reverse()
+	var no_say=no_text if no_text else t("取消","Cancel")
+	var yes_say=yes_text if yes_text else t("確認","Confirm")
+	if !how.has("hold"):
+		k.place(no_say,no,spots[0],"plain",18)
+		k.place(yes_say,yes,spots[1],"main",18)
+		return
+	k.place(no_say,no,spots[0],"main",18)
+	hold_key(spots[1],how.hold,yes,how.says)
 
 # 刪掉就救不回來：最亮的是「取消」，刪除要按住三秒，手指放開或滑出按鈕就重新算。
 func delete_data():
@@ -404,24 +428,26 @@ func erase_page(title,words,yes,no,no_text="",extra=null):
 	if extra:k.key(box,t("貼上備份碼","Paste a backup code"),extra,"plain",16)
 	var half=(k.body.size.x-24)*.5
 	k.place(no_text if no_text else t("取消，留著資料","Cancel, keep my data"),no,Rect2(k.body.position.x,row,half,62),"main",18)
-	var at=Rect2(k.body.position.x+half+24,row,half,62)
+	hold_key(Rect2(k.body.position.x+half+24,row,half,62),HOLD,yes,[t("按住 3 秒刪除","Hold 3 seconds to delete"),t("正在刪除…","Deleting…")])
+# 要按住才會執行的鍵。says 是平常和執行中的字。
+func hold_key(at,seconds,yes,says):
 	var key=k.place("",func():pass,at,"danger",17)
-	g.erase={"key":key,"bar":g.block(at.position.x,at.end.y-5,0,5,k.CORAL),"wide":half,"held":0.,"sent":false,"yes":yes}
+	g.erase={"key":key,"bar":g.block(at.position.x,at.end.y-5,0,5,k.CORAL),"wide":at.size.x,"held":0.,"sent":false,"yes":yes,"hold":seconds,"says":says}
 	erase_tick(0.)
 func erase_tick(dt):
 	var e=g.erase
-	if !is_instance_valid(e.get("key")):return
+	if !is_instance_valid(e.get("key"))||e.key.is_queued_for_deletion():return
 	if e.sent:
 		if g.busy:return
-		# 還留在這一頁就是沒刪成，回到可以再按的樣子。
+		# 還留在這一頁就是沒做成，回到可以再按的樣子。
 		e.sent=false;e.held=0.
 	var on=e.key.get_draw_mode() in [BaseButton.DRAW_PRESSED,BaseButton.DRAW_HOVER_PRESSED]
 	e.held=e.held+minf(dt,.1) if on&&!g.busy else 0.
-	e.bar.size.x=e.wide*clampf(e.held/HOLD,0.,1.)
-	e.key.text=g.latin(t("繼續按住…  %d","Keep holding…  %d")%ceili(HOLD-e.held) if on else t("按住 3 秒刪除","Hold 3 seconds to delete"))
-	if e.held>=HOLD:
+	e.bar.size.x=e.wide*clampf(e.held/e.hold,0.,1.)
+	e.key.text=g.latin((t("繼續按住…  %d","Keep holding…  %d")%ceili(e.hold-e.held) if e.hold>1.5 else t("繼續按住…","Keep holding…")) if on else e.says[0])
+	if e.held>=e.hold:
 		e.sent=true
-		e.key.text=t("正在刪除…","Deleting…")
+		e.key.text=g.latin(e.says[1])
 		e.yes.call()
 
 # ---- 設定 ----

@@ -95,7 +95,7 @@ func tuning():
 	if z.src!="black21":
 		var low=k.line(box)
 		k.key(low,t("重洗 8 材料","Reroll 8 mat."),use.bind("roll") if p.metal>=8&&z.mods.size() else null,"plain",14)
-		k.key(low,t("拆解","Scrap"),(func():g.confirm(t("拆掉這個配件，換 %d 份材料。拆了就拿不回來。","Scrap this part for %d materials. You can’t get it back.")%(2+int(z.t)),use.bind("scrap"),tuning,t("拆解","Scrap"),t("留著","Keep"))) if !on_car else null,"danger",14)
+		k.key(low,t("拆解","Scrap"),(func():g.confirm(t("拆掉這個配件，換 %d 份材料。拆了就拿不回來。","Scrap this part for %d materials. You can’t get it back.")%(2+int(z.t)),use.bind("scrap"),tuning,"",t("留著","Keep"),{"hold":1.,"says":[t("按住拆解","Hold to scrap"),t("正在拆解…","Scrapping…")]})) if !on_car else null,"danger",14)
 
 # ---- 貼紙 ----
 func paint_editor():
@@ -245,7 +245,7 @@ func show_pool():
 	if tickets<=0:k.say(row2,t("沒有券了。跑生涯和做任務都會拿到車輛券和配件券。","No tickets. Career races and tasks give car and part tickets.") if pool<3 else t("限定券用完了。","No special tickets left."),14,k.HINT)
 	if pool>=3&&g.device_ads:
 		var used=int(p.ads.n)
-		k.card(box,t("看廣告領 1 張券","Watch ad for 1 ticket"),t("今天看了 %d / 5 支","%d of 5 today")%used,ad_dialog if used<5&&!g.ad_loading else null,k.GOLD,"","plain" if tickets>0 else "gold",16,52)
+		k.card(box,t("看廣告領 1 張券","Watch ad for 1 ticket"),t("廣告還在準備，最多等一分鐘","Ad still loading, up to a minute") if g.ad_loading else t("今天看了 %d / 5 支","%d of 5 today")%used,ad_dialog if used<5&&!g.ad_loading else null,k.GOLD,"","plain" if tickets>0 else "gold",16,52)
 func ad_dialog():
 	var wait=mini(120,120-int((Time.get_unix_time_from_system()*1000.-g.p.ads.last)/1000.))
 	if wait>0:g.toast(t("再等 %d 秒就能看下一支廣告。","Next ad in %d seconds.")%wait);return

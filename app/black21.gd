@@ -242,6 +242,8 @@ func talk(script,callback):
 	lines=script.duplicate(true)
 	if lines.size()&&lines[0][1]==db.prologue[0][1]:
 		for i in lines.size():lines[i]=[lines[i][0],lines[i][g.lang+1],0 if i!=2 else 2]
+		# 這條線一開始就能跑。還沒贏過軒割的人，許岑不會說「上次你跑贏軒割」。
+		if !g.p.wins.has("ex12"):lines[0][1]=t("三年前那場事故，大家都算在我頭上。這本是當天的簿子，可是少了一頁。","Everyone blamed me for the crash three years ago. This is the logbook from that day, and a page is missing.")
 	line=0;after=callback
 	draw_line21()
 func draw_line21():

@@ -23,8 +23,9 @@ const race=(label,run,training=0)=>{const s=start({mid:run.mid,track:run.track,g
 for(const [id,track,training] of [['play0',0],['play0',15],['play3',3],['play5',0,1],['play5',4,2],['m01',0],['tour11',9],['tour13',9],['tour21',10],['heat0',12],['d033',13]])race(id+'@'+track,{mid:id,track,spec},training)
 for(const i of [0,10,20,30,40,50,51,52,53,70,79]){const save=JSON.stringify({...rich,run:null});race('bp'+i,act(save,{op:'bp',type:'start',index:i,loan:true,first:'c01',second:'c04'}).payload.out)}
 writeFileSync(join(out,'fixture.json'),JSON.stringify({packs,races}))
-const home=join(out,'user');const run=spawnSync(process.env.GODOT,['--headless','--audio-driver','Dummy','--path','app','--script',resolve('tests/layout.gd'),'--','--out='+out.replaceAll('\\','/'),'--sizes='+sizes],{encoding:'utf8',windowsHide:true,timeout:1500000,maxBuffer:1e8,env:{...process.env,APPDATA:home}})
+const home=join(out,'user');const run=spawnSync(process.env.GODOT,['--headless','--audio-driver','Dummy','--path','app','--script',resolve(process.env.TAPS?'tests/taps.gd':'tests/layout.gd'),'--','--out='+out.replaceAll('\\','/'),'--guard='+(process.env.GUARD||''),'--sizes='+sizes],{encoding:'utf8',windowsHide:true,timeout:1500000,maxBuffer:1e8,env:{...process.env,APPDATA:home}})
 const log=run.stdout+run.stderr;writeFileSync(join(out,'godot.log'),log)
+if(process.env.TAPS){console.log(log.split('\n').filter(l=>/^(連點|過|沒過|SCRIPT ERROR|Parse Error)/.test(l)).join('\n'));if(!process.argv[2])rmSync(out,{recursive:true,force:true});process.exit(run.status||/SCRIPT ERROR|Parse Error/.test(log)?1:0)}
 const errors=[...log.matchAll(/SCRIPT ERROR.*\n.*|Parse Error.*/g)].map(x=>x[0]);const r=JSON.parse(readFileSync(join(out,'layout.json'),'utf8'))
 const words=[],seen=new Set();for(const w of r.words){if(seen.has(w.lang+w.text))continue;seen.add(w.lang+w.text)
  if(w.lang===0){const x=allowed(w.text);if(x.length)words.push(['中文版露出英文',w.page,x.join(' '),w.text])}

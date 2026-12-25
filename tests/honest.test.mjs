@@ -100,7 +100,7 @@ test('nothing pretends to be a ranked ladder, a server feature or an unfinished 
  assert(!/排位/.test(readFileSync('app/data/catalog.json','utf8')))
  for(const word of ['排位','籌備中','真人','好友房','rankSetup','改色材料','雲端車庫'])assert(!menus.includes(word),word)
 })
-test('the ad button says it is an ad and what it gives',()=>{assert(shop.includes('看廣告領 1 張券＋下場加強')&&shop.includes('看完一支廣告，可領 1 張限定券＋下一場加強')&&shop.includes('廣告來源總加成上限 8%'))})
+test('the ad button says it is an ad and what it gives',()=>{assert(shop.includes('看廣告領 1 張券＋下場加強')&&shop.includes('看完一支廣告，可領 1 張限定券＋下一場加強')&&shop.includes('廣告來源總加成上限 8%%'))})
 test('a backup made on one phone opens on another with nothing lost, and bad ones are refused',()=>{
  for(const f of ['new','early','mid','late','team']){
   const save=JSON.parse(deviceAction(readFileSync('tests/saves-22/'+f+'.json','utf8'),{op:'profile',...base},'k',T).data),out=deviceAction(JSON.stringify(save),{op:'export'},'k',T).payload.save,r=deviceAction('',{op:'import',save:out},'k',T)

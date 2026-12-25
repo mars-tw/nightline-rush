@@ -581,7 +581,7 @@ func show_pool():
 	if tickets<=0:k.say(row2,t("沒有券了。跑生涯和做任務都會拿到車輛券和配件券。","No tickets. Career races and tasks give car and part tickets.") if pool<3 else t("限定券用完了。","No special tickets left."),14,k.HINT)
 	if pool>=3&&g.device_ads:
 		var used=int(p.ads.n)
-		k.card(box,t("看廣告領 1 張券＋下場加強","Watch ad: 1 ticket + next-race boost"),t("廣告還在準備，最多等一分鐘","Ad still loading, up to a minute") if g.ad_loading else t("今天看了 %d / 5 支（開局滿氮氣＋金幣×2）","%d of 5 today (full nitro + 2x credits)")%used,func():ad_dialog(show_pool) if used<5&&!g.ad_loading else null,k.GOLD,"","plain" if tickets>0 else "gold",15,52)
+		k.card(box,t("看廣告領 1 張券＋下場加強","Watch ad: 1 ticket + next-race boost"),t("廣告還在準備，最多等一分鐘","Ad still loading, up to a minute") if g.ad_loading else t("今天看了 %d / 5 支（開局滿氮氣＋金幣×2）","%d of 5 today (full nitro + 2x credits)")%used,(func():ad_dialog(show_pool)) if used<5&&!g.ad_loading else null,k.GOLD,"","plain" if tickets>0 else "gold",15,52)
 
 func show_decal_pool(v,box):
 	var p=g.p
@@ -713,7 +713,7 @@ func ad_dialog(return_cb=null):
 	var wait=mini(120,120-int((Time.get_unix_time_from_system()*1000.-g.p.ads.last)/1000.))
 	if wait>0:g.toast(t("再等 %d 秒就能看下一支廣告。","Next ad in %d seconds.")%wait);return
 	g.prior_tickets=int(g.p.wallet[3])
-	g.confirm(t("看完一支廣告，可領 1 張限定券＋下一場加強（開局氮氣滿格、金幣兩倍，限用一次）。\n限定改裝與限定造型可帶來額外能力加成，廣告來源總加成上限 8%。不看廣告一樣能通關全部關卡。\n每天最多 5 支，間隔 120 秒（今日已看 %d / 5 支）。","Watch one ad to earn 1 special ticket + Next-Race Boost (full launch nitro and 2x credits for one race).\nSpecial parts and looks add bonus performance, hard-capped at 8% above non-ad builds. Every stage is clearable without ads.\nUp to 5 ads/day, 120s apart (%d of 5 used today).")%int(g.p.ads.n),func():
+	g.confirm(t("看完一支廣告，可領 1 張限定券＋下一場加強（開局氮氣滿格、金幣兩倍，限用一次）。\n限定改裝與限定造型可帶來額外能力加成，廣告來源總加成上限 8%%。不看廣告一樣能通關全部關卡。\n每天最多 5 支，間隔 120 秒（今日已看 %d / 5 支）。","Watch one ad to earn 1 special ticket + Next-Race Boost (full launch nitro and 2x credits for one race).\nSpecial parts and looks add bonus performance, hard-capped at 8%% above non-ad builds. Every stage is clearable without ads.\nUp to 5 ads/day, 120s apart (%d of 5 used today).")%int(g.p.ads.n),func():
 		if g.ad_loading:ad_return_cb.call();return
 		g.ad_loading=true
 		g.loading(t("正在準備廣告…","Getting the ad ready…"));g.current="ad_loading"

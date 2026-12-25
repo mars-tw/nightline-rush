@@ -1,5 +1,6 @@
 import Foundation
 import UIKit
+import AVFoundation
 import JavaScriptCore
 import GoogleMobileAds
 import UserMessagingPlatform
@@ -55,8 +56,28 @@ private final class Nightline: NSObject, FullScreenContentDelegate {
         for name in ["nightline_out.json", "nightline_req.json"] { try? files.removeItem(at: folder.appendingPathComponent(name)) }
         let front = UIApplication.shared.applicationState == .active
         let center = NotificationCenter.default
-        center.addObserver(forName: UIApplication.didBecomeActiveNotification, object: nil, queue: nil) { [weak self] _ in self?.work.async { self?.active = true } }
+        center.addObserver(forName: UIApplication.didBecomeActiveNotification, object: nil, queue: nil) { [weak self] _ in
+            guard let self = self else { return }
+            self.work.async { self.active = true }
+            DispatchQueue.main.async {
+                if !self.adOnScreen {
+                    try? AVAudioSession.sharedInstance().setActive(true)
+                    self.post(["type": "audioResume"])
+                }
+            }
+        }
         center.addObserver(forName: UIApplication.willResignActiveNotification, object: nil, queue: nil) { [weak self] _ in self?.work.async { self?.active = false } }
+        center.addObserver(forName: AVAudioSession.interruptionNotification, object: nil, queue: nil) { [weak self] note in
+            guard let self = self,
+                  let raw = note.userInfo?[AVAudioSessionInterruptionTypeKey] as? UInt,
+                  let kind = AVAudioSession.InterruptionType(rawValue: raw) else { return }
+            if kind == .began {
+                self.post(["type": "audioPause"])
+            } else if kind == .ended {
+                try? AVAudioSession.sharedInstance().setActive(true)
+                self.post(["type": "audioResume"])
+            }
+        }
         work.async { [weak self] in
             guard let self = self else { return }
             self.active = front
@@ -205,12 +226,14 @@ private final class Nightline: NSObject, FullScreenContentDelegate {
     func adDidDismissFullScreenContent(_ ad: FullScreenPresentingAd) {
         adOnScreen=false
         currentAd = nil
+        try? AVAudioSession.sharedInstance().setActive(true)
         post(["type":"adDismissed","earned":lastBonus == nil])
     }
     func ad(_ ad: FullScreenPresentingAd, didFailToPresentFullScreenContentWithError error: Error) {
         adOnScreen=false
         lastBonus=nil
         currentAd = nil
+        try? AVAudioSession.sharedInstance().setActive(true)
         post(["type":"adUnavailable"])
     }
     func invoke(_ name:String,_ args:[Any])->Packet {

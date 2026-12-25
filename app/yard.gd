@@ -4,6 +4,9 @@ extends RefCounted
 var g
 var k
 var car_index=0
+var roster_state={"filter":0,"drawer":"","selected":"","scroll":0}
+var filter_ready=false
+var last_car_index=-1
 var slot=0
 var part_index=0
 var lock=-1
@@ -25,35 +28,75 @@ func l(v):return g.l(v)
 # ---- 車庫 ----
 func garage():
 	car_index=maxi(0,g.p.cars.find(g.p.car))
+	last_car_index=car_index
+	roster_state.selected=str(g.p.car)
+	roster_state.drawer=""
+	if !filter_ready:
+		roster_state.filter=1 if g.p.cars.size()>1 else 0
+		filter_ready=true
 	car_page()
 func car_page():
 	g.clear("garage")
 	var p=g.p
-	var id=p.cars[car_index]
+	if car_index!=last_car_index&&car_index>=0&&car_index<p.cars.size():
+		roster_state.selected=str(p.cars[car_index])
+		last_car_index=car_index
+	var id=str(roster_state.selected)
+	if id.is_empty()||!g.C.cars.has(id):
+		id=str(p.car)
+		roster_state.selected=id
 	var car=g.C.cars[id]
+	var owned=p.cars.has(id)
 	var mine=id==p.car
-	g.world.garage(car,g.active_paint(id),true,g.saved_kit(id),g.saved_film(id))
+	if owned:
+		car_index=p.cars.find(id)
+		last_car_index=car_index
+	g.world.garage(car,g.active_paint(id) if owned else {},true,g.saved_kit(id) if owned else g.factory_kit(id),g.saved_film(id) if owned else 0)
 	g.shade(Color("0a0e1800"),Color("090e1bd0"))
-	k.frame(t("車庫   %d / %d","Garage   %d / %d")%[car_index+1,p.cars.size()],null,2)
-	var r=k.side(.48,270.)
+	k.frame(t("車庫   已有 %d / %d 台","Garage   %d / %d owned")%[p.cars.size(),g.C.cars.size()],null,2)
+	var right_w=clampf(k.body.size.x*.49,256.,440.)
+	if k.body.size.x-right_w-k.GAP<268.:right_w=k.body.size.x-268.-k.GAP
+	var r=Rect2(k.body.end.x-right_w,k.body.position.y,right_w,k.body.size.y)
 	var free=k.rest(r)
 	k.aim(free,.31)
-	for i in 2:k.place("‹" if !i else "›",func():car_index=posmod(car_index+(-1 if !i else 1),p.cars.size());car_page(),Rect2(free.position.x+i*64,free.end.y-52,56,52),"plain",24)
-	var box=k.panel(r,8)
-	var v=k.scroll(box,1)
-	k.say(v,g.namecar(id),17)
-	k.say(v,g.grade(car.tier)+"   "+g.rating(g.ctx.setup.pi if mine else car.pi)+"   "+l(g.ORIGIN[car.source]),13,k.LIME)
-	var names=t("極速|加速|操控|抓地|甩尾|氮氣","Speed|Power|Handling|Grip|Drift|Nitro").split("|")
-	for i in 6:
-		var value=g.ctx.setup.stats[i] if mine else car.stats[i]
-		k.meter(v,names[i],value,125.,"%.0f"%value)
-	k.key(box,t("改裝配件","Tune parts") if mine else t("開這台","Drive this car"),tuning if mine else func():
-		g.sound.play("car_door")
-		g.act({"op":"drive","id":id},garage),"main",18,50)
-	var low=k.line(box)
-	k.key(low,t("外觀","Looks"),begin_kit.bind(id))
-	k.key(low,t("貼紙","Decals"),paint_editor if mine else null)
-	k.key(low,t("圖鑑","Index"),func():g.atlas.open(g,id))
+	# 左上方車名、等級、性能與同級排行
+	var head_box=k.column(Rect2(free.position.x,free.position.y,free.size.x,96.),2)
+	var name_lbl=k.say(head_box,g.namecar(id),18,k.WHITE)
+	var pi_now=g.roster.effective_pi(id)
+	var info_lbl=k.say(head_box,g.grade(car.tier)+"  "+g.rating(pi_now)+"  "+g.roster.rank_text(id),13,k.LIME)
+	var stats=g.roster.effective_stats(id)
+	var sub_lbl=k.say(head_box,t("極速 %.0f  加速 %.0f  操控 %.0f  甩尾 %.0f","Speed %.0f  Power %.0f  Handling %.0f  Drift %.0f")%[float(stats[0]),float(stats[1]),float(stats[2]),float(stats[4])] if owned else g.roster.obtain_text(id),12,k.HINT if owned else k.GOLD)
+	for word in [name_lbl,info_lbl,sub_lbl]:
+		word.add_theme_color_override("font_outline_color",Color("050a16d8"))
+		word.add_theme_constant_override("outline_size",4)
+	# 左下方操作鍵
+	var act_row=k.line(k.column(Rect2(free.position.x,free.end.y-50.,free.size.x,50.),0),8)
+	var btn_sz=13 if free.size.x<310. else 14
+	if mine:
+		k.key(act_row,t("改裝","Tune"),tuning,"main",btn_sz,48)
+		k.key(act_row,t("外觀","Looks"),begin_kit.bind(id),"plain",btn_sz,48)
+		k.key(act_row,t("貼紙","Decals"),paint_editor,"plain",btn_sz,48)
+		k.key(act_row,t("圖鑑","Index"),func():g.atlas.open(g,id),"plain",btn_sz,48)
+	elif owned:
+		k.key(act_row,t("開這台","Drive"),func():
+			g.sound.play("car_door")
+			g.act({"op":"drive","id":id},car_page),"main",btn_sz,48)
+		k.key(act_row,t("外觀","Looks"),begin_kit.bind(id),"plain",btn_sz,48)
+		k.key(act_row,t("圖鑑","Index"),func():g.atlas.open(g,id),"plain",btn_sz,48)
+	else:
+		k.key(act_row,t("在圖鑑細看","View in index"),func():g.atlas.open(g,id),"gold",14,48)
+	# 右側可滑車卡清單（點一下 owned 立即換車並在大畫面顯示）
+	g.roster.build_panel(r,roster_state,func(card_id):
+		roster_state.selected=card_id
+		if g.p.cars.has(card_id):
+			car_index=g.p.cars.find(card_id)
+			last_car_index=car_index
+			if card_id!=g.p.car:
+				g.sound.play("car_door")
+				g.act({"op":"drive","id":card_id},car_page)
+				return
+		car_page()
+	,car_page)
 func part_label(z):
 	if z.src=="black21":return t("SS 級 ","Class SS ")+l(g.C.black21.parts[int(str(z.model).trim_prefix("relic"))].name)
 	return t("%s 級%s","Class %s %s")%["SS+" if z.t==5 else g.C.tiers[z.t],l(g.C.slots[z.slot])]

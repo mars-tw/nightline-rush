@@ -28,6 +28,7 @@ var missions={}
 var kit=preload("res://kit.gd").new()
 var menu=preload("res://menu.gd").new()
 var yard=preload("res://yard.gd").new()
+var roster=preload("res://car_roster.gd").new()
 var tour=preload("res://tour.gd").new()
 var black=preload("res://black21.gd").new()
 var book=preload("res://driver_book.gd").new()
@@ -100,6 +101,9 @@ var msg_serial=0
 var preferences={"style":0,"response":1,"mirrored":false,"layout":1,"haptics":true}
 var drive_config=ConfigFile.new()
 var audio_on=true
+var music_vol=0.75
+var sfx_vol=1.0
+var engine_vol=1.0
 # 比賽
 var m={}
 var mode="main"
@@ -171,8 +175,11 @@ func objective(v):
 	return desc
 
 func _notification(what):
-	if what in [NOTIFICATION_APPLICATION_PAUSED,NOTIFICATION_APPLICATION_RESUMED]&&is_instance_valid(loop):
-		loop.app_pause(what==NOTIFICATION_APPLICATION_PAUSED)
+	if what==NOTIFICATION_APPLICATION_PAUSED&&is_instance_valid(loop):
+		loop.app_pause(true)
+	if what in [NOTIFICATION_APPLICATION_RESUMED,NOTIFICATION_APPLICATION_FOCUS_IN]&&is_instance_valid(loop):
+		loop.app_pause(false)
+		loop.resume_playback()
 	if what in [NOTIFICATION_APPLICATION_FOCUS_OUT,NOTIFICATION_APPLICATION_PAUSED]:
 		if erase.has("held"):erase.held=0.
 		if is_instance_valid(pad):pad.reset()
@@ -209,7 +216,7 @@ func _ready():
 		# 相容繪圖把小圖放大時不會柔化，會變成一格一格，所以介面直接用螢幕的解析度畫
 		if is_compatibility:get_window().content_scale_mode=Window.CONTENT_SCALE_MODE_CANVAS_ITEMS
 		get_window().msaa_3d=Viewport.MSAA_DISABLED
-	for part in [kit,menu,yard,tour,book]:part.init(self)
+	for part in [kit,menu,yard,roster,tour,book]:part.init(self)
 	black.g=self
 	var cl=CanvasLayer.new()
 	cl.layer=-15
@@ -237,13 +244,34 @@ func _ready():
 	get_viewport().size_changed.connect(reflow)
 	for part in [loop,sound]:add_child(part)
 	if OS.get_name() in ["iOS","Android"]:lang=0 if OS.get_locale_language().begins_with("zh") else 1
-	if drive_config.load(DRIVE_PREFS)==OK:
+	var had_cfg=drive_config.load(DRIVE_PREFS)==OK
+	if had_cfg:
 		for option in preferences:
 			var saved=drive_config.get_value("touch",option,preferences[option])
 			if typeof(saved)==typeof(preferences[option]):
 				preferences[option]=saved if saved is bool else clampi(saved,0,2)
-	var music_level=drive_config.get_value("audio","music",3)
-	loop.set_level(music_level if music_level is int else 3)
+	if !drive_config.get_value("audio","v26_migrated",false):
+		var old_music=drive_config.get_value("audio","music",3)
+		if (old_music is int&&old_music==0)||(old_music is float&&old_music<=0.001):
+			music_vol=0.0
+		else:
+			var old_v=loop.LEVELS[clampi(int(old_music),0,4)] if old_music is int else clampf(float(old_music),0.,1.)
+			music_vol=maxf(0.75,old_v)
+		sfx_vol=clampf(float(drive_config.get_value("audio","sfx_vol",1.0)),0.,1.)
+		engine_vol=clampf(float(drive_config.get_value("audio","engine_vol",1.0)),0.,1.)
+		drive_config.set_value("audio","v26_migrated",true)
+		drive_config.set_value("audio","music_vol",music_vol)
+		drive_config.set_value("audio","sfx_vol",sfx_vol)
+		drive_config.set_value("audio","engine_vol",engine_vol)
+		drive_config.set_value("audio","music",0 if music_vol<=0.001 else clampi(roundi(music_vol*4.),1,4))
+		if had_cfg:drive_config.save(DRIVE_PREFS)
+	else:
+		music_vol=clampf(float(drive_config.get_value("audio","music_vol",0.75)),0.,1.)
+		sfx_vol=clampf(float(drive_config.get_value("audio","sfx_vol",1.0)),0.,1.)
+		engine_vol=clampf(float(drive_config.get_value("audio","engine_vol",1.0)),0.,1.)
+	loop.set_volume(music_vol)
+	sound.set_volumes(sfx_vol,engine_vol)
+	roster.sort_mode=clampi(int(drive_config.get_value("garage","sort",0)),0,roster.SORTS.size()-1)
 	audio_on=drive_config.get_value("audio","on",true)!=false
 	AudioServer.set_bus_mute(0,!audio_on)
 	if FileAccess.file_exists("user://lang.txt"):lang=int(FileAccess.get_file_as_string("user://lang.txt"))%2
@@ -502,8 +530,10 @@ func setup_audio():
 	# 引擎、雨、配樂和撞擊一起響時總音量會超過上限，最後擋一道
 	if AudioServer.get_bus_effect_count(0)==0:
 		var guard=AudioEffectHardLimiter.new()
-		guard.ceiling_db=-1.
+		guard.ceiling_db=-1.2
 		AudioServer.add_bus_effect(0,guard)
+	sound.set_volumes(sfx_vol,engine_vol)
+	loop.set_volume(music_vol)
 	if current!="race":loop.play_cue(loop.GARAGE)
 func quiet():sound.quiet()
 
@@ -608,6 +638,7 @@ func clear(page,black_apex=false):
 		else:sound.quiet()
 	if page!="race"&&page!="soundtrack"&&audio_ready:
 		loop.play_cue(loop.XUAN if black_apex||page=="apex" else loop.GARAGE)
+	if audio_ready:loop.resume_playback()
 	for n in ui.get_children():
 		ui.remove_child(n)
 		n.queue_free()
@@ -615,7 +646,6 @@ func clear(page,black_apex=false):
 	backdrop.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	if page!="race":
 		first_race_frame=false
-		quiet()
 		scene_view.material=null
 		show_world(page in STAGE)
 		backdrop.texture=PORT
@@ -834,6 +864,27 @@ func toggle_audio():
 	AudioServer.set_bus_mute(0,!audio_on)
 	drive_config.set_value("audio","on",audio_on)
 	if drive_config.save(DRIVE_PREFS)!=OK:push_warning("Unable to save audio setting")
+func save_audio_vols():
+	drive_config.set_value("audio","v26_migrated",true)
+	drive_config.set_value("audio","music_vol",music_vol)
+	drive_config.set_value("audio","sfx_vol",sfx_vol)
+	drive_config.set_value("audio","engine_vol",engine_vol)
+	drive_config.set_value("audio","music",loop.level)
+	if !replaying&&drive_config.save(DRIVE_PREFS)!=OK:push_warning("Unable to save audio volumes")
+func set_music_vol(v:float,save=true):
+	music_vol=clampf(v,0.,1.)
+	loop.set_volume(music_vol)
+	if save:save_audio_vols()
+func set_sfx_vol(v:float,save=true):
+	sfx_vol=clampf(v,0.,1.)
+	sound.set_volumes(sfx_vol,engine_vol)
+	sound.preview_sfx()
+	if save:save_audio_vols()
+func set_engine_vol(v:float,save=true):
+	engine_vol=clampf(v,0.,1.)
+	sound.set_volumes(sfx_vol,engine_vol)
+	sound.preview_engine()
+	if save:save_audio_vols()
 
 # ---- 下一場是哪一場。首頁的「繼續」和打完的「下一場」都問這裡 ----
 func next_up():
@@ -936,14 +987,54 @@ func new_sheet():
 	sheet.add_child(v)
 	return v
 func pause_sheet():
-	var v=new_sheet()
-	kit.say(v,tr2("暫停","Paused"),26,WHITE,1)
-	kit.say(v,(objective(m) if m.has("challenge") else (goal_done() if goal_met(pos[player]) else goal(m.goal))) if !black.running else black.objective(),14,HINT,1)
-	kit.key(v,tr2("繼續","Resume"),resume_race,"main",20,58)
-	kit.key(v,tr2("重跑這場","Restart race"),again,"plain",17,50)
-	var gap=Control.new();gap.custom_minimum_size=Vector2(0,6);v.add_child(gap)
-	kit.key(v,tr2("離開","Leave"),leave_sheet,"danger",17,50)
-	if is_new():kit.key(v,tr2("我有備份碼","I have a backup code"),func():leave_race();menu.backup(),"plain",15)
+	hold_taps()
+	if is_instance_valid(sheet):sheet.queue_free()
+	sheet=Control.new()
+	sheet.size=kit.size
+	sheet.mouse_filter=Control.MOUSE_FILTER_STOP
+	sheet.z_index=10
+	ui.add_child(sheet)
+	block(-4,-4,kit.size.x+8,kit.size.y+8,Color("050a14d9"),sheet)
+	var avail=kit.right()-kit.left()
+	var wide=avail>=580.
+	var total_w=minf(680.,avail) if wide else minf(360.,avail)
+	var area=Rect2((kit.size.x-total_w)*.5,kit.safe.y+8,total_w,kit.bottom()-kit.safe.y-8)
+	var host:Control
+	if wide:
+		var h=HBoxContainer.new()
+		h.add_theme_constant_override("separation",16)
+		h.alignment=BoxContainer.ALIGNMENT_CENTER
+		h.position=area.position;h.size=area.size
+		sheet.add_child(h)
+		var left=VBoxContainer.new()
+		left.add_theme_constant_override("separation",8)
+		left.alignment=BoxContainer.ALIGNMENT_CENTER
+		left.size_flags_horizontal=Control.SIZE_EXPAND_FILL
+		h.add_child(left)
+		var right=VBoxContainer.new()
+		right.add_theme_constant_override("separation",8)
+		right.alignment=BoxContainer.ALIGNMENT_CENTER
+		right.size_flags_horizontal=Control.SIZE_EXPAND_FILL
+		h.add_child(right)
+		host=left
+		kit.volume_panel(right,tr2("音量","Volume"))
+	else:
+		var s=ScrollContainer.new()
+		s.horizontal_scroll_mode=ScrollContainer.SCROLL_MODE_DISABLED
+		s.position=area.position;s.size=area.size
+		sheet.add_child(s)
+		var v=VBoxContainer.new()
+		v.add_theme_constant_override("separation",8)
+		v.size_flags_horizontal=Control.SIZE_EXPAND_FILL
+		s.add_child(v)
+		host=v
+	kit.say(host,tr2("暫停","Paused"),24,WHITE,1)
+	kit.say(host,(objective(m) if m.has("challenge") else (goal_done() if goal_met(pos[player]) else goal(m.goal))) if !black.running else black.objective(),14,HINT,1)
+	kit.key(host,tr2("繼續","Resume"),resume_race,"main",19,52)
+	kit.key(host,tr2("重跑這場","Restart race"),again,"plain",16,48)
+	kit.key(host,tr2("離開","Leave"),leave_sheet,"danger",16,48)
+	if is_new():kit.key(host,tr2("我有備份碼","I have a backup code"),func():leave_race();menu.backup(),"plain",15,48)
+	if !wide:kit.volume_panel(host,tr2("音量","Volume"))
 func leave_sheet():
 	var v=new_sheet()
 	kit.say(v,tr2("要離開這場嗎？","Leave this race?"),22,WHITE,1)
@@ -1098,6 +1189,7 @@ func _process(dt):
 	if current.begins_with("bp_"):black.advance(dt)
 	if current in ["erase","confirm"]:menu.erase_tick(dt)
 	if fetching.size():unpack_stock()
+	roster.step_thumbs()
 	if current=="home":
 		watch_home(dt);watch_compat(dt)
 	if current=="drive_settings"&&pad:pad.sample(dt,50.,75.,1,-1.)
@@ -1370,6 +1462,10 @@ func take_mail(msg):
 			if current=="ad_loading":yard.present_reward()
 			elif current=="pool":yard.show_pool()
 		"adDismissed":loop.ad_pause(false)
+		"audioPause":loop.app_pause(true)
+		"audioResume":
+			loop.app_pause(false)
+			loop.resume_playback()
 		"adUnavailable":
 			loop.ad_pause(false)
 			ad_loading=false

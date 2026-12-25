@@ -9,11 +9,16 @@ const ENGINE := {
 	"street": {"layers": ["engine_low", "engine_mid", "engine_high"], "hz": [27.4, 233.0], "lo": [33.0, 57.0], "hi": [80.0, 113.0]},
 	"top": {"layers": ["top_low", "top_mid", "top_high"], "hz": [50.0, 467.0], "lo": [75.0, 110.0], "hi": [170.0, 230.0]}}
 const LOOPS := ["engine_low", "engine_mid", "engine_high", "top_low", "top_mid", "top_high", "drift_loop", "road_wet", "wind_fast", "scrape_loop", "rain", "rain_roof"]
+const ENGINE_LOOPS := ["engine_low", "engine_mid", "engine_high", "top_low", "top_mid", "top_high"]
+const ENGINE_SFX := ["engine_start", "top_start", "backfire", "shift_up", "shift_down"]
 const STEP := [0.34, 0.67, 0.98]                                                    # 甩尾蓄力三段
 var wet := 1.0                                                                       # 0 乾地、1 大雨：雨聲、水聲、雷照這個
 var grade := "street"; var engine_db := -4.0; var tune := 1.0                                              # tune：每台車不同，0.9～1.15
-var _set := {}; var _s := {}; var _loop := {}; var _last := {}; var _when := {}; var _busy := {}
+var sfx_vol := 1.0
+var engine_vol := 1.0
+var _set := {}; var _s := {}; var _loop := {}; var _base_v := {}; var _last := {}; var _when := {}; var _busy := {}
 var _gear := 1; var _stage := 0; var _skid := false; var _exit := 0.0; var _impact := 0.0; var _rub := 0.0; var _count := 9; var _thunder := 0.0; var _held := false
+var _preview_at := {"sfx": -9.0, "engine": -9.0}
 
 func load_set(dir: String) -> void:
 	_set = JSON.parse_string(FileAccess.get_file_as_string(dir + "/audio.json"))
@@ -22,13 +27,39 @@ func load_set(dir: String) -> void:
 		for f: String in _set.sfx[n].files: _s[n].append(load(dir + "/" + f))
 	for n: String in LOOPS:
 		var st := (load(dir + "/" + n + ".ogg") as AudioStreamOggVorbis).duplicate() as AudioStreamOggVorbis; st.loop = true
-		var p := AudioStreamPlayer.new(); p.stream = st; p.volume_db = -80.0; add_child(p); _loop[n] = p
+		var p := AudioStreamPlayer.new(); p.stream = st; p.volume_db = -80.0; add_child(p); _loop[n] = p; _base_v[n] = 0.0
+
+func set_volumes(sfx_v: float, eng_v: float) -> void:
+	sfx_vol = clampf(sfx_v, 0.0, 1.0)
+	engine_vol = clampf(eng_v, 0.0, 1.0)
+	for n: String in _loop:
+		var scale := engine_vol if n in ENGINE_LOOPS else sfx_vol
+		var p: AudioStreamPlayer = _loop[n]
+		p.volume_db = linear_to_db(maxf(float(_base_v.get(n, 0.0)) * scale, 0.0001))
+
+func preview_sfx() -> void:
+	if sfx_vol <= 0.001 or _s.is_empty(): return
+	var now := Time.get_ticks_msec() / 1000.0
+	if now - float(_preview_at.sfx) < 0.14: return
+	_preview_at.sfx = now
+	play("ui_confirm", -4.0)
+
+func preview_engine() -> void:
+	if engine_vol <= 0.001 or _s.is_empty(): return
+	var now := Time.get_ticks_msec() / 1000.0
+	if now - float(_preview_at.engine) < 0.22: return
+	_preview_at.engine = now
+	play("top_start" if grade == "top" else "engine_start", -4.0)
 
 func _level(n: String, v: float, pitch := 1.0) -> void:
-	var p: AudioStreamPlayer = _loop[n]; p.volume_db = linear_to_db(maxf(v, 0.0001)); p.pitch_scale = clampf(pitch, 0.4, 3.0)
+	_base_v[n] = v
+	var scale := engine_vol if n in ENGINE_LOOPS else sfx_vol
+	var p: AudioStreamPlayer = _loop[n]; p.volume_db = linear_to_db(maxf(v * scale, 0.0001)); p.pitch_scale = clampf(pitch, 0.4, 3.0)
 
 func quiet() -> void:
-	for n: String in _loop: _loop[n].stop()
+	for n: String in _loop:
+		_loop[n].stop()
+		_base_v[n] = 0.0
 func garage() -> void:
 	if _loop.is_empty() or _loop.rain_roof.playing: return
 	quiet(); _loop.rain_roof.play(); _level("rain_roof", 0.22)                          # 選單有配樂，雨打屋頂只當底
@@ -87,11 +118,13 @@ func contact(side: bool) -> void: play("crash_light" if side else "crash_heavy",
 
 func play(n: String, db := 0.0) -> void:
 	if not _s.has(n): return
+	var scale := engine_vol if n in ENGINE_SFX else sfx_vol
+	if scale <= 0.001: return
 	var e: Dictionary = _set.sfx[n]; var now := Time.get_ticks_msec() / 1000.0; var on: Array = _busy.get_or_add(n, [])
 	if now - float(_when.get(n, -9.0)) < float(e.gap): return
 	_when[n] = now
 	if on.size() >= int(e.voices): var old: AudioStreamPlayer = on.pop_front(); old.queue_free()
 	var k: int = _s[n].size(); var i := randi() % k
 	if k > 1 and i == int(_last.get(n, -1)): i = (i + 1 + randi() % (k - 1)) % k
-	_last[n] = i; var p := AudioStreamPlayer.new(); p.stream = _s[n][i]; p.volume_db = db - randf() * float(e.gain); p.pitch_scale = 1.0 + randf_range(-1.0, 1.0) * float(e.pitch)
+	_last[n] = i; var p := AudioStreamPlayer.new(); p.stream = _s[n][i]; p.volume_db = db + linear_to_db(scale) - randf() * float(e.gain); p.pitch_scale = 1.0 + randf_range(-1.0, 1.0) * float(e.pitch)
 	add_child(p); on.append(p); p.finished.connect(func() -> void: on.erase(p); p.queue_free()); p.play()

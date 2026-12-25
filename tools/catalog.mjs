@@ -76,7 +76,8 @@ function mission(id,kind,ch,stage,title,goal,extras={}){
 for(let ch=0;ch<8;ch++)for(const t of (ch>=2&&ch<=5?[0,1,2]:[-1]))for(let j=0;j<10;j++){
  const [z,e]=storyline[ch],idx=ch*10+j+1
  const goal=t>=0&&[1,4,6].includes(j)?['drift','boost','clean'][t]:goals[j]
- mission('m'+pad(idx)+(t<0?'':'abc'[t]),'main',ch,j,[z+' · '+stages[j],e+' · '+stageEN[j]],goal,{team:t,order:idx,...(j===8?{rivals:[[1,2,4,5,6,7,8,9][ch]]}:{})})
+ const early=idx<=12?{length:2200+(idx-1)*45}:{}
+ mission('m'+pad(idx)+(t<0?'':'abc'[t]),'main',ch,j,[z+' · '+stages[j],e+' · '+stageEN[j]],goal,{team:t,order:idx,...early,...(j===8?{rivals:[[1,2,4,5,6,7,8,9][ch]]}:{})})
 }
 const xz=split('黑金邀請函|無聲的追逐|毒蛇的陷阱|燃燒的直線|女王的山道|王者的領域|遺失的測試紀錄|黑手團六車決戰|十年前的紀錄|最後的車庫|帝王試駕|零號之巔')
 const xe=split('Black invitation|Silent pursuit|Viper trap|Burning straight|Queen of the pass|King territory|Lost test log|Black Apex grid|Ten years ago|Last garage|Emperor trial|Summit zero')

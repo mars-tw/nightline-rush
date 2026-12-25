@@ -533,6 +533,84 @@ func progress(parent,part,color=LIME):
 	b.mouse_filter=Control.MOUSE_FILTER_IGNORE
 	parent.add_child(b)
 	return b
+class VolumeSlider extends Control:
+	const BAR=preload("res://art/ui/bar.png")
+	const BAR_ON=preload("res://art/ui/bar_on.png")
+	const KNOB=preload("res://art/ui/knob.png")
+	const KNOB_ON=preload("res://art/ui/knob_on.png")
+	const PAD=18.
+	var value=0.75
+	var accent=Color("d5fa43")
+	var dragging=false
+	var finger=-1
+	var on_change:Callable
+	func _ready():
+		texture_filter=TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
+		mouse_filter=MOUSE_FILTER_STOP
+		custom_minimum_size=Vector2(120,48)
+		size_flags_horizontal=SIZE_EXPAND_FILL
+	func _draw():
+		var w=maxf(1.,size.x-PAD*2.)
+		var cy=size.y*.5
+		var cells=clampi(roundi(w/7.),8,32)
+		var lit=clampf(value,0.,1.)
+		draw_texture_rect_region(BAR,Rect2(PAD,cy-5.,w,10.),Rect2(0,0,cells*20.,24))
+		if lit>0.005:
+			var fw=w*lit
+			draw_texture_rect_region(BAR_ON,Rect2(PAD,cy-5.,fw,10.),Rect2(0,0,maxf(6.,cells*lit*20.),24),accent)
+		var kx=PAD+w*lit
+		var ks=30. if dragging else 26.
+		draw_texture_rect(KNOB_ON if dragging else KNOB,Rect2(kx-ks*.5,cy-ks*.5,ks,ks),false,accent if dragging else Color.WHITE)
+	func _apply(local_x:float,final:bool):
+		var w=maxf(1.,size.x-PAD*2.)
+		var next=clampf((local_x-PAD)/w,0.,1.)
+		if next<0.02:next=0.
+		elif next>0.98:next=1.
+		value=next
+		set_meta("value",value)
+		queue_redraw()
+		if on_change.is_valid():on_change.call(value,final)
+	func _gui_input(e):
+		if e is InputEventScreenTouch:
+			if e.pressed&&finger<0:
+				finger=e.index;dragging=true;_apply(e.position.x,false);accept_event()
+			elif !e.pressed&&e.index==finger:
+				finger=-1;dragging=false;_apply(e.position.x,true);accept_event()
+		elif e is InputEventScreenDrag&&e.index==finger:
+			_apply(e.position.x,false);accept_event()
+		elif e is InputEventMouseButton&&e.button_index==MOUSE_BUTTON_LEFT:
+			if e.pressed:
+				dragging=true;_apply(e.position.x,false);accept_event()
+			elif dragging:
+				dragging=false;_apply(e.position.x,true);accept_event()
+		elif e is InputEventMouseMotion&&dragging&&(e.button_mask&MOUSE_BUTTON_MASK_LEFT)!=0:
+			_apply(e.position.x,false);accept_event()
+func volume_slider(parent,title,key,val,accent,cb):
+	var h=line(parent,8)
+	h.alignment=BoxContainer.ALIGNMENT_CENTER
+	var name_lbl=tag(h,title,15,WHITE)
+	name_lbl.custom_minimum_size=Vector2(62 if g.lang else 44,48)
+	var s=VolumeSlider.new()
+	s.value=clampf(val,0.,1.)
+	s.accent=accent
+	s.set_meta("slider",key)
+	s.set_meta("say",title)
+	s.set_meta("value",s.value)
+	h.add_child(s)
+	var pct=tag(h,g.tr2("關","Off") if val<=0.005 else "%d%%"%roundi(val*100.),14,HINT if val<=0.005 else accent,2)
+	pct.custom_minimum_size=Vector2(48,48)
+	s.on_change=func(v,final):
+		pct.text=g.latin(g.tr2("關","Off") if v<=0.005 else "%d%%"%roundi(v*100.))
+		pct.add_theme_color_override("font_color",HINT if v<=0.005 else accent)
+		cb.call(v,final)
+	return s
+func volume_panel(parent,title=""):
+	var box=panel(parent,4,DEEP,Color("677c9850"),12)
+	if title!="":say(box,title,15,HINT)
+	volume_slider(box,g.tr2("音樂","Music"),"music",g.music_vol,LIME,g.set_music_vol)
+	volume_slider(box,g.tr2("音效","SFX"),"sfx",g.sfx_vol,AQUA,g.set_sfx_vol)
+	volume_slider(box,g.tr2("引擎","Engine"),"engine",g.engine_vol,GOLD,g.set_engine_vol)
+	return box
 # 賽道圖。彎道照 server/arcade.mjs 的 design() 算，和真正開的那一場一樣。
 const NIGHT_SEEDS=[3702,7408,9690,12402,13807,14422,15043,16024,17093]
 func bends(track,seed_value,length):

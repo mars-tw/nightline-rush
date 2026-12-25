@@ -467,9 +467,10 @@ func settings():
 	g.clear("settings")
 	k.frame(t("設定","Settings"),g.home)
 	var box=k.scroll(null,k.GAP,k.body)
+	k.volume_panel(box)
 	var rows=k.grid(box,3 if k.body.size.x>820 else 2)
 	k.key(rows,t("聲音：","Sound: ")+(t("開","On") if g.audio_on else t("關","Off")),func():g.toggle_audio();settings())
-	k.key(rows,t("配樂與音量","Music"),music_room)
+	k.key(rows,t("試聽配樂","Music tracks"),music_room)
 	k.key(rows,t("觸控設定","Touch controls"),drive_settings)
 	k.key(rows,t("Language：English","語言：繁體中文"),g.language)
 	k.key(rows,t("備份碼，換手機用","Backup code"),backup)
@@ -505,18 +506,13 @@ func journal():
 		k.say(v,"%d   "%(i+1)+(l(g.C.endings[i]) if ok else t("還沒走到","Not reached")),15,k.GOLD if ok else k.HINT)
 func music_room():
 	g.clear("soundtrack")
-	k.frame(t("配樂與音量","Music"),settings)
+	k.frame(t("試聽配樂","Music tracks"),settings)
 	var uses=[t("選車與改裝","Garage"),t("山道與海崖","Mountain passes"),t("港區與市街","Port and city"),t("軒割與黑峰島","Xuan and Black Apex")]
 	var box=k.scroll(null,k.GAP,k.body)
-	k.say(box,t("音量","Volume"),15,k.HINT)
-	k.tabs(box,[t("關","Off"),"25%","50%","75%","100%"],g.loop.level,func(i):
-		g.loop.set_level(i)
-		g.drive_config.set_value("audio","music",g.loop.level)
-		if g.drive_config.save(g.DRIVE_PREFS)!=OK:push_warning("Unable to save music volume")
-		music_room())
+	k.volume_slider(k.panel(box,4,k.DEEP,Color("677c9850"),12),t("音樂","Music"),"music",g.music_vol,k.LIME,g.set_music_vol)
 	k.say(box,t("點一下曲名就能試聽。","Tap a track to listen.") if g.audio_on else t("聲音關著，先到設定打開。","Sound is off. Turn it on in Settings."),14,k.HINT)
 	var list=k.grid(box,2)
-	for i in 4:k.card(list,l(g.loop.NAMES[i]),uses[i],func():g.loop.play_cue(i,false,true);music_room(),k.LIME if i==g.loop.selected else k.AQUA,t("播放中","Playing") if i==g.loop.selected&&g.audio_on&&g.loop.level>0 else "","on" if i==g.loop.selected else "plain")
+	for i in 4:k.card(list,l(g.loop.NAMES[i]),uses[i],func():g.loop.play_cue(i,false,true);music_room(),k.LIME if i==g.loop.selected else k.AQUA,t("播放中","Playing") if i==g.loop.selected&&g.audio_on&&g.music_vol>0.001 else "","on" if i==g.loop.selected else "plain")
 func tune(field):
 	if g.preferences[field] is bool:g.preferences[field]=!g.preferences[field]
 	else:g.preferences[field]=(g.preferences[field]+1)%3

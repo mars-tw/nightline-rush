@@ -11,7 +11,7 @@ const ad=JSON.parse(readFileSync('store/admob.json'))
 const plist=read('NightlineRush/NightlineRush-Info.plist')
 const swift=read('NightlineRush/dummy.swift')
 assert.match(pb,/PRODUCT_BUNDLE_IDENTIFIER = org.example.nightlinerush;/)
-assert.match(pb,/MARKETING_VERSION = 1\.0\.1;/)
+assert.match(pb,/MARKETING_VERSION = 1\.0\.2;/)
 const phase=pb.match(/isa = PBXSourcesBuildPhase;[^}]*/)[0]
 for(const name of ['dummy.swift','dummy.cpp']){
  const record=pb.split('\n').find(x=>x.includes(name+' in Sources')&&x.includes('isa = PBXBuildFile'))

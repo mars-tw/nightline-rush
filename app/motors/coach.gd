@@ -118,6 +118,9 @@ static func coat(key:String,c:Dictionary,studio:bool):
 			}
 			uniform vec3 pigment : source_color;
 			uniform float lamp;
+			uniform bool is_tail=false;
+			uniform sampler2D tail_map:source_color,filter_linear_mipmap,repeat_disable;
+			uniform sampler2D tail_nrm:filter_linear_mipmap,repeat_disable;
 			uniform vec3 horizon=vec3(.55,.5,3.8);
 			uniform sampler2D studio:source_color,filter_linear_mipmap;
 			uniform float gloss;
@@ -129,13 +132,24 @@ static func coat(key:String,c:Dictionary,studio:bool):
 				float u=horizon.y+atan(r.x,-r.z)/horizon.z;
 				vec3 env=texture(studio,vec2(1.-abs(mod(u,2.)-1.),clamp(horizon.x-.58*r.y,.01,.98))).rgb;
 				vec3 light=vec3(.36,.41,.51)*(.43+max(0.,n.y));
-				ALBEDO=marked_paint(wrap_ink(pigment,fitpos),fitpos)*(light+.09+lamp)+(env*.55+vec3(.13,.21,.32)*rim*rim)*gloss*gloss;
+				vec3 paint_col=marked_paint(wrap_ink(pigment,fitpos),fitpos)*(light+.09+lamp)+(env*.55+vec3(.13,.21,.32)*rim*rim)*gloss*gloss;
+				if(is_tail){
+					vec4 td=texture(tail_map,UV);
+					vec4 tr=texture(tail_nrm,UV);
+					vec3 det=td.rgb*(light+.22)+env*.18*tr.a;
+					det=mix(det,td.rgb*vec3(1.2,.35,.35)*1.45+vec3(.25,.05,.02),tr.b);
+					ALBEDO=mix(det,paint_col*clamp(td.r*1.4,.2,1.),smoothstep(.35,.65,td.a));
+				}else ALBEDO=paint_col;
 			}"""
 		out.shader=compat_shader
 		if key=="paint":film_on(out,c)
+		if tail:
+			out.set_shader_parameter("is_tail",true)
+			out.set_shader_parameter("tail_map",load("res://motors/tail24/"+c.id+"_map.png"))
+			out.set_shader_parameter("tail_nrm",load("res://motors/tail24/"+c.id+"_nrm.png"))
 		out.set_shader_parameter("studio",load("res://art/garage.png" if studio else "res://art/harbor.png"))
 		out.set_shader_parameter("gloss",vals[1])
-		out.set_shader_parameter("pigment",Color(vals[0]))
+		out.set_shader_parameter("pigment",Color("d9180c") if !studio&&c.id=="c01"&&key=="paint"&&int(c.get("fit",[0])[0])==0 else Color(vals[0]))
 		out.set_shader_parameter("lamp",vals[3] if vals.size()>3 else 0.)
 		return out
 	out.shader=PAINT

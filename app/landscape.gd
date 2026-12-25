@@ -257,13 +257,13 @@ func stretch(hwy,d,s,a,b,r,t,f,tunnel,random):
 		mountain(d,s,a,b,r,t,f,random)
 		if posmod(d,300)<100:cliff(d,s,a,b,r,t,f,random)
 		else:cedars(hwy,d,s,a,r,f)
+	elif street:street.stretch(self,hwy,d,s,a,b,r,t)
 	elif kind==14:midnight(hwy,d,s,a,b,r,t,f,random)
 	elif forested:mountain(d,s,a,b,r,t,f,random)
 	elif kind in [2,5,9,12,15]:
 		if s<0:cliff(d,s,a,b,r,t,f,random)
 		else:ocean(s,a,b,r,t)
 	elif kind==11:port(hwy,d,s,a,b,r,t,f,random)
-	elif street:street.stretch(self,hwy,d,s,a,b,r,t)
 	else:city(d,s,a,r,f,random)
 
 # Cable-stayed bridge. Use the actual road anchors so the cables end at the parapet.

@@ -1,12 +1,12 @@
 {
- "note": "Street scenery, tail panels, exhaust flame, wheel blur and replacement skylines for version 24. Facade, shopfront, sign, sky, flame and tail artwork started as images generated with Google Gemini and Flow (Nano Banana 3 and 2.1). Geometry, atlas layout, normal maps, signs placement and compositing are original work in Blender 5.2 and Python.",
+ "note": "Street scenery (Keelung and Taipei), 12 main car tail panels, exhaust flame, wheel blur and replacement skylines for version 24. Keelung facades, shopfronts, signs, sky, flame, Kestrel R tail, and Taipei curtain-wall/mixed-use facades and 15 Taipei signs (including Chaobo braised pork rice) started as images generated with Google image models. Taipei storefronts, elevated viaduct, Taipei night skyline composition, the remaining 11 main car tails (c02-c10, boss5, zero), geometry, atlas layout, normal maps, signs placement and compositing are original work in Blender 5.2 Cycles and Python.",
  "files": {
   "app/street24/keelung.png": {
    "from": [
     "facade A to F",
     "side wall",
     "shopfronts",
-    "signs 1 and 2",
+    "signs 1 and 2 (h5 replaced with Chaobo sign)",
     "roof and arcade objects"
    ],
    "generator": "Nano Banana 3 (signs 2: Nano Banana 2.1)",
@@ -18,6 +18,26 @@
    ],
    "generator": "Nano Banana 2.1",
    "work": "container cranes taken from the project's own dock panorama"
+  },
+  "app/street24/taipei.png": {
+   "from": [
+    "Taipei glass curtain wall facade A",
+    "Taipei mixed-use facade C",
+    "15 verified Taipei shop signs",
+    "Blender Cycles modern Taipei storefronts with bright white convenience stores",
+    "precast concrete and urban paving"
+   ],
+   "generator": "Google image model (facades A/C and signs) + Blender 5.2 Cycles (storefronts)",
+   "work": "cut, relit, cleaned brand-free sign borders, packed into one 4096 atlas with baked shading"
+  },
+  "app/street24/taipei_sky.png": {
+   "from": [
+    "midnight cloud sky",
+    "Taipei facade skyline silhouettes",
+    "original Blender twin-blade tower"
+   ],
+   "generator": "Blender 5.2 and Python compositing",
+   "work": "multi-layer misty Taipei night skyline with original twin-blade tower, no real landmarks"
   },
   "app/street24/jet.png": {
    "from": [
@@ -36,12 +56,17 @@
   "app/data/street24.json": {
    "from": [],
    "generator": "none",
-   "work": "house order, sign slots and atlas positions"
+   "work": "house order, sign slots, viaduct parameters and atlas positions for Keelung (0) and Taipei (14)"
   },
   "app/data/street24_keelung.bin": {
    "from": [],
    "generator": "none",
-   "work": "quads of the modelled houses: position, UV, baked colour"
+   "work": "quads of the modelled Keelung houses and container cranes: position, UV, baked colour"
+  },
+  "app/data/street24_taipei.bin": {
+   "from": [],
+   "generator": "none",
+   "work": "quads of the modelled Taipei glass/mixed-use buildings and no-logo elevated viaduct: position, UV, baked colour"
   },
   "app/motors/tail24/c01_map.png": {
    "from": [
@@ -63,6 +88,13 @@
    ],
    "generator": "none",
    "work": "rear panel remodelled for the new tail maps"
+  },
+  "app/motors/tail24/c02..c10,boss5,zero": {
+   "from": [
+    "the project's own race bodies (c02-c10, boss5, zero)"
+   ],
+   "generator": "none (Blender 5.2 Cycles)",
+   "work": "11 unique sculpted rear fascias (distinct taillights, exhausts, carbon diffusers and grilles) with matched orthographic PBR colour/mask and relief/emission/gloss maps"
   },
   "app/art/garage.png": {
    "from": [

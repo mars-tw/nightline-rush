@@ -20,6 +20,9 @@ var waiting=[]
 var paving=[]
 var masts=[]
 var crane_at={-1:-30.,1:60.}
+var viaducts=[]
+var v_at=16.
+var cross_at=220.
 var todo=[]
 var pattern=PackedInt32Array()
 var bag=[]
@@ -82,7 +85,10 @@ func stand(hwy,key,d,s,off,lift,near,front):
 func stretch(vista,hwy,d,s,a,b,r,t):
 	var y=Vector3.UP
 	var view=open_view(d,s)
-	var edge=20. if view else 18.4
+	var via=bool(info.get("viaduct",false))
+	var base_edge=float(info.get("edge",18.4))
+	if via&&s>0:base_edge=maxf(base_edge,24.5)
+	var edge=20. if view else base_edge
 	# 人行道一路鋪到護欄外側，不留黑縫
 	# 彎道的路面是斜的，人行道從護欄邊慢慢抬回水平，跟店面同高
 	var fa=Vector3(r.x,0.,r.z).normalized()*s;var fb=Vector3(t.x,0.,t.z).normalized()*s
@@ -95,7 +101,29 @@ func stretch(vista,hwy,d,s,a,b,r,t):
 		hwy.plane(a+fa*20.+y*-.05,b+fb*20.+y*-.05,b+fb*20.+y*-9.,a+fa*20.+y*-9.,Color("141a28"),Color("080b14"))
 		vista.beam(a+fa*19.6+y*.95,b+fb*19.6+y*.95,.05,Color("7f90a3"))
 		vista.beam(a+fa*19.6,a+fa*19.6+y*.95,.05,Color("7f90a3"))
-	else:hwy.plane(a+fa*18.3+y*-.12,a+fa*46.+y*-1.6,b+fb*46.+y*-1.6,b+fb*18.3+y*-.12,Color("0f131e"),Color("0f131e"))
+	else:hwy.plane(a+fa*(edge-.1)+y*-.12,a+fa*(edge+28.)+y*-1.6,b+fb*(edge+28.)+y*-1.6,b+fb*(edge-.1)+y*-.12,Color("0f131e"),Color("0f131e"))
+	if via&&s>0&&!hwy.underground(d)&&!hwy.underground(d+32.):
+		if d>=v_at:
+			var vm=v_at+16.
+			v_at+=32.
+			var vside=hwy.right(vm);vside.y=0.
+			var vz=vside.normalized()
+			var vx=Vector3.UP.cross(vz).normalized()
+			var vo=hwy.center(vm)+vz*14.6
+			for step in 3:
+				var least=minf(gap(hwy,vo-vx*14.,vm),minf(gap(hwy,vo,vm),gap(hwy,vo+vx*14.,vm)))
+				if least>=13.6:break
+				vo+=vz*(13.6-least+.25)
+			vo.y=hwy.center(vm).y
+			viaducts.append(["viaduct_0",Transform3D(Basis(vx,Vector3.UP,vz),vo),1])
+		if d>=cross_at&&!hwy.underground(cross_at+16.):
+			var cm=cross_at
+			cross_at+=340.
+			var cside=hwy.right(cm);cside.y=0.
+			var cz=cside.normalized()
+			var cx=Vector3.UP.cross(cz).normalized()
+			var co=hwy.center(cm)
+			viaducts.append(["viaduct_cross",Transform3D(Basis(cx,Vector3.UP,cz),co),0])
 	if info.get("harbour",false)&&!hwy.underground(d)&&d>=crane_at[s]:
 		crane_at[s]=d+140.
 		var side=hwy.right(d);side.y=0.
@@ -111,6 +139,8 @@ func stretch(vista,hwy,d,s,a,b,r,t):
 	if upto[s]<d-3.:upto[s]=d+6.
 	if back[s]<d-30.:back[s]=d
 	if view:upto[s]=maxf(upto[s],d+4.4)
+	var base_off=float(info.get("setback",13.4))+(6.2 if (via&&s>0) else 0.)
+	var base_near=float(info.get("near",13.2))+(6.2 if (via&&s>0) else 0.)
 	while upto[s]<d+4.:
 		var row=order[s]
 		var key=row[turn[s]%row.size()];turn[s]+=1
@@ -120,11 +150,11 @@ func stretch(vista,hwy,d,s,a,b,r,t):
 		if open_view(mid+w*.5-3.,s)&&!open_view(upto[s],s):
 			# 缺口前剩下的空間放不下整棟，就換矮的
 			key=info.low[turn[s]%info.low.size()];w=float(info.houses[key].w);mid=upto[s]+w*.5
-		var at=stand(hwy,key,mid,s,13.4+[0.,1.9,.4,3.6,0.,2.6,.8][turn[s]%7],.02,13.2,true)
+		var at=stand(hwy,key,mid,s,base_off+[0.,1.9,.4,3.6,0.,2.6,.8][turn[s]%7],.02,base_near,true)
 		var e=maxf(nearest(hwy,at*Vector3(-w*.5*s,0.,0.),mid),nearest(hwy,at*Vector3(w*.5*s,0.,0.),mid))
 		upto[s]=maxf(e,mid+w*.3)+(5.5 if turn[s]%4==0 else .4)
 	while back[s]<d+4.:
-		if !open_view(back[s]+9.,s)&&!open_view(back[s]+22.,s)&&!open_view(back[s]-6.,s):stand(hwy,rear[int(absf(back[s]*.13)+s+1)%rear.size()],back[s]+9.,s,36.+11.*sin(back[s]),-.9,33.,false)
+		if !open_view(back[s]+9.,s)&&!open_view(back[s]+22.,s)&&!open_view(back[s]-6.,s):stand(hwy,rear[int(absf(back[s]*.13)+s+1)%rear.size()],back[s]+9.,s,(44. if via else 36.)+11.*sin(back[s]),-.9,(40. if via else 33.),false)
 		back[s]+=27.+7.*sin(back[s]*.7)
 
 func panel(o,u,v,box,tone):
@@ -171,6 +201,8 @@ func plan():
 			todo.append(["open"]);todo.append(["pave",side])
 			for at in masts:
 				if side==0||(at.basis.z.dot(waiting[0][1].basis.z)*waiting[0][3]*side>0. if waiting.size() else side>0):todo.append(["part","crane_0",at])
+			for v in viaducts:
+				if side==0||v[2]==0||v[2]==side:todo.append(["part",v[0],v[1]])
 			for i in waiting.size():
 				var item=waiting[i]
 				if side!=0&&item[3]!=side:continue
@@ -213,5 +245,5 @@ func step(parent)->bool:
 			node.visibility_range_end=LOD[job[1]][1]
 			parent.add_child(node)
 		"done":
-			waiting.clear();paving.clear();masts.clear();return true
+			waiting.clear();paving.clear();masts.clear();viaducts.clear();return true
 	return false

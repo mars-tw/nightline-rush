@@ -225,7 +225,7 @@ func launch():
 	g.training=0;g.coach=-1
 	g.m=g.missions.play0;g.mode="open";g.track=route()
 	running=true
-	send({"type":"start","index":index,"elite":elite,"job":job,"loan":loan,"first":pair[0],"second":pair[1]},g.connect_race)
+	send({"type":"start","index":index,"elite":elite,"job":job,"loan":loan,"first":pair[0],"second":pair[1],"cornerAssist":bool(g.preferences.get("corner_assist",true))},g.connect_race)
 func story():
 	var j=index%10
 	var a=db.acts[ch]

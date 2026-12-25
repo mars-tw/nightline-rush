@@ -104,7 +104,7 @@ export function makeRace(m,humans,npcs,track){
   }
  }
  if(motion===3)cfg.arcade=3
- const cars=grid.map((o,i)=>({...(arcade?dynamics():{}),i,d:-((Math.floor((grid.length-1-i)/2))*6),x:i%2?2:-2,v:0,side:0,slip:0,n:70,boost:0,drift:0,hits:0,lock:0,t:0,thrust:0,shield:0,slow:0,item:0,pick:0}))
+ const cars=grid.map((o,i)=>({...(arcade?dynamics():{}),i,d:-((Math.floor((grid.length-1-i)/2))*6),x:i%2?2:-2,v:0,side:0,slip:0,n:o.nextBoost?100:70,boost:0,drift:0,hits:0,lock:0,t:0,thrust:0,shield:0,slow:0,item:0,pick:0}))
  if(hull)for(const k of cars){
   Object.assign(k,grid[k.i].dimensions)
   k.edge=Math.min(6.42,7.43-1.035*k.half)
@@ -193,7 +193,8 @@ export function step(s,inputs=[]){
   if(k.slow>0)top*=.71
   if(u.brake)top=Math.min(top,24)
   const accel=(5.2+o.pi*.006+st[1]*.055)*(nitro?1.45:1)*(ai?.83:1)
-  k.v=clamp(k.v+clamp(top-k.v,-(u.brake?1.7:.92),accel/20),0,115)
+  const scrub=!u.brake&&!slide&&k.v>18&&Math.abs(curve)>.002?Math.min(.45,Math.max(0,force-12*grip)*.014):0
+  k.v=clamp(k.v+clamp(top-k.v,-(u.brake?1.7:.92),accel/20)-scrub,0,115)
   // Small lane assist, never a position-dependent speed bonus.
   const goal=turn*(5.7+st[2]*.026)*(slide?1.25:1)-curve*k.v*k.v*(slide?.14:.19)/grip
   k.side+=(goal-k.side)*(slide?.15+st[4]*.0003:.28)
@@ -226,8 +227,11 @@ export function order(s){
  if(s.m?.out.length)return [...s.cars.filter(k=>!s.m.out.includes(k.i)).sort((a,b)=>b.d-a.d||a.i-b.i),...s.m.out.slice().reverse().map(i=>s.cars[i])]
  return [...s.cars].sort((a,b)=>a.t&&b.t?a.t-b.t:a.t?-1:b.t?1:b.d-a.d)}
 export function result(s,i){
- const k=s.cars[i],list=order(s)
- return {...(s.m?{bp:{...s.m}}:{}),place:list.indexOf(k)+1,humanPlace:list.filter(c=>s.grid[c.i].h).indexOf(k)+1,time:+(s.m?s.m.rawTicks*.05:k.t).toFixed(3),drift:Math.floor(k.drift),hits:k.hits,boost:k.boost,track:s.cfg.track,car:s.grid[i].id,...(s.cfg.challenge?{score:Math.floor(k.score)}:{})}
+ const k=s.cars[i],list=order(s),leader=list[0]
+ const myTime=+(s.m?s.m.rawTicks*.05:k.t).toFixed(3)
+ const leadTime=leader?.t?+leader.t.toFixed(3):myTime
+ const gap=leader===k?0:+Math.max(0,myTime-leadTime).toFixed(3)
+ return {...(s.m?{bp:{...s.m}}:{}),place:list.indexOf(k)+1,humanPlace:list.filter(c=>s.grid[c.i].h).indexOf(k)+1,time:myTime,winnerTime:leadTime,gap,drift:Math.floor(k.drift),hits:k.hits,boost:k.boost,track:s.cfg.track,car:s.grid[i].id,...(s.cfg.challenge?{score:Math.floor(k.score)}:{})}
 }
 export function frame(s){
  return {type:'state',tick:s.tick,...(s.m?{black21:{...s.m,out:s.m.out.slice()}}:{}),order:order(s).map(k=>k.i),cars:s.cars.map(k=>[k.d,k.x,k.v,k.side,k.slip,k.n,k.item,k.shield,k.thrust,k.slow,k.drift,k.hits,k.boost,k.t,...(s.cfg.arcade?extraFrame(k):[]),...(s.cfg.challenge?[Math.floor(k.score),k.checkpoint,k.lastCheck,k.feedback]:[]),...(s.cfg.series?[k.bump||0]:[])].map(x=>Math.round(x*100)/100))}

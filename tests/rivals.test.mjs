@@ -43,15 +43,17 @@ test('exclusive keys: six races, first win only, no draws, replay determines the
  const pulls=draw(p,{pool:0,count:100},c,()=>.05)
  assert(!pulls.some(id=>C.cars[id]?.source==='signature'))
 })
-test('all slots survive device save and load per car without changing PI, equipment or graphics',()=>{
+test('all slots survive device save and load per car with real bodykit bonuses and isolated cars',()=>{
  let p=make();delete p.bodykits
+ const starter=p.car
  p.cars.push('c02')
- const a={op:'bodykit',id:'c01',kit:[8,3,2,1,2]}
+ const a={op:'bodykit',id:starter,kit:[8,3,2,1,2]}
  const first=deviceAction(JSON.stringify(p),a,'k',now)
  assert(!first.error)
  const saved=deviceAction(first.data,{op:'profile'},'reload',now)
- assert.deepEqual(saved.payload.p.bodykits.c01,a.kit)
- assert.deepEqual(saved.payload.setup,setup(p))
+ assert.deepEqual(saved.payload.p.bodykits[starter],a.kit)
+ assert(saved.payload.setup.pi>=setup(p).pi)
+ assert(saved.payload.setup.breakdown.kitPct>0&&saved.payload.setup.breakdown.kitSetPct>0)
  assert.deepEqual(saved.payload.p.equip,p.equip)
  assert.deepEqual(saved.payload.p.paint,p.paint)
  assert(!saved.payload.p.bodykits.c02)

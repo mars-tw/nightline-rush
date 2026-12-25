@@ -336,6 +336,10 @@ func build_panel(rect:Rect2,state:Dictionary,on_select:Callable,on_refresh:Calla
 		var status_col=k.LIME if driving else (k.AQUA if has else k.HINT)
 		k.tag(top_line,status_str,12,status_col,2)
 		var sub=g.grade(tier)+"  "+g.rating(pi)+"  "+rank_text(id)
+		if driving&&g.ctx.has("setup"):
+			var bd=g.ctx.setup.get("breakdown",{})
+			var sp=int(bd.get("stylePi",0))+int(g.ctx.setup.get("delta",0))
+			if sp>0:sub+="  +%d"%sp
 		var extra=stat_note(id)
 		if extra!="":sub+="  "+extra
 		k.say(col,sub,12,g.RANKS[tier] if has else k.HINT)

@@ -1,4 +1,5 @@
 import C from '../app/data/catalog.json' with {type:'json'}
+import {matchCode} from './codes.mjs'
 export {C}
 export const byId=Object.fromEntries(C.missions.map(m=>[m.id,m]))
 export const guard=(ok,error='invalid')=>{if(!ok)throw Error(error)}
@@ -11,36 +12,66 @@ const stats=[0,1,1,3,3,2,0,4,5]
 const owned=(p,c)=>p.cars.includes(c)
 const take=(a,r)=>a[Math.floor(r()*a.length)]
 const list=(n,f)=>Array.from({length:n},(_,i)=>f(i))
+const B=C.bonuses
+const GD=C.gachaDecal
+const COMMON_BY_ID=Object.fromEntries(GD.common.map(x=>[x.id,x]))
+
 export function clock(now,epoch){
  const d=Math.floor(now/day), cycle=Math.max(0,Math.floor((now-epoch)/(day*7)))
  // After the release calendar, rerun only non-retired drops.
  return {d,cycle,w:cycle%12+1,expiry:epoch+(cycle+1)*7*day,season:Math.floor(cycle/4),month:new Date(now).toISOString().slice(0,7),anniversary:cycle%52===0}
 }
 export function profile(){
- return {version:2,bodykits:{},tour:{},car:'c01',cars:['c01'],gold:5000,metal:20,xp:0,rating:1000,
+ const starter=B.starterCar||'c06'
+ return {version:2,bodykits:{},tour:{},car:starter,cars:[starter],gold:5000,metal:20,xp:0,rating:1000,
   wallet:[100,3,5,0],pity:[0,0,0,0,0,0],draws:0,parts:[],serial:0,equip:{},paint:{},decals:[],
+  wraps:B.basicWraps.slice(),shards:0,decalPity:0,cosmetics27:{owned:[],mini:'',plate:'',horn:'',nitroColor:'',founder:false},
+  totalDrift:0,winStreak:0,bestStreak:0,totalWeekly:0,nextBoost:0,lossStreak:{id:'',n:0},
+  redeemed:[],codeLock:{fails:0,until:0},ssTickets:0,gm:false,founderLook:false,
   wins:{},bests:{},trust:0,points:0,team:-1,cursor:1,ex:1,choice:0,endings:[],badges:[],
   ads:{d:-1,n:0,last:0},daily:{},weekly:{},season:{},grants:[],run:null}
 }
 function grant(p,id){if(!owned(p,id))p.cars.push(id);else p.metal+=12}
 function badge(p,id){if(!p.badges.includes(id))p.badges.push(id)}
-// SS+ parts (t 5) only come from ad tickets, so they roll exactly like SS parts.
 function modifier(t,r){let lo=[0,1,3,3,4,4][t],hi=[0,3,5,7,9,9][t];return [Math.floor(r()*7),lo+Math.floor(r()*(hi-lo+1))]}
 function part(p,t,slot,src,r,model=''){
  const id=++p.serial,mods=list([0,1,1,2,3,3][t],()=>modifier(t,r))
- const o={id,t,slot,src,model,mods,level:1}
+ const o={id,t,slot,src,model,mods,level:1,locked:false}
  p.parts.push(o);return o
+}
+export function partScore(item){
+ const base=(bonus[item.slot]-[6,5,4,2,0,0][item.t])*(.5+item.level*.05)
+ const mods=(item.mods||[]).reduce((s,[,v])=>s+Math.min(v,9)*.1,0)
+ const adExtra=item.t===5?base*B.adPartExtraPct*8:0
+ return +(base+mods+adExtra).toFixed(4)
+}
+export function isPartProtected(p,item){
+ if(!item)return true
+ if(item.locked)return true
+ if(item.src==='black21'||item.src==='weekly'||item.t>=5)return true
+ return Object.values(p.equip||{}).some(v=>Number(v)===Number(item.id))
 }
 export function rotation(ctx){
  const a=C.weeks[ctx.w-1]
  if(ctx.cycle<12)return a
  return {...a,fleet:a.fleet.filter(x=>!C.cars[x].retired)}
 }
-// A phone clock can be turned back. Only a later day reopens the claims. A stored day far in the
-// future means the clock used to be wrong: return to today and keep what was already claimed.
 export function turn(was,now,slack=0){return !(was>=0)||now>was?'new':now<was-slack?'back':''}
 export function refresh(p,c){
  p.tour??={};p.bodykits??={};p.version=2
+ // Preserve everything existing players already owned or used (wraps, decals, cars).
+ if(!Array.isArray(p.wraps)){
+  const legacy=Object.keys(p.wins||{}).length>0||(p.xp||0)>0||(p.cars||[]).length>1||Object.keys(p.films||{}).length>0
+  p.wraps=legacy?[0,1,2,3,4,5]:B.basicWraps.slice()
+ }
+ for(const f of Object.values(p.films||{}))if(Number.isInteger(f)&&f>=0&&f<=5&&!p.wraps.includes(f))p.wraps.push(f)
+ p.shards??=0;p.decalPity??=0
+ p.cosmetics27??={owned:[],mini:'',plate:'',horn:'',nitroColor:'',founder:false}
+ p.cosmetics27.owned??=[]
+ p.totalDrift??=0;p.winStreak??=0;p.bestStreak??=0;p.totalWeekly??=0
+ p.nextBoost??=0;p.lossStreak??={id:'',n:0}
+ p.redeemed??=[];p.codeLock??={fails:0,until:0};p.ssTickets??=0
+ p.gm=!!p.gm;p.founderLook=!!p.founderLook
  const ads=turn(p.ads.d,c.d,2),daily=turn(p.daily.d,c.d,2),weekly=turn(p.weekly.id,c.cycle,1),season=turn(p.season.id,c.season)
  if(ads==='new')p.ads={d:c.d,n:0,last:p.ads.last}
  if(ads==='back')p.ads={d:c.d,n:p.ads.n,last:Math.min(p.ads.last,c.d*day)}
@@ -50,11 +81,9 @@ export function refresh(p,c){
  if(weekly==='back')p.weekly.id=c.cycle
  if(season==='new')p.season={id:c.season,points:0}
  if(season==='back')p.season.id=c.season
- // Older builds paid missed draws in a pigment nothing could spend. Swap it for materials, one for one, and drop the field.
  if(p.ink>0)p.metal+=Math.floor(p.ink)
  delete p.ink
 }
-// A save that arrives as text can be cut short or edited. Accept it only when every field the game relies on makes sense.
 export function restore(text){
  let p
  try{p=JSON.parse(text)}catch{throw Error('backup')}
@@ -63,37 +92,151 @@ export function restore(text){
  ok([1,2].includes(p.version)&&Array.isArray(p.cars)&&p.cars.length>0&&p.cars.length<=Object.keys(C.cars).length&&new Set(p.cars).size===p.cars.length&&p.cars.every(id=>typeof id==='string'&&Object.hasOwn(C.cars,id))&&p.cars.includes(p.car))
  ok([p.gold,p.metal,p.xp,p.draws,p.serial,p.trust,p.points].every(v=>whole(v))&&whole(p.cursor,82)&&p.cursor>0&&whole(p.ex,14)&&Number.isInteger(p.team)&&p.team>=-1&&p.team<3)
  ok(Array.isArray(p.wallet)&&p.wallet.length===4&&p.wallet.every(v=>whole(v,1e6))&&Array.isArray(p.pity)&&p.pity.length===6&&p.pity.every(v=>whole(v,100)))
- ok(Array.isArray(p.parts)&&p.parts.length<20000&&p.parts.every(z=>plain(z)&&whole(z.id)&&whole(z.t,5)&&whole(z.slot,8)&&whole(z.level,10)&&z.level>0&&Array.isArray(z.mods)&&z.mods.length<=3&&z.mods.every(m=>Array.isArray(m)&&whole(m[0],6)&&whole(m[1],10)))&&new Set(p.parts.map(z=>z.id)).size===p.parts.length&&p.parts.every(z=>z.id<=p.serial))
+ ok(Array.isArray(p.parts)&&p.parts.length<20000&&p.parts.every(z=>plain(z)&&whole(z.id)&&whole(z.t,5)&&whole(z.slot,8)&&whole(z.level,10)&&z.level>0&&(z.locked===undefined||typeof z.locked==='boolean')&&Array.isArray(z.mods)&&z.mods.length<=3&&z.mods.every(m=>Array.isArray(m)&&whole(m[0],6)&&whole(m[1],10)))&&new Set(p.parts.map(z=>z.id)).size===p.parts.length&&p.parts.every(z=>z.id<=p.serial))
  ok([p.wins,p.bests,p.equip,p.paint,p.ads,p.daily,p.weekly,p.season].every(plain)&&Object.entries(p.wins).every(([id,n])=>Object.hasOwn(byId,id)&&whole(n)))
  ok([p.decals,p.endings,p.badges,p.grants].every(Array.isArray)&&p.decals.every(id=>Object.hasOwn(C.decals,id)))
- // An unfinished race belongs to the other phone.
+ if(p.shards!==undefined)ok(whole(p.shards,1e7))
+ if(p.decalPity!==undefined)ok(whole(p.decalPity,GD.legendaryPity))
+ if(p.ssTickets!==undefined)ok(whole(p.ssTickets,1000))
+ if(p.nextBoost!==undefined)ok(whole(p.nextBoost,20))
+ if(p.redeemed!==undefined)ok(Array.isArray(p.redeemed)&&p.redeemed.every(x=>typeof x==='string'&&x.length<=32))
+ if(p.wraps!==undefined)ok(Array.isArray(p.wraps)&&p.wraps.every(x=>Number.isInteger(x)&&x>=0&&x<=5))
+ if(p.gm!==undefined)ok(typeof p.gm==='boolean')
+ if(p.founderLook!==undefined)ok(typeof p.founderLook==='boolean')
  p.run=null
  return p
 }
 export function adCredit(p,c,now,transaction){
  guard(typeof transaction==='string'&&transaction.length>0&&!p.grants.includes(transaction),'duplicate')
  guard(p.ads.n<5&&now-p.ads.last>=120000,'cooldown')
- p.ads.n++;p.ads.last=now;p.wallet[3]++;p.grants=[transaction,...p.grants.slice(0,19)]
+ p.ads.n++;p.ads.last=now;p.wallet[3]++;p.nextBoost=Math.min(5,(p.nextBoost||0)+1);p.grants=[transaction,...p.grants.slice(0,19)]
 }
-// Ad-only cars and SS+ parts follow the same formula and ceiling as everything else.
-// `ranked` and the zero `delta` stay for the online service and builds already installed.
-export function setup(p,ranked=false,loan=0){
- const car=C.cars[p.car],s=(loan?[83,83,83,83,83,83]:car.stats).slice()
- let power=0
- if(!loan)for(const item of p.parts){
-  const {id,slot,t,level,mods}=item
-  if(p.equip[slot]!==id)continue
+function addBonus(arr,entry){
+ if(!entry||entry.stat<0)return 0
+ let tot=0
+ if(entry.pct>0){arr[entry.stat]+=entry.pct;tot+=entry.pct}
+ if(entry.stat2>=0&&entry.pct2>0){arr[entry.stat2]+=entry.pct2;tot+=entry.pct2}
+ return tot
+}
+// Computes full car performance including parts, bodykit + set bonus, cosmetics (<=5% free cap),
+// and ad-sourced bonuses (hard-capped at <=8% above equivalent free build).
+export function setup(p,ranked=false,loan=0,carOverride=null){
+ const carId=carOverride||p.car
+ const car=C.cars[carId]
+ if(loan){
+  const v=clamp(Math.round(60+(loan-250)*.037),60,88)
+  return {id:'loan',pi:Math.floor(loan),base:Math.floor(loan),delta:0,stats:[v,v,v,v,v,v]}
+ }
+ const freeStats=car.stats.slice()
+ let freePower=0
+ const srcCounts={}
+ let adPartExtraPct=0
+ const adStatPct=[0,0,0,0,0,0]
+ for(const item of p.parts||[]){
+  const {id,slot,t,level,mods,src}=item
+  if(Number(p.equip?.[slot])!==Number(id))continue
   const base=(bonus[slot]-[6,5,4,2,0,0][t])*(.5+level*.05)
-  s[stats[slot]]+=base;power+=base
-  for(const [k,v]of mods){
-   const q= Math.min(v,9)*.1
-   s[[1,1,3,2,3,5,4][k]]+=q;power+=q
+  freeStats[stats[slot]]+=base;freePower+=base
+  srcCounts[src]=(srcCounts[src]||0)+1
+  for(const [k,v]of mods||[]){
+   const q=Math.min(v,9)*.1
+   freeStats[[1,1,3,2,3,5,4][k]]+=q;freePower+=q
+  }
+  if(t===5){
+   // Ad-exclusive SS+ part adds +2.5% extra stat/power over equivalent free SS part.
+   adPartExtraPct+=B.adPartExtraPct
+   adStatPct[stats[slot]]+=B.adPartExtraPct
   }
  }
- const cap=maxPi[car.tier], pi=Math.floor(loan||Math.min(cap,Math.round(car.pi+(cap-car.pi)*power/60)))
- return {id:loan?'loan':p.car,pi,base:pi,delta:0,stats:s.map(x=>+x.toFixed(3))}
+ // Part set bonus (4+ or 6+ equipped parts from the same series)
+ const maxSameSrc=Math.max(0,...Object.values(srcCounts))
+ const partSetPct=maxSameSrc>=6?B.partSet6Pct:maxSameSrc>=4?B.partSet4Pct:0
+ // Bodykit hardware bonuses (wheels, wing, aero) + set bonus
+ const kit=p.bodykits?.[carId]||car.kit||[0,0,0,0,0]
+ const kitPctByStat=[0,0,0,0,0,0]
+ let kitPct=0
+ kitPct+=addBonus(kitPctByStat,B.wheel[kit[1]||0])
+ kitPct+=addBonus(kitPctByStat,B.wing[kit[2]||0])
+ kitPct+=addBonus(kitPctByStat,B.aero[kit[3]||0])
+ let kitSetPct=0
+ if(kit[1]>0&&kit[2]>0&&kit[3]>0){
+  const matched=(kit[1]===kit[2]&&(kit[3]===kit[1]||(kit[1]===3&&kit[3]===2)))
+  kitSetPct=matched?B.kitSetMatchedPct:B.kitSetMixedPct
+ }
+ // Free cosmetics (paint, stripes, free wraps, free decals, common cosmetics, founder set) capped at <=5%
+ const freeCosByStat=[0,0,0,0,0,0]
+ let freeCosTotal=0
+ freeCosTotal+=addBonus(freeCosByStat,B.paint[kit[0]||0])
+ freeCosTotal+=addBonus(freeCosByStat,B.stripe[kit[4]||0])
+ const film=p.films?.[carId]??(p.wraps?.includes(0)?0:5)
+ const filmBonus=B.film[film]
+ if(filmBonus)freeCosTotal+=addBonus(freeCosByStat,filmBonus)
+ const activePaint=p.paint?.[carId]?.sets?.[p.paint?.[carId]?.active]
+ let adCosPct=0
+ if(activePaint&&C.decals[activePaint.decal]){
+  const d=C.decals[activePaint.decal]
+  if(d.adTier){
+   adCosPct+=B.adDecalPct
+   adStatPct[d.stat]+=B.adDecalPct
+  }else{
+   freeCosByStat[d.stat]+=d.pct;freeCosTotal+=d.pct
+  }
+ }
+ const c27=p.cosmetics27||{}
+ for(const k of ['mini','plate','horn','nitroColor']){
+  const item=COMMON_BY_ID[c27[k]]
+  if(item&&c27.owned?.includes(item.id))freeCosTotal+=addBonus(freeCosByStat,item)
+ }
+ if(p.founderLook&&c27.founder)freeCosTotal+=addBonus(freeCosByStat,B.founder)
+ const cosScale=freeCosTotal>B.freeCosmeticCap?B.freeCosmeticCap/freeCosTotal:1
+ const cappedCosTotal=Math.min(freeCosTotal,B.freeCosmeticCap)
+ for(let i=0;i<6;i++){
+  const mult=1+partSetPct+kitPctByStat[i]+kitSetPct+freeCosByStat[i]*cosScale
+  freeStats[i]=+(freeStats[i]*mult).toFixed(3)
+ }
+ const cap=maxPi[car.tier]
+ const basePartsPi=Math.round(car.pi+(cap-car.pi)*freePower/60)
+ const stylePct=partSetPct+kitPct+kitSetPct+cappedCosTotal
+ const stylePi=Math.round(car.pi*stylePct*0.55)
+ const freePi=Math.floor(Math.min(cap,basePartsPi+stylePi))
+ // Hard-code ad power cap: at most +8% over the equivalent free build (both PI and every individual stat).
+ const rawAdPct=adPartExtraPct+adCosPct
+ const adPct=Math.min(B.adPowerCap,rawAdPct)
+ const adStatScale=rawAdPct>B.adPowerCap&&rawAdPct>0?B.adPowerCap/rawAdPct:1
+ const finalStats=freeStats.map((v,i)=>{
+  const extra=Math.min(B.adPowerCap,adStatPct[i]*adStatScale)
+  return +Math.min(v*(1+B.adPowerCap),v*(1+extra)).toFixed(3)
+ })
+ const maxAdPi=Math.floor(freePi*(1+B.adPowerCap))
+ const tierAdCap=Math.floor(cap*(1+B.adPowerCap))
+ const finalPi=Math.min(maxAdPi,tierAdCap,Math.floor(freePi*(1+adPct)))
+ const delta=Math.max(0,finalPi-freePi)
+ return {
+  id:carId,pi:finalPi,base:freePi,delta,stats:finalStats,
+  breakdown:{
+   partPower:+freePower.toFixed(1),
+   partSetPct:+(partSetPct*100).toFixed(1),
+   kitPct:+(kitPct*100).toFixed(1),
+   kitSetPct:+(kitSetPct*100).toFixed(1),
+   cosPct:+(cappedCosTotal*100).toFixed(1),
+   adPct:+(adPct*100).toFixed(1),
+   adCapPct:Math.round(B.adPowerCap*100),
+   freePi,stylePi
+  }
+ }
 }
-// Only verified wins advance an opponent. Snapshot this on start so replay is stable.
+export function decalTaskProgress(p,id){
+ const d=C.decals[id]
+ if(!d||d.via!=='task'||!d.task)return [0,0]
+ const t=d.task
+ let cur=0
+ if(t.kind==='chapter')cur=Math.floor(Math.max(0,(p.cursor||1)-1)/10)
+ else if(t.kind==='trust')cur=p.trust||0
+ else if(t.kind==='drift')cur=Math.floor(p.totalDrift||0)
+ else if(t.kind==='streak')cur=p.bestStreak||0
+ else if(t.kind==='weekly')cur=p.totalWeekly||0
+ return [cur,t.target]
+}
 export function storyProgress(p){
  return C.stories.roster.map(r=>r.ids.reduce((n,id,i)=>n===i&&p.wins[id]>0?n+1:n,0))
 }
@@ -122,13 +265,61 @@ export function unlocked(p,m,c){
  }
 }
 function weighted(r,percentages){
- let n=r()*100
+ let n=r()*percentages.reduce((a,b)=>a+b,0)
  for(const [i,pc]of percentages.entries()){n-=pc;if(n<0)return i}
  return percentages.length-1
 }
 export function draw(p,a,c,r=rand){
- const {pool:b,count:n,target}=a,slot=Math.min(3,b)
- guard(Number.isInteger(b)&&b>=0&&b<6&&([1,10].includes(n)||b===0&&n>0&&n<=100&&n===p.wallet[0])&&p.wallet[slot]>=n&&(b<3||n===1),'tickets')
+ const {pool:b,count:n,target}=a
+ if(b===5){
+  // 痛貼四級抽卡池：可用遊戲內配件券 (slot 2) 或看廣告的限定券 (slot 3)，支援單抽與十連！
+  const slot=a.ticketSlot===2?2:3
+  guard([1,10].includes(n)&&p.wallet[slot]>=n,'tickets')
+  p.wallet[slot]-=n
+  p.decalPity??=0;p.shards??=0;p.cosmetics27??={owned:[],mini:'',plate:'',horn:'',nitroColor:'',founder:false}
+  const results=[]
+  let gotRarePlus=false
+  for(let i=0;i<n;i++){
+   p.decalPity++
+   let rarity
+   if(p.decalPity>=GD.legendaryPity){
+    rarity=3
+   }else if(n===10&&i===9&&!gotRarePlus){
+    rarity=1+weighted(r,GD.rates.slice(1))
+   }else{
+    rarity=weighted(r,GD.rates)
+   }
+   if(rarity>=1)gotRarePlus=true
+   if(rarity===3)p.decalPity=0
+   if(rarity===0){
+    const item=take(GD.common,r)
+    if(item.kind==='gold'){
+     p.gold+=item.amount
+     results.push({kind:'common',id:item.id,rarity:0,dup:false,shards:0})
+    }else if(item.kind==='metal'){
+     p.metal+=item.amount
+     results.push({kind:'common',id:item.id,rarity:0,dup:false,shards:0})
+    }else{
+     const dup=p.cosmetics27.owned.includes(item.id)
+     if(dup){p.shards+=GD.shardYield[0]}
+     else p.cosmetics27.owned.push(item.id)
+     results.push({kind:'common',id:item.id,rarity:0,dup,shards:dup?GD.shardYield[0]:0})
+    }
+   }else{
+    const listPool=rarity===1?GD.rare:rarity===2?GD.epic:GD.legendary
+    const id=take(listPool,r)
+    const dup=p.decals.includes(id)
+    const sh=dup?GD.shardYield[rarity]:0
+    if(dup)p.shards+=sh
+    else p.decals.push(id)
+    results.push({kind:'decal',id,rarity,dup,shards:sh})
+   }
+  }
+  p.pity[5]=p.decalPity
+  return results
+ }
+ const slot=Math.min(3,b)
+ guard(Number.isInteger(b)&&b>=0&&b<5&&([1,10].includes(n)||b===0&&n>0&&n<=100&&n===p.wallet[0])&&p.wallet[slot]>=n&&(b<3||n===1),'tickets')
  const week=rotation(c), results=[]
  p.wallet[slot]-=n
  for(let i=0;i<n;i++){
@@ -148,14 +339,12 @@ export function draw(p,a,c,r=rand){
    if(b===2)results.push(part(p,tier,Math.floor(r()*9),'standard',r))
    else{const id=take(Object.values(C.cars).filter(k=>k.source==='standard'&&k.tier===tier),r).id;grant(p,id);results.push(id)}
   }else{
-   const l=[week.fleet,week.parts.map(x=>x.id),week.stickers][b-3]
+   const l=[week.fleet,week.parts.map(x=>x.id)][b-3]
    guard(a.week===c.cycle&&l.includes(target),'rotation')
-   if(p.pity[b]>=[8,4,2][b-3]||r()<[.12,.25,.5][b-3]){
+   if(p.pity[b]>=[8,4][b-3]||r()<[.12,.25][b-3]){
     p.pity[b]=0
     if(b===3)grant(p,target)
     if(b===4){results.push(part(p,5,week.parts.find(x=>x.id===target).slot,'weekly',r,target));continue}
-    if(b===5&&p.decals.includes(target)){p.metal+=5;results.push('metal5');continue}
-    if(b===5)p.decals.push(target)
     results.push(target)
    }else if(b===4){p.metal+=5;results.push('metal5')}
    else{p.metal+=3;results.push('metal3')}
@@ -168,10 +357,10 @@ export function passed(m,res){
  return {finish:true,podium:res.place<=3,win:res.place===1,drift:res.drift>=100,clean:res.hits<=2,boost:res.boost>=1}[m.goal]===true
 }
 const uniq=(l,x)=>{if(!l.includes(x))l.push(x)}
-export function finish(p,m,res,c,players=1,ranked=false,r=rand){
+export function finish(p,m,res,c,players=1,ranked=false,r=rand,boosted=false){
  guard(res.time>0&&res.place>=1&&res.place<=6)
  const {id,kind:k,stage:j}=m, first=!p.wins[id],ok=passed(m,res)
- let bonus=0,unlock='',earned=0,starGain=0,record=false
+ let bonus=0,unlock='',earned=0,starGain=0,record=false,freeBoost=false
  if(k==='chronicle'){
   guard(unlocked(p,m,c)&&res.track===m.ch,'locked')
   if(ok&&first){
@@ -214,16 +403,25 @@ export function finish(p,m,res,c,players=1,ranked=false,r=rand){
   }
  }
  const factor=k!=='open'?1:players===1?.4:m.id==='play1'?1:.4+.1*players
- const gold=bonus+Math.round((800+(6-res.place)*120)*factor)
+ let gold=bonus+Math.round((800+(6-res.place)*120)*factor)
+ if(boosted&&p.nextBoost>0){
+  gold*=2
+  p.nextBoost=Math.max(0,p.nextBoost-1)
+ }
  p.gold+=gold;p.xp+=Math.round(100*factor);p.metal+=Math.ceil(4*factor)
+ p.totalDrift=(p.totalDrift||0)+Math.floor(res.drift||0)
  const d=p.daily,w=p.weekly
  d.n++;d.drift+=Math.floor(res.drift);uniq(d.cars,res.car||p.car);w.n++;uniq(w.tracks,res.track??m.ch)
  if(res.place<=3)w.top++
  if(p.offline&&res.hits<=2)d.clean=(d.clean||0)+1
  if(players>=2){d.online++;if(ranked)p.rating=Math.max(0,p.rating+Math.round(24*((players+1)/2-res.humanPlace)/(players-1)))}
  p.bests[id]=Math.min(p.bests[id]||1e6,res.time)
+ p.lossStreak??={id:'',n:0}
  if(ok){
   p.wins[id]=(p.wins[id]||0)+1
+  p.winStreak=(p.winStreak||0)+1
+  p.bestStreak=Math.max(p.bestStreak||0,p.winStreak)
+  p.lossStreak={id:'',n:0}
   if(k==='main'){
    p.cursor++;p.points+=res.place===1?3:res.place<=3?2:1
    if(first){
@@ -238,9 +436,12 @@ export function finish(p,m,res,c,players=1,ranked=false,r=rand){
   }
   if(k==='tech'){w.tech++;if(first){p.metal+=12;if(j===2)part(p,3,m.slot,'tech',r,id)}}
   if(k==='side'&&first){p.trust+=5;badge(p,id);if(j===3)part(p,3,m.person%9,'side',r,id)}
-  if(k==='event'&&!w.done.includes(id)){w.done.push(id);p.season.points+=10;badge(p,'season-'+c.cycle+'-'+j)
-   if(j===7)part(p,4,c.w%9,'event',r,'E'+c.cycle)
-   if(p.season.points===160)grant(p,'season'+c.season%3)}
+  if(k==='event'){
+   p.totalWeekly=(p.totalWeekly||0)+1
+   if(!w.done.includes(id)){w.done.push(id);p.season.points+=10;badge(p,'season-'+c.cycle+'-'+j)
+    if(j===7)part(p,4,c.w%9,'event',r,'E'+c.cycle)
+    if(p.season.points===160)grant(p,'season'+c.season%3)}
+  }
   if(k==='car'){if(j!==0||p.wins[id]>=3)badge(p,id)}
   if(k==='special'){
    const label='cup-'+j+'-'+(j<2?c.cycle:j===2?c.month:c.season)
@@ -257,9 +458,18 @@ export function finish(p,m,res,c,players=1,ranked=false,r=rand){
     if(p.badges.includes('engine')&&p.badges.includes('signature'))badge(p,'beyond')
    }
   }
+ }else{
+  p.winStreak=0
+  if(p.lossStreak.id===id)p.lossStreak.n++
+  else p.lossStreak={id,n:1}
+  if(p.lossStreak.n>=3){
+   p.nextBoost=Math.min(5,(p.nextBoost||0)+1)
+   p.lossStreak.n=0
+   freeBoost=true
+  }
  }
  if(k==='chronicle'&&ok&&first&&storyProgress(p).every(v=>v===4))badge(p,'full-grid')
- return {gold,ok,first:ok&&first,...res,...(k==='contract'||k==='chronicle'?{unlock,bonus}:{}),...(k==='tour'?{bonus,unlock,earned,starGain,record,fastest:p.tour[id].fastest}:{})}
+ return {gold,ok,first:ok&&first,boosted:!!boosted,freeBoost,...res,...(k==='contract'||k==='chronicle'?{unlock,bonus}:{}),...(k==='tour'?{bonus,unlock,earned,starGain,record,fastest:p.tour[id].fastest}:{})}
 }
 export function apply(p,a,c,now,r=rand){
  const item=p.parts.find(x=>x.id===a.id)
@@ -270,6 +480,8 @@ export function apply(p,a,c,now,r=rand){
   guard(Array.isArray(a.kit)&&a.kit.length===C.league.slots.length&&C.league.slots.every((n,i)=>Number.isInteger(a.kit[i])&&a.kit[i]>=0&&a.kit[i]<n))
   if(a.film!==undefined){
    guard(Number.isInteger(a.film)&&a.film>=0&&a.film<=5)
+   const allowedWrap=B.basicWraps.includes(a.film)||(p.wraps||[]).includes(a.film)||p.films?.[a.id]===a.film||p.gm
+   guard(allowedWrap,'locked')
    p.films??={}
    p.films[a.id]=a.film
   }
@@ -277,14 +489,117 @@ export function apply(p,a,c,now,r=rand){
   p.bodykits[a.id]=a.kit.slice()
   break
  }
+ case 'cosmetic27':{
+  p.cosmetics27??={owned:[],mini:'',plate:'',horn:'',nitroColor:'',founder:false}
+  if(a.kind==='founder'){
+   guard(p.founderLook||!a.on,'locked')
+   p.cosmetics27.founder=!!a.on
+   break
+  }
+  guard(['mini','plate','horn','nitroColor'].includes(a.kind),'invalid')
+  if(!a.id){p.cosmetics27[a.kind]='';break}
+  const entry=COMMON_BY_ID[a.id]
+  guard(entry&&entry.kind===a.kind&&p.cosmetics27.owned.includes(a.id),'locked')
+  p.cosmetics27[a.kind]=a.id
+  break
+ }
+ case 'claim_decal':{
+  const d=C.decals[a.id]
+  guard(d&&d.via==='task'&&!p.decals.includes(a.id),'locked')
+  const [cur,target]=decalTaskProgress(p,a.id)
+  guard(cur>=target,'locked')
+  p.decals.push(a.id)
+  return {decal:a.id}
+ }
+ case 'exchange_decal':{
+  const d=C.decals[a.id]
+  guard(d&&d.via==='gacha'&&!p.decals.includes(a.id),'invalid')
+  const cost=GD.shardCost[d.rarity]
+  guard(cost>0&&(p.shards||0)>=cost,'funds')
+  p.shards-=cost
+  p.decals.push(a.id)
+  return {decal:a.id,shardsLeft:p.shards}
+ }
+ case 'redeem':{
+  p.codeLock??={fails:0,until:0};p.redeemed??=[]
+  if(p.codeLock.until>now)return {redeemError:'code_locked',waitSec:Math.ceil((p.codeLock.until-now)/1000)}
+  const m=matchCode(a.code,now)
+  if(!m){
+   p.codeLock.fails=(p.codeLock.fails||0)+1
+   if(p.codeLock.fails>=5){
+    p.codeLock.fails=0;p.codeLock.until=now+60000
+    return {redeemError:'code_locked',waitSec:60}
+   }
+   return {redeemError:'code_invalid',failsLeft:5-p.codeLock.fails}
+  }
+  if(m.expired)return {redeemError:'code_expired'}
+  if(p.redeemed.includes(m.id))return {redeemError:'code_used'}
+  p.codeLock={fails:0,until:0}
+  p.redeemed.push(m.id)
+  if(m.kind==='gm'){
+   for(const cid of Object.keys(C.cars))if(!p.cars.includes(cid))p.cars.push(cid)
+   for(let slot=0;slot<9;slot++){
+    const hasMax=p.parts.some(x=>x.slot===slot&&x.t>=4&&x.level===10)
+    if(!hasMax){
+     const id=++p.serial
+     p.parts.push({id,t:4,slot,src:'gm',model:'GM'+slot,mods:[[0,9],[1,9],[5,9]],level:10,locked:true})
+    }
+   }
+   for(const did of Object.keys(C.decals))if(!p.decals.includes(did))p.decals.push(did)
+   p.wraps=[0,1,2,3,4,5]
+   p.cosmetics27??={owned:[],mini:'',plate:'',horn:'',nitroColor:'',founder:false}
+   for(const ci of GD.common)if(!['gold','metal'].includes(ci.kind)&&!p.cosmetics27.owned.includes(ci.id))p.cosmetics27.owned.push(ci.id)
+   p.founderLook=true
+   p.gold=Math.max(p.gold,9999999);p.metal=Math.max(p.metal,9999999)
+   p.wallet=[Math.max(p.wallet[0],999),Math.max(p.wallet[1],999),Math.max(p.wallet[2],999),Math.max(p.wallet[3],999)]
+   p.shards=Math.max(p.shards||0,9999)
+   p.gm=true
+   return {redeemed:'gm',id:m.id}
+  }
+  if(m.kind==='founder'){
+   p.ssTickets=(p.ssTickets||0)+1
+   p.gold+=30000;p.metal+=500
+   p.founderLook=true
+   if(!p.wraps.includes(0))p.wraps.push(0)
+   return {redeemed:'founder',id:m.id,ssTickets:p.ssTickets}
+  }
+  p.ssTickets=(p.ssTickets||0)+1
+  return {redeemed:m.kind,id:m.id,ssTickets:p.ssTickets}
+ }
+ case 'redeem_ss':{
+  guard((p.ssTickets||0)>0&&Object.hasOwn(C.cars,a.id)&&C.cars[a.id].tier===4,'invalid')
+  p.ssTickets--
+  const dup=owned(p,a.id)
+  if(!dup)p.cars.push(a.id)
+  else p.metal+=50
+  return {ssCar:a.id,dup,ssTickets:p.ssTickets}
+ }
  case 'drive':guard(owned(p,a.id));p.car=a.id;break
  case 'tune':{
+  if(a.mode==='scrap_bulk'){
+   guard(Array.isArray(a.ids)&&a.ids.length>0,'invalid')
+   const uniqIds=[...new Set(a.ids.map(Number))]
+   const victims=[]
+   for(const id of uniqIds){
+    const z=p.parts.find(x=>x.id===id)
+    guard(z&&!isPartProtected(p,z),'locked')
+    if(a.maxTier!==undefined)guard(z.t<=a.maxTier,'invalid')
+    victims.push(z)
+   }
+   let gained=0
+   const victimSet=new Set(victims)
+   for(const z of victims)gained+=2+z.t
+   p.parts=p.parts.filter(x=>!victimSet.has(x))
+   p.metal+=gained
+   return {scrapped:victims.length,metal:gained}
+  }
   guard(item);const price=250*item.level
   if(a.mode==='equip')p.equip[item.slot]=item.id
+  else if(a.mode==='lock'){item.locked=typeof a.locked==='boolean'?a.locked:!item.locked}
   else if(a.mode==='upgrade'){guard(item.level<10&&p.gold>=price&&p.metal>=2,'funds');p.gold-=price;p.metal-=2;item.level++}
   else if(a.mode==='roll'){guard(item.src!=='black21','locked');guard(p.metal>=8&&item.mods.length&&Number.isInteger(a.lock)&&a.lock>=-1&&a.lock<item.mods.length,'funds')
    item.mods=item.mods.map((v,i)=>i===a.lock?v:modifier(item.t,r));p.metal-=8}
-  else if(a.mode==='scrap'){guard(item.src!=='black21','locked');guard(p.equip[item.slot]!==item.id);p.metal+=2+item.t;p.parts=p.parts.filter(x=>x!==item)}
+  else if(a.mode==='scrap'){guard(!isPartProtected(p,item),'locked');p.metal+=2+item.t;p.parts=p.parts.filter(x=>x!==item)}
   else throw Error('mode')
   break
  }

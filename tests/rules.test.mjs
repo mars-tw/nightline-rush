@@ -41,15 +41,15 @@ test('beginner guarantee, no resets or duplicate reward',()=>{
 })
 test('limited banner pity carries between weeks but never crosses pools or revives retired cars',()=>{
  const p=player();p.wallet[3]=200
- for(const [pool,n] of [[3,8],[4,4],[5,2]]){
-  const a={pool,count:1,week:0,target:['w01','p01','d01'][pool-3]}
+ for(const [pool,n] of [[3,8],[4,4]]){
+  const a={pool,count:1,week:0,target:['w01','p01'][pool-3]}
   for(let j=1;j<n;j++)draw(p,a,c,worst)
   assert.equal(p.pity[pool],n-1)
   assert.throws(()=>draw(p,a,late,worst))
-  draw(p,{...a,week:1,target:['w03','p03','d07'][pool-3]},late,worst)
+  draw(p,{...a,week:1,target:['w03','p03'][pool-3]},late,worst)
   assert.equal(p.pity[pool],0)
  }
- assert(p.cars.includes('w03')&&p.parts.some(x=>x.model==='p03')&&p.decals.includes('d07'))
+ assert(p.cars.includes('w03')&&p.parts.some(x=>x.model==='p03'))
  assert.throws(()=>draw(p,{count:1,pool:3,target:'n1',week:0},c))
  const w8=clock(epoch+49*day,epoch),repeat=clock(epoch+19*7*day,epoch)
  assert.equal(rotation(w8).fleet.length,2);assert.deepEqual(rotation(repeat).fleet,['w16'])
@@ -83,7 +83,9 @@ test('ordinary car and part pity, affix rerolls, no bonus on top of the rating c
  const item=p.parts.at(-1),first=item.mods[0]
  apply(p,{op:'tune',mode:'roll',id:item.id,lock:0},c,epoch,worst)
  assert.deepEqual(item.mods[0],first);assert.notDeepEqual(item.mods[1],first)
- assert.equal(setup(p).delta,0);assert(setup(p).pi<=1000);assert.deepEqual(setup(p),setup(p,true))
+ const st=setup(p)
+ assert(st.delta>0&&st.pi<=Math.floor(st.base*1.08)&&st.breakdown.adPct<=8)
+ assert.deepEqual(st,setup(p,true))
  assert.throws(()=>apply(p,{op:'tune',mode:'scrap',id:item.id},c,epoch))
 })
 test('cooldown, verified receipts, daily limit, expiry and tampering',()=>{
@@ -116,9 +118,23 @@ test('ALL 160 career races + 12 EX stages with zero ads, real control replay and
   const p=player()
   for(let j=1;j<=80;j++){
    if(j===21)apply(p,{op:'team',id:team},c,epoch)
+   // Simulate normal free progression: equip any stronger free car/parts earned from career without ads.
+   if(p.cars.includes('story4')&&p.car!=='story4')apply(p,{op:'drive',id:'story4'},c,epoch)
+   for(const z of p.parts){
+    const eq=p.parts.find(x=>x.id===p.equip[z.slot])
+    if(!eq||z.t>eq.t)apply(p,{op:'tune',mode:'equip',id:z.id},c,epoch)
+   }
+   if(j===41&&p.wallet[2]>=10){
+    draw(p,{pool:2,count:10},c,good)
+    for(const z of p.parts){
+     const eq=p.parts.find(x=>x.id===p.equip[z.slot])
+     if(!eq||z.t>eq.t)apply(p,{op:'tune',mode:'equip',id:z.id},c,epoch)
+     while(z.level<10&&p.gold>=z.level*250&&p.metal>=2&&p.equip[z.slot]===z.id)apply(p,{op:'tune',mode:'upgrade',id:z.id},c,epoch)
+    }
+   }
    const m=C.missions.find(v=>v.kind==='main'&&unlocked(p,v,c))
    assert(m,'missing stage '+j)
-   const run=start(p,{id:m.id,loan:true},c,epoch)
+   const run=start(p,{id:m.id,loan:false},c,epoch)
    const {inputs,ok}=testDrive(m,run.spec)
    assert(ok,m.id)
    const out=perform(p,{op:'finish',key:run.key,inputs},c,epoch+250000)

@@ -150,7 +150,7 @@ test('Game Center transport with budget zero: six signed peers replay a race, no
   assert.equal((await demo.send({...rev,op:'profile'})).p.car,'ace01')
   for(let i=0;i<peers.length;i++){
    const p=peers[i],kit=[i+1,i%4,2,1,1]
-   const view=await p.send({...rev,op:'bodykit',id:i===0?'ace01':'c01',kit})
+   const view=await p.send({...rev,op:'bodykit',id:i===0?'ace01':'c06',kit})
    assert.deepEqual(view.p.bodykits[view.p.car],kit)
    const run=(await p.send({...rev,op:'start',id:'play2',track:14})).out
    assert.equal(run.transport,'gamekit')

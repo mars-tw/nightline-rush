@@ -88,19 +88,23 @@ test('each car has an exclusive full-colour print, including all 79 non-legend c
  }
  assert.equal(sheets.size,25)
 })
-test('saved wraps never affect performance, unlocks or another car; legacy saves still work',()=>{
- let data='',baseline=setup(profile())
- for(let i=0;i<=5;i++){
-  const x=deviceAction(data,{op:'bodykit',id:'c01',kit:[0,2,1,0,2],film:i},'v',Date.now())
+test('saved wraps respect unlock state, add small cosmetic bonus within 5% cap, and legacy saves still work',()=>{
+ let data=''
+ const p0=profile(),starter=p0.car
+ // New player only has basic wraps unlocked; locked wraps are rejected.
+ for(const i of C.bonuses.basicWraps){
+  const x=deviceAction(data,{op:'bodykit',id:starter,kit:[0,2,1,0,2],film:i},'v',Date.now())
   assert(!x.error);data=x.data
-  assert.deepEqual(x.payload.setup,baseline)
+  assert(x.payload.setup.pi>=setup(p0).pi)
   const t=deviceAction(data,{op:'start',id:'play0',...flags},'drive',Date.now())
   assert.equal(t.payload.out.spec.film||0,i)
-  assert.deepEqual(t.payload.p.cars,['c01'])
+  assert.deepEqual(t.payload.p.cars,[starter])
  }
+ const locked=deviceAction(data,{op:'bodykit',id:starter,kit:[0,0,0,0,0],film:3},'v',Date.now())
+ assert.equal(locked.error,'locked')
  const p=JSON.parse(data)
- for(const i of [-1,'1',3.1,6])assert.throws(()=>apply(p,{op:'bodykit',id:'c01',film:i,kit:[0,0,0,0,0]},current(Date.now()),Date.now()))
- assert.throws(()=>apply(p,{op:'bodykit',id:'legend01',film:3,kit:[0,0,0,0,0]},current(Date.now()),Date.now()))
+ for(const i of [-1,'1',3.1,6])assert.throws(()=>apply(p,{op:'bodykit',id:starter,film:i,kit:[0,0,0,0,0]},current(Date.now()),Date.now()))
+ assert.throws(()=>apply(p,{op:'bodykit',id:'legend01',film:5,kit:[0,0,0,0,0]},current(Date.now()),Date.now()))
 })
 test('new contact geometry follows front/rear reach without changing prior grids',()=>{
  const race=id=>makeRace(byId.play1,[make(id),make(id)],C.npc,12)

@@ -101,7 +101,7 @@ test('both branch orders, saved progress, 36 stars, duplicate replay, no ad and 
  const part=saved.parts[0]
  assert.equal(run({op:'tune',id:part.id,mode:'equip'}).payload.p.equip[part.slot],part.id)
  assert.equal(run({op:'delete'}).data,'')
- assert.equal(run({op:'profile'}).payload.p.car,'c01')
+ assert.equal(run({op:'profile'}).payload.p.car,'c06')
 })
 test('old profiles migrate without loss, failure records remain separate, tour cars are excluded from draws',()=>{
  const p=profile();p.version=1;delete p.tour;p.gold=7421

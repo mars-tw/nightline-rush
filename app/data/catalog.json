@@ -12260,9 +12260,9 @@
    ],
    "goal": "finish",
    "seed": 23283,
-   "pi": 250,
-   "skill": 40,
-   "miss": 18,
+   "pi": 565,
+   "skill": 54,
+   "miss": 13,
    "rivals": [
     3,
     6,
@@ -12290,9 +12290,9 @@
    ],
    "goal": "boost",
    "seed": 23284,
-   "pi": 258,
-   "skill": 40,
-   "miss": 18,
+   "pi": 572,
+   "skill": 54,
+   "miss": 13,
    "rivals": [
     4,
     7,
@@ -12320,9 +12320,9 @@
    ],
    "goal": "podium",
    "seed": 23285,
-   "pi": 266,
-   "skill": 40,
-   "miss": 18,
+   "pi": 578,
+   "skill": 54,
+   "miss": 13,
    "rivals": [
     5,
     8,
@@ -12350,9 +12350,9 @@
    ],
    "goal": "podium",
    "seed": 23286,
-   "pi": 273,
-   "skill": 40,
-   "miss": 18,
+   "pi": 585,
+   "skill": 54,
+   "miss": 13,
    "rivals": [
     6,
     9,
@@ -12380,9 +12380,9 @@
    ],
    "goal": "clean",
    "seed": 23287,
-   "pi": 281,
-   "skill": 40,
-   "miss": 18,
+   "pi": 592,
+   "skill": 54,
+   "miss": 13,
    "rivals": [
     7,
     0,
@@ -12410,9 +12410,9 @@
    ],
    "goal": "finish",
    "seed": 23288,
-   "pi": 289,
-   "skill": 40,
-   "miss": 18,
+   "pi": 598,
+   "skill": 54,
+   "miss": 13,
    "rivals": [
     8,
     1,
@@ -12440,9 +12440,9 @@
    ],
    "goal": "drift",
    "seed": 23289,
-   "pi": 297,
-   "skill": 40,
-   "miss": 18,
+   "pi": 605,
+   "skill": 54,
+   "miss": 13,
    "rivals": [
     9,
     2,
@@ -12470,9 +12470,9 @@
    ],
    "goal": "podium",
    "seed": 23290,
-   "pi": 304,
-   "skill": 40,
-   "miss": 18,
+   "pi": 612,
+   "skill": 54,
+   "miss": 13,
    "rivals": [
     0,
     3,
@@ -12500,9 +12500,9 @@
    ],
    "goal": "win",
    "seed": 23291,
-   "pi": 312,
-   "skill": 40,
-   "miss": 18,
+   "pi": 618,
+   "skill": 54,
+   "miss": 13,
    "rivals": [
     1
    ],
@@ -12526,9 +12526,9 @@
    ],
    "goal": "win",
    "seed": 23319,
-   "pi": 320,
-   "skill": 40,
-   "miss": 18,
+   "pi": 625,
+   "skill": 54,
+   "miss": 13,
    "rivals": [
     9,
     2,
@@ -12556,9 +12556,9 @@
    ],
    "goal": "finish",
    "seed": 23320,
-   "pi": 320,
-   "skill": 50,
-   "miss": 15,
+   "pi": 625,
+   "skill": 60,
+   "miss": 11,
    "rivals": [
     0,
     3,
@@ -12586,9 +12586,9 @@
    ],
    "goal": "boost",
    "seed": 23321,
-   "pi": 329,
-   "skill": 50,
-   "miss": 15,
+   "pi": 631,
+   "skill": 60,
+   "miss": 11,
    "rivals": [
     1,
     4,
@@ -12616,9 +12616,9 @@
    ],
    "goal": "podium",
    "seed": 23322,
-   "pi": 338,
-   "skill": 50,
-   "miss": 15,
+   "pi": 636,
+   "skill": 60,
+   "miss": 11,
    "rivals": [
     2,
     5,
@@ -12646,9 +12646,9 @@
    ],
    "goal": "podium",
    "seed": 23323,
-   "pi": 347,
-   "skill": 50,
-   "miss": 15,
+   "pi": 642,
+   "skill": 60,
+   "miss": 11,
    "rivals": [
     3,
     6,
@@ -12676,9 +12676,9 @@
    ],
    "goal": "clean",
    "seed": 23324,
-   "pi": 356,
-   "skill": 50,
-   "miss": 15,
+   "pi": 647,
+   "skill": 60,
+   "miss": 11,
    "rivals": [
     4,
     7,
@@ -12706,9 +12706,9 @@
    ],
    "goal": "finish",
    "seed": 23325,
-   "pi": 364,
-   "skill": 50,
-   "miss": 15,
+   "pi": 653,
+   "skill": 60,
+   "miss": 11,
    "rivals": [
     5,
     8,
@@ -12736,9 +12736,9 @@
    ],
    "goal": "drift",
    "seed": 23326,
-   "pi": 373,
-   "skill": 50,
-   "miss": 15,
+   "pi": 658,
+   "skill": 60,
+   "miss": 11,
    "rivals": [
     6,
     9,
@@ -12766,9 +12766,9 @@
    ],
    "goal": "podium",
    "seed": 23327,
-   "pi": 382,
-   "skill": 50,
-   "miss": 15,
+   "pi": 664,
+   "skill": 60,
+   "miss": 11,
    "rivals": [
     7,
     0,
@@ -12796,9 +12796,9 @@
    ],
    "goal": "win",
    "seed": 23328,
-   "pi": 391,
-   "skill": 50,
-   "miss": 15,
+   "pi": 669,
+   "skill": 60,
+   "miss": 11,
    "rivals": [
     2
    ],
@@ -12822,9 +12822,9 @@
    ],
    "goal": "win",
    "seed": 23356,
-   "pi": 400,
-   "skill": 50,
-   "miss": 15,
+   "pi": 675,
+   "skill": 60,
+   "miss": 11,
    "rivals": [
     6,
     9,
@@ -12852,9 +12852,9 @@
    ],
    "goal": "finish",
    "seed": 12533,
-   "pi": 400,
-   "skill": 58,
-   "miss": 12,
+   "pi": 675,
+   "skill": 66,
+   "miss": 9,
    "rivals": [
     3,
     6,
@@ -12882,9 +12882,9 @@
    ],
    "goal": "drift",
    "seed": 12570,
-   "pi": 410,
-   "skill": 58,
-   "miss": 12,
+   "pi": 681,
+   "skill": 66,
+   "miss": 9,
    "rivals": [
     0,
     3,
@@ -12912,9 +12912,9 @@
    ],
    "goal": "podium",
    "seed": 12607,
-   "pi": 420,
-   "skill": 58,
-   "miss": 12,
+   "pi": 686,
+   "skill": 66,
+   "miss": 9,
    "rivals": [
     7,
     0,
@@ -12942,9 +12942,9 @@
    ],
    "goal": "podium",
    "seed": 12644,
-   "pi": 430,
-   "skill": 58,
-   "miss": 12,
+   "pi": 692,
+   "skill": 66,
+   "miss": 9,
    "rivals": [
     4,
     7,
@@ -12972,9 +12972,9 @@
    ],
    "goal": "drift",
    "seed": 12681,
-   "pi": 440,
-   "skill": 58,
-   "miss": 12,
+   "pi": 697,
+   "skill": 66,
+   "miss": 9,
    "rivals": [
     1,
     4,
@@ -13002,9 +13002,9 @@
    ],
    "goal": "finish",
    "seed": 12718,
-   "pi": 450,
-   "skill": 58,
-   "miss": 12,
+   "pi": 703,
+   "skill": 66,
+   "miss": 9,
    "rivals": [
     8,
     1,
@@ -13032,9 +13032,9 @@
    ],
    "goal": "drift",
    "seed": 12755,
-   "pi": 460,
-   "skill": 58,
-   "miss": 12,
+   "pi": 708,
+   "skill": 66,
+   "miss": 9,
    "rivals": [
     5,
     8,
@@ -13062,9 +13062,9 @@
    ],
    "goal": "podium",
    "seed": 12792,
-   "pi": 470,
-   "skill": 58,
-   "miss": 12,
+   "pi": 714,
+   "skill": 66,
+   "miss": 9,
    "rivals": [
     2,
     5,
@@ -13092,9 +13092,9 @@
    ],
    "goal": "win",
    "seed": 12829,
-   "pi": 480,
-   "skill": 58,
-   "miss": 12,
+   "pi": 719,
+   "skill": 66,
+   "miss": 9,
    "rivals": [
     4
    ],
@@ -13118,9 +13118,9 @@
    ],
    "goal": "win",
    "seed": 13865,
-   "pi": 490,
-   "skill": 58,
-   "miss": 12,
+   "pi": 725,
+   "skill": 66,
+   "miss": 9,
    "rivals": [
     5,
     8,
@@ -13148,9 +13148,9 @@
    ],
    "goal": "finish",
    "seed": 12534,
-   "pi": 400,
-   "skill": 58,
-   "miss": 12,
+   "pi": 675,
+   "skill": 66,
+   "miss": 9,
    "rivals": [
     4,
     7,
@@ -13178,9 +13178,9 @@
    ],
    "goal": "boost",
    "seed": 12571,
-   "pi": 410,
-   "skill": 58,
-   "miss": 12,
+   "pi": 681,
+   "skill": 66,
+   "miss": 9,
    "rivals": [
     1,
     4,
@@ -13208,9 +13208,9 @@
    ],
    "goal": "podium",
    "seed": 12608,
-   "pi": 420,
-   "skill": 58,
-   "miss": 12,
+   "pi": 686,
+   "skill": 66,
+   "miss": 9,
    "rivals": [
     8,
     1,
@@ -13238,9 +13238,9 @@
    ],
    "goal": "podium",
    "seed": 12645,
-   "pi": 430,
-   "skill": 58,
-   "miss": 12,
+   "pi": 692,
+   "skill": 66,
+   "miss": 9,
    "rivals": [
     5,
     8,
@@ -13268,9 +13268,9 @@
    ],
    "goal": "boost",
    "seed": 12682,
-   "pi": 440,
-   "skill": 58,
-   "miss": 12,
+   "pi": 697,
+   "skill": 66,
+   "miss": 9,
    "rivals": [
     2,
     5,
@@ -13298,9 +13298,9 @@
    ],
    "goal": "finish",
    "seed": 12719,
-   "pi": 450,
-   "skill": 58,
-   "miss": 12,
+   "pi": 703,
+   "skill": 66,
+   "miss": 9,
    "rivals": [
     9,
     2,
@@ -13328,9 +13328,9 @@
    ],
    "goal": "boost",
    "seed": 12756,
-   "pi": 460,
-   "skill": 58,
-   "miss": 12,
+   "pi": 708,
+   "skill": 66,
+   "miss": 9,
    "rivals": [
     6,
     9,
@@ -13358,9 +13358,9 @@
    ],
    "goal": "podium",
    "seed": 12793,
-   "pi": 470,
-   "skill": 58,
-   "miss": 12,
+   "pi": 714,
+   "skill": 66,
+   "miss": 9,
    "rivals": [
     3,
     6,
@@ -13388,9 +13388,9 @@
    ],
    "goal": "win",
    "seed": 12830,
-   "pi": 480,
-   "skill": 58,
-   "miss": 12,
+   "pi": 719,
+   "skill": 66,
+   "miss": 9,
    "rivals": [
     4
    ],
@@ -13414,9 +13414,9 @@
    ],
    "goal": "win",
    "seed": 13866,
-   "pi": 490,
-   "skill": 58,
-   "miss": 12,
+   "pi": 725,
+   "skill": 66,
+   "miss": 9,
    "rivals": [
     6,
     9,
@@ -13444,9 +13444,9 @@
    ],
    "goal": "finish",
    "seed": 12535,
-   "pi": 400,
-   "skill": 58,
-   "miss": 12,
+   "pi": 675,
+   "skill": 66,
+   "miss": 9,
    "rivals": [
     5,
     8,
@@ -13474,9 +13474,9 @@
    ],
    "goal": "clean",
    "seed": 12572,
-   "pi": 410,
-   "skill": 58,
-   "miss": 12,
+   "pi": 681,
+   "skill": 66,
+   "miss": 9,
    "rivals": [
     2,
     5,
@@ -13504,9 +13504,9 @@
    ],
    "goal": "podium",
    "seed": 12609,
-   "pi": 420,
-   "skill": 58,
-   "miss": 12,
+   "pi": 686,
+   "skill": 66,
+   "miss": 9,
    "rivals": [
     9,
     2,
@@ -13534,9 +13534,9 @@
    ],
    "goal": "podium",
    "seed": 12646,
-   "pi": 430,
-   "skill": 58,
-   "miss": 12,
+   "pi": 692,
+   "skill": 66,
+   "miss": 9,
    "rivals": [
     6,
     9,
@@ -13564,9 +13564,9 @@
    ],
    "goal": "clean",
    "seed": 12683,
-   "pi": 440,
-   "skill": 58,
-   "miss": 12,
+   "pi": 697,
+   "skill": 66,
+   "miss": 9,
    "rivals": [
     3,
     6,
@@ -13594,9 +13594,9 @@
    ],
    "goal": "finish",
    "seed": 12720,
-   "pi": 450,
-   "skill": 58,
-   "miss": 12,
+   "pi": 703,
+   "skill": 66,
+   "miss": 9,
    "rivals": [
     0,
     3,
@@ -13624,9 +13624,9 @@
    ],
    "goal": "clean",
    "seed": 12757,
-   "pi": 460,
-   "skill": 58,
-   "miss": 12,
+   "pi": 708,
+   "skill": 66,
+   "miss": 9,
    "rivals": [
     7,
     0,
@@ -13654,9 +13654,9 @@
    ],
    "goal": "podium",
    "seed": 12794,
-   "pi": 470,
-   "skill": 58,
-   "miss": 12,
+   "pi": 714,
+   "skill": 66,
+   "miss": 9,
    "rivals": [
     4,
     7,
@@ -13684,9 +13684,9 @@
    ],
    "goal": "win",
    "seed": 12831,
-   "pi": 480,
-   "skill": 58,
-   "miss": 12,
+   "pi": 719,
+   "skill": 66,
+   "miss": 9,
    "rivals": [
     4
    ],
@@ -13710,9 +13710,9 @@
    ],
    "goal": "win",
    "seed": 13867,
-   "pi": 490,
-   "skill": 58,
-   "miss": 12,
+   "pi": 725,
+   "skill": 66,
+   "miss": 9,
    "rivals": [
     7,
     0,
@@ -13740,9 +13740,9 @@
    ],
    "goal": "finish",
    "seed": 13902,
-   "pi": 490,
-   "skill": 65,
-   "miss": 10,
+   "pi": 725,
+   "skill": 72,
+   "miss": 8,
    "rivals": [
     2,
     5,
@@ -13770,9 +13770,9 @@
    ],
    "goal": "drift",
    "seed": 13939,
-   "pi": 500,
-   "skill": 65,
-   "miss": 10,
+   "pi": 731,
+   "skill": 72,
+   "miss": 8,
    "rivals": [
     9,
     2,
@@ -13800,9 +13800,9 @@
    ],
    "goal": "podium",
    "seed": 13976,
-   "pi": 510,
-   "skill": 65,
-   "miss": 10,
+   "pi": 736,
+   "skill": 72,
+   "miss": 8,
    "rivals": [
     6,
     9,
@@ -13830,9 +13830,9 @@
    ],
    "goal": "podium",
    "seed": 14013,
-   "pi": 520,
-   "skill": 65,
-   "miss": 10,
+   "pi": 742,
+   "skill": 72,
+   "miss": 8,
    "rivals": [
     3,
     6,
@@ -13860,9 +13860,9 @@
    ],
    "goal": "drift",
    "seed": 14050,
-   "pi": 530,
-   "skill": 65,
-   "miss": 10,
+   "pi": 747,
+   "skill": 72,
+   "miss": 8,
    "rivals": [
     0,
     3,
@@ -13890,9 +13890,9 @@
    ],
    "goal": "finish",
    "seed": 14087,
-   "pi": 540,
-   "skill": 65,
-   "miss": 10,
+   "pi": 753,
+   "skill": 72,
+   "miss": 8,
    "rivals": [
     7,
     0,
@@ -13920,9 +13920,9 @@
    ],
    "goal": "drift",
    "seed": 14124,
-   "pi": 550,
-   "skill": 65,
-   "miss": 10,
+   "pi": 758,
+   "skill": 72,
+   "miss": 8,
    "rivals": [
     4,
     7,
@@ -13950,9 +13950,9 @@
    ],
    "goal": "podium",
    "seed": 14161,
-   "pi": 560,
-   "skill": 65,
-   "miss": 10,
+   "pi": 764,
+   "skill": 72,
+   "miss": 8,
    "rivals": [
     1,
     4,
@@ -13980,9 +13980,9 @@
    ],
    "goal": "win",
    "seed": 14198,
-   "pi": 570,
-   "skill": 65,
-   "miss": 10,
+   "pi": 769,
+   "skill": 72,
+   "miss": 8,
    "rivals": [
     5
    ],
@@ -14006,9 +14006,9 @@
    ],
    "goal": "win",
    "seed": 15234,
-   "pi": 580,
-   "skill": 65,
-   "miss": 10,
+   "pi": 775,
+   "skill": 72,
+   "miss": 8,
    "rivals": [
     4,
     7,
@@ -14036,9 +14036,9 @@
    ],
    "goal": "finish",
    "seed": 13903,
-   "pi": 490,
-   "skill": 65,
-   "miss": 10,
+   "pi": 725,
+   "skill": 72,
+   "miss": 8,
    "rivals": [
     3,
     6,
@@ -14066,9 +14066,9 @@
    ],
    "goal": "boost",
    "seed": 13940,
-   "pi": 500,
-   "skill": 65,
-   "miss": 10,
+   "pi": 731,
+   "skill": 72,
+   "miss": 8,
    "rivals": [
     0,
     3,
@@ -14096,9 +14096,9 @@
    ],
    "goal": "podium",
    "seed": 13977,
-   "pi": 510,
-   "skill": 65,
-   "miss": 10,
+   "pi": 736,
+   "skill": 72,
+   "miss": 8,
    "rivals": [
     7,
     0,
@@ -14126,9 +14126,9 @@
    ],
    "goal": "podium",
    "seed": 14014,
-   "pi": 520,
-   "skill": 65,
-   "miss": 10,
+   "pi": 742,
+   "skill": 72,
+   "miss": 8,
    "rivals": [
     4,
     7,
@@ -14156,9 +14156,9 @@
    ],
    "goal": "boost",
    "seed": 14051,
-   "pi": 530,
-   "skill": 65,
-   "miss": 10,
+   "pi": 747,
+   "skill": 72,
+   "miss": 8,
    "rivals": [
     1,
     4,
@@ -14186,9 +14186,9 @@
    ],
    "goal": "finish",
    "seed": 14088,
-   "pi": 540,
-   "skill": 65,
-   "miss": 10,
+   "pi": 753,
+   "skill": 72,
+   "miss": 8,
    "rivals": [
     8,
     1,
@@ -14216,9 +14216,9 @@
    ],
    "goal": "boost",
    "seed": 14125,
-   "pi": 550,
-   "skill": 65,
-   "miss": 10,
+   "pi": 758,
+   "skill": 72,
+   "miss": 8,
    "rivals": [
     5,
     8,
@@ -14246,9 +14246,9 @@
    ],
    "goal": "podium",
    "seed": 14162,
-   "pi": 560,
-   "skill": 65,
-   "miss": 10,
+   "pi": 764,
+   "skill": 72,
+   "miss": 8,
    "rivals": [
     2,
     5,
@@ -14276,9 +14276,9 @@
    ],
    "goal": "win",
    "seed": 14199,
-   "pi": 570,
-   "skill": 65,
-   "miss": 10,
+   "pi": 769,
+   "skill": 72,
+   "miss": 8,
    "rivals": [
     5
    ],
@@ -14302,9 +14302,9 @@
    ],
    "goal": "win",
    "seed": 15235,
-   "pi": 580,
-   "skill": 65,
-   "miss": 10,
+   "pi": 775,
+   "skill": 72,
+   "miss": 8,
    "rivals": [
     5,
     8,
@@ -14332,9 +14332,9 @@
    ],
    "goal": "finish",
    "seed": 13904,
-   "pi": 490,
-   "skill": 65,
-   "miss": 10,
+   "pi": 725,
+   "skill": 72,
+   "miss": 8,
    "rivals": [
     4,
     7,
@@ -14362,9 +14362,9 @@
    ],
    "goal": "clean",
    "seed": 13941,
-   "pi": 500,
-   "skill": 65,
-   "miss": 10,
+   "pi": 731,
+   "skill": 72,
+   "miss": 8,
    "rivals": [
     1,
     4,
@@ -14392,9 +14392,9 @@
    ],
    "goal": "podium",
    "seed": 13978,
-   "pi": 510,
-   "skill": 65,
-   "miss": 10,
+   "pi": 736,
+   "skill": 72,
+   "miss": 8,
    "rivals": [
     8,
     1,
@@ -14422,9 +14422,9 @@
    ],
    "goal": "podium",
    "seed": 14015,
-   "pi": 520,
-   "skill": 65,
-   "miss": 10,
+   "pi": 742,
+   "skill": 72,
+   "miss": 8,
    "rivals": [
     5,
     8,
@@ -14452,9 +14452,9 @@
    ],
    "goal": "clean",
    "seed": 14052,
-   "pi": 530,
-   "skill": 65,
-   "miss": 10,
+   "pi": 747,
+   "skill": 72,
+   "miss": 8,
    "rivals": [
     2,
     5,
@@ -14482,9 +14482,9 @@
    ],
    "goal": "finish",
    "seed": 14089,
-   "pi": 540,
-   "skill": 65,
-   "miss": 10,
+   "pi": 753,
+   "skill": 72,
+   "miss": 8,
    "rivals": [
     9,
     2,
@@ -14512,9 +14512,9 @@
    ],
    "goal": "clean",
    "seed": 14126,
-   "pi": 550,
-   "skill": 65,
-   "miss": 10,
+   "pi": 758,
+   "skill": 72,
+   "miss": 8,
    "rivals": [
     6,
     9,
@@ -14542,9 +14542,9 @@
    ],
    "goal": "podium",
    "seed": 14163,
-   "pi": 560,
-   "skill": 65,
-   "miss": 10,
+   "pi": 764,
+   "skill": 72,
+   "miss": 8,
    "rivals": [
     3,
     6,
@@ -14572,9 +14572,9 @@
    ],
    "goal": "win",
    "seed": 14200,
-   "pi": 570,
-   "skill": 65,
-   "miss": 10,
+   "pi": 769,
+   "skill": 72,
+   "miss": 8,
    "rivals": [
     5
    ],
@@ -14598,9 +14598,9 @@
    ],
    "goal": "win",
    "seed": 15236,
-   "pi": 580,
-   "skill": 65,
-   "miss": 10,
+   "pi": 775,
+   "skill": 72,
+   "miss": 8,
    "rivals": [
     6,
     9,
@@ -14628,9 +14628,9 @@
    ],
    "goal": "finish",
    "seed": 15271,
-   "pi": 580,
-   "skill": 72,
-   "miss": 8,
+   "pi": 775,
+   "skill": 78,
+   "miss": 6,
    "rivals": [
     1,
     4,
@@ -14658,9 +14658,9 @@
    ],
    "goal": "drift",
    "seed": 15308,
-   "pi": 590,
-   "skill": 72,
-   "miss": 8,
+   "pi": 780,
+   "skill": 78,
+   "miss": 6,
    "rivals": [
     8,
     1,
@@ -14688,9 +14688,9 @@
    ],
    "goal": "podium",
    "seed": 15345,
-   "pi": 600,
-   "skill": 72,
-   "miss": 8,
+   "pi": 785,
+   "skill": 78,
+   "miss": 6,
    "rivals": [
     5,
     8,
@@ -14718,9 +14718,9 @@
    ],
    "goal": "podium",
    "seed": 15382,
-   "pi": 610,
-   "skill": 72,
-   "miss": 8,
+   "pi": 790,
+   "skill": 78,
+   "miss": 6,
    "rivals": [
     2,
     5,
@@ -14748,9 +14748,9 @@
    ],
    "goal": "drift",
    "seed": 15419,
-   "pi": 620,
-   "skill": 72,
-   "miss": 8,
+   "pi": 795,
+   "skill": 78,
+   "miss": 6,
    "rivals": [
     9,
     2,
@@ -14778,9 +14778,9 @@
    ],
    "goal": "finish",
    "seed": 15456,
-   "pi": 630,
-   "skill": 72,
-   "miss": 8,
+   "pi": 800,
+   "skill": 78,
+   "miss": 6,
    "rivals": [
     6,
     9,
@@ -14808,9 +14808,9 @@
    ],
    "goal": "drift",
    "seed": 15493,
-   "pi": 640,
-   "skill": 72,
-   "miss": 8,
+   "pi": 805,
+   "skill": 78,
+   "miss": 6,
    "rivals": [
     3,
     6,
@@ -14838,9 +14838,9 @@
    ],
    "goal": "podium",
    "seed": 15530,
-   "pi": 650,
-   "skill": 72,
-   "miss": 8,
+   "pi": 810,
+   "skill": 78,
+   "miss": 6,
    "rivals": [
     0,
     3,
@@ -14868,9 +14868,9 @@
    ],
    "goal": "win",
    "seed": 15567,
-   "pi": 660,
-   "skill": 72,
-   "miss": 8,
+   "pi": 815,
+   "skill": 78,
+   "miss": 6,
    "rivals": [
     6
    ],
@@ -14894,9 +14894,9 @@
    ],
    "goal": "win",
    "seed": 16603,
-   "pi": 670,
-   "skill": 72,
-   "miss": 8,
+   "pi": 820,
+   "skill": 78,
+   "miss": 6,
    "rivals": [
     3,
     6,
@@ -14924,9 +14924,9 @@
    ],
    "goal": "finish",
    "seed": 15272,
-   "pi": 580,
-   "skill": 72,
-   "miss": 8,
+   "pi": 775,
+   "skill": 78,
+   "miss": 6,
    "rivals": [
     2,
     5,
@@ -14954,9 +14954,9 @@
    ],
    "goal": "boost",
    "seed": 15309,
-   "pi": 590,
-   "skill": 72,
-   "miss": 8,
+   "pi": 780,
+   "skill": 78,
+   "miss": 6,
    "rivals": [
     9,
     2,
@@ -14984,9 +14984,9 @@
    ],
    "goal": "podium",
    "seed": 15346,
-   "pi": 600,
-   "skill": 72,
-   "miss": 8,
+   "pi": 785,
+   "skill": 78,
+   "miss": 6,
    "rivals": [
     6,
     9,
@@ -15014,9 +15014,9 @@
    ],
    "goal": "podium",
    "seed": 15383,
-   "pi": 610,
-   "skill": 72,
-   "miss": 8,
+   "pi": 790,
+   "skill": 78,
+   "miss": 6,
    "rivals": [
     3,
     6,
@@ -15044,9 +15044,9 @@
    ],
    "goal": "boost",
    "seed": 15420,
-   "pi": 620,
-   "skill": 72,
-   "miss": 8,
+   "pi": 795,
+   "skill": 78,
+   "miss": 6,
    "rivals": [
     0,
     3,
@@ -15074,9 +15074,9 @@
    ],
    "goal": "finish",
    "seed": 15457,
-   "pi": 630,
-   "skill": 72,
-   "miss": 8,
+   "pi": 800,
+   "skill": 78,
+   "miss": 6,
    "rivals": [
     7,
     0,
@@ -15104,9 +15104,9 @@
    ],
    "goal": "boost",
    "seed": 15494,
-   "pi": 640,
-   "skill": 72,
-   "miss": 8,
+   "pi": 805,
+   "skill": 78,
+   "miss": 6,
    "rivals": [
     4,
     7,
@@ -15134,9 +15134,9 @@
    ],
    "goal": "podium",
    "seed": 15531,
-   "pi": 650,
-   "skill": 72,
-   "miss": 8,
+   "pi": 810,
+   "skill": 78,
+   "miss": 6,
    "rivals": [
     1,
     4,
@@ -15164,9 +15164,9 @@
    ],
    "goal": "win",
    "seed": 15568,
-   "pi": 660,
-   "skill": 72,
-   "miss": 8,
+   "pi": 815,
+   "skill": 78,
+   "miss": 6,
    "rivals": [
     6
    ],
@@ -15190,9 +15190,9 @@
    ],
    "goal": "win",
    "seed": 16604,
-   "pi": 670,
-   "skill": 72,
-   "miss": 8,
+   "pi": 820,
+   "skill": 78,
+   "miss": 6,
    "rivals": [
     4,
     7,
@@ -15220,9 +15220,9 @@
    ],
    "goal": "finish",
    "seed": 15273,
-   "pi": 580,
-   "skill": 72,
-   "miss": 8,
+   "pi": 775,
+   "skill": 78,
+   "miss": 6,
    "rivals": [
     3,
     6,
@@ -15250,9 +15250,9 @@
    ],
    "goal": "clean",
    "seed": 15310,
-   "pi": 590,
-   "skill": 72,
-   "miss": 8,
+   "pi": 780,
+   "skill": 78,
+   "miss": 6,
    "rivals": [
     0,
     3,
@@ -15280,9 +15280,9 @@
    ],
    "goal": "podium",
    "seed": 15347,
-   "pi": 600,
-   "skill": 72,
-   "miss": 8,
+   "pi": 785,
+   "skill": 78,
+   "miss": 6,
    "rivals": [
     7,
     0,
@@ -15310,9 +15310,9 @@
    ],
    "goal": "podium",
    "seed": 15384,
-   "pi": 610,
-   "skill": 72,
-   "miss": 8,
+   "pi": 790,
+   "skill": 78,
+   "miss": 6,
    "rivals": [
     4,
     7,
@@ -15340,9 +15340,9 @@
    ],
    "goal": "clean",
    "seed": 15421,
-   "pi": 620,
-   "skill": 72,
-   "miss": 8,
+   "pi": 795,
+   "skill": 78,
+   "miss": 6,
    "rivals": [
     1,
     4,
@@ -15370,9 +15370,9 @@
    ],
    "goal": "finish",
    "seed": 15458,
-   "pi": 630,
-   "skill": 72,
-   "miss": 8,
+   "pi": 800,
+   "skill": 78,
+   "miss": 6,
    "rivals": [
     8,
     1,
@@ -15400,9 +15400,9 @@
    ],
    "goal": "clean",
    "seed": 15495,
-   "pi": 640,
-   "skill": 72,
-   "miss": 8,
+   "pi": 805,
+   "skill": 78,
+   "miss": 6,
    "rivals": [
     5,
     8,
@@ -15430,9 +15430,9 @@
    ],
    "goal": "podium",
    "seed": 15532,
-   "pi": 650,
-   "skill": 72,
-   "miss": 8,
+   "pi": 810,
+   "skill": 78,
+   "miss": 6,
    "rivals": [
     2,
     5,
@@ -15460,9 +15460,9 @@
    ],
    "goal": "win",
    "seed": 15569,
-   "pi": 660,
-   "skill": 72,
-   "miss": 8,
+   "pi": 815,
+   "skill": 78,
+   "miss": 6,
    "rivals": [
     6
    ],
@@ -15486,9 +15486,9 @@
    ],
    "goal": "win",
    "seed": 16605,
-   "pi": 670,
-   "skill": 72,
-   "miss": 8,
+   "pi": 820,
+   "skill": 78,
+   "miss": 6,
    "rivals": [
     5,
     8,
@@ -15516,9 +15516,9 @@
    ],
    "goal": "finish",
    "seed": 16640,
-   "pi": 670,
-   "skill": 80,
-   "miss": 6,
+   "pi": 820,
+   "skill": 83,
+   "miss": 5,
    "rivals": [
     0,
     3,
@@ -15546,9 +15546,9 @@
    ],
    "goal": "drift",
    "seed": 16677,
-   "pi": 680,
-   "skill": 80,
-   "miss": 6,
+   "pi": 825,
+   "skill": 83,
+   "miss": 5,
    "rivals": [
     7,
     0,
@@ -15576,9 +15576,9 @@
    ],
    "goal": "podium",
    "seed": 16714,
-   "pi": 690,
-   "skill": 80,
-   "miss": 6,
+   "pi": 830,
+   "skill": 83,
+   "miss": 5,
    "rivals": [
     4,
     7,
@@ -15606,9 +15606,9 @@
    ],
    "goal": "podium",
    "seed": 16751,
-   "pi": 700,
-   "skill": 80,
-   "miss": 6,
+   "pi": 835,
+   "skill": 83,
+   "miss": 5,
    "rivals": [
     1,
     4,
@@ -15636,9 +15636,9 @@
    ],
    "goal": "drift",
    "seed": 16788,
-   "pi": 710,
-   "skill": 80,
-   "miss": 6,
+   "pi": 840,
+   "skill": 83,
+   "miss": 5,
    "rivals": [
     8,
     1,
@@ -15666,9 +15666,9 @@
    ],
    "goal": "finish",
    "seed": 16825,
-   "pi": 720,
-   "skill": 80,
-   "miss": 6,
+   "pi": 845,
+   "skill": 83,
+   "miss": 5,
    "rivals": [
     5,
     8,
@@ -15696,9 +15696,9 @@
    ],
    "goal": "drift",
    "seed": 16862,
-   "pi": 730,
-   "skill": 80,
-   "miss": 6,
+   "pi": 850,
+   "skill": 83,
+   "miss": 5,
    "rivals": [
     2,
     5,
@@ -15726,9 +15726,9 @@
    ],
    "goal": "podium",
    "seed": 16899,
-   "pi": 740,
-   "skill": 80,
-   "miss": 6,
+   "pi": 855,
+   "skill": 83,
+   "miss": 5,
    "rivals": [
     9,
     2,
@@ -15756,9 +15756,9 @@
    ],
    "goal": "win",
    "seed": 16936,
-   "pi": 750,
-   "skill": 80,
-   "miss": 6,
+   "pi": 860,
+   "skill": 83,
+   "miss": 5,
    "rivals": [
     7
    ],
@@ -15782,9 +15782,9 @@
    ],
    "goal": "win",
    "seed": 17972,
-   "pi": 760,
-   "skill": 80,
-   "miss": 6,
+   "pi": 865,
+   "skill": 83,
+   "miss": 5,
    "rivals": [
     2,
     5,
@@ -15812,9 +15812,9 @@
    ],
    "goal": "finish",
    "seed": 16641,
-   "pi": 670,
-   "skill": 80,
-   "miss": 6,
+   "pi": 820,
+   "skill": 83,
+   "miss": 5,
    "rivals": [
     1,
     4,
@@ -15842,9 +15842,9 @@
    ],
    "goal": "boost",
    "seed": 16678,
-   "pi": 680,
-   "skill": 80,
-   "miss": 6,
+   "pi": 825,
+   "skill": 83,
+   "miss": 5,
    "rivals": [
     8,
     1,
@@ -15872,9 +15872,9 @@
    ],
    "goal": "podium",
    "seed": 16715,
-   "pi": 690,
-   "skill": 80,
-   "miss": 6,
+   "pi": 830,
+   "skill": 83,
+   "miss": 5,
    "rivals": [
     5,
     8,
@@ -15902,9 +15902,9 @@
    ],
    "goal": "podium",
    "seed": 16752,
-   "pi": 700,
-   "skill": 80,
-   "miss": 6,
+   "pi": 835,
+   "skill": 83,
+   "miss": 5,
    "rivals": [
     2,
     5,
@@ -15932,9 +15932,9 @@
    ],
    "goal": "boost",
    "seed": 16789,
-   "pi": 710,
-   "skill": 80,
-   "miss": 6,
+   "pi": 840,
+   "skill": 83,
+   "miss": 5,
    "rivals": [
     9,
     2,
@@ -15962,9 +15962,9 @@
    ],
    "goal": "finish",
    "seed": 16826,
-   "pi": 720,
-   "skill": 80,
-   "miss": 6,
+   "pi": 845,
+   "skill": 83,
+   "miss": 5,
    "rivals": [
     6,
     9,
@@ -15992,9 +15992,9 @@
    ],
    "goal": "boost",
    "seed": 16863,
-   "pi": 730,
-   "skill": 80,
-   "miss": 6,
+   "pi": 850,
+   "skill": 83,
+   "miss": 5,
    "rivals": [
     3,
     6,
@@ -16022,9 +16022,9 @@
    ],
    "goal": "podium",
    "seed": 16900,
-   "pi": 740,
-   "skill": 80,
-   "miss": 6,
+   "pi": 855,
+   "skill": 83,
+   "miss": 5,
    "rivals": [
     0,
     3,
@@ -16052,9 +16052,9 @@
    ],
    "goal": "win",
    "seed": 16937,
-   "pi": 750,
-   "skill": 80,
-   "miss": 6,
+   "pi": 860,
+   "skill": 83,
+   "miss": 5,
    "rivals": [
     7
    ],
@@ -16078,9 +16078,9 @@
    ],
    "goal": "win",
    "seed": 17973,
-   "pi": 760,
-   "skill": 80,
-   "miss": 6,
+   "pi": 865,
+   "skill": 83,
+   "miss": 5,
    "rivals": [
     3,
     6,
@@ -16108,9 +16108,9 @@
    ],
    "goal": "finish",
    "seed": 16642,
-   "pi": 670,
-   "skill": 80,
-   "miss": 6,
+   "pi": 820,
+   "skill": 83,
+   "miss": 5,
    "rivals": [
     2,
     5,
@@ -16138,9 +16138,9 @@
    ],
    "goal": "clean",
    "seed": 16679,
-   "pi": 680,
-   "skill": 80,
-   "miss": 6,
+   "pi": 825,
+   "skill": 83,
+   "miss": 5,
    "rivals": [
     9,
     2,
@@ -16168,9 +16168,9 @@
    ],
    "goal": "podium",
    "seed": 16716,
-   "pi": 690,
-   "skill": 80,
-   "miss": 6,
+   "pi": 830,
+   "skill": 83,
+   "miss": 5,
    "rivals": [
     6,
     9,
@@ -16198,9 +16198,9 @@
    ],
    "goal": "podium",
    "seed": 16753,
-   "pi": 700,
-   "skill": 80,
-   "miss": 6,
+   "pi": 835,
+   "skill": 83,
+   "miss": 5,
    "rivals": [
     3,
     6,
@@ -16228,9 +16228,9 @@
    ],
    "goal": "clean",
    "seed": 16790,
-   "pi": 710,
-   "skill": 80,
-   "miss": 6,
+   "pi": 840,
+   "skill": 83,
+   "miss": 5,
    "rivals": [
     0,
     3,
@@ -16258,9 +16258,9 @@
    ],
    "goal": "finish",
    "seed": 16827,
-   "pi": 720,
-   "skill": 80,
-   "miss": 6,
+   "pi": 845,
+   "skill": 83,
+   "miss": 5,
    "rivals": [
     7,
     0,
@@ -16288,9 +16288,9 @@
    ],
    "goal": "clean",
    "seed": 16864,
-   "pi": 730,
-   "skill": 80,
-   "miss": 6,
+   "pi": 850,
+   "skill": 83,
+   "miss": 5,
    "rivals": [
     4,
     7,
@@ -16318,9 +16318,9 @@
    ],
    "goal": "podium",
    "seed": 16901,
-   "pi": 740,
-   "skill": 80,
-   "miss": 6,
+   "pi": 855,
+   "skill": 83,
+   "miss": 5,
    "rivals": [
     1,
     4,
@@ -16348,9 +16348,9 @@
    ],
    "goal": "win",
    "seed": 16938,
-   "pi": 750,
-   "skill": 80,
-   "miss": 6,
+   "pi": 860,
+   "skill": 83,
+   "miss": 5,
    "rivals": [
     7
    ],
@@ -16374,9 +16374,9 @@
    ],
    "goal": "win",
    "seed": 17974,
-   "pi": 760,
-   "skill": 80,
-   "miss": 6,
+   "pi": 865,
+   "skill": 83,
+   "miss": 5,
    "rivals": [
     4,
     7,
@@ -16404,8 +16404,8 @@
    ],
    "goal": "finish",
    "seed": 23505,
-   "pi": 760,
-   "skill": 87,
+   "pi": 865,
+   "skill": 88,
    "miss": 4,
    "rivals": [
     5,
@@ -16434,8 +16434,8 @@
    ],
    "goal": "boost",
    "seed": 23506,
-   "pi": 770,
-   "skill": 87,
+   "pi": 870,
+   "skill": 88,
    "miss": 4,
    "rivals": [
     6,
@@ -16464,8 +16464,8 @@
    ],
    "goal": "podium",
    "seed": 23507,
-   "pi": 780,
-   "skill": 87,
+   "pi": 875,
+   "skill": 88,
    "miss": 4,
    "rivals": [
     7,
@@ -16494,8 +16494,8 @@
    ],
    "goal": "podium",
    "seed": 23508,
-   "pi": 790,
-   "skill": 87,
+   "pi": 880,
+   "skill": 88,
    "miss": 4,
    "rivals": [
     8,
@@ -16524,8 +16524,8 @@
    ],
    "goal": "clean",
    "seed": 23509,
-   "pi": 800,
-   "skill": 87,
+   "pi": 885,
+   "skill": 88,
    "miss": 4,
    "rivals": [
     9,
@@ -16554,8 +16554,8 @@
    ],
    "goal": "finish",
    "seed": 23510,
-   "pi": 810,
-   "skill": 87,
+   "pi": 890,
+   "skill": 88,
    "miss": 4,
    "rivals": [
     0,
@@ -16584,8 +16584,8 @@
    ],
    "goal": "drift",
    "seed": 23511,
-   "pi": 820,
-   "skill": 87,
+   "pi": 895,
+   "skill": 88,
    "miss": 4,
    "rivals": [
     1,
@@ -16614,8 +16614,8 @@
    ],
    "goal": "podium",
    "seed": 23512,
-   "pi": 830,
-   "skill": 87,
+   "pi": 900,
+   "skill": 88,
    "miss": 4,
    "rivals": [
     2,
@@ -16644,8 +16644,8 @@
    ],
    "goal": "win",
    "seed": 23513,
-   "pi": 840,
-   "skill": 87,
+   "pi": 905,
+   "skill": 88,
    "miss": 4,
    "rivals": [
     8
@@ -16670,8 +16670,8 @@
    ],
    "goal": "win",
    "seed": 23541,
-   "pi": 850,
-   "skill": 87,
+   "pi": 910,
+   "skill": 88,
    "miss": 4,
    "rivals": [
     1,
@@ -16700,7 +16700,7 @@
    ],
    "goal": "finish",
    "seed": 23542,
-   "pi": 850,
+   "pi": 910,
    "skill": 93,
    "miss": 3,
    "rivals": [
@@ -16730,7 +16730,7 @@
    ],
    "goal": "boost",
    "seed": 23543,
-   "pi": 861,
+   "pi": 916,
    "skill": 93,
    "miss": 3,
    "rivals": [
@@ -16760,7 +16760,7 @@
    ],
    "goal": "podium",
    "seed": 23544,
-   "pi": 872,
+   "pi": 921,
    "skill": 93,
    "miss": 3,
    "rivals": [
@@ -16790,7 +16790,7 @@
    ],
    "goal": "podium",
    "seed": 23545,
-   "pi": 883,
+   "pi": 927,
    "skill": 93,
    "miss": 3,
    "rivals": [
@@ -16820,7 +16820,7 @@
    ],
    "goal": "clean",
    "seed": 23546,
-   "pi": 894,
+   "pi": 932,
    "skill": 93,
    "miss": 3,
    "rivals": [
@@ -16850,7 +16850,7 @@
    ],
    "goal": "finish",
    "seed": 23547,
-   "pi": 906,
+   "pi": 938,
    "skill": 93,
    "miss": 3,
    "rivals": [
@@ -16880,7 +16880,7 @@
    ],
    "goal": "drift",
    "seed": 23548,
-   "pi": 917,
+   "pi": 943,
    "skill": 93,
    "miss": 3,
    "rivals": [
@@ -16910,7 +16910,7 @@
    ],
    "goal": "podium",
    "seed": 23549,
-   "pi": 928,
+   "pi": 949,
    "skill": 93,
    "miss": 3,
    "rivals": [
@@ -16940,7 +16940,7 @@
    ],
    "goal": "win",
    "seed": 23550,
-   "pi": 939,
+   "pi": 954,
    "skill": 93,
    "miss": 3,
    "rivals": [
@@ -16966,7 +16966,7 @@
    ],
    "goal": "win",
    "seed": 23578,
-   "pi": 950,
+   "pi": 960,
    "skill": 93,
    "miss": 3,
    "rivals": [
@@ -17306,9 +17306,9 @@
    ],
    "goal": "finish",
    "seed": 51543,
-   "pi": 258,
-   "skill": 40,
-   "miss": 18,
+   "pi": 572,
+   "skill": 54,
+   "miss": 13,
    "rivals": [
     0,
     1,
@@ -17334,9 +17334,9 @@
    ],
    "goal": "clean",
    "seed": 51544,
-   "pi": 266,
-   "skill": 40,
-   "miss": 18,
+   "pi": 578,
+   "skill": 54,
+   "miss": 13,
    "rivals": [
     0,
     1,
@@ -17362,9 +17362,9 @@
    ],
    "goal": "win",
    "seed": 51545,
-   "pi": 273,
-   "skill": 40,
-   "miss": 18,
+   "pi": 585,
+   "skill": 54,
+   "miss": 13,
    "rivals": [
     0
    ],
@@ -17388,9 +17388,9 @@
    ],
    "goal": "finish",
    "seed": 51580,
-   "pi": 258,
-   "skill": 40,
-   "miss": 18,
+   "pi": 572,
+   "skill": 54,
+   "miss": 13,
    "rivals": [
     1,
     2,
@@ -17416,9 +17416,9 @@
    ],
    "goal": "clean",
    "seed": 51581,
-   "pi": 266,
-   "skill": 40,
-   "miss": 18,
+   "pi": 578,
+   "skill": 54,
+   "miss": 13,
    "rivals": [
     1,
     2,
@@ -17444,9 +17444,9 @@
    ],
    "goal": "win",
    "seed": 51582,
-   "pi": 273,
-   "skill": 40,
-   "miss": 18,
+   "pi": 585,
+   "skill": 54,
+   "miss": 13,
    "rivals": [
     1
    ],
@@ -17470,9 +17470,9 @@
    ],
    "goal": "finish",
    "seed": 51617,
-   "pi": 329,
-   "skill": 50,
-   "miss": 15,
+   "pi": 631,
+   "skill": 60,
+   "miss": 11,
    "rivals": [
     2,
     3,
@@ -17498,9 +17498,9 @@
    ],
    "goal": "clean",
    "seed": 51618,
-   "pi": 338,
-   "skill": 50,
-   "miss": 15,
+   "pi": 636,
+   "skill": 60,
+   "miss": 11,
    "rivals": [
     2,
     3,
@@ -17526,9 +17526,9 @@
    ],
    "goal": "win",
    "seed": 51619,
-   "pi": 347,
-   "skill": 50,
-   "miss": 15,
+   "pi": 642,
+   "skill": 60,
+   "miss": 11,
    "rivals": [
     2
    ],
@@ -17552,9 +17552,9 @@
    ],
    "goal": "finish",
    "seed": 51654,
-   "pi": 329,
-   "skill": 50,
-   "miss": 15,
+   "pi": 631,
+   "skill": 60,
+   "miss": 11,
    "rivals": [
     3,
     4,
@@ -17580,9 +17580,9 @@
    ],
    "goal": "clean",
    "seed": 51655,
-   "pi": 338,
-   "skill": 50,
-   "miss": 15,
+   "pi": 636,
+   "skill": 60,
+   "miss": 11,
    "rivals": [
     3,
     4,
@@ -17608,9 +17608,9 @@
    ],
    "goal": "win",
    "seed": 51656,
-   "pi": 347,
-   "skill": 50,
-   "miss": 15,
+   "pi": 642,
+   "skill": 60,
+   "miss": 11,
    "rivals": [
     3
    ],
@@ -17634,9 +17634,9 @@
    ],
    "goal": "finish",
    "seed": 51691,
-   "pi": 410,
-   "skill": 58,
-   "miss": 12,
+   "pi": 681,
+   "skill": 66,
+   "miss": 9,
    "rivals": [
     4,
     5,
@@ -17662,9 +17662,9 @@
    ],
    "goal": "clean",
    "seed": 51692,
-   "pi": 420,
-   "skill": 58,
-   "miss": 12,
+   "pi": 686,
+   "skill": 66,
+   "miss": 9,
    "rivals": [
     4,
     5,
@@ -17690,9 +17690,9 @@
    ],
    "goal": "win",
    "seed": 51693,
-   "pi": 430,
-   "skill": 58,
-   "miss": 12,
+   "pi": 692,
+   "skill": 66,
+   "miss": 9,
    "rivals": [
     4
    ],
@@ -17716,9 +17716,9 @@
    ],
    "goal": "finish",
    "seed": 51728,
-   "pi": 410,
-   "skill": 58,
-   "miss": 12,
+   "pi": 681,
+   "skill": 66,
+   "miss": 9,
    "rivals": [
     5,
     6,
@@ -17744,9 +17744,9 @@
    ],
    "goal": "clean",
    "seed": 51729,
-   "pi": 420,
-   "skill": 58,
-   "miss": 12,
+   "pi": 686,
+   "skill": 66,
+   "miss": 9,
    "rivals": [
     5,
     6,
@@ -17772,9 +17772,9 @@
    ],
    "goal": "win",
    "seed": 51730,
-   "pi": 430,
-   "skill": 58,
-   "miss": 12,
+   "pi": 692,
+   "skill": 66,
+   "miss": 9,
    "rivals": [
     5
    ],
@@ -17798,9 +17798,9 @@
    ],
    "goal": "finish",
    "seed": 51765,
-   "pi": 500,
-   "skill": 65,
-   "miss": 10,
+   "pi": 731,
+   "skill": 72,
+   "miss": 8,
    "rivals": [
     6,
     7,
@@ -17826,9 +17826,9 @@
    ],
    "goal": "clean",
    "seed": 51766,
-   "pi": 510,
-   "skill": 65,
-   "miss": 10,
+   "pi": 736,
+   "skill": 72,
+   "miss": 8,
    "rivals": [
     6,
     7,
@@ -17854,9 +17854,9 @@
    ],
    "goal": "win",
    "seed": 51767,
-   "pi": 520,
-   "skill": 65,
-   "miss": 10,
+   "pi": 742,
+   "skill": 72,
+   "miss": 8,
    "rivals": [
     6
    ],
@@ -17880,9 +17880,9 @@
    ],
    "goal": "finish",
    "seed": 51802,
-   "pi": 500,
-   "skill": 65,
-   "miss": 10,
+   "pi": 731,
+   "skill": 72,
+   "miss": 8,
    "rivals": [
     7,
     8,
@@ -17908,9 +17908,9 @@
    ],
    "goal": "clean",
    "seed": 51803,
-   "pi": 510,
-   "skill": 65,
-   "miss": 10,
+   "pi": 736,
+   "skill": 72,
+   "miss": 8,
    "rivals": [
     7,
     8,
@@ -17936,9 +17936,9 @@
    ],
    "goal": "win",
    "seed": 51804,
-   "pi": 520,
-   "skill": 65,
-   "miss": 10,
+   "pi": 742,
+   "skill": 72,
+   "miss": 8,
    "rivals": [
     7
    ],
@@ -17962,9 +17962,9 @@
    ],
    "goal": "finish",
    "seed": 51839,
-   "pi": 590,
-   "skill": 72,
-   "miss": 8,
+   "pi": 780,
+   "skill": 78,
+   "miss": 6,
    "rivals": [
     8,
     9,
@@ -17990,9 +17990,9 @@
    ],
    "goal": "clean",
    "seed": 51840,
-   "pi": 600,
-   "skill": 72,
-   "miss": 8,
+   "pi": 785,
+   "skill": 78,
+   "miss": 6,
    "rivals": [
     8,
     9,
@@ -18018,9 +18018,9 @@
    ],
    "goal": "win",
    "seed": 51841,
-   "pi": 610,
-   "skill": 72,
-   "miss": 8,
+   "pi": 790,
+   "skill": 78,
+   "miss": 6,
    "rivals": [
     8
    ],
@@ -18044,9 +18044,9 @@
    ],
    "goal": "finish",
    "seed": 51876,
-   "pi": 590,
-   "skill": 72,
-   "miss": 8,
+   "pi": 780,
+   "skill": 78,
+   "miss": 6,
    "rivals": [
     9,
     0,
@@ -18072,9 +18072,9 @@
    ],
    "goal": "clean",
    "seed": 51877,
-   "pi": 600,
-   "skill": 72,
-   "miss": 8,
+   "pi": 785,
+   "skill": 78,
+   "miss": 6,
    "rivals": [
     9,
     0,
@@ -18100,9 +18100,9 @@
    ],
    "goal": "win",
    "seed": 51878,
-   "pi": 610,
-   "skill": 72,
-   "miss": 8,
+   "pi": 790,
+   "skill": 78,
+   "miss": 6,
    "rivals": [
     9
    ],
@@ -18126,9 +18126,9 @@
    ],
    "goal": "finish",
    "seed": 52912,
-   "pi": 680,
-   "skill": 80,
-   "miss": 6,
+   "pi": 825,
+   "skill": 83,
+   "miss": 5,
    "rivals": [
     10,
     1,
@@ -18154,9 +18154,9 @@
    ],
    "goal": "clean",
    "seed": 52913,
-   "pi": 690,
-   "skill": 80,
-   "miss": 6,
+   "pi": 830,
+   "skill": 83,
+   "miss": 5,
    "rivals": [
     10,
     1,
@@ -18182,9 +18182,9 @@
    ],
    "goal": "win",
    "seed": 52914,
-   "pi": 700,
-   "skill": 80,
-   "miss": 6,
+   "pi": 835,
+   "skill": 83,
+   "miss": 5,
    "rivals": [
     10
    ],
@@ -18208,9 +18208,9 @@
    ],
    "goal": "finish",
    "seed": 52949,
-   "pi": 680,
-   "skill": 80,
-   "miss": 6,
+   "pi": 825,
+   "skill": 83,
+   "miss": 5,
    "rivals": [
     11,
     2,
@@ -18236,9 +18236,9 @@
    ],
    "goal": "clean",
    "seed": 52950,
-   "pi": 690,
-   "skill": 80,
-   "miss": 6,
+   "pi": 830,
+   "skill": 83,
+   "miss": 5,
    "rivals": [
     11,
     2,
@@ -18264,9 +18264,9 @@
    ],
    "goal": "win",
    "seed": 52951,
-   "pi": 700,
-   "skill": 80,
-   "miss": 6,
+   "pi": 835,
+   "skill": 83,
+   "miss": 5,
    "rivals": [
     11
    ],
@@ -18290,8 +18290,8 @@
    ],
    "goal": "finish",
    "seed": 52986,
-   "pi": 770,
-   "skill": 87,
+   "pi": 870,
+   "skill": 88,
    "miss": 4,
    "rivals": [
     12,
@@ -18318,8 +18318,8 @@
    ],
    "goal": "clean",
    "seed": 52987,
-   "pi": 780,
-   "skill": 87,
+   "pi": 875,
+   "skill": 88,
    "miss": 4,
    "rivals": [
     12,
@@ -18346,8 +18346,8 @@
    ],
    "goal": "win",
    "seed": 52988,
-   "pi": 790,
-   "skill": 87,
+   "pi": 880,
+   "skill": 88,
    "miss": 4,
    "rivals": [
     12
@@ -18372,8 +18372,8 @@
    ],
    "goal": "finish",
    "seed": 53023,
-   "pi": 770,
-   "skill": 87,
+   "pi": 870,
+   "skill": 88,
    "miss": 4,
    "rivals": [
     13,
@@ -18400,8 +18400,8 @@
    ],
    "goal": "clean",
    "seed": 53024,
-   "pi": 780,
-   "skill": 87,
+   "pi": 875,
+   "skill": 88,
    "miss": 4,
    "rivals": [
     13,
@@ -18428,8 +18428,8 @@
    ],
    "goal": "win",
    "seed": 53025,
-   "pi": 790,
-   "skill": 87,
+   "pi": 880,
+   "skill": 88,
    "miss": 4,
    "rivals": [
     13
@@ -18454,7 +18454,7 @@
    ],
    "goal": "finish",
    "seed": 53060,
-   "pi": 861,
+   "pi": 916,
    "skill": 93,
    "miss": 3,
    "rivals": [
@@ -18482,7 +18482,7 @@
    ],
    "goal": "clean",
    "seed": 53061,
-   "pi": 872,
+   "pi": 921,
    "skill": 93,
    "miss": 3,
    "rivals": [
@@ -18510,7 +18510,7 @@
    ],
    "goal": "win",
    "seed": 53062,
-   "pi": 883,
+   "pi": 927,
    "skill": 93,
    "miss": 3,
    "rivals": [
@@ -18536,7 +18536,7 @@
    ],
    "goal": "finish",
    "seed": 53097,
-   "pi": 861,
+   "pi": 916,
    "skill": 93,
    "miss": 3,
    "rivals": [
@@ -18564,7 +18564,7 @@
    ],
    "goal": "clean",
    "seed": 53098,
-   "pi": 872,
+   "pi": 921,
    "skill": 93,
    "miss": 3,
    "rivals": [
@@ -18592,7 +18592,7 @@
    ],
    "goal": "win",
    "seed": 53099,
-   "pi": 883,
+   "pi": 927,
    "skill": 93,
    "miss": 3,
    "rivals": [
@@ -18618,9 +18618,9 @@
    ],
    "goal": "boost",
    "seed": 32865,
-   "pi": 250,
-   "skill": 40,
-   "miss": 18,
+   "pi": 565,
+   "skill": 54,
+   "miss": 13,
    "rivals": [
     5,
     8,
@@ -18648,9 +18648,9 @@
    ],
    "goal": "drift",
    "seed": 32866,
-   "pi": 258,
-   "skill": 40,
-   "miss": 18,
+   "pi": 572,
+   "skill": 54,
+   "miss": 13,
    "rivals": [
     6,
     9,
@@ -18678,9 +18678,9 @@
    ],
    "goal": "clean",
    "seed": 32867,
-   "pi": 266,
-   "skill": 40,
-   "miss": 18,
+   "pi": 578,
+   "skill": 54,
+   "miss": 13,
    "rivals": [
     7,
     0,
@@ -18708,9 +18708,9 @@
    ],
    "goal": "boost",
    "seed": 32902,
-   "pi": 320,
-   "skill": 50,
-   "miss": 15,
+   "pi": 625,
+   "skill": 60,
+   "miss": 11,
    "rivals": [
     2,
     5,
@@ -18738,9 +18738,9 @@
    ],
    "goal": "drift",
    "seed": 32903,
-   "pi": 329,
-   "skill": 50,
-   "miss": 15,
+   "pi": 631,
+   "skill": 60,
+   "miss": 11,
    "rivals": [
     3,
     6,
@@ -18768,9 +18768,9 @@
    ],
    "goal": "clean",
    "seed": 32904,
-   "pi": 338,
-   "skill": 50,
-   "miss": 15,
+   "pi": 636,
+   "skill": 60,
+   "miss": 11,
    "rivals": [
     4,
     7,
@@ -18798,9 +18798,9 @@
    ],
    "goal": "boost",
    "seed": 32939,
-   "pi": 400,
-   "skill": 58,
-   "miss": 12,
+   "pi": 675,
+   "skill": 66,
+   "miss": 9,
    "rivals": [
     9,
     2,
@@ -18828,9 +18828,9 @@
    ],
    "goal": "drift",
    "seed": 32940,
-   "pi": 410,
-   "skill": 58,
-   "miss": 12,
+   "pi": 681,
+   "skill": 66,
+   "miss": 9,
    "rivals": [
     0,
     3,
@@ -18858,9 +18858,9 @@
    ],
    "goal": "clean",
    "seed": 32941,
-   "pi": 420,
-   "skill": 58,
-   "miss": 12,
+   "pi": 686,
+   "skill": 66,
+   "miss": 9,
    "rivals": [
     1,
     4,
@@ -18888,9 +18888,9 @@
    ],
    "goal": "boost",
    "seed": 32976,
-   "pi": 490,
-   "skill": 65,
-   "miss": 10,
+   "pi": 725,
+   "skill": 72,
+   "miss": 8,
    "rivals": [
     6,
     9,
@@ -18918,9 +18918,9 @@
    ],
    "goal": "drift",
    "seed": 32977,
-   "pi": 500,
-   "skill": 65,
-   "miss": 10,
+   "pi": 731,
+   "skill": 72,
+   "miss": 8,
    "rivals": [
     7,
     0,
@@ -18948,9 +18948,9 @@
    ],
    "goal": "clean",
    "seed": 32978,
-   "pi": 510,
-   "skill": 65,
-   "miss": 10,
+   "pi": 736,
+   "skill": 72,
+   "miss": 8,
    "rivals": [
     8,
     1,
@@ -18978,9 +18978,9 @@
    ],
    "goal": "boost",
    "seed": 33013,
-   "pi": 580,
-   "skill": 72,
-   "miss": 8,
+   "pi": 775,
+   "skill": 78,
+   "miss": 6,
    "rivals": [
     3,
     6,
@@ -19008,9 +19008,9 @@
    ],
    "goal": "drift",
    "seed": 33014,
-   "pi": 590,
-   "skill": 72,
-   "miss": 8,
+   "pi": 780,
+   "skill": 78,
+   "miss": 6,
    "rivals": [
     4,
     7,
@@ -19038,9 +19038,9 @@
    ],
    "goal": "clean",
    "seed": 33015,
-   "pi": 600,
-   "skill": 72,
-   "miss": 8,
+   "pi": 785,
+   "skill": 78,
+   "miss": 6,
    "rivals": [
     5,
     8,
@@ -19068,9 +19068,9 @@
    ],
    "goal": "boost",
    "seed": 33050,
-   "pi": 670,
-   "skill": 80,
-   "miss": 6,
+   "pi": 820,
+   "skill": 83,
+   "miss": 5,
    "rivals": [
     0,
     3,
@@ -19098,9 +19098,9 @@
    ],
    "goal": "drift",
    "seed": 33051,
-   "pi": 680,
-   "skill": 80,
-   "miss": 6,
+   "pi": 825,
+   "skill": 83,
+   "miss": 5,
    "rivals": [
     1,
     4,
@@ -19128,9 +19128,9 @@
    ],
    "goal": "clean",
    "seed": 33052,
-   "pi": 690,
-   "skill": 80,
-   "miss": 6,
+   "pi": 830,
+   "skill": 83,
+   "miss": 5,
    "rivals": [
     2,
     5,
@@ -19158,8 +19158,8 @@
    ],
    "goal": "boost",
    "seed": 33087,
-   "pi": 760,
-   "skill": 87,
+   "pi": 865,
+   "skill": 88,
    "miss": 4,
    "rivals": [
     7,
@@ -19188,8 +19188,8 @@
    ],
    "goal": "drift",
    "seed": 33088,
-   "pi": 770,
-   "skill": 87,
+   "pi": 870,
+   "skill": 88,
    "miss": 4,
    "rivals": [
     8,
@@ -19218,8 +19218,8 @@
    ],
    "goal": "clean",
    "seed": 33089,
-   "pi": 780,
-   "skill": 87,
+   "pi": 875,
+   "skill": 88,
    "miss": 4,
    "rivals": [
     9,
@@ -19248,7 +19248,7 @@
    ],
    "goal": "boost",
    "seed": 33124,
-   "pi": 850,
+   "pi": 910,
    "skill": 93,
    "miss": 3,
    "rivals": [
@@ -19278,7 +19278,7 @@
    ],
    "goal": "drift",
    "seed": 33125,
-   "pi": 861,
+   "pi": 916,
    "skill": 93,
    "miss": 3,
    "rivals": [
@@ -19308,7 +19308,7 @@
    ],
    "goal": "clean",
    "seed": 33126,
-   "pi": 872,
+   "pi": 921,
    "skill": 93,
    "miss": 3,
    "rivals": [
@@ -19338,9 +19338,9 @@
    ],
    "goal": "boost",
    "seed": 33161,
-   "pi": 250,
-   "skill": 40,
-   "miss": 18,
+   "pi": 565,
+   "skill": 54,
+   "miss": 13,
    "rivals": [
     1,
     4,
@@ -19368,9 +19368,9 @@
    ],
    "goal": "drift",
    "seed": 33162,
-   "pi": 258,
-   "skill": 40,
-   "miss": 18,
+   "pi": 572,
+   "skill": 54,
+   "miss": 13,
    "rivals": [
     2,
     5,
@@ -19398,9 +19398,9 @@
    ],
    "goal": "clean",
    "seed": 33163,
-   "pi": 266,
-   "skill": 40,
-   "miss": 18,
+   "pi": 578,
+   "skill": 54,
+   "miss": 13,
    "rivals": [
     3,
     6,
@@ -19428,9 +19428,9 @@
    ],
    "goal": "finish",
    "seed": 26333,
-   "pi": 400,
-   "skill": 58,
-   "miss": 12,
+   "pi": 675,
+   "skill": 66,
+   "miss": 9,
    "rivals": [
     3,
     6,
@@ -19458,9 +19458,9 @@
    ],
    "goal": "drift",
    "seed": 26334,
-   "pi": 500,
-   "skill": 65,
-   "miss": 10,
+   "pi": 731,
+   "skill": 72,
+   "miss": 8,
    "rivals": [
     4,
     7,
@@ -19488,9 +19488,9 @@
    ],
    "goal": "win",
    "seed": 26335,
-   "pi": 600,
-   "skill": 72,
-   "miss": 8,
+   "pi": 785,
+   "skill": 78,
+   "miss": 6,
    "rivals": [
     5,
     8,
@@ -19518,9 +19518,9 @@
    ],
    "goal": "finish",
    "seed": 26370,
-   "pi": 250,
-   "skill": 40,
-   "miss": 18,
+   "pi": 565,
+   "skill": 54,
+   "miss": 13,
    "rivals": [
     0,
     3,
@@ -19548,9 +19548,9 @@
    ],
    "goal": "drift",
    "seed": 26371,
-   "pi": 329,
-   "skill": 50,
-   "miss": 15,
+   "pi": 631,
+   "skill": 60,
+   "miss": 11,
    "rivals": [
     1,
     4,
@@ -19578,9 +19578,9 @@
    ],
    "goal": "win",
    "seed": 26372,
-   "pi": 420,
-   "skill": 58,
-   "miss": 12,
+   "pi": 686,
+   "skill": 66,
+   "miss": 9,
    "rivals": [
     2,
     5,
@@ -19608,9 +19608,9 @@
    ],
    "goal": "finish",
    "seed": 26407,
-   "pi": 580,
-   "skill": 72,
-   "miss": 8,
+   "pi": 775,
+   "skill": 78,
+   "miss": 6,
    "rivals": [
     7,
     0,
@@ -19638,9 +19638,9 @@
    ],
    "goal": "drift",
    "seed": 26408,
-   "pi": 680,
-   "skill": 80,
-   "miss": 6,
+   "pi": 825,
+   "skill": 83,
+   "miss": 5,
    "rivals": [
     8,
     1,
@@ -19668,8 +19668,8 @@
    ],
    "goal": "win",
    "seed": 26409,
-   "pi": 780,
-   "skill": 87,
+   "pi": 875,
+   "skill": 88,
    "miss": 4,
    "rivals": [
     9,
@@ -19698,9 +19698,9 @@
    ],
    "goal": "finish",
    "seed": 52973,
-   "pi": 490,
-   "skill": 65,
-   "miss": 10,
+   "pi": 725,
+   "skill": 72,
+   "miss": 8,
    "rivals": [
     3,
     6,
@@ -19728,9 +19728,9 @@
    ],
    "goal": "drift",
    "seed": 52974,
-   "pi": 590,
-   "skill": 72,
-   "miss": 8,
+   "pi": 780,
+   "skill": 78,
+   "miss": 6,
    "rivals": [
     4,
     7,
@@ -19758,9 +19758,9 @@
    ],
    "goal": "win",
    "seed": 52975,
-   "pi": 690,
-   "skill": 80,
-   "miss": 6,
+   "pi": 830,
+   "skill": 83,
+   "miss": 5,
    "rivals": [
     5,
     8,
@@ -19788,9 +19788,9 @@
    ],
    "goal": "finish",
    "seed": 53010,
-   "pi": 400,
-   "skill": 58,
-   "miss": 12,
+   "pi": 675,
+   "skill": 66,
+   "miss": 9,
    "rivals": [
     0,
     3,
@@ -19818,9 +19818,9 @@
    ],
    "goal": "drift",
    "seed": 53011,
-   "pi": 500,
-   "skill": 65,
-   "miss": 10,
+   "pi": 731,
+   "skill": 72,
+   "miss": 8,
    "rivals": [
     1,
     4,
@@ -19848,9 +19848,9 @@
    ],
    "goal": "win",
    "seed": 53012,
-   "pi": 600,
-   "skill": 72,
-   "miss": 8,
+   "pi": 785,
+   "skill": 78,
+   "miss": 6,
    "rivals": [
     2,
     5,
@@ -19878,9 +19878,9 @@
    ],
    "goal": "finish",
    "seed": 53047,
-   "pi": 320,
-   "skill": 50,
-   "miss": 15,
+   "pi": 625,
+   "skill": 60,
+   "miss": 11,
    "rivals": [
     7,
     0,
@@ -19908,9 +19908,9 @@
    ],
    "goal": "drift",
    "seed": 53048,
-   "pi": 410,
-   "skill": 58,
-   "miss": 12,
+   "pi": 681,
+   "skill": 66,
+   "miss": 9,
    "rivals": [
     8,
     1,
@@ -19938,9 +19938,9 @@
    ],
    "goal": "win",
    "seed": 53049,
-   "pi": 510,
-   "skill": 65,
-   "miss": 10,
+   "pi": 736,
+   "skill": 72,
+   "miss": 8,
    "rivals": [
     9,
     2,
@@ -19968,9 +19968,9 @@
    ],
    "goal": "finish",
    "seed": 53084,
-   "pi": 250,
-   "skill": 40,
-   "miss": 18,
+   "pi": 565,
+   "skill": 54,
+   "miss": 13,
    "rivals": [
     4,
     7,
@@ -19998,9 +19998,9 @@
    ],
    "goal": "drift",
    "seed": 53085,
-   "pi": 329,
-   "skill": 50,
-   "miss": 15,
+   "pi": 631,
+   "skill": 60,
+   "miss": 11,
    "rivals": [
     5,
     8,
@@ -20028,9 +20028,9 @@
    ],
    "goal": "win",
    "seed": 53086,
-   "pi": 420,
-   "skill": 58,
-   "miss": 12,
+   "pi": 686,
+   "skill": 66,
+   "miss": 9,
    "rivals": [
     6,
     9,
@@ -20058,7 +20058,7 @@
    ],
    "goal": "finish",
    "seed": 53121,
-   "pi": 850,
+   "pi": 910,
    "skill": 93,
    "miss": 3,
    "rivals": [
@@ -20088,9 +20088,9 @@
    ],
    "goal": "drift",
    "seed": 53122,
-   "pi": 258,
-   "skill": 40,
-   "miss": 18,
+   "pi": 572,
+   "skill": 54,
+   "miss": 13,
    "rivals": [
     2,
     5,
@@ -20118,9 +20118,9 @@
    ],
    "goal": "win",
    "seed": 53123,
-   "pi": 338,
-   "skill": 50,
-   "miss": 15,
+   "pi": 636,
+   "skill": 60,
+   "miss": 11,
    "rivals": [
     3,
     6,
@@ -20148,8 +20148,8 @@
    ],
    "goal": "finish",
    "seed": 53158,
-   "pi": 760,
-   "skill": 87,
+   "pi": 865,
+   "skill": 88,
    "miss": 4,
    "rivals": [
     8,
@@ -20178,7 +20178,7 @@
    ],
    "goal": "drift",
    "seed": 53159,
-   "pi": 861,
+   "pi": 916,
    "skill": 93,
    "miss": 3,
    "rivals": [
@@ -20208,9 +20208,9 @@
    ],
    "goal": "win",
    "seed": 53160,
-   "pi": 266,
-   "skill": 40,
-   "miss": 18,
+   "pi": 578,
+   "skill": 54,
+   "miss": 13,
    "rivals": [
     0,
     3,
@@ -20238,9 +20238,9 @@
    ],
    "goal": "finish",
    "seed": 53195,
-   "pi": 670,
-   "skill": 80,
-   "miss": 6,
+   "pi": 820,
+   "skill": 83,
+   "miss": 5,
    "rivals": [
     5,
     8,
@@ -20268,8 +20268,8 @@
    ],
    "goal": "drift",
    "seed": 53196,
-   "pi": 770,
-   "skill": 87,
+   "pi": 870,
+   "skill": 88,
    "miss": 4,
    "rivals": [
     6,
@@ -20298,7 +20298,7 @@
    ],
    "goal": "win",
    "seed": 53197,
-   "pi": 872,
+   "pi": 921,
    "skill": 93,
    "miss": 3,
    "rivals": [
@@ -20328,9 +20328,9 @@
    ],
    "goal": "finish",
    "seed": 53232,
-   "pi": 580,
-   "skill": 72,
-   "miss": 8,
+   "pi": 775,
+   "skill": 78,
+   "miss": 6,
    "rivals": [
     2,
     5,
@@ -20358,9 +20358,9 @@
    ],
    "goal": "drift",
    "seed": 53233,
-   "pi": 680,
-   "skill": 80,
-   "miss": 6,
+   "pi": 825,
+   "skill": 83,
+   "miss": 5,
    "rivals": [
     3,
     6,
@@ -20388,8 +20388,8 @@
    ],
    "goal": "win",
    "seed": 53234,
-   "pi": 780,
-   "skill": 87,
+   "pi": 875,
+   "skill": 88,
    "miss": 4,
    "rivals": [
     4,
@@ -20418,9 +20418,9 @@
    ],
    "goal": "finish",
    "seed": 53269,
-   "pi": 490,
-   "skill": 65,
-   "miss": 10,
+   "pi": 725,
+   "skill": 72,
+   "miss": 8,
    "rivals": [
     9,
     2,
@@ -20448,9 +20448,9 @@
    ],
    "goal": "drift",
    "seed": 53270,
-   "pi": 590,
-   "skill": 72,
-   "miss": 8,
+   "pi": 780,
+   "skill": 78,
+   "miss": 6,
    "rivals": [
     0,
     3,
@@ -20478,9 +20478,9 @@
    ],
    "goal": "win",
    "seed": 53271,
-   "pi": 690,
-   "skill": 80,
-   "miss": 6,
+   "pi": 830,
+   "skill": 83,
+   "miss": 5,
    "rivals": [
     1,
     4,
@@ -20508,9 +20508,9 @@
    ],
    "goal": "finish",
    "seed": 54305,
-   "pi": 400,
-   "skill": 58,
-   "miss": 12,
+   "pi": 675,
+   "skill": 66,
+   "miss": 9,
    "rivals": [
     5,
     8,
@@ -20538,9 +20538,9 @@
    ],
    "goal": "drift",
    "seed": 54306,
-   "pi": 500,
-   "skill": 65,
-   "miss": 10,
+   "pi": 731,
+   "skill": 72,
+   "miss": 8,
    "rivals": [
     6,
     9,
@@ -20568,9 +20568,9 @@
    ],
    "goal": "win",
    "seed": 54307,
-   "pi": 600,
-   "skill": 72,
-   "miss": 8,
+   "pi": 785,
+   "skill": 78,
+   "miss": 6,
    "rivals": [
     7,
     0,
@@ -20598,9 +20598,9 @@
    ],
    "goal": "finish",
    "seed": 54342,
-   "pi": 320,
-   "skill": 50,
-   "miss": 15,
+   "pi": 625,
+   "skill": 60,
+   "miss": 11,
    "rivals": [
     2,
     5,
@@ -20628,9 +20628,9 @@
    ],
    "goal": "drift",
    "seed": 54343,
-   "pi": 410,
-   "skill": 58,
-   "miss": 12,
+   "pi": 681,
+   "skill": 66,
+   "miss": 9,
    "rivals": [
     3,
     6,
@@ -20658,9 +20658,9 @@
    ],
    "goal": "win",
    "seed": 54344,
-   "pi": 510,
-   "skill": 65,
-   "miss": 10,
+   "pi": 736,
+   "skill": 72,
+   "miss": 8,
    "rivals": [
     4,
     7,
@@ -20688,9 +20688,9 @@
    ],
    "goal": "finish",
    "seed": 54379,
-   "pi": 250,
-   "skill": 40,
-   "miss": 18,
+   "pi": 565,
+   "skill": 54,
+   "miss": 13,
    "rivals": [
     9,
     2,
@@ -20718,9 +20718,9 @@
    ],
    "goal": "drift",
    "seed": 54380,
-   "pi": 329,
-   "skill": 50,
-   "miss": 15,
+   "pi": 631,
+   "skill": 60,
+   "miss": 11,
    "rivals": [
     0,
     3,
@@ -20748,9 +20748,9 @@
    ],
    "goal": "win",
    "seed": 54381,
-   "pi": 420,
-   "skill": 58,
-   "miss": 12,
+   "pi": 686,
+   "skill": 66,
+   "miss": 9,
    "rivals": [
     1,
     4,
@@ -20778,7 +20778,7 @@
    ],
    "goal": "finish",
    "seed": 54416,
-   "pi": 850,
+   "pi": 910,
    "skill": 93,
    "miss": 3,
    "rivals": [
@@ -20808,9 +20808,9 @@
    ],
    "goal": "drift",
    "seed": 54417,
-   "pi": 258,
-   "skill": 40,
-   "miss": 18,
+   "pi": 572,
+   "skill": 54,
+   "miss": 13,
    "rivals": [
     7,
     0,
@@ -20838,9 +20838,9 @@
    ],
    "goal": "win",
    "seed": 54418,
-   "pi": 338,
-   "skill": 50,
-   "miss": 15,
+   "pi": 636,
+   "skill": 60,
+   "miss": 11,
    "rivals": [
     8,
     1,
@@ -20868,8 +20868,8 @@
    ],
    "goal": "finish",
    "seed": 54453,
-   "pi": 760,
-   "skill": 87,
+   "pi": 865,
+   "skill": 88,
    "miss": 4,
    "rivals": [
     3,
@@ -20898,7 +20898,7 @@
    ],
    "goal": "drift",
    "seed": 54454,
-   "pi": 861,
+   "pi": 916,
    "skill": 93,
    "miss": 3,
    "rivals": [
@@ -20928,9 +20928,9 @@
    ],
    "goal": "win",
    "seed": 54455,
-   "pi": 266,
-   "skill": 40,
-   "miss": 18,
+   "pi": 578,
+   "skill": 54,
+   "miss": 13,
    "rivals": [
     5,
     8,
@@ -20958,9 +20958,9 @@
    ],
    "goal": "finish",
    "seed": 54490,
-   "pi": 670,
-   "skill": 80,
-   "miss": 6,
+   "pi": 820,
+   "skill": 83,
+   "miss": 5,
    "rivals": [
     0,
     3,
@@ -20988,8 +20988,8 @@
    ],
    "goal": "drift",
    "seed": 54491,
-   "pi": 770,
-   "skill": 87,
+   "pi": 870,
+   "skill": 88,
    "miss": 4,
    "rivals": [
     1,
@@ -21018,7 +21018,7 @@
    ],
    "goal": "win",
    "seed": 54492,
-   "pi": 872,
+   "pi": 921,
    "skill": 93,
    "miss": 3,
    "rivals": [
@@ -21048,9 +21048,9 @@
    ],
    "goal": "finish",
    "seed": 54527,
-   "pi": 580,
-   "skill": 72,
-   "miss": 8,
+   "pi": 775,
+   "skill": 78,
+   "miss": 6,
    "rivals": [
     7,
     0,
@@ -21078,9 +21078,9 @@
    ],
    "goal": "drift",
    "seed": 54528,
-   "pi": 680,
-   "skill": 80,
-   "miss": 6,
+   "pi": 825,
+   "skill": 83,
+   "miss": 5,
    "rivals": [
     8,
     1,
@@ -21108,8 +21108,8 @@
    ],
    "goal": "win",
    "seed": 54529,
-   "pi": 780,
-   "skill": 87,
+   "pi": 875,
+   "skill": 88,
    "miss": 4,
    "rivals": [
     9,
@@ -21138,9 +21138,9 @@
    ],
    "goal": "finish",
    "seed": 54564,
-   "pi": 490,
-   "skill": 65,
-   "miss": 10,
+   "pi": 725,
+   "skill": 72,
+   "miss": 8,
    "rivals": [
     4,
     7,
@@ -21168,9 +21168,9 @@
    ],
    "goal": "drift",
    "seed": 54565,
-   "pi": 590,
-   "skill": 72,
-   "miss": 8,
+   "pi": 780,
+   "skill": 78,
+   "miss": 6,
    "rivals": [
     5,
     8,
@@ -21198,9 +21198,9 @@
    ],
    "goal": "win",
    "seed": 54566,
-   "pi": 690,
-   "skill": 80,
-   "miss": 6,
+   "pi": 830,
+   "skill": 83,
+   "miss": 5,
    "rivals": [
     6,
     9,
@@ -21228,9 +21228,9 @@
    ],
    "goal": "finish",
    "seed": 54601,
-   "pi": 400,
-   "skill": 58,
-   "miss": 12,
+   "pi": 675,
+   "skill": 66,
+   "miss": 9,
    "rivals": [
     1,
     4,
@@ -21258,9 +21258,9 @@
    ],
    "goal": "drift",
    "seed": 54602,
-   "pi": 500,
-   "skill": 65,
-   "miss": 10,
+   "pi": 731,
+   "skill": 72,
+   "miss": 8,
    "rivals": [
     2,
     5,
@@ -21288,9 +21288,9 @@
    ],
    "goal": "win",
    "seed": 54603,
-   "pi": 600,
-   "skill": 72,
-   "miss": 8,
+   "pi": 785,
+   "skill": 78,
+   "miss": 6,
    "rivals": [
     3,
     6,
@@ -21318,9 +21318,9 @@
    ],
    "goal": "finish",
    "seed": 54638,
-   "pi": 320,
-   "skill": 50,
-   "miss": 15,
+   "pi": 625,
+   "skill": 60,
+   "miss": 11,
    "rivals": [
     8,
     1,
@@ -21348,9 +21348,9 @@
    ],
    "goal": "drift",
    "seed": 54639,
-   "pi": 410,
-   "skill": 58,
-   "miss": 12,
+   "pi": 681,
+   "skill": 66,
+   "miss": 9,
    "rivals": [
     9,
     2,
@@ -21378,9 +21378,9 @@
    ],
    "goal": "win",
    "seed": 54640,
-   "pi": 510,
-   "skill": 65,
-   "miss": 10,
+   "pi": 736,
+   "skill": 72,
+   "miss": 8,
    "rivals": [
     0,
     3,
@@ -21408,9 +21408,9 @@
    ],
    "goal": "finish",
    "seed": 55674,
-   "pi": 250,
-   "skill": 40,
-   "miss": 18,
+   "pi": 565,
+   "skill": 54,
+   "miss": 13,
    "rivals": [
     4,
     7,
@@ -21438,9 +21438,9 @@
    ],
    "goal": "drift",
    "seed": 55675,
-   "pi": 329,
-   "skill": 50,
-   "miss": 15,
+   "pi": 631,
+   "skill": 60,
+   "miss": 11,
    "rivals": [
     5,
     8,
@@ -21468,9 +21468,9 @@
    ],
    "goal": "win",
    "seed": 55676,
-   "pi": 420,
-   "skill": 58,
-   "miss": 12,
+   "pi": 686,
+   "skill": 66,
+   "miss": 9,
    "rivals": [
     6,
     9,
@@ -21498,7 +21498,7 @@
    ],
    "goal": "finish",
    "seed": 55711,
-   "pi": 850,
+   "pi": 910,
    "skill": 93,
    "miss": 3,
    "rivals": [
@@ -21528,9 +21528,9 @@
    ],
    "goal": "drift",
    "seed": 55712,
-   "pi": 258,
-   "skill": 40,
-   "miss": 18,
+   "pi": 572,
+   "skill": 54,
+   "miss": 13,
    "rivals": [
     2,
     5,
@@ -21558,9 +21558,9 @@
    ],
    "goal": "win",
    "seed": 55713,
-   "pi": 338,
-   "skill": 50,
-   "miss": 15,
+   "pi": 636,
+   "skill": 60,
+   "miss": 11,
    "rivals": [
     3,
     6,
@@ -21588,8 +21588,8 @@
    ],
    "goal": "finish",
    "seed": 55748,
-   "pi": 760,
-   "skill": 87,
+   "pi": 865,
+   "skill": 88,
    "miss": 4,
    "rivals": [
     8,
@@ -21618,7 +21618,7 @@
    ],
    "goal": "drift",
    "seed": 55749,
-   "pi": 861,
+   "pi": 916,
    "skill": 93,
    "miss": 3,
    "rivals": [
@@ -21648,9 +21648,9 @@
    ],
    "goal": "win",
    "seed": 55750,
-   "pi": 266,
-   "skill": 40,
-   "miss": 18,
+   "pi": 578,
+   "skill": 54,
+   "miss": 13,
    "rivals": [
     0,
     3,
@@ -21678,9 +21678,9 @@
    ],
    "goal": "finish",
    "seed": 55785,
-   "pi": 670,
-   "skill": 80,
-   "miss": 6,
+   "pi": 820,
+   "skill": 83,
+   "miss": 5,
    "rivals": [
     5,
     8,
@@ -21708,8 +21708,8 @@
    ],
    "goal": "drift",
    "seed": 55786,
-   "pi": 770,
-   "skill": 87,
+   "pi": 870,
+   "skill": 88,
    "miss": 4,
    "rivals": [
     6,
@@ -21738,7 +21738,7 @@
    ],
    "goal": "win",
    "seed": 55787,
-   "pi": 872,
+   "pi": 921,
    "skill": 93,
    "miss": 3,
    "rivals": [
@@ -21768,9 +21768,9 @@
    ],
    "goal": "finish",
    "seed": 55822,
-   "pi": 580,
-   "skill": 72,
-   "miss": 8,
+   "pi": 775,
+   "skill": 78,
+   "miss": 6,
    "rivals": [
     2,
     5,
@@ -21798,9 +21798,9 @@
    ],
    "goal": "drift",
    "seed": 55823,
-   "pi": 680,
-   "skill": 80,
-   "miss": 6,
+   "pi": 825,
+   "skill": 83,
+   "miss": 5,
    "rivals": [
     3,
     6,
@@ -21828,8 +21828,8 @@
    ],
    "goal": "win",
    "seed": 55824,
-   "pi": 780,
-   "skill": 87,
+   "pi": 875,
+   "skill": 88,
    "miss": 4,
    "rivals": [
     4,
@@ -21858,9 +21858,9 @@
    ],
    "goal": "finish",
    "seed": 57120,
-   "pi": 320,
-   "skill": 50,
-   "miss": 15,
+   "pi": 625,
+   "skill": 60,
+   "miss": 11,
    "rivals": [
     0,
     3,
@@ -21888,9 +21888,9 @@
    ],
    "goal": "podium",
    "seed": 57121,
-   "pi": 329,
-   "skill": 50,
-   "miss": 15,
+   "pi": 631,
+   "skill": 60,
+   "miss": 11,
    "rivals": [
     1,
     4,
@@ -21918,9 +21918,9 @@
    ],
    "goal": "boost",
    "seed": 57122,
-   "pi": 338,
-   "skill": 50,
-   "miss": 15,
+   "pi": 636,
+   "skill": 60,
+   "miss": 11,
    "rivals": [
     2,
     5,
@@ -21948,9 +21948,9 @@
    ],
    "goal": "drift",
    "seed": 57123,
-   "pi": 347,
-   "skill": 50,
-   "miss": 15,
+   "pi": 642,
+   "skill": 60,
+   "miss": 11,
    "rivals": [
     3,
     6,
@@ -21978,9 +21978,9 @@
    ],
    "goal": "clean",
    "seed": 57124,
-   "pi": 356,
-   "skill": 50,
-   "miss": 15,
+   "pi": 647,
+   "skill": 60,
+   "miss": 11,
    "rivals": [
     4,
     7,
@@ -22008,9 +22008,9 @@
    ],
    "goal": "win",
    "seed": 57125,
-   "pi": 364,
-   "skill": 50,
-   "miss": 15,
+   "pi": 653,
+   "skill": 60,
+   "miss": 11,
    "rivals": [
     5,
     8,
@@ -22038,9 +22038,9 @@
    ],
    "goal": "clean",
    "seed": 57126,
-   "pi": 373,
-   "skill": 50,
-   "miss": 15,
+   "pi": 658,
+   "skill": 60,
+   "miss": 11,
    "rivals": [
     6,
     9,
@@ -22068,9 +22068,9 @@
    ],
    "goal": "win",
    "seed": 57127,
-   "pi": 382,
-   "skill": 50,
-   "miss": 15,
+   "pi": 664,
+   "skill": 60,
+   "miss": 11,
    "rivals": [
     11
    ],
@@ -22094,9 +22094,9 @@
    ],
    "goal": "finish",
    "seed": 57157,
-   "pi": 400,
-   "skill": 58,
-   "miss": 12,
+   "pi": 675,
+   "skill": 66,
+   "miss": 9,
    "rivals": [
     7,
     0,
@@ -22124,9 +22124,9 @@
    ],
    "goal": "podium",
    "seed": 57158,
-   "pi": 410,
-   "skill": 58,
-   "miss": 12,
+   "pi": 681,
+   "skill": 66,
+   "miss": 9,
    "rivals": [
     8,
     1,
@@ -22154,9 +22154,9 @@
    ],
    "goal": "boost",
    "seed": 57159,
-   "pi": 420,
-   "skill": 58,
-   "miss": 12,
+   "pi": 686,
+   "skill": 66,
+   "miss": 9,
    "rivals": [
     9,
     2,
@@ -22184,9 +22184,9 @@
    ],
    "goal": "drift",
    "seed": 57160,
-   "pi": 430,
-   "skill": 58,
-   "miss": 12,
+   "pi": 692,
+   "skill": 66,
+   "miss": 9,
    "rivals": [
     0,
     3,
@@ -22214,9 +22214,9 @@
    ],
    "goal": "clean",
    "seed": 57161,
-   "pi": 440,
-   "skill": 58,
-   "miss": 12,
+   "pi": 697,
+   "skill": 66,
+   "miss": 9,
    "rivals": [
     1,
     4,
@@ -22244,9 +22244,9 @@
    ],
    "goal": "win",
    "seed": 57162,
-   "pi": 450,
-   "skill": 58,
-   "miss": 12,
+   "pi": 703,
+   "skill": 66,
+   "miss": 9,
    "rivals": [
     2,
     5,
@@ -22274,9 +22274,9 @@
    ],
    "goal": "clean",
    "seed": 57163,
-   "pi": 460,
-   "skill": 58,
-   "miss": 12,
+   "pi": 708,
+   "skill": 66,
+   "miss": 9,
    "rivals": [
     3,
     6,
@@ -22304,9 +22304,9 @@
    ],
    "goal": "win",
    "seed": 57164,
-   "pi": 470,
-   "skill": 58,
-   "miss": 12,
+   "pi": 714,
+   "skill": 66,
+   "miss": 9,
    "rivals": [
     12
    ],
@@ -22330,9 +22330,9 @@
    ],
    "goal": "finish",
    "seed": 57194,
-   "pi": 670,
-   "skill": 80,
-   "miss": 6,
+   "pi": 820,
+   "skill": 83,
+   "miss": 5,
    "rivals": [
     4,
     7,
@@ -22360,9 +22360,9 @@
    ],
    "goal": "podium",
    "seed": 57195,
-   "pi": 680,
-   "skill": 80,
-   "miss": 6,
+   "pi": 825,
+   "skill": 83,
+   "miss": 5,
    "rivals": [
     5,
     8,
@@ -22390,9 +22390,9 @@
    ],
    "goal": "boost",
    "seed": 57196,
-   "pi": 690,
-   "skill": 80,
-   "miss": 6,
+   "pi": 830,
+   "skill": 83,
+   "miss": 5,
    "rivals": [
     6,
     9,
@@ -22420,9 +22420,9 @@
    ],
    "goal": "drift",
    "seed": 57197,
-   "pi": 700,
-   "skill": 80,
-   "miss": 6,
+   "pi": 835,
+   "skill": 83,
+   "miss": 5,
    "rivals": [
     7,
     0,
@@ -22450,9 +22450,9 @@
    ],
    "goal": "clean",
    "seed": 57198,
-   "pi": 710,
-   "skill": 80,
-   "miss": 6,
+   "pi": 840,
+   "skill": 83,
+   "miss": 5,
    "rivals": [
     8,
     1,
@@ -22480,9 +22480,9 @@
    ],
    "goal": "win",
    "seed": 57199,
-   "pi": 720,
-   "skill": 80,
-   "miss": 6,
+   "pi": 845,
+   "skill": 83,
+   "miss": 5,
    "rivals": [
     9,
     2,
@@ -22510,9 +22510,9 @@
    ],
    "goal": "clean",
    "seed": 57200,
-   "pi": 730,
-   "skill": 80,
-   "miss": 6,
+   "pi": 850,
+   "skill": 83,
+   "miss": 5,
    "rivals": [
     0,
     3,
@@ -22540,9 +22540,9 @@
    ],
    "goal": "win",
    "seed": 57201,
-   "pi": 740,
-   "skill": 80,
-   "miss": 6,
+   "pi": 855,
+   "skill": 83,
+   "miss": 5,
    "rivals": [
     13
    ],
@@ -22566,7 +22566,7 @@
    ],
    "goal": "finish",
    "seed": 57231,
-   "pi": 850,
+   "pi": 910,
    "skill": 93,
    "miss": 3,
    "rivals": [
@@ -22596,7 +22596,7 @@
    ],
    "goal": "podium",
    "seed": 57232,
-   "pi": 861,
+   "pi": 916,
    "skill": 93,
    "miss": 3,
    "rivals": [
@@ -22626,7 +22626,7 @@
    ],
    "goal": "boost",
    "seed": 57233,
-   "pi": 872,
+   "pi": 921,
    "skill": 93,
    "miss": 3,
    "rivals": [
@@ -22656,7 +22656,7 @@
    ],
    "goal": "drift",
    "seed": 57234,
-   "pi": 883,
+   "pi": 927,
    "skill": 93,
    "miss": 3,
    "rivals": [
@@ -22686,7 +22686,7 @@
    ],
    "goal": "clean",
    "seed": 57235,
-   "pi": 894,
+   "pi": 932,
    "skill": 93,
    "miss": 3,
    "rivals": [
@@ -22716,7 +22716,7 @@
    ],
    "goal": "win",
    "seed": 57236,
-   "pi": 906,
+   "pi": 938,
    "skill": 93,
    "miss": 3,
    "rivals": [
@@ -22746,7 +22746,7 @@
    ],
    "goal": "clean",
    "seed": 57237,
-   "pi": 917,
+   "pi": 943,
    "skill": 93,
    "miss": 3,
    "rivals": [
@@ -22776,7 +22776,7 @@
    ],
    "goal": "win",
    "seed": 57238,
-   "pi": 928,
+   "pi": 949,
    "skill": 93,
    "miss": 3,
    "rivals": [
@@ -22802,9 +22802,9 @@
    ],
    "goal": "finish",
    "seed": 57268,
-   "pi": 320,
-   "skill": 50,
-   "miss": 15,
+   "pi": 625,
+   "skill": 60,
+   "miss": 11,
    "rivals": [
     8,
     1,
@@ -22832,9 +22832,9 @@
    ],
    "goal": "podium",
    "seed": 57269,
-   "pi": 329,
-   "skill": 50,
-   "miss": 15,
+   "pi": 631,
+   "skill": 60,
+   "miss": 11,
    "rivals": [
     9,
     2,
@@ -22862,9 +22862,9 @@
    ],
    "goal": "boost",
    "seed": 57270,
-   "pi": 338,
-   "skill": 50,
-   "miss": 15,
+   "pi": 636,
+   "skill": 60,
+   "miss": 11,
    "rivals": [
     0,
     3,
@@ -22892,9 +22892,9 @@
    ],
    "goal": "drift",
    "seed": 57271,
-   "pi": 347,
-   "skill": 50,
-   "miss": 15,
+   "pi": 642,
+   "skill": 60,
+   "miss": 11,
    "rivals": [
     1,
     4,
@@ -22922,9 +22922,9 @@
    ],
    "goal": "clean",
    "seed": 57272,
-   "pi": 356,
-   "skill": 50,
-   "miss": 15,
+   "pi": 647,
+   "skill": 60,
+   "miss": 11,
    "rivals": [
     2,
     5,
@@ -22952,9 +22952,9 @@
    ],
    "goal": "win",
    "seed": 57273,
-   "pi": 364,
-   "skill": 50,
-   "miss": 15,
+   "pi": 653,
+   "skill": 60,
+   "miss": 11,
    "rivals": [
     3,
     6,
@@ -22982,9 +22982,9 @@
    ],
    "goal": "clean",
    "seed": 57274,
-   "pi": 373,
-   "skill": 50,
-   "miss": 15,
+   "pi": 658,
+   "skill": 60,
+   "miss": 11,
    "rivals": [
     4,
     7,
@@ -23012,9 +23012,9 @@
    ],
    "goal": "win",
    "seed": 57275,
-   "pi": 382,
-   "skill": 50,
-   "miss": 15,
+   "pi": 664,
+   "skill": 60,
+   "miss": 11,
    "rivals": [
     15
    ],
@@ -23038,9 +23038,9 @@
    ],
    "goal": "finish",
    "seed": 57305,
-   "pi": 400,
-   "skill": 58,
-   "miss": 12,
+   "pi": 675,
+   "skill": 66,
+   "miss": 9,
    "rivals": [
     5,
     8,
@@ -23068,9 +23068,9 @@
    ],
    "goal": "podium",
    "seed": 57306,
-   "pi": 410,
-   "skill": 58,
-   "miss": 12,
+   "pi": 681,
+   "skill": 66,
+   "miss": 9,
    "rivals": [
     6,
     9,
@@ -23098,9 +23098,9 @@
    ],
    "goal": "boost",
    "seed": 57307,
-   "pi": 420,
-   "skill": 58,
-   "miss": 12,
+   "pi": 686,
+   "skill": 66,
+   "miss": 9,
    "rivals": [
     7,
     0,
@@ -23128,9 +23128,9 @@
    ],
    "goal": "drift",
    "seed": 57308,
-   "pi": 430,
-   "skill": 58,
-   "miss": 12,
+   "pi": 692,
+   "skill": 66,
+   "miss": 9,
    "rivals": [
     8,
     1,
@@ -23158,9 +23158,9 @@
    ],
    "goal": "clean",
    "seed": 57309,
-   "pi": 440,
-   "skill": 58,
-   "miss": 12,
+   "pi": 697,
+   "skill": 66,
+   "miss": 9,
    "rivals": [
     9,
     2,
@@ -23188,9 +23188,9 @@
    ],
    "goal": "win",
    "seed": 57310,
-   "pi": 450,
-   "skill": 58,
-   "miss": 12,
+   "pi": 703,
+   "skill": 66,
+   "miss": 9,
    "rivals": [
     0,
     3,
@@ -23218,9 +23218,9 @@
    ],
    "goal": "clean",
    "seed": 57311,
-   "pi": 460,
-   "skill": 58,
-   "miss": 12,
+   "pi": 708,
+   "skill": 66,
+   "miss": 9,
    "rivals": [
     1,
     4,
@@ -23248,9 +23248,9 @@
    ],
    "goal": "win",
    "seed": 57312,
-   "pi": 470,
-   "skill": 58,
-   "miss": 12,
+   "pi": 714,
+   "skill": 66,
+   "miss": 9,
    "rivals": [
     10
    ],
@@ -23274,9 +23274,9 @@
    ],
    "goal": "finish",
    "seed": 57342,
-   "pi": 670,
-   "skill": 80,
-   "miss": 6,
+   "pi": 820,
+   "skill": 83,
+   "miss": 5,
    "rivals": [
     2,
     5,
@@ -23304,9 +23304,9 @@
    ],
    "goal": "podium",
    "seed": 57343,
-   "pi": 680,
-   "skill": 80,
-   "miss": 6,
+   "pi": 825,
+   "skill": 83,
+   "miss": 5,
    "rivals": [
     3,
     6,
@@ -23334,9 +23334,9 @@
    ],
    "goal": "boost",
    "seed": 57344,
-   "pi": 690,
-   "skill": 80,
-   "miss": 6,
+   "pi": 830,
+   "skill": 83,
+   "miss": 5,
    "rivals": [
     4,
     7,
@@ -23364,9 +23364,9 @@
    ],
    "goal": "drift",
    "seed": 57345,
-   "pi": 700,
-   "skill": 80,
-   "miss": 6,
+   "pi": 835,
+   "skill": 83,
+   "miss": 5,
    "rivals": [
     5,
     8,
@@ -23394,9 +23394,9 @@
    ],
    "goal": "clean",
    "seed": 57346,
-   "pi": 710,
-   "skill": 80,
-   "miss": 6,
+   "pi": 840,
+   "skill": 83,
+   "miss": 5,
    "rivals": [
     6,
     9,
@@ -23424,9 +23424,9 @@
    ],
    "goal": "win",
    "seed": 57347,
-   "pi": 720,
-   "skill": 80,
-   "miss": 6,
+   "pi": 845,
+   "skill": 83,
+   "miss": 5,
    "rivals": [
     7,
     0,
@@ -23454,9 +23454,9 @@
    ],
    "goal": "clean",
    "seed": 57348,
-   "pi": 730,
-   "skill": 80,
-   "miss": 6,
+   "pi": 850,
+   "skill": 83,
+   "miss": 5,
    "rivals": [
     8,
     1,
@@ -23484,9 +23484,9 @@
    ],
    "goal": "win",
    "seed": 57349,
-   "pi": 740,
-   "skill": 80,
-   "miss": 6,
+   "pi": 855,
+   "skill": 83,
+   "miss": 5,
    "rivals": [
     11
    ],
@@ -23510,7 +23510,7 @@
    ],
    "goal": "finish",
    "seed": 57379,
-   "pi": 850,
+   "pi": 910,
    "skill": 93,
    "miss": 3,
    "rivals": [
@@ -23540,7 +23540,7 @@
    ],
    "goal": "podium",
    "seed": 57380,
-   "pi": 861,
+   "pi": 916,
    "skill": 93,
    "miss": 3,
    "rivals": [
@@ -23570,7 +23570,7 @@
    ],
    "goal": "boost",
    "seed": 57381,
-   "pi": 872,
+   "pi": 921,
    "skill": 93,
    "miss": 3,
    "rivals": [
@@ -23600,7 +23600,7 @@
    ],
    "goal": "drift",
    "seed": 57382,
-   "pi": 883,
+   "pi": 927,
    "skill": 93,
    "miss": 3,
    "rivals": [
@@ -23630,7 +23630,7 @@
    ],
    "goal": "clean",
    "seed": 57383,
-   "pi": 894,
+   "pi": 932,
    "skill": 93,
    "miss": 3,
    "rivals": [
@@ -23660,7 +23660,7 @@
    ],
    "goal": "win",
    "seed": 57384,
-   "pi": 906,
+   "pi": 938,
    "skill": 93,
    "miss": 3,
    "rivals": [
@@ -23690,7 +23690,7 @@
    ],
    "goal": "clean",
    "seed": 57385,
-   "pi": 917,
+   "pi": 943,
    "skill": 93,
    "miss": 3,
    "rivals": [
@@ -23720,7 +23720,7 @@
    ],
    "goal": "win",
    "seed": 57386,
-   "pi": 928,
+   "pi": 949,
    "skill": 93,
    "miss": 3,
    "rivals": [
@@ -23746,9 +23746,9 @@
    ],
    "goal": "finish",
    "seed": 57416,
-   "pi": 320,
-   "skill": 50,
-   "miss": 15,
+   "pi": 625,
+   "skill": 60,
+   "miss": 11,
    "rivals": [
     6,
     9,
@@ -23776,9 +23776,9 @@
    ],
    "goal": "podium",
    "seed": 57417,
-   "pi": 329,
-   "skill": 50,
-   "miss": 15,
+   "pi": 631,
+   "skill": 60,
+   "miss": 11,
    "rivals": [
     7,
     0,
@@ -23806,9 +23806,9 @@
    ],
    "goal": "boost",
    "seed": 57418,
-   "pi": 338,
-   "skill": 50,
-   "miss": 15,
+   "pi": 636,
+   "skill": 60,
+   "miss": 11,
    "rivals": [
     8,
     1,
@@ -23836,9 +23836,9 @@
    ],
    "goal": "drift",
    "seed": 57419,
-   "pi": 347,
-   "skill": 50,
-   "miss": 15,
+   "pi": 642,
+   "skill": 60,
+   "miss": 11,
    "rivals": [
     9,
     2,
@@ -23866,9 +23866,9 @@
    ],
    "goal": "clean",
    "seed": 57420,
-   "pi": 356,
-   "skill": 50,
-   "miss": 15,
+   "pi": 647,
+   "skill": 60,
+   "miss": 11,
    "rivals": [
     0,
     3,
@@ -23896,9 +23896,9 @@
    ],
    "goal": "win",
    "seed": 57421,
-   "pi": 364,
-   "skill": 50,
-   "miss": 15,
+   "pi": 653,
+   "skill": 60,
+   "miss": 11,
    "rivals": [
     1,
     4,
@@ -23926,9 +23926,9 @@
    ],
    "goal": "clean",
    "seed": 57422,
-   "pi": 373,
-   "skill": 50,
-   "miss": 15,
+   "pi": 658,
+   "skill": 60,
+   "miss": 11,
    "rivals": [
     2,
     5,
@@ -23956,9 +23956,9 @@
    ],
    "goal": "win",
    "seed": 57423,
-   "pi": 382,
-   "skill": 50,
-   "miss": 15,
+   "pi": 664,
+   "skill": 60,
+   "miss": 11,
    "rivals": [
     13
    ],
@@ -23982,9 +23982,9 @@
    ],
    "goal": "finish",
    "seed": 58452,
-   "pi": 400,
-   "skill": 58,
-   "miss": 12,
+   "pi": 675,
+   "skill": 66,
+   "miss": 9,
    "rivals": [
     2,
     5,
@@ -24012,9 +24012,9 @@
    ],
    "goal": "podium",
    "seed": 58453,
-   "pi": 410,
-   "skill": 58,
-   "miss": 12,
+   "pi": 681,
+   "skill": 66,
+   "miss": 9,
    "rivals": [
     3,
     6,
@@ -24042,9 +24042,9 @@
    ],
    "goal": "boost",
    "seed": 58454,
-   "pi": 420,
-   "skill": 58,
-   "miss": 12,
+   "pi": 686,
+   "skill": 66,
+   "miss": 9,
    "rivals": [
     4,
     7,
@@ -24072,9 +24072,9 @@
    ],
    "goal": "drift",
    "seed": 58455,
-   "pi": 430,
-   "skill": 58,
-   "miss": 12,
+   "pi": 692,
+   "skill": 66,
+   "miss": 9,
    "rivals": [
     5,
     8,
@@ -24102,9 +24102,9 @@
    ],
    "goal": "clean",
    "seed": 58456,
-   "pi": 440,
-   "skill": 58,
-   "miss": 12,
+   "pi": 697,
+   "skill": 66,
+   "miss": 9,
    "rivals": [
     6,
     9,
@@ -24132,9 +24132,9 @@
    ],
    "goal": "win",
    "seed": 58457,
-   "pi": 450,
-   "skill": 58,
-   "miss": 12,
+   "pi": 703,
+   "skill": 66,
+   "miss": 9,
    "rivals": [
     7,
     0,
@@ -24162,9 +24162,9 @@
    ],
    "goal": "clean",
    "seed": 58458,
-   "pi": 460,
-   "skill": 58,
-   "miss": 12,
+   "pi": 708,
+   "skill": 66,
+   "miss": 9,
    "rivals": [
     8,
     1,
@@ -24192,9 +24192,9 @@
    ],
    "goal": "win",
    "seed": 58459,
-   "pi": 470,
-   "skill": 58,
-   "miss": 12,
+   "pi": 714,
+   "skill": 66,
+   "miss": 9,
    "rivals": [
     14
    ],
@@ -24218,9 +24218,9 @@
    ],
    "goal": "finish",
    "seed": 58489,
-   "pi": 670,
-   "skill": 80,
-   "miss": 6,
+   "pi": 820,
+   "skill": 83,
+   "miss": 5,
    "rivals": [
     9,
     2,
@@ -24248,9 +24248,9 @@
    ],
    "goal": "podium",
    "seed": 58490,
-   "pi": 680,
-   "skill": 80,
-   "miss": 6,
+   "pi": 825,
+   "skill": 83,
+   "miss": 5,
    "rivals": [
     0,
     3,
@@ -24278,9 +24278,9 @@
    ],
    "goal": "boost",
    "seed": 58491,
-   "pi": 690,
-   "skill": 80,
-   "miss": 6,
+   "pi": 830,
+   "skill": 83,
+   "miss": 5,
    "rivals": [
     1,
     4,
@@ -24308,9 +24308,9 @@
    ],
    "goal": "drift",
    "seed": 58492,
-   "pi": 700,
-   "skill": 80,
-   "miss": 6,
+   "pi": 835,
+   "skill": 83,
+   "miss": 5,
    "rivals": [
     2,
     5,
@@ -24338,9 +24338,9 @@
    ],
    "goal": "clean",
    "seed": 58493,
-   "pi": 710,
-   "skill": 80,
-   "miss": 6,
+   "pi": 840,
+   "skill": 83,
+   "miss": 5,
    "rivals": [
     3,
     6,
@@ -24368,9 +24368,9 @@
    ],
    "goal": "win",
    "seed": 58494,
-   "pi": 720,
-   "skill": 80,
-   "miss": 6,
+   "pi": 845,
+   "skill": 83,
+   "miss": 5,
    "rivals": [
     4,
     7,
@@ -24398,9 +24398,9 @@
    ],
    "goal": "clean",
    "seed": 58495,
-   "pi": 730,
-   "skill": 80,
-   "miss": 6,
+   "pi": 850,
+   "skill": 83,
+   "miss": 5,
    "rivals": [
     5,
     8,
@@ -24428,9 +24428,9 @@
    ],
    "goal": "win",
    "seed": 58496,
-   "pi": 740,
-   "skill": 80,
-   "miss": 6,
+   "pi": 855,
+   "skill": 83,
+   "miss": 5,
    "rivals": [
     15
    ],
@@ -24454,7 +24454,7 @@
    ],
    "goal": "finish",
    "seed": 58526,
-   "pi": 850,
+   "pi": 910,
    "skill": 93,
    "miss": 3,
    "rivals": [
@@ -24484,7 +24484,7 @@
    ],
    "goal": "podium",
    "seed": 58527,
-   "pi": 861,
+   "pi": 916,
    "skill": 93,
    "miss": 3,
    "rivals": [
@@ -24514,7 +24514,7 @@
    ],
    "goal": "boost",
    "seed": 58528,
-   "pi": 872,
+   "pi": 921,
    "skill": 93,
    "miss": 3,
    "rivals": [
@@ -24544,7 +24544,7 @@
    ],
    "goal": "drift",
    "seed": 58529,
-   "pi": 883,
+   "pi": 927,
    "skill": 93,
    "miss": 3,
    "rivals": [
@@ -24574,7 +24574,7 @@
    ],
    "goal": "clean",
    "seed": 58530,
-   "pi": 894,
+   "pi": 932,
    "skill": 93,
    "miss": 3,
    "rivals": [
@@ -24604,7 +24604,7 @@
    ],
    "goal": "win",
    "seed": 58531,
-   "pi": 906,
+   "pi": 938,
    "skill": 93,
    "miss": 3,
    "rivals": [
@@ -24634,7 +24634,7 @@
    ],
    "goal": "clean",
    "seed": 58532,
-   "pi": 917,
+   "pi": 943,
    "skill": 93,
    "miss": 3,
    "rivals": [
@@ -24664,7 +24664,7 @@
    ],
    "goal": "win",
    "seed": 58533,
-   "pi": 928,
+   "pi": 949,
    "skill": 93,
    "miss": 3,
    "rivals": [
@@ -24690,9 +24690,9 @@
    ],
    "goal": "finish",
    "seed": 48828,
-   "pi": 250,
-   "skill": 40,
-   "miss": 18,
+   "pi": 565,
+   "skill": 54,
+   "miss": 13,
    "rivals": [
     1,
     2,
@@ -24719,9 +24719,9 @@
    ],
    "goal": "finish",
    "seed": 48829,
-   "pi": 320,
-   "skill": 50,
-   "miss": 15,
+   "pi": 625,
+   "skill": 60,
+   "miss": 11,
    "rivals": [
     2
    ],
@@ -24744,9 +24744,9 @@
    ],
    "goal": "finish",
    "seed": 48830,
-   "pi": 400,
-   "skill": 58,
-   "miss": 12,
+   "pi": 675,
+   "skill": 66,
+   "miss": 9,
    "rivals": [
     1,
     2,
@@ -24773,9 +24773,9 @@
    ],
    "goal": "finish",
    "seed": 48831,
-   "pi": 490,
-   "skill": 65,
-   "miss": 10,
+   "pi": 725,
+   "skill": 72,
+   "miss": 8,
    "rivals": [
     1,
     2,
@@ -24802,9 +24802,9 @@
    ],
    "goal": "finish",
    "seed": 48832,
-   "pi": 580,
-   "skill": 72,
-   "miss": 8,
+   "pi": 775,
+   "skill": 78,
+   "miss": 6,
    "rivals": [
     15
    ],
@@ -29529,7 +29529,19 @@
    ],
    "color": "f95332",
    "shape": 0,
-   "theme": 0
+   "theme": 0,
+   "stat": 0,
+   "via": "task",
+   "rarity": 1,
+   "pct": 0.011,
+   "task": {
+    "kind": "chapter",
+    "target": 1,
+    "label": [
+     "主線過完第 1 章",
+     "Clear story chapter 1"
+    ]
+   }
   },
   "d02": {
    "name": [
@@ -29538,7 +29550,19 @@
    ],
    "color": "00dcb8",
    "shape": 1,
-   "theme": 0
+   "theme": 0,
+   "stat": 1,
+   "via": "task",
+   "rarity": 1,
+   "pct": 0.011,
+   "task": {
+    "kind": "chapter",
+    "target": 2,
+    "label": [
+     "主線過完第 2 章",
+     "Clear story chapter 2"
+    ]
+   }
   },
   "d03": {
    "name": [
@@ -29547,7 +29571,19 @@
    ],
    "color": "eb3755",
    "shape": 2,
-   "theme": 0
+   "theme": 0,
+   "stat": 2,
+   "via": "task",
+   "rarity": 1,
+   "pct": 0.011,
+   "task": {
+    "kind": "chapter",
+    "target": 3,
+    "label": [
+     "主線過完第 3 章",
+     "Clear story chapter 3"
+    ]
+   }
   },
   "d04": {
    "name": [
@@ -29556,7 +29592,19 @@
    ],
    "color": "8ea7ff",
    "shape": 3,
-   "theme": 0
+   "theme": 0,
+   "stat": 3,
+   "via": "task",
+   "rarity": 1,
+   "pct": 0.011,
+   "task": {
+    "kind": "chapter",
+    "target": 4,
+    "label": [
+     "主線過完第 4 章",
+     "Clear story chapter 4"
+    ]
+   }
   },
   "d05": {
    "name": [
@@ -29565,7 +29613,19 @@
    ],
    "color": "ffb638",
    "shape": 4,
-   "theme": 0
+   "theme": 0,
+   "stat": 4,
+   "via": "task",
+   "rarity": 1,
+   "pct": 0.011,
+   "task": {
+    "kind": "chapter",
+    "target": 5,
+    "label": [
+     "主線過完第 5 章",
+     "Clear story chapter 5"
+    ]
+   }
   },
   "d06": {
    "name": [
@@ -29574,7 +29634,19 @@
    ],
    "color": "9067ef",
    "shape": 5,
-   "theme": 0
+   "theme": 0,
+   "stat": 5,
+   "via": "task",
+   "rarity": 1,
+   "pct": 0.011,
+   "task": {
+    "kind": "chapter",
+    "target": 6,
+    "label": [
+     "主線過完第 6 章",
+     "Clear story chapter 6"
+    ]
+   }
   },
   "d07": {
    "name": [
@@ -29583,7 +29655,19 @@
    ],
    "color": "00dcb8",
    "shape": 0,
-   "theme": 1
+   "theme": 1,
+   "stat": 1,
+   "via": "task",
+   "rarity": 1,
+   "pct": 0.011,
+   "task": {
+    "kind": "chapter",
+    "target": 7,
+    "label": [
+     "主線過完第 7 章",
+     "Clear story chapter 7"
+    ]
+   }
   },
   "d08": {
    "name": [
@@ -29592,7 +29676,19 @@
    ],
    "color": "eb3755",
    "shape": 1,
-   "theme": 1
+   "theme": 1,
+   "stat": 2,
+   "via": "task",
+   "rarity": 1,
+   "pct": 0.011,
+   "task": {
+    "kind": "chapter",
+    "target": 8,
+    "label": [
+     "主線過完第 8 章",
+     "Clear story chapter 8"
+    ]
+   }
   },
   "d09": {
    "name": [
@@ -29601,7 +29697,19 @@
    ],
    "color": "8ea7ff",
    "shape": 2,
-   "theme": 1
+   "theme": 1,
+   "stat": 3,
+   "via": "task",
+   "rarity": 1,
+   "pct": 0.011,
+   "task": {
+    "kind": "trust",
+    "target": 5,
+    "label": [
+     "對手信任達 5 點",
+     "Reach 5 driver trust"
+    ]
+   }
   },
   "d10": {
    "name": [
@@ -29610,7 +29718,19 @@
    ],
    "color": "ffb638",
    "shape": 3,
-   "theme": 1
+   "theme": 1,
+   "stat": 4,
+   "via": "task",
+   "rarity": 1,
+   "pct": 0.011,
+   "task": {
+    "kind": "trust",
+    "target": 10,
+    "label": [
+     "對手信任達 10 點",
+     "Reach 10 driver trust"
+    ]
+   }
   },
   "d11": {
    "name": [
@@ -29619,7 +29739,19 @@
    ],
    "color": "9067ef",
    "shape": 4,
-   "theme": 1
+   "theme": 1,
+   "stat": 5,
+   "via": "task",
+   "rarity": 1,
+   "pct": 0.011,
+   "task": {
+    "kind": "trust",
+    "target": 15,
+    "label": [
+     "對手信任達 15 點",
+     "Reach 15 driver trust"
+    ]
+   }
   },
   "d12": {
    "name": [
@@ -29628,7 +29760,19 @@
    ],
    "color": "b9da24",
    "shape": 5,
-   "theme": 1
+   "theme": 1,
+   "stat": 0,
+   "via": "task",
+   "rarity": 1,
+   "pct": 0.011,
+   "task": {
+    "kind": "trust",
+    "target": 25,
+    "label": [
+     "對手信任達 25 點",
+     "Reach 25 driver trust"
+    ]
+   }
   },
   "d13": {
    "name": [
@@ -29637,7 +29781,19 @@
    ],
    "color": "eb3755",
    "shape": 0,
-   "theme": 2
+   "theme": 2,
+   "stat": 2,
+   "via": "task",
+   "rarity": 1,
+   "pct": 0.011,
+   "task": {
+    "kind": "trust",
+    "target": 35,
+    "label": [
+     "對手信任達 35 點",
+     "Reach 35 driver trust"
+    ]
+   }
   },
   "d14": {
    "name": [
@@ -29646,7 +29802,19 @@
    ],
    "color": "8ea7ff",
    "shape": 1,
-   "theme": 2
+   "theme": 2,
+   "stat": 3,
+   "via": "task",
+   "rarity": 1,
+   "pct": 0.011,
+   "task": {
+    "kind": "trust",
+    "target": 50,
+    "label": [
+     "對手信任達 50 點",
+     "Reach 50 driver trust"
+    ]
+   }
   },
   "d15": {
    "name": [
@@ -29655,7 +29823,19 @@
    ],
    "color": "ffb638",
    "shape": 2,
-   "theme": 2
+   "theme": 2,
+   "stat": 4,
+   "via": "task",
+   "rarity": 1,
+   "pct": 0.011,
+   "task": {
+    "kind": "drift",
+    "target": 500,
+    "label": [
+     "累計甩尾 500 公尺",
+     "Drift 500 m total"
+    ]
+   }
   },
   "d16": {
    "name": [
@@ -29664,7 +29844,19 @@
    ],
    "color": "9067ef",
    "shape": 3,
-   "theme": 2
+   "theme": 2,
+   "stat": 5,
+   "via": "task",
+   "rarity": 1,
+   "pct": 0.011,
+   "task": {
+    "kind": "drift",
+    "target": 2000,
+    "label": [
+     "累計甩尾 2000 公尺",
+     "Drift 2000 m total"
+    ]
+   }
   },
   "d17": {
    "name": [
@@ -29673,7 +29865,19 @@
    ],
    "color": "b9da24",
    "shape": 4,
-   "theme": 2
+   "theme": 2,
+   "stat": 0,
+   "via": "task",
+   "rarity": 1,
+   "pct": 0.011,
+   "task": {
+    "kind": "drift",
+    "target": 5000,
+    "label": [
+     "累計甩尾 5000 公尺",
+     "Drift 5000 m total"
+    ]
+   }
   },
   "d18": {
    "name": [
@@ -29682,7 +29886,19 @@
    ],
    "color": "e1e7ee",
    "shape": 5,
-   "theme": 2
+   "theme": 2,
+   "stat": 1,
+   "via": "task",
+   "rarity": 1,
+   "pct": 0.011,
+   "task": {
+    "kind": "drift",
+    "target": 12000,
+    "label": [
+     "累計甩尾 12000 公尺",
+     "Drift 12000 m total"
+    ]
+   }
   },
   "d19": {
    "name": [
@@ -29691,7 +29907,19 @@
    ],
    "color": "8ea7ff",
    "shape": 0,
-   "theme": 3
+   "theme": 3,
+   "stat": 3,
+   "via": "task",
+   "rarity": 1,
+   "pct": 0.011,
+   "task": {
+    "kind": "drift",
+    "target": 25000,
+    "label": [
+     "累計甩尾 25000 公尺",
+     "Drift 25000 m total"
+    ]
+   }
   },
   "d20": {
    "name": [
@@ -29700,7 +29928,19 @@
    ],
    "color": "ffb638",
    "shape": 1,
-   "theme": 3
+   "theme": 3,
+   "stat": 4,
+   "via": "task",
+   "rarity": 1,
+   "pct": 0.011,
+   "task": {
+    "kind": "streak",
+    "target": 2,
+    "label": [
+     "達成 2 連勝",
+     "Reach a 2-win streak"
+    ]
+   }
   },
   "d21": {
    "name": [
@@ -29709,7 +29949,19 @@
    ],
    "color": "9067ef",
    "shape": 2,
-   "theme": 3
+   "theme": 3,
+   "stat": 5,
+   "via": "task",
+   "rarity": 1,
+   "pct": 0.011,
+   "task": {
+    "kind": "streak",
+    "target": 5,
+    "label": [
+     "達成 5 連勝",
+     "Reach a 5-win streak"
+    ]
+   }
   },
   "d22": {
    "name": [
@@ -29718,7 +29970,19 @@
    ],
    "color": "b9da24",
    "shape": 3,
-   "theme": 3
+   "theme": 3,
+   "stat": 0,
+   "via": "task",
+   "rarity": 1,
+   "pct": 0.011,
+   "task": {
+    "kind": "streak",
+    "target": 8,
+    "label": [
+     "達成 8 連勝",
+     "Reach a 8-win streak"
+    ]
+   }
   },
   "d23": {
    "name": [
@@ -29727,7 +29991,19 @@
    ],
    "color": "e1e7ee",
    "shape": 4,
-   "theme": 3
+   "theme": 3,
+   "stat": 1,
+   "via": "task",
+   "rarity": 1,
+   "pct": 0.011,
+   "task": {
+    "kind": "streak",
+    "target": 12,
+    "label": [
+     "達成 12 連勝",
+     "Reach a 12-win streak"
+    ]
+   }
   },
   "d24": {
    "name": [
@@ -29736,7 +30012,19 @@
    ],
    "color": "ff4b97",
    "shape": 5,
-   "theme": 3
+   "theme": 3,
+   "stat": 2,
+   "via": "task",
+   "rarity": 1,
+   "pct": 0.011,
+   "task": {
+    "kind": "weekly",
+    "target": 1,
+    "label": [
+     "完成 1 場每週挑戰",
+     "Clear 1 weekly races"
+    ]
+   }
   },
   "d25": {
    "name": [
@@ -29745,7 +30033,19 @@
    ],
    "color": "ffb638",
    "shape": 0,
-   "theme": 4
+   "theme": 4,
+   "stat": 4,
+   "via": "task",
+   "rarity": 1,
+   "pct": 0.011,
+   "task": {
+    "kind": "weekly",
+    "target": 3,
+    "label": [
+     "完成 3 場每週挑戰",
+     "Clear 3 weekly races"
+    ]
+   }
   },
   "d26": {
    "name": [
@@ -29754,7 +30054,19 @@
    ],
    "color": "9067ef",
    "shape": 1,
-   "theme": 4
+   "theme": 4,
+   "stat": 5,
+   "via": "task",
+   "rarity": 1,
+   "pct": 0.011,
+   "task": {
+    "kind": "weekly",
+    "target": 6,
+    "label": [
+     "完成 6 場每週挑戰",
+     "Clear 6 weekly races"
+    ]
+   }
   },
   "d27": {
    "name": [
@@ -29763,7 +30075,19 @@
    ],
    "color": "b9da24",
    "shape": 2,
-   "theme": 4
+   "theme": 4,
+   "stat": 0,
+   "via": "task",
+   "rarity": 1,
+   "pct": 0.011,
+   "task": {
+    "kind": "weekly",
+    "target": 10,
+    "label": [
+     "完成 10 場每週挑戰",
+     "Clear 10 weekly races"
+    ]
+   }
   },
   "d28": {
    "name": [
@@ -29772,7 +30096,19 @@
    ],
    "color": "e1e7ee",
    "shape": 3,
-   "theme": 4
+   "theme": 4,
+   "stat": 1,
+   "via": "task",
+   "rarity": 1,
+   "pct": 0.011,
+   "task": {
+    "kind": "weekly",
+    "target": 15,
+    "label": [
+     "完成 15 場每週挑戰",
+     "Clear 15 weekly races"
+    ]
+   }
   },
   "d29": {
    "name": [
@@ -29781,7 +30117,11 @@
    ],
    "color": "ff4b97",
    "shape": 4,
-   "theme": 4
+   "theme": 4,
+   "stat": 2,
+   "via": "gacha",
+   "rarity": 1,
+   "pct": 0.01
   },
   "d30": {
    "name": [
@@ -29790,7 +30130,11 @@
    ],
    "color": "3c86fa",
    "shape": 5,
-   "theme": 4
+   "theme": 4,
+   "stat": 3,
+   "via": "gacha",
+   "rarity": 1,
+   "pct": 0.01
   },
   "d31": {
    "name": [
@@ -29799,7 +30143,11 @@
    ],
    "color": "9067ef",
    "shape": 0,
-   "theme": 5
+   "theme": 5,
+   "stat": 5,
+   "via": "gacha",
+   "rarity": 1,
+   "pct": 0.01
   },
   "d32": {
    "name": [
@@ -29808,7 +30156,11 @@
    ],
    "color": "b9da24",
    "shape": 1,
-   "theme": 5
+   "theme": 5,
+   "stat": 0,
+   "via": "gacha",
+   "rarity": 1,
+   "pct": 0.01
   },
   "d33": {
    "name": [
@@ -29817,7 +30169,11 @@
    ],
    "color": "e1e7ee",
    "shape": 2,
-   "theme": 5
+   "theme": 5,
+   "stat": 1,
+   "via": "gacha",
+   "rarity": 1,
+   "pct": 0.01
   },
   "d34": {
    "name": [
@@ -29826,7 +30182,11 @@
    ],
    "color": "ff4b97",
    "shape": 3,
-   "theme": 5
+   "theme": 5,
+   "stat": 2,
+   "via": "gacha",
+   "rarity": 1,
+   "pct": 0.01
   },
   "d35": {
    "name": [
@@ -29835,7 +30195,11 @@
    ],
    "color": "3c86fa",
    "shape": 4,
-   "theme": 5
+   "theme": 5,
+   "stat": 3,
+   "via": "gacha",
+   "rarity": 1,
+   "pct": 0.01
   },
   "d36": {
    "name": [
@@ -29844,7 +30208,11 @@
    ],
    "color": "20deef",
    "shape": 5,
-   "theme": 5
+   "theme": 5,
+   "stat": 4,
+   "via": "gacha",
+   "rarity": 1,
+   "pct": 0.01
   },
   "d37": {
    "name": [
@@ -29853,7 +30221,11 @@
    ],
    "color": "b9da24",
    "shape": 0,
-   "theme": 6
+   "theme": 6,
+   "stat": 0,
+   "via": "gacha",
+   "rarity": 1,
+   "pct": 0.01
   },
   "d38": {
    "name": [
@@ -29862,7 +30234,11 @@
    ],
    "color": "e1e7ee",
    "shape": 1,
-   "theme": 6
+   "theme": 6,
+   "stat": 1,
+   "via": "gacha",
+   "rarity": 1,
+   "pct": 0.01
   },
   "d39": {
    "name": [
@@ -29871,7 +30247,11 @@
    ],
    "color": "ff4b97",
    "shape": 2,
-   "theme": 6
+   "theme": 6,
+   "stat": 2,
+   "via": "gacha",
+   "rarity": 1,
+   "pct": 0.01
   },
   "d40": {
    "name": [
@@ -29880,7 +30260,11 @@
    ],
    "color": "3c86fa",
    "shape": 3,
-   "theme": 6
+   "theme": 6,
+   "stat": 3,
+   "via": "gacha",
+   "rarity": 1,
+   "pct": 0.01
   },
   "d41": {
    "name": [
@@ -29889,7 +30273,11 @@
    ],
    "color": "20deef",
    "shape": 4,
-   "theme": 6
+   "theme": 6,
+   "stat": 4,
+   "via": "gacha",
+   "rarity": 1,
+   "pct": 0.01
   },
   "d42": {
    "name": [
@@ -29898,7 +30286,11 @@
    ],
    "color": "ffbf56",
    "shape": 5,
-   "theme": 6
+   "theme": 6,
+   "stat": 5,
+   "via": "gacha",
+   "rarity": 1,
+   "pct": 0.01
   },
   "d43": {
    "name": [
@@ -29907,7 +30299,11 @@
    ],
    "color": "e1e7ee",
    "shape": 0,
-   "theme": 7
+   "theme": 7,
+   "stat": 1,
+   "via": "gacha",
+   "rarity": 1,
+   "pct": 0.01
   },
   "d44": {
    "name": [
@@ -29916,7 +30312,11 @@
    ],
    "color": "ff4b97",
    "shape": 1,
-   "theme": 7
+   "theme": 7,
+   "stat": 2,
+   "via": "gacha",
+   "rarity": 1,
+   "pct": 0.01
   },
   "d45": {
    "name": [
@@ -29925,7 +30325,11 @@
    ],
    "color": "3c86fa",
    "shape": 2,
-   "theme": 7
+   "theme": 7,
+   "stat": 3,
+   "via": "gacha",
+   "rarity": 1,
+   "pct": 0.01
   },
   "d46": {
    "name": [
@@ -29934,7 +30338,11 @@
    ],
    "color": "20deef",
    "shape": 3,
-   "theme": 7
+   "theme": 7,
+   "stat": 4,
+   "via": "gacha",
+   "rarity": 1,
+   "pct": 0.01
   },
   "d47": {
    "name": [
@@ -29943,7 +30351,11 @@
    ],
    "color": "ffbf56",
    "shape": 4,
-   "theme": 7
+   "theme": 7,
+   "stat": 5,
+   "via": "gacha",
+   "rarity": 1,
+   "pct": 0.01
   },
   "d48": {
    "name": [
@@ -29952,7 +30364,11 @@
    ],
    "color": "f95332",
    "shape": 5,
-   "theme": 7
+   "theme": 7,
+   "stat": 0,
+   "via": "gacha",
+   "rarity": 1,
+   "pct": 0.01
   },
   "d49": {
    "name": [
@@ -29961,7 +30377,11 @@
    ],
    "color": "ff4b97",
    "shape": 0,
-   "theme": 8
+   "theme": 8,
+   "stat": 2,
+   "via": "gacha",
+   "rarity": 1,
+   "pct": 0.01
   },
   "d50": {
    "name": [
@@ -29970,7 +30390,11 @@
    ],
    "color": "3c86fa",
    "shape": 1,
-   "theme": 8
+   "theme": 8,
+   "stat": 3,
+   "via": "gacha",
+   "rarity": 1,
+   "pct": 0.01
   },
   "d51": {
    "name": [
@@ -29979,7 +30403,11 @@
    ],
    "color": "20deef",
    "shape": 2,
-   "theme": 8
+   "theme": 8,
+   "stat": 4,
+   "via": "gacha",
+   "rarity": 1,
+   "pct": 0.01
   },
   "d52": {
    "name": [
@@ -29988,7 +30416,11 @@
    ],
    "color": "ffbf56",
    "shape": 3,
-   "theme": 8
+   "theme": 8,
+   "stat": 5,
+   "via": "gacha",
+   "rarity": 1,
+   "pct": 0.01
   },
   "d53": {
    "name": [
@@ -29997,7 +30429,11 @@
    ],
    "color": "f95332",
    "shape": 4,
-   "theme": 8
+   "theme": 8,
+   "stat": 0,
+   "via": "gacha",
+   "rarity": 2,
+   "pct": 0.014
   },
   "d54": {
    "name": [
@@ -30006,7 +30442,11 @@
    ],
    "color": "00dcb8",
    "shape": 5,
-   "theme": 8
+   "theme": 8,
+   "stat": 1,
+   "via": "gacha",
+   "rarity": 2,
+   "pct": 0.014
   },
   "d55": {
    "name": [
@@ -30015,7 +30455,11 @@
    ],
    "color": "3c86fa",
    "shape": 0,
-   "theme": 9
+   "theme": 9,
+   "stat": 3,
+   "via": "gacha",
+   "rarity": 2,
+   "pct": 0.014
   },
   "d56": {
    "name": [
@@ -30024,7 +30468,11 @@
    ],
    "color": "20deef",
    "shape": 1,
-   "theme": 9
+   "theme": 9,
+   "stat": 4,
+   "via": "gacha",
+   "rarity": 2,
+   "pct": 0.014
   },
   "d57": {
    "name": [
@@ -30033,7 +30481,11 @@
    ],
    "color": "ffbf56",
    "shape": 2,
-   "theme": 9
+   "theme": 9,
+   "stat": 5,
+   "via": "gacha",
+   "rarity": 2,
+   "pct": 0.014
   },
   "d58": {
    "name": [
@@ -30042,7 +30494,11 @@
    ],
    "color": "f95332",
    "shape": 3,
-   "theme": 9
+   "theme": 9,
+   "stat": 0,
+   "via": "gacha",
+   "rarity": 2,
+   "pct": 0.014
   },
   "d59": {
    "name": [
@@ -30051,7 +30507,11 @@
    ],
    "color": "00dcb8",
    "shape": 4,
-   "theme": 9
+   "theme": 9,
+   "stat": 1,
+   "via": "gacha",
+   "rarity": 2,
+   "pct": 0.014
   },
   "d60": {
    "name": [
@@ -30060,7 +30520,11 @@
    ],
    "color": "eb3755",
    "shape": 5,
-   "theme": 9
+   "theme": 9,
+   "stat": 2,
+   "via": "gacha",
+   "rarity": 2,
+   "pct": 0.014
   },
   "d61": {
    "name": [
@@ -30069,7 +30533,11 @@
    ],
    "color": "20deef",
    "shape": 0,
-   "theme": 10
+   "theme": 10,
+   "stat": 4,
+   "via": "gacha",
+   "rarity": 2,
+   "pct": 0.014
   },
   "d62": {
    "name": [
@@ -30078,7 +30546,11 @@
    ],
    "color": "ffbf56",
    "shape": 1,
-   "theme": 10
+   "theme": 10,
+   "stat": 5,
+   "via": "gacha",
+   "rarity": 2,
+   "pct": 0.014
   },
   "d63": {
    "name": [
@@ -30087,7 +30559,11 @@
    ],
    "color": "f95332",
    "shape": 2,
-   "theme": 10
+   "theme": 10,
+   "stat": 0,
+   "via": "gacha",
+   "rarity": 2,
+   "pct": 0.014
   },
   "d64": {
    "name": [
@@ -30096,7 +30572,11 @@
    ],
    "color": "00dcb8",
    "shape": 3,
-   "theme": 10
+   "theme": 10,
+   "stat": 1,
+   "via": "gacha",
+   "rarity": 2,
+   "pct": 0.014
   },
   "d65": {
    "name": [
@@ -30105,7 +30585,11 @@
    ],
    "color": "eb3755",
    "shape": 4,
-   "theme": 10
+   "theme": 10,
+   "stat": 2,
+   "via": "gacha",
+   "rarity": 2,
+   "pct": 0.014
   },
   "d66": {
    "name": [
@@ -30114,7 +30598,11 @@
    ],
    "color": "8ea7ff",
    "shape": 5,
-   "theme": 10
+   "theme": 10,
+   "stat": 3,
+   "via": "gacha",
+   "rarity": 2,
+   "pct": 0.014
   },
   "d67": {
    "name": [
@@ -30123,7 +30611,12 @@
    ],
    "color": "ffbf56",
    "shape": 0,
-   "theme": 11
+   "theme": 11,
+   "stat": 5,
+   "via": "gacha",
+   "rarity": 3,
+   "pct": 0.02,
+   "adTier": true
   },
   "d68": {
    "name": [
@@ -30132,7 +30625,12 @@
    ],
    "color": "f95332",
    "shape": 1,
-   "theme": 11
+   "theme": 11,
+   "stat": 0,
+   "via": "gacha",
+   "rarity": 3,
+   "pct": 0.02,
+   "adTier": true
   },
   "d69": {
    "name": [
@@ -30141,7 +30639,12 @@
    ],
    "color": "00dcb8",
    "shape": 2,
-   "theme": 11
+   "theme": 11,
+   "stat": 1,
+   "via": "gacha",
+   "rarity": 3,
+   "pct": 0.02,
+   "adTier": true
   },
   "d70": {
    "name": [
@@ -30150,7 +30653,12 @@
    ],
    "color": "eb3755",
    "shape": 3,
-   "theme": 11
+   "theme": 11,
+   "stat": 2,
+   "via": "gacha",
+   "rarity": 3,
+   "pct": 0.02,
+   "adTier": true
   },
   "d71": {
    "name": [
@@ -30159,7 +30667,12 @@
    ],
    "color": "8ea7ff",
    "shape": 4,
-   "theme": 11
+   "theme": 11,
+   "stat": 3,
+   "via": "gacha",
+   "rarity": 3,
+   "pct": 0.02,
+   "adTier": true
   },
   "d72": {
    "name": [
@@ -30168,8 +30681,493 @@
    ],
    "color": "ffb638",
    "shape": 5,
-   "theme": 11
+   "theme": 11,
+   "stat": 4,
+   "via": "gacha",
+   "rarity": 3,
+   "pct": 0.02,
+   "adTier": true
   }
+ },
+ "gachaDecal": {
+  "rates": [
+   70,
+   22,
+   7,
+   1
+  ],
+  "tenPullMinRarity": 1,
+  "legendaryPity": 60,
+  "shardYield": [
+   2,
+   10,
+   25,
+   60
+  ],
+  "shardCost": [
+   0,
+   30,
+   80,
+   150
+  ],
+  "common": [
+   {
+    "id": "cm_coin500",
+    "kind": "gold",
+    "amount": 500,
+    "name": [
+     "夜市零錢袋（500 金幣）",
+     "Night Market Pouch (500 cr)"
+    ],
+    "art": "icon_draws_on",
+    "tint": "ffcd6b"
+   },
+   {
+    "id": "cm_coin800",
+    "kind": "gold",
+    "amount": 800,
+    "name": [
+     "加油站紅包（800 金幣）",
+     "Fuel Station Envelope (800 cr)"
+    ],
+    "art": "star",
+    "tint": "ffcd6b"
+   },
+   {
+    "id": "cm_mat3",
+    "kind": "metal",
+    "amount": 3,
+    "name": [
+     "扳手備料組（3 份材料）",
+     "Wrench Spare Kit (3 mat.)"
+    ],
+    "art": "icon_garage_on",
+    "tint": "75ecfa"
+   },
+   {
+    "id": "cm_mat5",
+    "kind": "metal",
+    "amount": 5,
+    "name": [
+     "車廠螺絲盒（5 份材料）",
+     "Shop Bolt Box (5 mat.)"
+    ],
+    "art": "icon_tasks_on",
+    "tint": "d5fa43"
+   },
+   {
+    "id": "cm_mini_cat",
+    "kind": "mini",
+    "stat": 2,
+    "pct": 0.005,
+    "name": [
+     "夜市貓掌小貼",
+     "Alley Cat Paw Sticker"
+    ],
+    "art": "check",
+    "tint": "ff9ec4"
+   },
+   {
+    "id": "cm_mini_gull",
+    "kind": "mini",
+    "stat": 0,
+    "pct": 0.005,
+    "name": [
+     "港灣海鷗小貼",
+     "Harbor Gull Sticker"
+    ],
+    "art": "road",
+    "tint": "75ecfa"
+   },
+   {
+    "id": "cm_mini_volt",
+    "kind": "mini",
+    "stat": 1,
+    "pct": 0.005,
+    "name": [
+     "閃電警示小貼",
+     "High-Volt Warning Sticker"
+    ],
+    "art": "flare",
+    "tint": "ffe066"
+   },
+   {
+    "id": "cm_mini_flag",
+    "kind": "mini",
+    "stat": 4,
+    "pct": 0.005,
+    "name": [
+     "終點方格小貼",
+     "Checkered Flag Sticker"
+    ],
+    "art": "finish",
+    "tint": "e8eef8"
+   },
+   {
+    "id": "cm_plate_carbon",
+    "kind": "plate",
+    "stat": 3,
+    "pct": 0.006,
+    "name": [
+     "碳纖黑車牌框",
+     "Carbon Plate Frame"
+    ],
+    "art": "plate_on",
+    "tint": "8da2be"
+   },
+   {
+    "id": "cm_plate_neon",
+    "kind": "plate",
+    "stat": 5,
+    "pct": 0.006,
+    "name": [
+     "霓虹青車牌框",
+     "Neon Cyan Plate Frame"
+    ],
+    "art": "key",
+    "tint": "55eeff"
+   },
+   {
+    "id": "cm_plate_port",
+    "kind": "plate",
+    "stat": 2,
+    "pct": 0.006,
+    "name": [
+     "基隆港紀念框",
+     "Keelung Port Frame"
+    ],
+    "art": "pin",
+    "tint": "ffcd6b"
+   },
+   {
+    "id": "cm_horn_port",
+    "kind": "horn",
+    "stat": 1,
+    "pct": 0.005,
+    "pitch": 0.86,
+    "name": [
+     "港灣雙音喇叭",
+     "Harbor Twin Horn"
+    ],
+    "art": "lamp",
+    "tint": "75ecfa"
+   },
+   {
+    "id": "cm_horn_track",
+    "kind": "horn",
+    "stat": 0,
+    "pct": 0.005,
+    "pitch": 1.18,
+    "name": [
+     "賽道電子喇叭",
+     "Circuit Synth Horn"
+    ],
+    "art": "knob_on",
+    "tint": "d5fa43"
+   },
+   {
+    "id": "cm_horn_retro",
+    "kind": "horn",
+    "stat": 4,
+    "pct": 0.005,
+    "pitch": 1.04,
+    "name": [
+     "復古跑車嗶嗶",
+     "Retro Coupe Beep"
+    ],
+    "art": "icon_races_on",
+    "tint": "ff9b6b"
+   },
+   {
+    "id": "cm_nitro_sakura",
+    "kind": "nitroColor",
+    "stat": 5,
+    "pct": 0.006,
+    "color": "ff6eb8",
+    "name": [
+     "櫻粉氮氣焰",
+     "Sakura Pink Flame"
+    ],
+    "art": "nitro_go",
+    "tint": "ff6eb8"
+   },
+   {
+    "id": "cm_nitro_lime",
+    "kind": "nitroColor",
+    "stat": 1,
+    "pct": 0.006,
+    "color": "c8ff3d",
+    "name": [
+     "萊姆綠氮氣焰",
+     "Lime Volt Flame"
+    ],
+    "art": "nitro_on",
+    "tint": "c8ff3d"
+   }
+  ],
+  "rare": [
+   "d29",
+   "d30",
+   "d31",
+   "d32",
+   "d33",
+   "d34",
+   "d35",
+   "d36",
+   "d37",
+   "d38",
+   "d39",
+   "d40",
+   "d41",
+   "d42",
+   "d43",
+   "d44",
+   "d45",
+   "d46",
+   "d47",
+   "d48",
+   "d49",
+   "d50",
+   "d51",
+   "d52"
+  ],
+  "epic": [
+   "d53",
+   "d54",
+   "d55",
+   "d56",
+   "d57",
+   "d58",
+   "d59",
+   "d60",
+   "d61",
+   "d62",
+   "d63",
+   "d64",
+   "d65",
+   "d66"
+  ],
+  "legendary": [
+   "d67",
+   "d68",
+   "d69",
+   "d70",
+   "d71",
+   "d72"
+  ]
+ },
+ "bonuses": {
+  "starterCar": "c06",
+  "partSlotStat": [
+   0,
+   1,
+   1,
+   3,
+   3,
+   2,
+   0,
+   4,
+   5
+  ],
+  "freeCosmeticCap": 0.05,
+  "adPowerCap": 0.08,
+  "adPartExtraPct": 0.025,
+  "adDecalPct": 0.02,
+  "basicWraps": [
+   5,
+   1,
+   2
+  ],
+  "paint": [
+   {
+    "stat": -1,
+    "pct": 0
+   },
+   {
+    "stat": 0,
+    "pct": 0.01
+   },
+   {
+    "stat": 3,
+    "pct": 0.01
+   },
+   {
+    "stat": 2,
+    "pct": 0.01
+   },
+   {
+    "stat": 1,
+    "pct": 0.01
+   },
+   {
+    "stat": 5,
+    "pct": 0.01
+   },
+   {
+    "stat": 4,
+    "pct": 0.01
+   },
+   {
+    "stat": 0,
+    "pct": 0.006,
+    "stat2": 2,
+    "pct2": 0.006
+   },
+   {
+    "stat": 1,
+    "pct": 0.006,
+    "stat2": 5,
+    "pct2": 0.006
+   },
+   {
+    "stat": 4,
+    "pct": 0.006,
+    "stat2": 3,
+    "pct2": 0.006
+   }
+  ],
+  "wheel": [
+   {
+    "stat": -1,
+    "pct": 0
+   },
+   {
+    "stat": 1,
+    "pct": 0.01
+   },
+   {
+    "stat": 2,
+    "pct": 0.01
+   },
+   {
+    "stat": 3,
+    "pct": 0.01
+   }
+  ],
+  "wing": [
+   {
+    "stat": -1,
+    "pct": 0
+   },
+   {
+    "stat": 4,
+    "pct": 0.01
+   },
+   {
+    "stat": 3,
+    "pct": 0.012
+   },
+   {
+    "stat": 0,
+    "pct": 0.008,
+    "stat2": 3,
+    "pct2": 0.008
+   }
+  ],
+  "aero": [
+   {
+    "stat": -1,
+    "pct": 0
+   },
+   {
+    "stat": 2,
+    "pct": 0.01
+   },
+   {
+    "stat": 0,
+    "pct": 0.01,
+    "stat2": 1,
+    "pct2": 0.005
+   }
+  ],
+  "stripe": [
+   {
+    "stat": -1,
+    "pct": 0
+   },
+   {
+    "stat": 1,
+    "pct": 0.008
+   },
+   {
+    "stat": 0,
+    "pct": 0.008
+   },
+   {
+    "stat": 2,
+    "pct": 0.008
+   }
+  ],
+  "film": [
+   {
+    "stat": 0,
+    "pct": 0.012,
+    "basic": false,
+    "name": [
+     "車款痛繪",
+     "Signature Wrap"
+    ]
+   },
+   {
+    "stat": 4,
+    "pct": 0.01,
+    "basic": true,
+    "name": [
+     "墨潮基本塗裝",
+     "Breaker Basic"
+    ]
+   },
+   {
+    "stat": 5,
+    "pct": 0.01,
+    "basic": true,
+    "name": [
+     "閃電基本塗裝",
+     "Voltage Basic"
+    ]
+   },
+   {
+    "stat": 2,
+    "pct": 0.012,
+    "basic": false,
+    "name": [
+     "花枝彩繪",
+     "Plum Bloom"
+    ]
+   },
+   {
+    "stat": 3,
+    "pct": 0.012,
+    "basic": false,
+    "name": [
+     "銀鱗彩繪",
+     "Silver Scale"
+    ]
+   },
+   {
+    "stat": -1,
+    "pct": 0,
+    "basic": true,
+    "name": [
+     "原廠純色烤漆",
+     "Factory Solid"
+    ]
+   }
+  ],
+  "founder": {
+   "stat": 0,
+   "pct": 0.008,
+   "stat2": 2,
+   "pct2": 0.008,
+   "name": [
+    "初代車手塗裝套組",
+    "Founder Edition Look"
+   ]
+  },
+  "kitSetMatchedPct": 0.012,
+  "kitSetMixedPct": 0.008,
+  "partSet4Pct": 0.01,
+  "partSet6Pct": 0.015
  },
  "npc": [
   {

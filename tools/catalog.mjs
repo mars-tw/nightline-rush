@@ -44,8 +44,92 @@ for(let i=0;i<12;i++){
   cars[id].week=w;cars[id].retired=(w>=8&&w%4===0&&j===0);fleet.push(id)
   parts.push({id:'p'+pad(k+1),slot:k%9,name:words[i]+(j?' R':' X')})
  }
- for(let j=0;j<6;j++){const id='d'+pad(6*i+j+1);decals[id]={name:[themes[i]+' '+(j+1),words[i]+' '+(j+1)],color:colors[(i+j)%12],shape:j,theme:i};stickers.push(id)}
+ for(let j=0;j<6;j++){
+  const idx=6*i+j,id='d'+pad(idx+1)
+  decals[id]={name:[themes[i]+' '+(j+1),words[i]+' '+(j+1)],color:colors[(i+j)%12],shape:j,theme:i,stat:(i+j)%6}
+  stickers.push(id)
+ }
  weeks.push({id:w,theme:[themes[i],words[i]],fleet,parts,stickers})
+}
+// 72 款痛貼拆分：28 款走任務（約四成，保證拿得到），44 款進痛貼抽卡獎池（稀有 24、史詩 14、傳說 6）。
+const taskSpecs=[
+ ...Array.from({length:8},(_,i)=>({kind:'chapter',target:i+1,label:['主線過完第 '+(i+1)+' 章','Clear story chapter '+(i+1)]})),
+ ...[5,10,15,25,35,50].map(n=>({kind:'trust',target:n,label:['對手信任達 '+n+' 點','Reach '+n+' driver trust']})),
+ ...[500,2000,5000,12000,25000].map(n=>({kind:'drift',target:n,label:['累計甩尾 '+n+' 公尺','Drift '+n+' m total']})),
+ ...[2,5,8,12].map(n=>({kind:'streak',target:n,label:['達成 '+n+' 連勝','Reach a '+n+'-win streak']})),
+ ...[1,3,6,10,15].map(n=>({kind:'weekly',target:n,label:['完成 '+n+' 場每週挑戰','Clear '+n+' weekly races']}))
+]
+const decalIds=Object.keys(decals)
+const gachaRare=[],gachaEpic=[],gachaLegendary=[]
+decalIds.forEach((id,idx)=>{
+ const d=decals[id]
+ if(idx<taskSpecs.length){
+  d.via='task';d.rarity=1;d.pct=0.011;d.task=taskSpecs[idx]
+ }else{
+  d.via='gacha'
+  const gIdx=idx-taskSpecs.length
+  if(gIdx<24){d.rarity=1;d.pct=0.010;gachaRare.push(id)}
+  else if(gIdx<38){d.rarity=2;d.pct=0.014;gachaEpic.push(id)}
+  else{d.rarity=3;d.pct=0.020;d.adTier=true;gachaLegendary.push(id)}
+ }
+})
+const gachaDecal={
+ rates:[70,22,7,1],
+ tenPullMinRarity:1,
+ legendaryPity:60,
+ shardYield:[2,10,25,60],
+ shardCost:[0,30,80,150],
+ common:[
+  {id:'cm_coin500',kind:'gold',amount:500,name:['夜市零錢袋（500 金幣）','Night Market Pouch (500 cr)'],art:'icon_draws_on',tint:'ffcd6b'},
+  {id:'cm_coin800',kind:'gold',amount:800,name:['加油站紅包（800 金幣）','Fuel Station Envelope (800 cr)'],art:'star',tint:'ffcd6b'},
+  {id:'cm_mat3',kind:'metal',amount:3,name:['扳手備料組（3 份材料）','Wrench Spare Kit (3 mat.)'],art:'icon_garage_on',tint:'75ecfa'},
+  {id:'cm_mat5',kind:'metal',amount:5,name:['車廠螺絲盒（5 份材料）','Shop Bolt Box (5 mat.)'],art:'icon_tasks_on',tint:'d5fa43'},
+  {id:'cm_mini_cat',kind:'mini',stat:2,pct:0.005,name:['夜市貓掌小貼','Alley Cat Paw Sticker'],art:'check',tint:'ff9ec4'},
+  {id:'cm_mini_gull',kind:'mini',stat:0,pct:0.005,name:['港灣海鷗小貼','Harbor Gull Sticker'],art:'road',tint:'75ecfa'},
+  {id:'cm_mini_volt',kind:'mini',stat:1,pct:0.005,name:['閃電警示小貼','High-Volt Warning Sticker'],art:'flare',tint:'ffe066'},
+  {id:'cm_mini_flag',kind:'mini',stat:4,pct:0.005,name:['終點方格小貼','Checkered Flag Sticker'],art:'finish',tint:'e8eef8'},
+  {id:'cm_plate_carbon',kind:'plate',stat:3,pct:0.006,name:['碳纖黑車牌框','Carbon Plate Frame'],art:'plate_on',tint:'8da2be'},
+  {id:'cm_plate_neon',kind:'plate',stat:5,pct:0.006,name:['霓虹青車牌框','Neon Cyan Plate Frame'],art:'key',tint:'55eeff'},
+  {id:'cm_plate_port',kind:'plate',stat:2,pct:0.006,name:['基隆港紀念框','Keelung Port Frame'],art:'pin',tint:'ffcd6b'},
+  {id:'cm_horn_port',kind:'horn',stat:1,pct:0.005,pitch:0.86,name:['港灣雙音喇叭','Harbor Twin Horn'],art:'lamp',tint:'75ecfa'},
+  {id:'cm_horn_track',kind:'horn',stat:0,pct:0.005,pitch:1.18,name:['賽道電子喇叭','Circuit Synth Horn'],art:'knob_on',tint:'d5fa43'},
+  {id:'cm_horn_retro',kind:'horn',stat:4,pct:0.005,pitch:1.04,name:['復古跑車嗶嗶','Retro Coupe Beep'],art:'icon_races_on',tint:'ff9b6b'},
+  {id:'cm_nitro_sakura',kind:'nitroColor',stat:5,pct:0.006,color:'ff6eb8',name:['櫻粉氮氣焰','Sakura Pink Flame'],art:'nitro_go',tint:'ff6eb8'},
+  {id:'cm_nitro_lime',kind:'nitroColor',stat:1,pct:0.006,color:'c8ff3d',name:['萊姆綠氮氣焰','Lime Volt Flame'],art:'nitro_on',tint:'c8ff3d'}
+ ],
+ rare:gachaRare,
+ epic:gachaEpic,
+ legendary:gachaLegendary
+}
+const bonuses={
+ starterCar:'c06',
+ partSlotStat:[0,1,1,3,3,2,0,4,5],
+ freeCosmeticCap:0.05,
+ adPowerCap:0.08,
+ adPartExtraPct:0.025,
+ adDecalPct:0.020,
+ basicWraps:[5,1,2],
+ paint:[
+  {stat:-1,pct:0},{stat:0,pct:0.010},{stat:3,pct:0.010},{stat:2,pct:0.010},{stat:1,pct:0.010},
+  {stat:5,pct:0.010},{stat:4,pct:0.010},{stat:0,pct:0.006,stat2:2,pct2:0.006},{stat:1,pct:0.006,stat2:5,pct2:0.006},{stat:4,pct:0.006,stat2:3,pct2:0.006}
+ ],
+ wheel:[{stat:-1,pct:0},{stat:1,pct:0.010},{stat:2,pct:0.010},{stat:3,pct:0.010}],
+ wing:[{stat:-1,pct:0},{stat:4,pct:0.010},{stat:3,pct:0.012},{stat:0,pct:0.008,stat2:3,pct2:0.008}],
+ aero:[{stat:-1,pct:0},{stat:2,pct:0.010},{stat:0,pct:0.010,stat2:1,pct2:0.005}],
+ stripe:[{stat:-1,pct:0},{stat:1,pct:0.008},{stat:0,pct:0.008},{stat:2,pct:0.008}],
+ film:[
+  {stat:0,pct:0.012,basic:false,name:['車款痛繪','Signature Wrap']},
+  {stat:4,pct:0.010,basic:true,name:['墨潮基本塗裝','Breaker Basic']},
+  {stat:5,pct:0.010,basic:true,name:['閃電基本塗裝','Voltage Basic']},
+  {stat:2,pct:0.012,basic:false,name:['花枝彩繪','Plum Bloom']},
+  {stat:3,pct:0.012,basic:false,name:['銀鱗彩繪','Silver Scale']},
+  {stat:-1,pct:0,basic:true,name:['原廠純色烤漆','Factory Solid']}
+ ],
+ founder:{stat:0,pct:0.008,stat2:2,pct2:0.008,name:['初代車手塗裝套組','Founder Edition Look']},
+ kitSetMatchedPct:0.012,
+ kitSetMixedPct:0.008,
+ partSet4Pct:0.010,
+ partSet6Pct:0.015
 }
 for(const [i,title] of ['Nightfall','Monsoon','Solar'].entries())car('season'+i,title,4,4+i,'season',838)
 const storyline=[['港邊的計時器','Dockside timer'],['空白的榜首','The missing name'],['無燈試跑','After hours'],['贊助人的晚宴','The patron'],['缺頁的報告','The missing page'],['雨中的隊友','Rain check'],['第零號席位','Grid zero'],['最後一圈','The final lap']]
@@ -65,9 +149,9 @@ function mission(id,kind,ch,stage,title,goal,extras={}){
  const brief=briefings.get(id)
  if(!brief)throw Error('Missing briefing '+id)
  const seed=[...id].reduce((a,b)=>(a*37+b.charCodeAt())%65521,13)
- const pi=[250,320,400,490,580,670,760,850,940][ch]+Math.round([70,80,90,90,90,90,90,100,45][ch]*(stage%10)/9)
- const skill=[40,50,58,65,72,80,87,93,95][ch]
- const miss=[18,15,12,10,8,6,4,3,2][ch]
+ const pi=[565,625,675,725,775,820,865,910,940][ch]+Math.round([60,50,50,50,45,45,45,50,45][ch]*(stage%10)/9)
+ const skill=[54,60,66,72,78,83,88,93,95][ch]
+ const miss=[13,11,9,8,6,5,4,3,2][ch]
  const rivals=Array.from({length:5},(_,i)=>(seed+i*3)%10)
  if(!brief.title&&!title?.every(s=>s&&!s.endsWith('· ')))throw Error('Missing title '+id)
  missions.push({id,kind,ch,stage,title:brief.title||title,story:brief.story,goal,seed,pi,skill,miss,rivals,rain:stage===5||ch===5,
@@ -151,7 +235,7 @@ for(const c of Object.values(cars)){
  c.shell={belt:plan.belt,hood:plan.base*.5+plan.fore+plan.windshield,name:plan.name,shape:plan.shape,base:plan.base,fore:plan.fore,aft:plan.aft,width:plan.width,height:plan.height,length:plan.base+plan.fore+plan.aft,head:plan.head,tail:plan.lamps,feature:plan.feature}
 }
 import {campaign} from './black21/story.mjs'
-const data={black21:campaign(),stories,league,roads,teams,places,slots,tiers,cars,missions,weeks,decals,npc,endings,tour,scenery}
+const data={black21:campaign(),stories,league,roads,teams,places,slots,tiers,cars,missions,weeks,decals,gachaDecal,bonuses,npc,endings,tour,scenery}
 writeFileSync(new URL('../app/data/catalog.json',import.meta.url),JSON.stringify(data,null,1)+'\n')
 console.log('missions',missions.length,'cars',Object.keys(cars).length)
 

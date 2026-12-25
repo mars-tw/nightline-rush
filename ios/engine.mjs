@@ -48,7 +48,7 @@ export function deviceAction(snapshot,a,key,now){
   if(a.op==='start'||a.op==='bp'&&a.type==='start')out.transport='solo'
   return {data:JSON.stringify(p),payload:response(p,c,now,out)}
  }catch(err){
-  const code=['locked','funds','tickets','rotation','expired','car','invalid','cooldown','backup','backup_new'].includes(err.message)?err.message:'save'
+  const code=['locked','funds','tickets','rotation','expired','car','invalid','cooldown','backup','backup_new','code_locked','code_expired','code_used','code_invalid'].includes(err.message)?err.message:'save'
   return {error:code}
  }
 }

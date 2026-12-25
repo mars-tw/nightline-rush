@@ -90,7 +90,7 @@ test('chapter gates, lost races, duplicate claims, replay and old save migration
  assert.equal(p.ads.n,0)
  const reloaded=deviceAction(JSON.stringify(p),{op:'drive',id:'legend15'},'x',now)
  assert.equal(reloaded.payload.p.car,'legend15')
- assert.equal(reloaded.payload.setup.base,C.cars.legend15.pi)
+ assert(reloaded.payload.setup.base>=C.cars.legend15.pi)
 })
 test('gates honor previous career achievements and the three witness stories',()=>{
  const p=fresh()

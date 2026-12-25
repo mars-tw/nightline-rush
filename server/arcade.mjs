@@ -52,7 +52,7 @@ export function curvature(q,d){
  return 0
 }
 export function dynamics(){
- return {wheel:0,travel:0,slideFor:0,exit:0,impact:0,skid:0,gas:0,gear:1,rpm:.19,shift:0,drafting:0,contact:0,charge:0,angle:0}
+ return {wheel:0,travel:0,slideFor:0,exit:0,impact:0,skid:0,gas:0,gear:1,rpm:.19,shift:0,drafting:0,contact:0,charge:0,angle:0,preBrake:0,scrub:0}
 }
 function aim(s,k,o){
  const q=s.cfg
@@ -95,7 +95,10 @@ function aim(s,k,o){
   wide>(q.specRace?.0045:.0075)&&k.v>33&&['drift','all','brake'].includes(o.style)&&!miss
  const steer=clamp((line-k.x)*.30-k.side*.062+clamp(forecast*k.v*k.v*.016,-.71,.71)*(slide?1.12:1),-1,1)
  const sprint=q.specRace?(k.n>6&&(k.d<54&&s.tick>=9+k.i*2||k.d>140&&Math.abs(next)<.003&&k.exit<3&&!miss)):(o.style==='nitro'||o.style==='all'||dice>.67)&&Math.abs(next)<.003&&k.n>22&&k.d>85
- if(!plan)return {steer,drift:slide,nitro:sprint,use:true,err:miss}
+ if(!plan){
+  const slow=wide>.0054&&k.v>46&&road>=wide*.75&&!slide
+  return {steer,drift:slide,brake:slow,nitro:!slow&&sprint,use:true,err:miss}
+ }
  const straight=road<.0038&&wide<.006
  const long=straight&&Math.abs(curvature(q,k.d+62))<.0036
  const exit=k.exit>0||Math.abs(curvature(q,k.d-25))>.006&&wide<.004
@@ -156,18 +159,56 @@ export function integrate(s,k,o,input,ai){
  }else k.slip*=counter?.55:.76
  if(Math.abs(k.slip)<.025)k.slip=0
  const slide=Math.abs(k.slip)
+ // Auto corner-brake assist (default on for humans unless disabled in settings): gently feathers brake right before sharp bends.
+ const aheadBend=Math.max(Math.abs(curvature(q,k.d+20)),Math.abs(curvature(q,k.d+34)))
+ let autoBrake=0
+ if(!ai&&o.cornerAssist!==false&&!input.brake&&!keeping&&!initiate&&k.lock===0&&k.v>36){
+  const aheadLoad=aheadBend*k.v*k.v
+  if(aheadBend>.0046&&aheadLoad>15.0*grip&&Math.abs(curve)<aheadBend*.92){
+   autoBrake=clamp((aheadLoad-15.0*grip)*.024,.12,.38)
+   k.preBrake=Math.min(.58,(k.preBrake||0)+.10)
+   k.scrub=Math.max(0,(k.scrub||0)-.15)
+  }
+ }
+ // Direct steering without braking or drifting scrubs tyre speed, softens exit grip briefly, and pushes the nose slightly wide (understeer).
+ // A driver who pre-braked before the corner enters with balanced tyres and avoids heavy scrub.
+ let scrubLoss=0,steerGrip=1,pushOut=0
+ const prepared=Math.min(1,(k.preBrake||0)+(k.exit>0?.65:0))
+ if(!input.brake&&!autoBrake&&slide<.16&&k.v>18){
+  const steerDemand=Math.abs(k.wheel)*k.v*(.05+Math.abs(curve)*15)
+  const scrubExcess=Math.max(0,Math.abs(angleDemand)+steerDemand*.48-6.5*grip)
+  if(scrubExcess>0){
+   const factor=1-.85*prepared
+   scrubLoss=clamp(scrubExcess*.115*factor,0,2.6)
+   steerGrip=1-clamp(scrubExcess*.024*factor,0,.34)
+   if(Math.abs(curve)>.001)pushOut=-sign(curve)*clamp(scrubExcess*.14*factor,0,2.8)/grip
+   if(factor>.3)k.scrub=Math.min(1,(k.scrub||0)+clamp(scrubExcess*.022*factor,.04,.25))
+  }else if((k.scrub||0)>0)k.scrub=Math.max(0,k.scrub-.06)
+ }else if((k.scrub||0)>0)k.scrub=Math.max(0,k.scrub-.12)
+ // Pre-corner braking keeps tyres cool and sets up a stronger corner exit when getting back on power.
+ const cornerNear=Math.max(Math.abs(curve),Math.abs(curvature(q,k.d+28)))
+ if(input.brake&&!keeping&&k.v>18&&cornerNear>.0018){
+  k.preBrake=Math.min(1,(k.preBrake||0)+.28)
+  k.scrub=0
+  steerGrip*=1.12
+ }else if(!input.brake&&!autoBrake&&!keeping&&(k.preBrake||0)>.18&&k.lock===0&&Math.abs(k.x)<6.1&&(Math.abs(curve)<.0055||Math.abs(curve)<=Math.abs(curvature(q,k.d-12))+.0004)){
+  k.exit=Math.max(k.exit,14+Math.round(12*k.preBrake))
+  k.preBrake=0
+ }else if(!input.brake&&!autoBrake&&(k.preBrake||0)>0){
+  k.preBrake=Math.max(0,k.preBrake-.018)
+ }
  // While drifting the chassis points into the bend, but inertia keeps the rear moving outward.
  const flow=clamp(curve*k.v*k.v*.23/grip,-9.6,9.6)
- const turning=(k.wheel*(10.9+fast*3.5)*steerPower)*Math.min(1,k.v/9)
+ const turning=(k.wheel*(10.9+fast*3.5)*steerPower*steerGrip)*Math.min(1,k.v/9)
  const follow=sport&&slide>.18&&k.slip*curve>0?slide*clamp(1-Math.abs(turn)*.25,.55,1):0
- const sideTarget=turning*(1-slide*.38)-flow*(1-slide*.18-.19*follow)
+ const sideTarget=turning*(1-slide*.38)-flow*(1-slide*.18-.19*follow)+pushOut
  const sideResponse=counter?.35:(.32-.195*slide)*grip
  k.side+=(sideTarget-k.side)*sideResponse
  if(k.v<1)k.side*=k.v
  k.x+=k.side*.05
  k.travel=Math.atan2(k.side,Math.max(15,k.v))
  k.angle=clamp(k.travel+(sport?.69:.62)*k.slip+.047*k.wheel,-.79,.79)
- k.skid=clamp((slide-.13)*1.4,0,1)
+ k.skid=Math.max(clamp((slide-.13)*1.4,0,1),scrubLoss>0?clamp(scrubLoss*.55,0,.62):0)
  const loaded=slide>.26&&Math.abs(k.x)<6.18&&k.v>19&&!k.lock
  if(loaded&&Math.abs(curve)>.0018&&k.slip*curve>0){
   k.drift+=k.v*.05
@@ -201,8 +242,9 @@ export function integrate(s,k,o,input,ai){
  if(k.slow>0)top*=.67
  const throttle=(6.3+o.pi*.005+st[1]*.052)*(1+.3*edge)*(1+.44*(1-fast))*(ai&&!q.specRace?.89:1)
  const releasePush=sport&&k.exit>0&&boost?4.5:0
- const push=throttle*(k.shift>0?.46:1)+k.gas*14+2.8*k.drafting+releasePush
- k.v=clamp(k.v+(input.brake?-Math.min(k.v,1.66+.003*st[3]):clamp(top-k.v,-1.36,push*.05)),0,125)
+ const push=throttle*(k.shift>0?.46:1)*(1-(k.scrub||0)*.28)+k.gas*14+2.8*k.drafting+releasePush
+ const dv=input.brake?-Math.min(k.v,1.38+.0025*st[3]):(autoBrake>0?-Math.min(k.v,autoBrake*(1.25+.002*st[3])):clamp(top-k.v,-1.36,push*.05)-scrubLoss)
+ k.v=clamp(k.v+dv,0,125)
  k.impact*=.67
  if(Math.abs(k.x)>(k.edge??6.42)){
   const signWall=sign(k.x)

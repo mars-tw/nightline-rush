@@ -16,7 +16,7 @@ const POLICY="https://example.invalid/privacy"
 # 看 3D 車子的頁面。其他頁面用車庫照片當背景。
 # 每種車身的引擎高低：大車低沉，原型車尖
 const VOICES={"muscle":.88,"box":.92,"saloon":.93,"longnose":.94,"estate":.95,"hatch":1.05,"wedge":1.04,"mid":1.08,"barchetta":1.1,"bridge":1.1,"prototype":1.15,"crown":1.15}
-const STAGE=["home","garage","paint","tour_car","prize","bodykit","contracts","trophy","chapter","chapter_end","atlas","bp_studio","bp_film"]
+const STAGE=["home","garage","paint","tour_car","prize","bodykit","contracts","trophy","chapter","chapter_end","atlas","bp_studio","bp_film","ss_select"]
 var UI:Font
 var PORT:Texture2D
 var SKY:Texture2D
@@ -98,7 +98,7 @@ func run_taps():
 var tap_seen=Callable()
 const TAP_NEAR=56.
 var msg_serial=0
-var preferences={"style":0,"response":1,"mirrored":false,"layout":1,"haptics":true}
+var preferences={"style":0,"response":1,"mirrored":false,"layout":1,"haptics":true,"corner_assist":true}
 var drive_config=ConfigFile.new()
 var audio_on=true
 var music_vol=0.75
@@ -272,6 +272,7 @@ func _ready():
 	loop.set_volume(music_vol)
 	sound.set_volumes(sfx_vol,engine_vol)
 	roster.sort_mode=clampi(int(drive_config.get_value("garage","sort",0)),0,roster.SORTS.size()-1)
+	yard.scrap_tier=clampi(int(drive_config.get_value("garage","scrap_tier",0)),0,2)
 	audio_on=drive_config.get_value("audio","on",true)!=false
 	AudioServer.set_bus_mute(0,!audio_on)
 	if FileAccess.file_exists("user://lang.txt"):lang=int(FileAccess.get_file_as_string("user://lang.txt"))%2
@@ -662,7 +663,7 @@ func send(a,cb):
 	native({"op":"deviceCareer","action":a})
 # 花錢、花券的動作做完會回到同一頁，按鈕還在原位，連點不能再花一次。
 func act(a,cb):
-	send(a,(func():hold_taps();cb.call()) if a.op in ["tune","draw","rookie"] else cb)
+	send(a,(func():hold_taps();cb.call()) if a.op in ["tune","draw","rookie","claim_decal","exchange_decal","redeem","redeem_ss","cosmetic27"] else cb)
 func received(obj):
 	busy=false
 	if !(obj is Dictionary):obj={"error":"save"}
@@ -680,7 +681,11 @@ func received(obj):
 			"invalid":["請檢查裝備和任務條件。","Check your parts and the race requirements."],
 			"expired":["這場比賽過期了，請重新出賽。","That race has expired. Start it again."],
 			"backup":["這段備份碼裡的資料不完整，沒有換掉你的進度。","The data in this backup code is incomplete. Your progress was not changed."],
-			"backup_new":["這段備份碼是比較新的版本做的，先更新遊戲再貼一次。","This backup code comes from a newer version. Update the game, then try again."]}
+			"backup_new":["這段備份碼是比較新的版本做的，先更新遊戲再貼一次。","This backup code comes from a newer version. Update the game, then try again."],
+			"code_locked":["輸入錯誤次數過多，請稍等一分鐘後再試。","Too many wrong attempts. Please wait a minute and try again."],
+			"code_expired":["這組兌換碼已經過期，無法領取。","This code has expired."],
+			"code_used":["這組兌換碼已經領過了，不能重複領取。","This code has already been redeemed on this save."],
+			"code_invalid":["兌換碼不正確，請再檢查一次。","Invalid code. Please check and try again."]}
 		if reason in ["space","save"]&&!unsaved.is_empty():
 			save_again(reason=="space");return
 		unsaved={}
@@ -826,7 +831,10 @@ func active_paint(id):
 	var z=p.paint.get(id,{})
 	return z.get("sets",{}).get(str(int(z.get("active",0))),{})
 func factory_kit(id):return C.cars[id].get("kit",[0,0,0,0,0]).duplicate()
-func saved_film(id):return int(p.get("films",{}).get(id,0))
+func saved_film(id):
+	var wraps=p.get("wraps",[])
+	var def_wrap=0 if wraps.has(0)||wraps.has(0.0) else 5
+	return int(p.get("films",{}).get(id,def_wrap))
 func saved_kit(id):return p.get("bodykits",{}).get(id,factory_kit(id)).duplicate()
 func story_now():
 	for item in C.missions:
@@ -907,8 +915,8 @@ func next_up():
 	var n=black.frontier()
 	if n<80:return [tr2("黑峰密令","Black Apex"),black.stage_name(n),black.resume.bind(n),C.black21.stages[n]]
 	return [tr2("自由跑","Free run"),l(missions.play5.title)+"   "+l(C.places[track]),go_race.bind(missions.play5)]
-# 借來的車性能和對手一樣。自己的車比較弱才幫你換成借的，改裝過就開自己的。
-func can_borrow(v):return v.kind in ["main","apex","tech","side","event","special","tour"]
+# 主線不再借滿配車，開自己的車跑；只有劇情或特定模式才開放借車。
+func can_borrow(v):return v.kind in ["apex","tech","side","event","special","tour"]
 func better_loan(v):return can_borrow(v)&&int(ctx.setup.pi)<mini(1000,int(v.pi))
 func ride_note(v):
 	if better_loan(v):return tr2("這場先借你一台快車","Fast loaner included")
@@ -924,7 +932,7 @@ func go_race(v):
 	start_race(better_loan(m))
 func start_race(loan):
 	use_loan=loan
-	act({"op":"start","id":m.id,"loan":loan,"track":track,"motion":3,"tour":1},connect_race)
+	act({"op":"start","id":m.id,"loan":loan,"track":track,"motion":3,"tour":1,"cornerAssist":bool(preferences.get("corner_assist",true))},connect_race)
 func connect_race():
 	clear("wait",m.kind in ["apex","special"]||m.id=="m80")
 	packet={}
@@ -1469,9 +1477,8 @@ func take_mail(msg):
 		"adUnavailable":
 			loop.ad_pause(false)
 			ad_loading=false
-			if current in ["ad_loading","pool"]:
-				yard.show_pool()
-				toast(tr2("這次沒有廣告，次數沒有扣。晚點再試。","No ad this time. It didn’t use up a turn. Try again later."))
+			if current in ["ad_loading","pool","tuning","results"]:
+				yard.ad_failed()
 		"reward":
 			ad_poll=0
 			yard.refresh_ad()

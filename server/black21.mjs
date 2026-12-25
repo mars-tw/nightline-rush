@@ -88,7 +88,7 @@ export function act21(p,a,c,now,key,setup){
  const focus=ch===7?[10,11,12,13,14,10,11,13,14,15][j]:ch*2+(j%2)
  const grade=elite?1:0
  const length=mode==='survive'?19800:chain(i)?1880+stage*185:3050+160*(j%4)+ch*45
- const spec={...preset,...tune(first),series:1,tour:1,hull:1,motion:3,handling:20,era:String(Math.min(3,1+Math.floor(j/4)+grade)).repeat(16)}
+ const spec={...preset,...tune(first),series:1,tour:1,hull:1,motion:3,handling:20,cornerAssist:a.cornerAssist!==false,...(p.nextBoost>0?{nextBoost:true}:{}),era:String(Math.min(3,1+Math.floor(j/4)+grade)).repeat(16)}
  const card={i,ch,j,mode,stage,focus,elite,daily,day:d.daily.day,seed,track,length,pi,
   stars:0,story:d.choice[ch]||0,duel:i===79&&stage===2,chain:chain(i),second:second?tune(second):null,
   limit:Math.ceil(length/(elite?44:33))+(mode==='cargo'?7:12),minCargo:elite?74:55,
@@ -154,6 +154,7 @@ export function settle21(p,run,res,now,random=Math.random){
   if(rating===3&&before<3){once(d.cosmetics,b.i+1);out.cosmetic=b.i+1}
   if(b.proof&&res.bp.proof&&!d.evidence.includes(b.ch)){once(d.evidence,b.ch);out.evidence=b.ch}
  }
+ if(run.spec.nextBoost&&p.nextBoost>0){out.gold*=2;p.nextBoost=Math.max(0,p.nextBoost-1);out.boosted=true}
  p.gold+=out.gold;p.metal+=out.metal
  return out
 }

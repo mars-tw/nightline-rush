@@ -17,9 +17,11 @@ export function start(p,a,c,now,ranked=false,newKey=()=>crypto.randomUUID()){
  if(m.kind==='chronicle')guard(a.chronicle===1&&a.motion===3&&a.series===1&&a.tour===1&&!a.loan)
  if(m.kind==='contract'||m.kind==='open'&&a.track>=12)guard(a.series===1&&a.motion===3&&a.tour===1,'invalid')
  if(m.kind==='car')guard(m.car===p.car&&!a.loan&&(m.stage!==1||p.wins['v'+m.car+0]>=3),'car')
- const loan=m.id==='x0'||m.id==='play4'?1000:a.loan&&['main','apex','tech','side','event','special','tour'].includes(m.kind)?Math.min(1000,m.pi):0
+ const loan=m.id==='x0'||m.id==='play4'?1000:a.loan&&['apex','tech','side','event','special','tour'].includes(m.kind)?Math.min(1000,m.pi):0
  const track=m.kind==='open'&&Number.isInteger(a.track)&&a.track>=0&&a.track<C.places.length?a.track:m.ch
  const spec=setup(p,ranked,loan)
+ spec.cornerAssist=a.cornerAssist!==false
+ if(!loan&&p.nextBoost>0)spec.nextBoost=true
  // Existing online queues keep their negotiated physics until every peer has upgraded.
  if(a.handling===20&&a.motion===3&&!['play1','play2','play3'].includes(m.id))spec.handling=20
  if(a.motion===2||a.motion===3)spec.motion=a.motion
@@ -64,7 +66,7 @@ export function perform(p,a,c,now,local=false,device=null){
   const snapshot=p.run
   p.run=null
   if(spec.bp)return settle21(p,snapshot,res,now,device?.rand)
-  return finish(p,m,res,c,1,false,device?.rand)
+  return finish(p,m,res,c,1,false,device?.rand,!!snapshot.spec.nextBoost)
  }
  if(a.op==='previewAd'&&local){adCredit(p,c,now,crypto.randomUUID());return []}
  if(a.op==='profile')return []
@@ -81,5 +83,5 @@ export function settle(p,key,res,n,ranked,c){
  if(m.kind==='event')guard(c.cycle===run.cycle,'rotation')
  p.run=null;refresh(p,c)
  if(run.spec.bp)return settle21(p,run,res,c.startTime??run.ts)
- return finish(p,m,res,c,n,ranked)
+ return finish(p,m,res,c,n,ranked,undefined,!!run.spec.nextBoost)
 }

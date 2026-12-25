@@ -107,6 +107,9 @@ private final class Nightline: NSObject, FullScreenContentDelegate {
             // Leaving the pause screen: the game shows a fresh three-second countdown.
             paused = false
             if started && !waitingForScene { startsAt = Date().addingTimeInterval(3) }
+        case "shown":
+            // The first page is on screen, so the launch picture can go.
+            Task { @MainActor in LaunchCurtain.shared.lower() }
         case "stop": stop()
         default: break
         }
@@ -264,5 +267,142 @@ private final class Nightline: NSObject, FullScreenContentDelegate {
         }
         timer=clock
         clock.resume()
+    }
+}
+
+// MARK: Launch picture
+// The engine can spend several seconds compiling shaders on the main thread while the game opens.
+// Core Animation plays in another process, so whatever is set in motion here keeps moving.
+@_cdecl("nightline_curtain")
+public func nightline_curtain() {
+    for name in [UIScene.willConnectNotification, UIScene.didActivateNotification] {
+        _ = NotificationCenter.default.addObserver(forName: name, object: nil, queue: nil) { note in
+            guard let scene = note.object as? UIWindowScene else { return }
+            MainActor.assumeIsolated { LaunchCurtain.shared.raise(scene) }
+        }
+    }
+}
+
+@MainActor private final class LaunchCurtain {
+    static let shared = LaunchCurtain()
+    private static let lastWait = "nightline.launch.seconds"
+    private var window: UIWindow?
+    private var finished = false
+    private var began = Date()
+    func raise(_ scene: UIWindowScene) {
+        guard window == nil, !finished else { return }
+        let page = CurtainPage()
+        let curtain = UIWindow(windowScene: scene)
+        curtain.windowLevel = .alert + 1
+        curtain.backgroundColor = UIColor(red: 0.024, green: 0.031, blue: 0.055, alpha: 1)
+        curtain.rootViewController = page
+        curtain.isHidden = false
+        curtain.layoutIfNeeded()
+        // The bar is timed from how long the previous launch took. Nothing to go by the first time.
+        let last = UserDefaults.standard.double(forKey: Self.lastWait)
+        page.play(expecting: last > 0 ? min(20, max(2.5, last * 1.15)) : 14)
+        window = curtain
+        began = Date()
+        // Hand the picture and its animations over now. The main thread is about to be busy.
+        CATransaction.flush()
+        // Never leave it up if the game cannot say it is ready.
+        Task { @MainActor in
+            try? await Task.sleep(nanoseconds: 30_000_000_000)
+            LaunchCurtain.shared.lower()
+        }
+    }
+    func lower() {
+        finished = true
+        guard let curtain = window else { return }
+        window = nil
+        UserDefaults.standard.set(Date().timeIntervalSince(began), forKey: Self.lastWait)
+        UIView.animate(withDuration: 0.35, animations: { curtain.alpha = 0 }, completion: { _ in curtain.isHidden = true })
+    }
+}
+
+// The bar is a gradient with a hard edge. Moving the edge needs no sizes, so turning the phone cannot break it.
+@MainActor private final class CurtainBar: UIView {
+    override class var layerClass: AnyClass { CAGradientLayer.self }
+    func fill(_ points: [Double], over seconds: Double) {
+        guard let bar = layer as? CAGradientLayer else { return }
+        let lime = UIColor(red: 0.84, green: 1, blue: 0.24, alpha: 1).cgColor
+        let dark = UIColor(red: 0.10, green: 0.14, blue: 0.21, alpha: 0.9).cgColor
+        bar.colors = [lime, lime, dark, dark]
+        bar.startPoint = CGPoint(x: 0, y: 0.5)
+        bar.endPoint = CGPoint(x: 1, y: 0.5)
+        let steps = points.map { p in [0, p, p, 1].map { NSNumber(value: $0) } }
+        bar.locations = steps.last
+        let move = CAKeyframeAnimation(keyPath: "locations")
+        move.values = steps
+        move.duration = seconds
+        bar.add(move, forKey: "fill")
+    }
+}
+
+@MainActor private final class CurtainPage: UIViewController {
+    private let bar = CurtainBar()
+    private var lines: [UILabel] = []
+    override var prefersStatusBarHidden: Bool { true }
+    override var prefersHomeIndicatorAutoHidden: Bool { true }
+    override var supportedInterfaceOrientations: UIInterfaceOrientationMask { .landscape }
+    private var chinese: Bool { Locale.preferredLanguages.first?.hasPrefix("zh") == true }
+    private func label(_ text: String, _ size: CGFloat, _ weight: UIFont.Weight) -> UILabel {
+        let v = UILabel()
+        v.text = text
+        v.font = .systemFont(ofSize: size, weight: weight)
+        v.textColor = .white
+        v.shadowColor = UIColor(white: 0, alpha: 0.8)
+        v.shadowOffset = CGSize(width: 0, height: 1)
+        v.adjustsFontSizeToFitWidth = true
+        v.minimumScaleFactor = 0.7
+        v.translatesAutoresizingMaskIntoConstraints = false
+        view.addSubview(v)
+        return v
+    }
+    override func viewDidLoad() {
+        super.viewDidLoad()
+        let picture = UIImageView(image: UIImage(named: "SplashImage"))
+        picture.contentMode = .scaleAspectFill
+        picture.clipsToBounds = true
+        picture.frame = view.bounds
+        picture.autoresizingMask = [.flexibleWidth, .flexibleHeight]
+        view.addSubview(picture)
+        bar.layer.cornerRadius = 3
+        bar.clipsToBounds = true
+        bar.translatesAutoresizingMaskIntoConstraints = false
+        view.addSubview(bar)
+        let area = view.safeAreaLayoutGuide
+        NSLayoutConstraint.activate([
+            bar.leadingAnchor.constraint(equalTo: area.leadingAnchor, constant: 28),
+            bar.trailingAnchor.constraint(equalTo: area.trailingAnchor, constant: -28),
+            bar.bottomAnchor.constraint(equalTo: area.bottomAnchor, constant: -18),
+            bar.heightAnchor.constraint(equalToConstant: 6)])
+    }
+    func play(expecting seconds: Double) {
+        let tips = seconds < 5 ? [chinese ? "正在打開車庫" : "Opening your garage"]
+            : chinese ? ["正在準備賽道和車漆", "進彎按住煞車，車尾就會甩出去", "出彎放開煞車，按氮氣衝出去"]
+            : ["Getting the track and the paint ready", "Hold Brake into a bend to drift", "Let go of Brake and hit Nitro on the way out"]
+        lines = tips.map { label($0, 17, .semibold) }
+        for v in lines {
+            NSLayoutConstraint.activate([
+                v.leadingAnchor.constraint(equalTo: bar.leadingAnchor),
+                v.trailingAnchor.constraint(equalTo: bar.trailingAnchor),
+                v.bottomAnchor.constraint(equalTo: bar.topAnchor, constant: -10)])
+        }
+        view.layoutIfNeeded()
+        bar.fill([0.03, 0.34, 0.58, 0.76, 0.88, 0.95], over: seconds)
+        guard lines.count > 1 else { return }
+        // One line at a time, three seconds each, round and round.
+        let each = 3.0, all = each * Double(lines.count)
+        for (i, v) in lines.enumerated() {
+            v.layer.opacity = 0
+            let from = Double(i) * each / all, to = Double(i + 1) * each / all, soft = 0.3 / all
+            let blink = CAKeyframeAnimation(keyPath: "opacity")
+            blink.values = i == 0 ? [1, 1, 0, 0] : [0, 0, 1, 1, 0, 0]
+            blink.keyTimes = (i == 0 ? [0, to - soft, to, 1] : [0, from, from + soft, to - soft, to, 1]).map { NSNumber(value: $0) }
+            blink.duration = all
+            blink.repeatCount = .infinity
+            v.layer.add(blink, forKey: "turn")
+        }
     }
 }

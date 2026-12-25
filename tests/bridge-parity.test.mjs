@@ -45,3 +45,11 @@ test('iPhone 的比賽運算、存檔和收發不佔主執行緒',()=>{
  const ads=swift.slice(swift.indexOf('// The consent status'),swift.indexOf('func invoke('));assert.doesNotMatch(ads,/[^.]\bemit\(/);assert.match(ads,/self\.work\.async \{ self\.deviceCareer/)
  for(const op of ['prepareAd','showAd','privacyOptions'])assert.match(swift,new RegExp('DispatchQueue\\.main\\.async \\{ self\\.'+op))
 })
+test('iPhone 的載入畫面在引擎編著色器前就掛好，準備好才收',()=>{
+ const prep=readFileSync('tools/native.mjs','utf8')
+ assert.match(swift,/@_cdecl\("nightline_curtain"\)/);assert.match(prep,/__attribute__\(\(constructor\)\)[^;]*nightline_curtain\(\)/)
+ // 交出動畫之後主執行緒才會被佔住，所以一定要先送出
+ const raise=body(swift,'func raise(');assert(raise.indexOf('page.play(')<raise.indexOf('CATransaction.flush()'));assert.match(raise,/Task\.sleep\(nanoseconds: 30_000_000_000\)[^]*?shared\.lower\(\)/)
+ assert.match(swift,/case "shown":[^]*?LaunchCurtain\.shared\.lower\(\)/)
+ assert.match(game,/func watch_shown\(\):[^]*?shown_frames>2:tell_shown\(\)/)
+})

@@ -47,12 +47,7 @@ const TAG_POINTS=13.
 var names=true
 const TAG_REACH=26.
 
-func vessel(additive:bool):
-	var draw=MeshInstance3D.new()
-	var mesh=ImmediateMesh.new()
-	draw.mesh=mesh
-	draw.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	draw.extra_cull_margin=250
+static func film(additive):
 	var m=StandardMaterial3D.new()
 	m.shading_mode=BaseMaterial3D.SHADING_MODE_UNSHADED
 	m.cull_mode=BaseMaterial3D.CULL_DISABLED
@@ -62,7 +57,14 @@ func vessel(additive:bool):
 	m.depth_draw_mode=BaseMaterial3D.DEPTH_DRAW_DISABLED
 	m.render_priority=2 if additive else 1
 	if additive:m.blend_mode=BaseMaterial3D.BLEND_MODE_ADD
-	draw.material_override=m
+	return m
+func vessel(additive:bool):
+	var draw=MeshInstance3D.new()
+	var mesh=ImmediateMesh.new()
+	draw.mesh=mesh
+	draw.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	draw.extra_cull_margin=250
+	draw.material_override=film(additive)
 	root.add_child(draw)
 	return mesh
 

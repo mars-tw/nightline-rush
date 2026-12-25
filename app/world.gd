@@ -123,6 +123,16 @@ func bake(parent):
 	parent.add_child(vis)
 	return vis
 
+func flare_glass():
+	var glass=StandardMaterial3D.new()
+	glass.shading_mode=BaseMaterial3D.SHADING_MODE_UNSHADED
+	glass.transparency=BaseMaterial3D.TRANSPARENCY_ALPHA
+	glass.blend_mode=BaseMaterial3D.BLEND_MODE_ADD
+	glass.billboard_mode=BaseMaterial3D.BILLBOARD_ENABLED
+	glass.billboard_keep_scale=true
+	glass.no_depth_test=true
+	glass.albedo_texture=preload("res://art/ui/flare.png")
+	return glass
 func shadow(root,r,length,offset,opacity):
 	var n=MeshInstance3D.new()
 	var b=PlaneMesh.new()
@@ -318,14 +328,7 @@ func light_up():
 		at=at/n+Vector3(0.,0.,-.02 if front else .02)
 		for side in [-1.,1.]:
 			var flare=MeshInstance3D.new()
-			var glass=StandardMaterial3D.new()
-			glass.shading_mode=BaseMaterial3D.SHADING_MODE_UNSHADED
-			glass.transparency=BaseMaterial3D.TRANSPARENCY_ALPHA
-			glass.blend_mode=BaseMaterial3D.BLEND_MODE_ADD
-			glass.billboard_mode=BaseMaterial3D.BILLBOARD_ENABLED
-			glass.billboard_keep_scale=true
-			glass.no_depth_test=true
-			glass.albedo_texture=preload("res://art/ui/flare.png")
+			var glass=flare_glass()
 			glass.albedo_color=Color("dfeeff") if front else Color("ff2430")
 			flare.mesh=QuadMesh.new()
 			flare.material_override=glass

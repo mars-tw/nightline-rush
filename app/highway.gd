@@ -280,10 +280,10 @@ func build_at(d):
 	for s in [-1,1]:
 		vista.stretch(self,d,s,a,b,r,t,f,tunnel,rng)
 		if tunnel:
-			long_panel(a,b,r,t,8.34*s,-.8,8.34*s,4.7,Color("182137") if d%8 else Color("22314b"))
-			long_panel(a,b,r,t,8.34*s,4.7,6.43*s,6.84,Color("29384b"))
-			long_panel(a,b,r,t,8.26*s,1.65,8.26*s,2.10,led)
-			long_panel(a,b,r,t,8.26*s,2.16,8.26*s,2.24,Color("ccd5ed"))
+			var low=a+r*8.34*s;var low2=b+t*8.34*s;var bend=a+r*6.43*s+y*6.84;var bend2=b+t*6.43*s+y*6.84
+			vista.slab(low-y*.8,low2-y*.8,low2+y*4.7,low+y*4.7,d,-.8,4.,5.5,7)
+			vista.slab(low+y*4.7,low2+y*4.7,bend2,bend,d,4.7,4.,2.7,7)
+			long_panel(a,b,r,t,8.26*s,2.84,8.26*s,2.98,led)
 			long_panel(a,b,r,t,7.99*s,4.67,7.83*s,4.86,color)
 			if d%8==0:
 				var start=a+r*(s*8.24)
@@ -305,7 +305,7 @@ func build_at(d):
 				vista.beam(high,lamp,.081,Color("a7a9b3"))
 		if s*curve_here<-.0034&&d%16==0:arrow(d,s,7.25,2.11)
 	if tunnel:
-		long_panel(a,b,r,t,-6.6,6.83,6.6,6.83,Color("0c1628"))
+		vista.slab(a-r*6.6+y*6.83,b-t*6.6+y*6.83,b+t*6.6+y*6.83,a+r*6.6+y*6.83,d,8.,4.,13.2,7)
 		long_panel(a,b,r,t,-.17,6.68,.17,6.68,Color("32445c"))
 		if d%8==0:
 			for side in [-1,1]:

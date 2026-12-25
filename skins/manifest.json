@@ -4255,6 +4255,15 @@
       "sourceSha256": "dd990b49d446d2e4bc8f8a48351868941210fa586f7a6c3dc83e71eefeb03291"
     },
     {
+      "path": "app/art/launch.jpg",
+      "source": "tools/ui/launch.py",
+      "license": "CC-BY-SA-4.0",
+      "author": "Nightline Rush / mars-tw",
+      "rebuild": "In-game Keelung night scene captured with tests/look.py and cut with tools/ui/launch.py.",
+      "sha256": "316a970e87afcdd8da8d56f8403fbc2deccc78e170933b3cf4b98d94ac5eaa7a",
+      "sourceSha256": "7c07385c15c5e51947fc5ac8c8c79f82335b7285db53e1f93cf5ddcc4d5aac4b"
+    },
+    {
       "path": "app/art/start/0.jpg",
       "source": "tools/ui/cards.py",
       "license": "CC-BY-SA-4.0",

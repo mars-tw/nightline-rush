@@ -1,5 +1,5 @@
 import {buildSync} from 'esbuild'
-import {readFileSync,writeFileSync} from 'node:fs'
+import {readFileSync,writeFileSync,readdirSync,rmSync,copyFileSync} from 'node:fs'
 import {join} from 'node:path'
 const dir=process.argv[2]||'release/ios'
 const folder=join(dir,'NightlineRush')
@@ -21,6 +21,19 @@ if(!code.includes('nightline_init();')){
  code=code.replace(source,'extern "C" void nightline_init();\n'+source+'\n    nightline_init();')
  writeFileSync(cpp,code)
 }
+// 引擎一開始就會佔住主執行緒，載入畫面要在那之前掛好
+if(!code.includes('nightline_curtain();')){
+ code+='\nextern "C" void nightline_curtain();\n__attribute__((constructor)) static void nightline_boot() { nightline_curtain(); }\n'
+ writeFileSync(cpp,code)
+}
+// 開場主視覺：系統的啟動畫面和載入畫面用同一張，接起來看不出換手
+const splash=join(folder,'Images.xcassets/SplashImage.imageset'),board=join(folder,'Launch Screen.storyboard')
+for(const f of readdirSync(splash))if(/\.(png|jpg)$/.test(f))rmSync(join(splash,f))
+copyFileSync('ios/launch.jpg',join(splash,'launch.jpg'))
+writeFileSync(join(splash,'Contents.json'),JSON.stringify({images:[{filename:'launch.jpg',idiom:'universal'}],info:{author:'xcode',version:1}},null,1))
+let screen=read(board);const mode=/(<imageView[^>]*contentMode=")[^"]*(")/
+if(!mode.test(screen))throw Error('Launch screen changed')
+writeFileSync(board,screen.replace(mode,'$1scaleAspectFill$2'))
 const info=join(folder,'NightlineRush-Info.plist')
 const ids=JSON.parse(read('store/skadnetwork.json'))
 if(!ids.includes('cstr6suwn9.skadnetwork')||ids.some(x=>! /^[a-z0-9]{10}\.skadnetwork$/.test(x)))throw Error('Invalid ad network list')

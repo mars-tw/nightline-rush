@@ -87,6 +87,23 @@ void fragment(){
   vec3 far_glow=(vec3(.37,.48,.68)*.011+vec3(.74,.48,.22)*.051)*mix(floors,1.,smoothstep(1.4,3.4,tiny));
   surface=wall+mix(windows,far_glow,smoothstep(.32,.85,tiny));
   surface*=.65+.28*abs(facing);
+ }else if(kind>6.5){
+  // 隧道：下半面貼淺色小磁磚，上面是有水漬的水泥，頂燈每 8 公尺照亮一段。st.y 是沿著牆面往上的公尺數
+  vec3 concrete=sample_tile(st*vec2(.125,.19),vec2(1.));
+  float stain=sample_tile(st*vec2(.043,.09)+.37,vec2(1.)).g;
+  vec2 cell=st*vec2(2.5,5.);
+  vec2 thin=max(fwidth(cell),vec2(.0001));
+  vec2 joint=smoothstep(vec2(.5)-vec2(.045,.09)-thin,vec2(.5)-vec2(.02,.04),abs(fract(cell)-.5));
+  // 磁磚小到快一個像素時收掉接縫，開車才不會閃
+  float grout=max(joint.x,joint.y)*(1.-smoothstep(.25,.7,max(thin.x,thin.y)));
+  float ceramic=(1.-smoothstep(3.55,3.6,st.y));
+  vec3 tile=vec3(.50,.55,.55)*(.78+.22*rand2(floor(cell)+3.))*(1.-.5*grout);
+  tile*=mix(.42,1.,smoothstep(.12,.62,stain+st.y*.10));   // 車輪帶起來的髒水積在下面
+  vec3 face=mix(concrete*vec3(.62,.70,.80)*(.55+.9*stain),tile,ceramic);
+  float tube=exp(-abs(mod(st.x+4.,8.)-4.)*.42);
+  float up=smoothstep(-.5,6.4,st.y)*(1.-.72*smoothstep(7.4,8.2,st.y));
+  float seam=smoothstep(.006,.02,abs(fract(st.x/8.+.5)-.5));
+  surface=face*(.10+.16*up+(.14+.42*up)*tube)*vec3(.92,1.,1.10)*(.45+.55*seam);
  }else{
   float wet=sample_tile(st*.32,vec2(1.)).g;
   float rim=pow(1.-max(0.,dot(N,V)),3.);

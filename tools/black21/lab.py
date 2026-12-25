@@ -52,6 +52,31 @@ def bridge_source(root):
 ''')):
         if swift.count(a)!=1:raise ValueError('timing hook changed: '+a[:40])
         swift=swift.replace(a,b)
+    # 啟動各階段落在第幾毫秒。平台會先開一次再開一次，所以每次開啟都存下來，收件時一起看
+    marks=(('public func nightline_curtain() {\n','load'),('        window = curtain\n','curtain'),('    func install() {\n','engine_ready'),('        case "config":\n','script_ready'),('        case "shown":\n','first_page'))
+    for hook,name in marks:
+        if swift.count(hook)!=1:raise ValueError('launch mark changed: '+name)
+        swift=swift.replace(hook,hook+'            LabMarks.mark("'+name+'")\n')
+    table='let table=costs.mapValues'
+    if swift.count(table)!=1:raise ValueError('cost table changed')
+    swift=swift.replace(table,'let launches=LabMarks.all();if let d=try? JSONSerialization.data(withJSONObject:launches,options:[.prettyPrinted,.sortedKeys]) { try? d.write(to:results.appendingPathComponent("launch-marks.json")) }\n                '+table)
+    swift+='''
+private enum LabMarks {
+    static let lock = NSLock()
+    nonisolated(unsafe) static var rows: [String: Double] = [:]
+    static let start = ProcessInfo.processInfo.systemUptime
+    static let past = UserDefaults.standard.array(forKey: "lab.launches") as? [[String: Double]] ?? []
+    static func mark(_ name: String) {
+        lock.lock(); defer { lock.unlock() }
+        let from = start
+        guard rows[name] == nil else { return }
+        rows[name] = (ProcessInfo.processInfo.systemUptime - from) * 1000
+        // Saved at once, the platform may end the first launch at any moment.
+        UserDefaults.standard.set(past + [rows], forKey: "lab.launches")
+    }
+    static func all() -> [[String: Double]] { lock.lock(); defer { lock.unlock() }; return past + [rows] }
+}
+'''
     return swift+'\nprivate let compiledSimulation = "'+js.decode()+'"\n'
 def bridge():
     root=Path('release/ios/NightlineRush')

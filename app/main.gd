@@ -82,7 +82,18 @@ var tap_from=0
 var tap_spot=Vector2(-999.,-999.)
 var tap_box=Rect2()
 var tap_drawn=0
-var tap_clock=Time.get_ticks_msec
+# 防連點用自己的時鐘。手機卡住時真實時間照走，卡完第二下才送到，用真實時間算就擋不住。
+# 換頁後要等新的一頁畫出來才開始走，每格最多算 0.1 秒。
+var tap_ticks=0
+var tap_last=0
+var tap_fresh=false
+var tap_limit=0
+var tap_clock=func():return tap_ticks
+func run_taps():
+	var now=Time.get_ticks_msec()
+	if tap_fresh:tap_fresh=false
+	else:tap_ticks+=mini(now-tap_last,100)
+	tap_last=now
 var tap_seen=Callable()
 const TAP_NEAR=56.
 var msg_serial=0
@@ -382,6 +393,9 @@ func stock(wait=false):
 # 趁玩家在看成績，先在背後換好、畫一次。看不到，也不影響成績頁。
 func warm_home():
 	if current!="results"||is_compatibility||p.is_empty():return
+	while look_left.size():
+		await show_swatch(look_left.pop_front())
+		if current!="results":return
 	ensure_world()
 	fit_camera("home")
 	var low=kit.bottom()-(132. if kit.roomy else 112.)
@@ -547,8 +561,8 @@ func press(cb,b=null):
 	# 同一頁重畫後，手指底下換成別的按鈕也不算。還是同一顆（加減、切換）就照常連按。
 	var moved=now<tap_drawn&&(box.position-tap_box.position).length()+(box.size-tap_box.size).length()>4.
 	if tap_guard>0&&(now<tap_from||moved)&&spot.distance_to(tap_spot)<TAP_NEAR:
-		# 連點三四下時，手停下來才算新的一下
-		tap_from=maxi(tap_from,now+300)
+		# 連點三四下時，手停下來才算新的一下。一直不停的話，最多擋兩秒，不會永遠沒反應
+		tap_from=mini(maxi(tap_from,now+300),tap_limit)
 		return
 	tap_spot=spot;tap_box=box
 	if tap_seen.is_valid():tap_seen.call()
@@ -562,7 +576,9 @@ func tap_place(b):
 	if !is_instance_valid(b):return tap_down
 	var box=b.get_global_rect()
 	return tap_down if box.has_point(tap_down*ui.scale) else box.get_center()/ui.scale
-func hold_taps():tap_from=tap_clock.call()+tap_guard
+func hold_taps():
+	tap_fresh=true
+	tap_from=tap_clock.call()+tap_guard;tap_limit=tap_from+1500
 func toast(s):
 	msg_serial+=1
 	var v=msg_serial
@@ -581,7 +597,7 @@ func clear(page,black_apex=false):
 	if page not in ["wait","race","results"]:training=0;drill=null
 	load_cycle+=1
 	pad=null;sheet=null;paused=false
-	tap_drawn=tap_clock.call()+tap_guard
+	tap_drawn=tap_clock.call()+tap_guard;tap_limit=tap_drawn+1500;tap_fresh=true
 	# 這幾頁會自己換成同名的另一頁
 	if page!=current||page in ["confirm","list","book"]:hold_taps()
 	current=page
@@ -639,6 +655,7 @@ func received(obj):
 			save_again(reason=="space");return
 		unsaved={}
 		if p.is_empty():
+			tell_shown()
 			if reason=="space":loading(l(errors.space));kit.place(tr2("再試一次","Try again"),open_career,Rect2(kit.size.x*.5-120,kit.size.y*.5+56,240,54),"main",18)
 			else:menu.reset_career()
 			return
@@ -679,34 +696,89 @@ func boot():
 	var pending=tour_next()
 	if pending:tour.region=int(pending.district)
 	# 第一次打開直接開第一場，跑完才看到首頁。
+	await first_look()
 	if is_new():
-		await first_look()
 		m=missions.m01;mode="main";coach=0
 		go_race(m)
 	else:home()
-# 新玩家第一次打開直接進比賽，首頁要的著色器都還沒編過，跑完第一場回首頁時手機會當場編，實測停了 1.7 秒。
-# 趁一開始的載入畫面，把真的首頁在幕後畫幾格，之後就不用再編。
+# 手機遇到一種新材質要當場編著色器，一種要 0.1 到 0.6 秒，關掉再開也可能要重編。
+# 所以每次打開都在載入畫面一次畫一種，畫一種進度條走一格，已經編過的一閃就過。
+# 新玩家直接進第一場，只編比賽用的，首頁用的留到看成績時在背後編。老玩家先看到首頁，先編首頁的。
+# 清單要和畫面上實際用到的一致，tests/mailbox.gd 的 inventory 會核對。
+const LOOK_BOTH=["motors/lacquer.gdshader","sign"]
+const LOOK_RACE=["horizon.gdshader","asphalt.gdshader","track_trim.gdshader","verge.gdshader","street24.gdshader","rim24.gdshader","jet24.gdshader","smoke","glow","tag","velocity.gdshader"]
+const LOOK_HOME=["motors/polished_floor.gdshader","flare","motors/showroom.gdshader","art/ui/card.gdshader","art/ui/wet.gdshader"]
+const LOOK_LATER=["canopy.gdshader"]   # 山路和海邊的樹，第一場沒有
+const LOOK_FLAT=["velocity.gdshader","motors/showroom.gdshader","art/ui/card.gdshader","art/ui/wet.gdshader"]
+const LOOK_PATIENCE=9000
+var look_left=[]
 func first_look():
 	if is_compatibility:return
+	ensure_world()
+	var newcomer=is_new()
+	fit_camera("race" if newcomer else "home")
+	var curtain=raise_curtain()
+	await drawn_frame()
+	var began=Time.get_ticks_msec()
+	look_left=LOOK_BOTH+(LOOK_RACE if newcomer else LOOK_HOME+LOOK_RACE+LOOK_LATER)
+	var total=float(look_left.size())
+	while look_left.size()&&Time.get_ticks_msec()-began<LOOK_PATIENCE:
+		var next=look_left.pop_front()
+		if next==LOOK_RACE[0]:fit_camera("race")
+		await show_swatch(next,curtain)
+		curtain.get_node("Lit").size.x=curtain.get_meta("wide")*(1.-look_left.size()/total)
+	if newcomer:look_left+=LOOK_HOME+LOOK_LATER
+	print("NL_LOOK ",Time.get_ticks_msec()-began," ms, left ",look_left.size())
+	curtain.queue_free()
+# 用這種材質畫一小塊，等它真的畫出來。看不到，也不會留下東西。
+func show_swatch(kind,curtain=null):
+	var patch
+	if kind in LOOK_FLAT:
+		patch=ColorRect.new();patch.size=Vector2(2.,2.);patch.color=Color(1.,1.,1.,.02);patch.mouse_filter=Control.MOUSE_FILTER_IGNORE
+		patch.material=ShaderMaterial.new();patch.material.shader=load("res://"+kind)
+		(curtain if curtain else ui).add_child(patch)
+	else:
+		if kind in ["sign","tag"]:
+			patch=Label3D.new();patch.text="N";patch.pixel_size=.001
+			if kind=="tag":patch.no_depth_test=true;patch.billboard=BaseMaterial3D.BILLBOARD_ENABLED
+		else:
+			patch=MeshInstance3D.new();patch.mesh=QuadMesh.new()
+			if kind=="flare":patch.material_override=world.flare_glass()
+			elif kind in ["smoke","glow"]:patch.material_override=preload("res://slipstream.gd").film(kind=="glow")
+			else:patch.material_override=ShaderMaterial.new();patch.material_override.shader=load("res://"+kind)
+		vp.add_child(patch)
+		var eye=vp.get_camera_3d()
+		if eye:patch.global_position=eye.global_position-eye.global_basis.z*3.
+		vp.render_target_update_mode=SubViewport.UPDATE_ONCE
+	await drawn_frame()
+	patch.queue_free()
+func raise_curtain():
 	var curtain=CanvasLayer.new()
 	curtain.layer=60
-	var shade_rect=ColorRect.new()
-	shade_rect.color=Color("070d19")
-	shade_rect.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	curtain.add_child(shade_rect)
+	var picture=TextureRect.new()
+	picture.texture=load("res://art/launch.jpg")
+	picture.expand_mode=TextureRect.EXPAND_IGNORE_SIZE;picture.stretch_mode=TextureRect.STRETCH_KEEP_ASPECT_COVERED
+	picture.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	curtain.add_child(picture)
+	var u=kit.unit
+	var wide=(kit.right()-kit.left()-36.)*u
+	var at=Vector2((kit.left()+18.)*u,(kit.bottom()-24.)*u)
+	for name in ["Dark","Lit"]:
+		var box=Control.new()
+		box.name=name;box.clip_contents=true;box.position=at;box.size=Vector2(wide if name=="Dark" else 0.,12.*u)
+		var bar=TextureRect.new()
+		bar.texture=kit.art("bar" if name=="Dark" else "bar_on");bar.expand_mode=TextureRect.EXPAND_IGNORE_SIZE;bar.size=Vector2(wide,12.*u)
+		if name=="Lit":bar.modulate=LIME
+		box.add_child(bar);curtain.add_child(box)
+	curtain.set_meta("wide",wide)
 	var words=Label.new()
-	words.text=tr2("第一次打開，正在準備賽道…","First launch. Getting the track ready…")
-	words.add_theme_font_override("font",UI);words.add_theme_font_size_override("font_size",roundi(17*kit.unit))
-	words.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER;words.vertical_alignment=VERTICAL_ALIGNMENT_CENTER
-	words.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	shade_rect.add_child(words)
+	words.text=tr2("正在準備賽道和車漆…","Getting the track and the paint ready…")
+	words.add_theme_font_override("font",UI);words.add_theme_font_size_override("font_size",roundi(17*u))
+	words.add_theme_color_override("font_outline_color",Color("050a16d8"));words.add_theme_constant_override("outline_size",roundi(5*u))
+	words.position=at-Vector2(0.,34.*u);words.size=Vector2(wide,30.*u)
+	curtain.add_child(words)
 	add_child(curtain)
-	await drawn_frame()
-	home()
-	current="loading"   # 還在幕後，別處不要當成已經到首頁
-	for i in 3:await drawn_frame()
-	loading()
-	curtain.queue_free()
+	return curtain
 func is_new():return p.wins.is_empty()&&int(p.xp)==0&&int(p.draws)==0&&int(p.daily.n)==0
 
 # ---- 頁面入口 ----
@@ -1008,7 +1080,19 @@ func _input(e):
 	if !is_instance_valid(pad)||paused:return
 	if e is InputEventScreenTouch:pad.contact(e.index,e.position/ui.scale,e.pressed&&!e.canceled,false,e.canceled)
 	elif e is InputEventScreenDrag:pad.contact(e.index,e.position/ui.scale,true,true)
+# 第一個能操作的畫面真的畫出來了，才請原生端收掉開場圖。
+var told_shown=false
+var shown_frames=0
+func tell_shown():
+	if told_shown:return
+	told_shown=true;native({"op":"shown"})
+func watch_shown():
+	if current in ["","loading","wait","boot"]||current=="race"&&first_race_frame:shown_frames=0;return
+	shown_frames+=1
+	if shown_frames>2:tell_shown()
 func _process(dt):
+	run_taps()
+	if native_enabled&&scene_ready&&!told_shown:watch_shown()
 	if native_enabled:flush_outbox()
 	if replaying:return
 	if current.begins_with("bp_"):black.advance(dt)
@@ -1024,7 +1108,7 @@ func _process(dt):
 		if inbox_elapsed>20.:
 			busy=false
 			p={};ctx={}
-			loading(tr2("存檔一直沒有回應。","Your save isn’t responding."))
+			tell_shown();loading(tr2("存檔一直沒有回應。","Your save isn’t responding."))
 			kit.place(tr2("再試一次","Try again"),open_career,Rect2(kit.size.x*.5-120,kit.size.y*.5+56,240,54),"main",18)
 	if current!="race"||!snap.has("cars")||first_race_frame||paused:return
 	if meter.armed&&countdown<=0.&&meter.tick(world.vehicles,Time.get_ticks_usec()):meter.save()

@@ -39,7 +39,7 @@ for(const a of spec.files){
   assert(['garage','harbor','livery','icon','xuan'].includes(a.path.split('/').pop().slice(0,-4)),'New art needs a separate editable master')
  }else{
   assert.notEqual(a.path,a.source)
-  assert(/^(skins\/source\/|tools\/coachwork\.py$|tools\/ui\/(render|cards|lamps|puddles)\.py$|tools\/modules\/(modules\.py|response\.cu)$)/.test(a.source))
+  assert(/^(skins\/source\/|tools\/coachwork\.py$|tools\/ui\/(render|cards|launch|lamps|puddles)\.py$|tools\/modules\/(modules\.py|response\.cu)$)/.test(a.source))
   assert(/\.(py|cu|svg|blend|ora|kra|xcf|psd|json|aseprite|gdshader)$/i.test(a.source),'Expected editable master '+a.source)
   assert(!art.equals(src),'Do not rename an export as source')
  }

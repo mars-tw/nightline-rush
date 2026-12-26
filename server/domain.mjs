@@ -354,7 +354,8 @@ export function draw(p,a,c,r=rand){
 }
 export function passed(m,res){
  if(m.challenge)return Number.isFinite(res.score)&&res.score>=m.challenge.target&&(!m.challenge.place||res.place<=m.challenge.place)
- return {finish:true,podium:res.place<=3,win:res.place===1,drift:res.drift>=100,clean:res.hits<=2,boost:res.boost>=1}[m.goal]===true
+ const driftNeed=m.driftGoal??100,cleanMax=m.cleanMax??2
+ return {finish:true,podium:res.place<=3,win:res.place===1,drift:res.drift>=driftNeed,clean:res.hits<=cleanMax,boost:res.boost>=1}[m.goal]===true
 }
 const uniq=(l,x)=>{if(!l.includes(x))l.push(x)}
 export function finish(p,m,res,c,players=1,ranked=false,r=rand,boosted=false){

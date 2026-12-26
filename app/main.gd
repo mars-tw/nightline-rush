@@ -160,8 +160,11 @@ func paint_names():return tr2("原廠色|熔岩橘|海水綠|鈷藍|珍珠白|�
 func namecar(id):
 	var s=C.cars[id].name
 	return s if !lang else s.replace("赤焰 ","Blaze ").replace("夜鷹 ","Night ").replace("雪狼 ","Wolf ")
-func goal(id):
-	return {"finish":tr2("跑完全程","Finish the race"),"win":tr2("拿第一名","Finish first"),"drift":tr2("甩尾 100 公尺","Drift 100 m"),"clean":tr2("碰撞最多兩次","No more than 2 hits"),"podium":tr2("跑進前三名","Finish top three"),"boost":tr2("噴一次氮氣","Use nitro once"),"choice":tr2("做決定","Make a choice"),
+func goal(id,mission={}):
+	var drift_need=int(mission.get("driftGoal",100)) if mission is Dictionary else 100
+	var clean_max=int(mission.get("cleanMax",2)) if mission is Dictionary else 2
+	var clean_zh=tr2("碰撞最多兩次","No more than 2 hits") if clean_max==2 else tr2("碰撞最多 %d 次","No more than %d hits")%clean_max
+	return {"finish":tr2("跑完全程","Finish the race"),"win":tr2("拿第一名","Finish first"),"drift":tr2("甩尾 %d 公尺","Drift %d m")%drift_need,"clean":clean_zh,"podium":tr2("跑進前三名","Finish top three"),"boost":tr2("噴一次氮氣","Use nitro once"),"choice":tr2("做決定","Make a choice"),
 		"gate":tr2("車道門","Lane gates"),"zone":tr2("彎道甩尾","Drift zones"),"speed":tr2("測速門","Speed traps")}[id]
 func mode_title(id):return goal(id)
 func objective(v):
@@ -940,7 +943,7 @@ func connect_race():
 	var v=kit.column(Rect2(kit.left()+14,kit.size.y*.24,kit.right()-kit.left()-28,kit.size.y*.6),10)
 	kit.say(v,l(m.title) if !black.running else black.stage_name(black.index),24,LIME)
 	kit.say(v,tr2("正在暖胎，馬上就好…","Warming the tyres…"),16,WHITE)
-	if m.kind!="open":kit.say(v,tr2("目標：","Goal: ")+(objective(m) if m.has("challenge") else goal(m.goal)),16,GOLD)
+	if m.kind!="open":kit.say(v,tr2("目標：","Goal: ")+(objective(m) if m.has("challenge") else goal(m.goal,m)),16,GOLD)
 	kit.place(tr2("取消","Cancel"),stop_race,Rect2(kit.left()+14,kit.bottom()-58,140,50),"plain",16)
 	native({"op":"race","run":ctx.out,"code":""})
 # 同一場再來一次，不經過任何頁面。
@@ -1037,7 +1040,7 @@ func pause_sheet():
 		s.add_child(v)
 		host=v
 	kit.say(host,tr2("暫停","Paused"),24,WHITE,1)
-	kit.say(host,(objective(m) if m.has("challenge") else (goal_done() if goal_met(pos[player]) else goal(m.goal))) if !black.running else black.objective(),14,HINT,1)
+	kit.say(host,(objective(m) if m.has("challenge") else (goal_done() if goal_met(pos[player]) else goal(m.goal,m))) if !black.running else black.objective(),14,HINT,1)
 	kit.key(host,tr2("繼續","Resume"),resume_race,"main",19,52)
 	kit.key(host,tr2("重跑這場","Restart race"),again,"plain",16,48)
 	kit.key(host,tr2("離開","Leave"),leave_sheet,"danger",16,48)
@@ -1132,7 +1135,7 @@ func build_hud():
 		kit.glass(Rect2(mid-w*.6,under,w*1.2,30))
 		meta.lesson=txt(mid-w*.6+4,under,w*1.2-8,28,"",14,WHITE,false,1)
 	elif coach<0&&m.goal!="finish"&&!m.has("challenge")&&!packet.cfg.has("black21"):
-		meta.goal=txt(mid-w*.5,under,w,22,goal(m.goal),14,WHITE,false,1)
+		meta.goal=txt(mid-w*.5,under,w,22,goal(m.goal,m),14,WHITE,false,1)
 		meta.goal_left=2.5
 	if world.ride:attach_navigation(x,y+52,under)
 	if packet.cfg.has("black21"):black.create_hud(mid,under)
@@ -1242,8 +1245,8 @@ func follow(dt):
 			if j in [2,3,4,14,15,16,17,18,23,24]:pos[i][j]=lerpf(pos[i][j],row[j],gain)
 			else:pos[i][j]=row[j]
 # 做到一次就算數的目標，做到了就說一聲再收起來。數字和過關判定用的是同一份。
-func goal_met(car):return m.goal=="boost"&&car[12]>=1||m.goal=="drift"&&car[10]>=100
-func goal_done():return tr2("氮氣用過了","Nitro used") if m.goal=="boost" else tr2("甩滿 100 公尺了","100 m drifted")
+func goal_met(car):return m.goal=="boost"&&car[12]>=1||m.goal=="drift"&&car[10]>=int(m.get("driftGoal",100))
+func goal_done():return tr2("氮氣用過了","Nitro used") if m.goal=="boost" else tr2("甩滿 %d 公尺了","%d m drifted")%int(m.get("driftGoal",100))
 func watch_goal(car,dt):
 	if !meta.has("goal")||!meta.goal.visible||!goal_met(car):return
 	meta.goal.text=goal_done()

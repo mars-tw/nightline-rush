@@ -6690,7 +6690,7 @@
     "author": "Nightline Rush / mars-tw",
     "source": "tools/catalog.mjs",
     "rebuild": "node tools/catalog.mjs",
-    "sourceSha256": "7268704cf4a996780a1e51e1c963af1a2981e7e81ed0b950256acc74dadd7160",
+    "sourceSha256": "8735c37e022c645061a6ca69de18b2ff8145e0bba5f0311f66ba4fc83b240db3",
     "cars": {
       "c01": "0f3299926d6977e90232337bdfe899e31118faaebb42d617585ea4ee72b59822",
       "c02": "45898be9b989d42d988560d63c9579322c014bdf86fc0e84726e7ba6ef61570f",

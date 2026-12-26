@@ -52,7 +52,7 @@ export function curvature(q,d){
  return 0
 }
 export function dynamics(){
- return {wheel:0,travel:0,slideFor:0,exit:0,impact:0,skid:0,gas:0,gear:1,rpm:.19,shift:0,drafting:0,contact:0,charge:0,angle:0,preBrake:0,scrub:0}
+ return {wheel:0,travel:0,slideFor:0,exit:0,impact:0,skid:0,gas:0,gear:1,rpm:.19,shift:0,drafting:0,contact:0,charge:0,angle:0,preBrake:0,assistPrep:0,scrub:0}
 }
 function aim(s,k,o){
  const q=s.cfg
@@ -159,21 +159,23 @@ export function integrate(s,k,o,input,ai){
  }else k.slip*=counter?.55:.76
  if(Math.abs(k.slip)<.025)k.slip=0
  const slide=Math.abs(k.slip)
- // Auto corner-brake assist (default on for humans unless disabled in settings): gently feathers brake right before sharp bends.
+ // Auto corner-brake assist (default on for humans unless disabled in settings): gently feathers brake right before sharp bends
+ // to prevent heavy tyre scrub and understeer, without granting the full manual pre-brake exit surge.
  const aheadBend=Math.max(Math.abs(curvature(q,k.d+20)),Math.abs(curvature(q,k.d+34)))
  let autoBrake=0
  if(!ai&&o.cornerAssist!==false&&!input.brake&&!keeping&&!initiate&&k.lock===0&&k.v>36){
   const aheadLoad=aheadBend*k.v*k.v
   if(aheadBend>.0046&&aheadLoad>15.0*grip&&Math.abs(curve)<aheadBend*.92){
-   autoBrake=clamp((aheadLoad-15.0*grip)*.024,.12,.38)
-   k.preBrake=Math.min(.58,(k.preBrake||0)+.10)
-   k.scrub=Math.max(0,(k.scrub||0)-.15)
+   autoBrake=clamp((aheadLoad-15.0*grip)*.025,.14,.40)
+   k.assistPrep=Math.min(.78,(k.assistPrep||0)+.20)
+   k.scrub=Math.max(0,(k.scrub||0)-.16)
   }
  }
+ if(!autoBrake&&(k.assistPrep||0)>0)k.assistPrep=Math.max(0,k.assistPrep-.021)
  // Direct steering without braking or drifting scrubs tyre speed, softens exit grip briefly, and pushes the nose slightly wide (understeer).
  // A driver who pre-braked before the corner enters with balanced tyres and avoids heavy scrub.
  let scrubLoss=0,steerGrip=1,pushOut=0
- const prepared=Math.min(1,(k.preBrake||0)+(k.exit>0?.65:0))
+ const prepared=Math.min(1,(k.preBrake||0)+(k.assistPrep||0)*.78+(k.exit>0?.65:0))
  if(!input.brake&&!autoBrake&&slide<.16&&k.v>18){
   const steerDemand=Math.abs(k.wheel)*k.v*(.05+Math.abs(curve)*15)
   const scrubExcess=Math.max(0,Math.abs(angleDemand)+steerDemand*.48-6.5*grip)

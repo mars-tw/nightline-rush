@@ -169,7 +169,7 @@ func listing(kind):
 	var rows=k.grid(box,2)
 	for entry in list:
 		var ok=g.p.weekly.done.has(entry.id) if kind=="event" else g.p.wins.has(entry.id)
-		k.card(rows,l(entry.title),g.goal(entry.goal),details.bind(entry),k.LIME if ok else k.AQUA,t("過了","Done") if ok else "")
+		k.card(rows,l(entry.title),g.goal(entry.goal,entry),details.bind(entry),k.LIME if ok else k.AQUA,t("過了","Done") if ok else "")
 func week_end():
 	var last=Time.get_datetime_dict_from_unix_time(int(g.ctx.clock.expiry/1000)+int(Time.get_time_zone_from_system().bias)*60)
 	return t("%d 月 %d 日 %02d:%02d ","Changes on %s %d at %02d:%02d")%[last.month if !g.lang else "Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec".split("|")[last.month-1],last.day,last.hour,last.minute]
@@ -193,7 +193,7 @@ func details(v):
 	var left=k.scroll(null,10,k.rest(r))
 	k.say(left,l(g.C.places[v.ch])+"   "+t("%d 公尺","%d m")%int(v.length)+("   "+t("雨天","Rain") if v.rain else ""),16,k.LIME)
 	k.say(left,l(v.story),16)
-	k.say(left,t("目標：","Goal: ")+g.goal(v.goal),17,k.GOLD)
+	k.say(left,t("目標：","Goal: ")+g.goal(v.goal,v),17,k.GOLD)
 	k.road(left,v,int(v.ch),84.)
 	var names=[]
 	for i in v.rivals:names.append(l(g.C.npc[i].name))
@@ -229,7 +229,7 @@ func free_run():
 	var modes=k.grid(left,2)
 	for f in FREE:k.key(modes,l(f[1]),func():free_id=f[0];free_run(),"on" if f[0]==free_id else "plain",16)
 	k.say(left,l(v.story),15)
-	k.say(left,t("目標：","Goal: ")+g.goal(v.goal)+"   "+t("對手性能 %d","Rivals rated %d")%int(v.pi),15,k.GOLD)
+	k.say(left,t("目標：","Goal: ")+g.goal(v.goal,v)+"   "+t("對手性能 %d","Rivals rated %d")%int(v.pi),15,k.GOLD)
 	k.key(left,t("彎道特訓","Corner school"),school,"plain",15)
 	var box=k.panel(r,8)
 	k.picker(box,t("賽道 %d / %d","Track %d / %d")%[g.track+1,g.C.places.size()],l(g.C.places[g.track]),func(d):g.track=posmod(g.track+d,g.C.places.size());free_run(),16)
@@ -345,8 +345,8 @@ func why(z):
 		"podium","win":
 			if gap>0.01:return t("差 %.2f 秒就追上第一名","%.2f s behind first place")%gap
 			return t("只差一點就進前三名，這次第 %d 名","Almost top three — finished %s")%(int(z.place) if !g.lang else g.placing(z.place)) if g.m.goal=="podium" else t("只差一步就能奪冠，這次第 %d 名","So close to 1st — finished %s")%(int(z.place) if !g.lang else g.placing(z.place))
-		"clean":return t("再少撞 %d 次就能達標（這次 %d 次），進彎前輕點煞車更穩。","%d fewer hits to clear (%d this run). Tap brake before bends.")%[maxi(1,int(z.hits)-2),int(z.hits)]
-		"drift":return t("差 %d 公尺甩尾就達標（這次 %d 公尺）。","%d m more drift to clear (%d m this run).")%[maxi(1,100-int(z.drift)),int(z.drift)]
+		"clean":return t("再少撞 %d 次就能達標（這次 %d 次），進彎前輕點煞車更穩。","%d fewer hits to clear (%d this run). Tap brake before bends.")%[maxi(1,int(z.hits)-int(g.m.get("cleanMax",2))),int(z.hits)]
+		"drift":return t("差 %d 公尺甩尾就達標（這次 %d 公尺）。","%d m more drift to clear (%d m this run).")%[maxi(1,int(g.m.get("driftGoal",100))-int(z.drift)),int(z.drift)]
 		"boost":return t("差一次氮氣衝刺就能達標，直線按住「氮氣」就會噴。","Use nitro once on a straight to clear.")
 	return ""
 func best_part_upgrade():
@@ -434,15 +434,18 @@ func results(z,keep_upgrade_fx=false):
 	g.clear("results",g.m.kind in ["apex","special"])
 	scene(g.track if g.m.kind=="open" else int(g.m.ch))
 	k.frame(l(g.m.title),null,-1)
-	var r=k.side(.50,310.)
-	var left=k.scroll(null,6,k.rest(r))
-	k.say(left,g.placing(z.place),44,k.LIME if z.ok else k.GOLD,0,true)
-	k.say(left,t("過關了","Cleared") if z.ok else why(z),18,k.WHITE if z.ok else k.GOLD)
-	k.say(left,t("%.2f 秒   甩尾 %d 公尺   碰撞 %d 次","%.2f s   Drift %d m   Hits %d")%[z.time,z.drift,z.hits],15)
+	var is_defeat=!z.ok&&!(g.training&&g.drill)
+	var r=k.side(.54,324.) if is_defeat else k.side(.50,310.)
+	var left_area=k.rest(r)
+	var left_rect=Rect2(left_area.position,Vector2(left_area.size.x,maxf(120.,left_area.size.y-124.))) if is_defeat else left_area
+	var left=k.scroll(null,5 if is_defeat else 6,left_rect)
+	k.say(left,g.placing(z.place),36 if is_defeat else 44,k.LIME if z.ok else k.GOLD,0,true)
+	k.say(left,t("過關了","Cleared") if z.ok else why(z),16 if is_defeat else 18,k.WHITE if z.ok else k.GOLD)
+	k.say(left,t("%.2f 秒   甩尾 %d 公尺   碰撞 %d 次","%.2f s   Drift %d m   Hits %d")%[z.time,z.drift,z.hits],14 if is_defeat else 15)
 	var got=g.gained
 	var gold_line=t("+%s 金幣","+%s credits")%g.comma(z.gold)+("  "+t("（雙倍加強）","(2x boost)") if bool(z.get("boosted",false)) else "")
 	if got.get("metal",0)>0:gold_line+="   "+t("+%d 份材料","+%d materials")%got.metal
-	k.say(left,gold_line,16,k.GOLD)
+	k.say(left,gold_line,15 if is_defeat else 16,k.GOLD)
 	var won=rewards(got)
 	if won:k.say(left,t("拿到 ","You got ")+t("、",", ").join(won),14,k.AQUA)
 	for id in got.get("cars",[]):k.say(left,t("%s 開回車庫了！","The %s is yours!")%g.namecar(id),17,k.LIME)
@@ -450,18 +453,7 @@ func results(z,keep_upgrade_fx=false):
 		var gift=k.panel(left,4,Color("1a2e22f0"),k.LIME,10)
 		k.say(gift,t("連跑三場辛苦了！送你一次免費加強","Tough 3-race streak! Free boost granted"),15,k.LIME)
 		k.say(gift,t("下一場開局氮氣滿格＋金幣兩倍，直接按「再跑一次」就會生效。","Next race starts with full nitro and 2x credits. Hit Race again to use it."),13,k.WHITE)
-	if defeat_note!="":
-		var fx_box=k.panel(left,4,Color("152a3af0"),k.LIME,10)
-		k.say(fx_box,defeat_note,14,k.LIME)
-		var bar=k.progress(fx_box,clampf(float(defeat_before_pi)/1080.,0.05,1.),k.LIME)
-		var target_fill=clampf(float(defeat_after_pi)/1080.,0.05,1.)
-		if defeat_after_pi>defeat_before_pi:
-			var tw=g.create_tween()
-			tw.tween_method(func(v):
-				if is_instance_valid(bar):bar.fill=v;bar.queue_redraw()
-			,bar.fill,target_fill,0.55).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
-		k.say(fx_box,t("目前性能：%d","Current rating: %d")%defeat_after_pi+(("  (+%d)"%(defeat_after_pi-defeat_before_pi)) if defeat_after_pi>defeat_before_pi else ""),13,k.AQUA)
-	var box=k.panel(r,8)
+	var box=k.panel(r,k.GAP,k.DEEP,Color.TRANSPARENT,10 if is_defeat else 12)
 	if g.training&&g.drill:
 		var key="%d_%d"%[g.track,g.training]
 		var best=maxi(g.drill.score,g.drive_config.get_value("best",key,0))
@@ -475,6 +467,17 @@ func results(z,keep_upgrade_fx=false):
 		return
 	if !z.ok:
 		var cards_box=k.scroll(box,k.GAP)
+		if defeat_note!="":
+			var fx_box=k.panel(cards_box,4,Color("152a3af0"),k.LIME,10)
+			k.say(fx_box,defeat_note,14,k.LIME)
+			var bar=k.progress(fx_box,clampf(float(defeat_before_pi)/1080.,0.05,1.),k.LIME)
+			var target_fill=clampf(float(defeat_after_pi)/1080.,0.05,1.)
+			if defeat_after_pi>defeat_before_pi:
+				var tw=g.create_tween()
+				tw.tween_method(func(v):
+					if is_instance_valid(bar):bar.fill=v;bar.queue_redraw()
+				,bar.fill,target_fill,0.55).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+			k.say(fx_box,t("目前性能：%d","Current rating: %d")%defeat_after_pi+(("  (+%d)"%(defeat_after_pi-defeat_before_pi)) if defeat_after_pi>defeat_before_pi else ""),13,k.AQUA)
 		var cards_shown=0
 		# 卡 1：馬上變強（一鍵換上更好配件 / 一鍵升級最划算配件）
 		var up=best_part_upgrade()
@@ -492,15 +495,15 @@ func results(z,keep_upgrade_fx=false):
 				g.act({"op":"tune","id":part_obj.id,"mode":up.mode,"lock":-1},func():
 					defeat_after_pi=int(g.ctx.setup.pi)
 					defeat_note=t("已強化：%s（性能 %d → %d）","Upgraded: %s (Rating %d → %d)")%[g.yard.part_label(part_obj),defeat_before_pi,defeat_after_pi]
-					results(last_result,true)),k.LIME,t("馬上用","Apply"),"plain",14,58)
+					results(last_result,true)),k.LIME,t("馬上用","Apply"),"plain",14,52)
 		# 卡 2：看廣告加強（僅在有廣告且今日未滿 5 次時顯示）
 		var ad_left=5-int(g.p.ads.n)
 		if g.device_ads&&ad_left>0&&!g.ad_loading:
 			cards_shown+=1
 			var boost_sec=maxf(0.4,float(g.m.get("length",2400.))/1600.)
-			k.card(cards_box,t("看廣告加強（今日剩 %d / 5 次）","Watch ad to boost (%d / 5 left)")%ad_left,t("領 1 張限定券＋下場開局滿氮氣與金幣兩倍・大約快 %.1f 秒","1 special ticket + full launch nitro & 2x credits · ~%.1f s faster")%boost_sec,func():
+			k.card(cards_box,t("看廣告加強（今日剩 %d / 5 次）","Watch ad to boost (%d / 5 left)")%ad_left,t("限定券＋下場滿氮氣與金幣兩倍・快 %.1f 秒","1 special ticket + full nitro & 2x credits · ~%.1f s")%boost_sec,func():
 				if g.busy:return
-				g.yard.ad_dialog(after_defeat_ad),k.GOLD,t("觀看","Watch"),"plain",14,58)
+				g.yard.ad_dialog(after_defeat_ad),k.GOLD,t("觀看","Watch"),"plain",14,52)
 		# 卡 3：換台更適合這條賽道的車
 		var sw=best_car_switch()
 		if !sw.is_empty()&&!defeat_acted:
@@ -515,11 +518,12 @@ func results(z,keep_upgrade_fx=false):
 				g.act({"op":"drive","id":sw_id},func():
 					defeat_after_pi=int(g.ctx.setup.pi)
 					defeat_note=t("已換開：%s（性能 %d → %d）","Switched to %s (Rating %d → %d)")%[g.namecar(sw_id),defeat_before_pi,defeat_after_pi]
-					results(last_result,true)),k.AQUA,t("換車","Switch"),"plain",14,58)
+					results(last_result,true)),k.AQUA,t("換車","Switch"),"plain",14,52)
 		if cards_shown==0&&defeat_note=="":
 			k.say(cards_box,t("進彎前輕點煞車，出彎更快！也可以回車庫調整改裝與外觀加成。","Tap brake before corners for faster exits, or tune parts & looks in the garage."),14,k.HINT)
-		k.card(box,t("再跑一次","Race again"),t("直接重跑同一場","Restart this race right away"),g.again,null,"","main",20,62)
-		var low_f=k.line(box)
+		var actions=k.column(Rect2(left_area.position.x,left_area.end.y-118.,left_area.size.x,118.),k.GAP)
+		k.card(actions,t("再跑一次","Race again"),t("直接重跑同一場","Restart this race right away"),g.again,null,"","main",18,52)
+		var low_f=k.line(actions)
 		k.key(low_f,t("升級配件","Upgrade"),g.yard.tuning,"plain",14,48)
 		k.key(low_f,t("回首頁","Home"),g.home,"plain",14,48)
 		return

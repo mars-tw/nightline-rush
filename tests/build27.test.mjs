@@ -84,9 +84,11 @@ test('cornering physics: direct steering scrubs speed, pre-braking exits faster,
   return {time:k.t,exit250}
  }
  const direct=run('direct'),prebrake=run('prebrake'),assist=run('assist')
- assert(prebrake.time<direct.time,'prebrake should finish faster than direct scrub')
+ assert(prebrake.time<assist.time,'prebrake should be faster than auto corner assist')
+ assert(assist.time<direct.time,'default corner assist should be faster than direct plowing')
+ const gap=assist.time-prebrake.time
+ assert(gap>=0.2&&gap<=0.9,'auto corner assist should be ~0.5s slower than manual prebrake, got '+gap.toFixed(2))
  assert(prebrake.exit250>direct.exit250+10,'prebrake should exit faster than direct scrub')
- assert(assist.time<direct.time,'default corner assist should help over direct plowing')
 })
 
 test('bodykit & cosmetics add real bonuses (<=5% free cap), ad power caps at 8% and gives next-race boost',()=>{

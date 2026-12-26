@@ -16,7 +16,7 @@ const POLICY="https://example.invalid/privacy"
 # 看 3D 車子的頁面。其他頁面用車庫照片當背景。
 # 每種車身的引擎高低：大車低沉，原型車尖
 const VOICES={"muscle":.88,"box":.92,"saloon":.93,"longnose":.94,"estate":.95,"hatch":1.05,"wedge":1.04,"mid":1.08,"barchetta":1.1,"bridge":1.1,"prototype":1.15,"crown":1.15}
-const STAGE=["home","garage","paint","tour_car","prize","bodykit","contracts","trophy","chapter","chapter_end","atlas","bp_studio","bp_film","ss_select"]
+const STAGE=["home","garage","paint","wrap_preview","tour_car","prize","bodykit","contracts","trophy","chapter","chapter_end","atlas","bp_studio","bp_film","ss_select"]
 var UI:Font
 var PORT:Texture2D
 var SKY:Texture2D
@@ -121,6 +121,7 @@ var countdown=0.
 var hold_until=0
 var first_race_frame=false
 var replaying=false
+var highlight=preload("res://highlight30.gd").new()
 var paused=false
 var sheet:Control
 var training=0
@@ -197,6 +198,7 @@ func _notification(what):
 # Android 的返回鍵：一次退一層。比賽中是暫停。
 func go_back():
 	match current:
+		"highlight":highlight.finish(self)
 		"race":
 			if paused:resume_race()
 			else:pause_race()
@@ -334,17 +336,18 @@ func show_world(enabled):
 	if world:
 		world.visible=enabled
 		vp.render_target_update_mode=SubViewport.UPDATE_ALWAYS if enabled else SubViewport.UPDATE_DISABLED
-		if !enabled:world.clear()
+		if !enabled&&!(current=="results"&&highlight.ready(self)):world.clear()
 	if mirror_vp:mirror_vp.render_target_update_mode=SubViewport.UPDATE_DISABLED
 	if road_vp:road_vp.render_target_update_mode=SubViewport.UPDATE_DISABLED
 	mirror_view.visible=false
 func fit_camera(page=current):
 	if !vp:return
+	if page=="highlight"||page=="results"&&highlight.ready(self):page="race"
 	var area=get_viewport().get_visible_rect().size
 	var ratio=clampf(area.x/maxf(area.y,1.),1.20,2.55)
 	var plain=compat_height*COMPAT_SCALE[compat_tier]
 	var height=plain if is_compatibility else ((600. if race_tier>3 else 720.) if native_enabled else 900.)
-	if page=="home":height=plain if is_compatibility else (720. if home_lite else 864.)
+	if page in ["home","wrap_preview","paint"]:height=plain if is_compatibility else (720. if home_lite else 864.)
 	elif page!="race":ratio=16./9.
 	# Preserve subpixel garage shadows across the transparent composite.
 	# Leave the racing resolution and device antialiasing budget unchanged.
@@ -360,7 +363,7 @@ func fit_camera(page=current):
 	var actual=minf(height,sqrt(budget/ratio))
 	vp.size=Vector2i(roundi(ratio*actual),roundi(actual))
 	road_vp_size()
-	scene_view.stretch_mode=TextureRect.STRETCH_SCALE if page in ["race","home"] else TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	scene_view.stretch_mode=TextureRect.STRETCH_SCALE if page in ["race","home","wrap_preview","paint"] else TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 # 首頁濕地板的倒影：倒過來的車另外算一張小圖，墊在車子底下。
 func reflect(line,ground):
 	home_time=0.;home_frames=[]
@@ -425,6 +428,7 @@ func stock(wait=false):
 # 趁玩家在看成績，先在背後換好、畫一次。看不到，也不影響成績頁。
 func warm_home():
 	if current!="results"||is_compatibility||p.is_empty():return
+	if highlight.ready(self):return
 	while look_left.size():
 		await show_swatch(look_left.pop_front())
 		if current!="results":return
@@ -628,6 +632,7 @@ func toast(s):
 	if is_instance_valid(shell)&&v<=msg_serial:shell.queue_free()
 
 func clear(page,black_apex=false):
+	if page not in ["race","results","highlight"]:highlight.reset()
 	if page!="race":meter.clear()
 	if page not in ["wait","race","results"]:training=0;drill=null
 	load_cycle+=1
@@ -652,10 +657,10 @@ func clear(page,black_apex=false):
 	if page!="race":
 		first_race_frame=false
 		scene_view.material=null
-		show_world(page in STAGE)
+		show_world(page in STAGE||page=="highlight")
 		backdrop.texture=PORT
 		backdrop.modulate=Color.WHITE
-		if page not in STAGE&&page!="apex":shade(Color("070d19f7"),Color("0a1225ec"))
+		if page not in STAGE&&page not in ["apex","highlight"]:shade(Color("070d19f7"),Color("0a1225ec"))
 
 # ---- 存檔往返 ----
 func send(a,cb):
@@ -834,12 +839,16 @@ func claimable():return !p.is_empty()&&menu.ready_tasks().size()>0
 func active_paint(id):
 	var z=p.paint.get(id,{})
 	return z.get("sets",{}).get(str(int(z.get("active",0))),{})
-func factory_kit(id):return C.cars[id].get("kit",[0,0,0,0,0]).duplicate()
+func full_kit(parts):
+	var kit_values=parts.duplicate()
+	while kit_values.size()<C.league.slots.size():kit_values.append(0)
+	return kit_values
+func factory_kit(id):return full_kit(C.cars[id].get("kit",[]))
 func saved_film(id):
 	var wraps=p.get("wraps",[])
 	var def_wrap=0 if wraps.has(0)||wraps.has(0.0) else 5
 	return int(p.get("films",{}).get(id,def_wrap))
-func saved_kit(id):return p.get("bodykits",{}).get(id,factory_kit(id)).duplicate()
+func saved_kit(id):return full_kit(p.get("bodykits",{}).get(id,C.cars[id].get("kit",[])))
 func story_now():
 	for item in C.missions:
 		if item.kind=="main"&&ctx.allowed.has(item.id):return item
@@ -936,7 +945,7 @@ func go_race(v):
 	start_race(better_loan(m))
 func start_race(loan):
 	use_loan=loan
-	act({"op":"start","id":m.id,"loan":loan,"track":track,"motion":3,"tour":1,"cornerAssist":bool(preferences.get("corner_assist",true))},connect_race)
+	act({"op":"start","id":m.id,"loan":loan,"track":track,"motion":3,"tour":1,"cornerAssist":bool(preferences.get("corner_assist",true)),"forecast":menu.forecast if m.kind=="open"&&!training else 0},connect_race)
 func connect_race():
 	clear("wait",m.kind in ["apex","special"]||m.id=="m80")
 	packet={}
@@ -1069,6 +1078,7 @@ func resume_race():
 func handle_packet(data):
 	match data.type:
 		"start":
+			highlight.reset()
 			packet=data
 			player=int(data.you);snap=data.initial;elapsed=0;last_mask=-1;packet_age=0.
 			pos=snap.cars.duplicate(true)
@@ -1079,16 +1089,17 @@ func handle_packet(data):
 			backdrop.texture=SKY
 			world.english=lang==1
 			world.race(data)
+			highlight.begin(self)
 			if world.ride:world.ride.field_height=kit.size.y
 			wet_road()
 			mask=0
 			var ride_car=C.cars[packet.grid[player].id]
 			sound.grade="top" if int(ride_car.tier)>=4 else "street"
 			sound.tune=VOICES.get(str(ride_car.shell.shape),1.)
-			sound.wet=1. if packet.cfg.wet else 0.
+			sound.wet=world.course.rainfall if packet.cfg.has("front") else (1. if packet.cfg.wet else 0.)
 			sound.race_start()
-			if world.ride&&!is_compatibility:
-				world.ride.attach_lens(screen_fx,race_tier>1)
+			if world.ride&&(!is_compatibility||packet.cfg.has("front")):
+				world.ride.attach_lens(screen_fx,is_compatibility||race_tier>1)
 				scene_view.material=screen_fx
 			build_hud()
 			meter.start(world.vehicles)
@@ -1100,6 +1111,7 @@ func handle_packet(data):
 		"state":
 			if current=="race"&&int(data.tick)>int(snap.tick):
 				snap=data;packet_age=0.
+				highlight.capture(data,player,mask)
 				if countdown>0&&Time.get_ticks_msec()>=hold_until:countdown=0.
 		"replay":
 			unsaved={"op":"finish","key":ctx.out.key,"inputs":data.inputs,"proofs":[]}
@@ -1208,6 +1220,9 @@ func _process(dt):
 		watch_home(dt);watch_compat(dt)
 	if current=="drive_settings"&&pad:pad.sample(dt,50.,75.,1,-1.)
 	if native_enabled&&scene_ready:native_events()
+	if current=="highlight":
+		highlight.tick(self,dt)
+		return
 	if busy:
 		# 切到背景的那段時間不算在等待裡。
 		inbox_elapsed+=minf(dt,.25)
@@ -1305,7 +1320,7 @@ func render_race(dt):
 		screen_fx.set_shader_parameter("boost",power)
 		screen_fx.set_shader_parameter("bend",clampf(world.ride.swing+.18*car[4],-.54,.54))
 		screen_fx.set_shader_parameter("damage",absf(car[17]))
-		if world.ride.route.night:sound.wet=world.ride.route.rainfall
+		if world.ride.route.night||world.ride.route.forecast:sound.wet=world.ride.route.rainfall
 		sound.drive(car,mask,power,dt,countdown)
 		pass_by()
 	meta.count.text=str(int(ceil(countdown))) if countdown>0 else (tr2("衝！","GO!") if countdown>-.8 else "")

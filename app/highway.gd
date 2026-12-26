@@ -16,10 +16,13 @@ var offset=120.0
 var root:Node3D
 var section= -48
 var stream_nodes=[]
+var keep_finish=false
 var current_section:Node3D
 var compact=false
 var rainfall=0.
 var moisture=0.
+var forecast=0
+var front_strength=0.
 var storm_profile=[]
 var night=false
 var surface=SurfaceTool.new()
@@ -36,6 +39,7 @@ func init(data):
 	cfg=data
 	storm_profile=cfg.get("storm",[])
 	night=!storm_profile.is_empty()
+	forecast=int(cfg.get("forecast",0))
 	rng.seed=int(cfg.seed)
 	color=[Color("38edee"),Color("ff537c"),Color("ffc244"),Color("fb7945"),Color("a9f451"),Color("86d9ff"),Color("bfa5ff"),Color("51ffd0"),Color("ffb936"),Color("35edd8"),Color("a5bcff"),Color("ff9258"),Color("41dfff"),Color("fdab59"),Color("ff4699"),Color("25e1e9"),Color("ff983b"),Color("fa467d")][int(cfg.track)]
 	led=Color("ff5337") if int(cfg.track)%3!=1 else Color("44edfd")
@@ -137,6 +141,7 @@ func tarmac():
 		uniform sampler2D atlas:source_color,filter_linear_mipmap;
 		uniform vec2 driver;
 		uniform float wet;
+		uniform float powder;
 		void fragment(){
 			float w=abs(UV.x);
 			float d=UV.y;
@@ -149,7 +154,13 @@ func tarmac():
 			float spot=1.-smoothstep(1.,10.,length(local-vec2(0.,6.)));
 			vec2 coord=UV*vec2(.36,.29);
 			vec3 tex=texture(atlas,(1.-abs(mod(coord,2.)-1.))*.485+.008).rgb;
-			ALBEDO=base*(.64+tex*4.)+vec3(.09,.13,.17)*spot;
+			vec3 road=base*(.64+tex*4.)+vec3(.09,.13,.17)*spot;
+			if(powder>0.){
+				vec3 drift=texture(atlas,(1.-abs(mod(UV*vec2(.26,.146),2.)-1.))*.48+vec2(.01,.51)).rgb;
+				float crust=smoothstep(2.85,6.62,w+drift.g*2.1);
+				road=mix(road,drift*vec3(.43,.56,.66),powder*crust*(1.-stripe)*.9);
+			}
+			ALBEDO=road;
 		}"""
 		mat.shader=simple
 	else:mat.shader=ROAD
@@ -222,6 +233,9 @@ func build(parent):
 	vista=preload("res://landscape.gd").new()
 	if scene_settings.is_empty():scene_settings=JSON.parse_string(FileAccess.get_file_as_string("res://data/catalog.json")).scenery
 	vista.setup(root,cfg.track,scene_settings,compact)
+	if forecast==3:
+		vista.ground_mat.set_shader_parameter("snow_level",1.)
+		if vista.leaf_mat.shader:vista.leaf_mat.set_shader_parameter("tundra",1.)
 	sky=vista.sky
 	signmat=ShaderMaterial.new()
 	signmat.shader=preload("res://track_trim.gdshader")
@@ -350,8 +364,21 @@ func challenge_marks(d,test):
 # 只有基隆、台北的乾地原本帶潮氣。其餘新街區維持原天候，避免乾地額外繪製整個倒影視窗。
 func damp():return 1. if cfg.wet else (.62 if int(cfg.track) in [0,14] else .23)
 # 夠濕才值得多拍一次倒影
-func shiny():return night||damp()>.4
+func shiny():
+	# 改天氣不為原本的乾地多開倒影視窗。
+	if forecast:return cfg.reflectWet||int(cfg.track) in [0,14]
+	return night||damp()>.4
+# 雨帶強度和 server/arcade.mjs 的 exposure 同步。各車到同一里程，路況就相同。
+func front_at(d:float):
+	var phase=float(cfg.front.phase)
+	return .79+.14*sin(d/111.+phase)+.07*sin(d/53.+phase*.5)
 func wetness(d:float):
+	if forecast:
+		var moisture_at=front_at(d)*cfg.front.water
+		if cfg.front.tunnel:
+			var u=fposmod(d+cfg.front.tunnel,820.)
+			moisture_at*=1.-.8*smoothstep(0.,1.,minf((u-56.)/36.,(235.-u)/39.))
+		return moisture_at
 	if !night:return 1. if cfg.wet else 0.
 	var a=storm_profile
 	var t=clampf(minf((d-a[0])/a[1],(a[0]+a[1]+a[2]+a[3]-d)/a[3]),0.,1.)
@@ -360,15 +387,26 @@ func wetness(d:float):
 func update(car: Array,inputs:int):
 	moisture=wetness(car[0])
 	rainfall=moisture if night&&!underground(car[0]) else 0.
-	if night:
+	if forecast:
+		var front=front_at(car[0])
+		front_strength=0. if underground(car[0]) else front
+		rainfall=front_strength if forecast==1 else 0.
+		mat.set_shader_parameter("wet",front*cfg.front.water if !compact else moisture)
+		mat.set_shader_parameter("powder",front if forecast==3&&(!compact||front_strength>0.) else 0.)
+		sky.material_override.set_shader_parameter("shower",front)
+	elif night:
 		mat.set_shader_parameter("wet",moisture)
 		sky.material_override.set_shader_parameter("shower",rainfall)
 	var need=car[0]+(214 if compact else 350)
 	if section<need-40.:extend(need)
 	else:grow(need+STRIDE)
-	while stream_nodes.size()&&stream_nodes[0][0]<car[0]-90:
+	# 只在衝線前暫留最後數段。已駛離的區段先隱藏，重播才回到鏡頭內。
+	var retain=keep_finish&&car[0]>=cfg.length-420.
+	while stream_nodes.size()&&stream_nodes[0][0]<car[0]-(420. if retain else 90.):
 		var old=stream_nodes.pop_front()
 		old[1].queue_free()
+	if retain:
+		for chunk in stream_nodes:chunk[1].visible=chunk[0]>=car[0]-90.&&chunk[0]-STRIDE<=need+STRIDE
 	sky.global_position=Vector3(center(car[0]).x,0,center(car[0]).z)
 	mat.set_shader_parameter("driver",Vector2(car[1],car[0]))
 	mat.set_shader_parameter("gas",car[16])

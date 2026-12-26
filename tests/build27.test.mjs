@@ -117,7 +117,8 @@ test('10,000 decal gacha draws match 70/22/7/1 rates, 10-pull guarantees Rare+, 
   counts[out.rarity]++
   assert(p.decalPity<60)
  }
- // With 60-pull pity, legendary rate is slightly above raw 1% (~1.8%), common ~69.4%, rare ~21.8%, epic ~6.9%
+ // Base rates are modified by the shared 10/60 draw floors.
+ console.log('10,000 single pulls after floors',counts)
  assert(Math.abs(counts[0]/10000-0.70)<0.025,'common '+counts[0])
  assert(Math.abs(counts[1]/10000-0.22)<0.02,'rare '+counts[1])
  assert(Math.abs(counts[2]/10000-0.07)<0.015,'epic '+counts[2])
@@ -132,9 +133,9 @@ test('10,000 decal gacha draws match 70/22/7/1 rates, 10-pull guarantees Rare+, 
  const legId=C.gachaDecal.legendary[0]
  apply(ps,{op:'exchange_decal',id:legId},c,T)
  assert(ps.decals.includes(legId)&&ps.shards===0)
- // Task decals (~40% = 28/72) claimable once progress met
+ // Original 28 and the 24 guest tasks are claimable once progress is met.
  const taskDecals=Object.entries(C.decals).filter(([,d])=>d.via==='task')
- assert.equal(taskDecals.length,28)
+ assert.equal(taskDecals.length,52)
  const pt=fresh();pt.totalDrift=600
  const driftDecal=taskDecals.find(([,d])=>d.task.kind==='drift')[0]
  assert(decalTaskProgress(pt,driftDecal)[0]>=decalTaskProgress(pt,driftDecal)[1])

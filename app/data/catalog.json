@@ -5599,6 +5599,428 @@
    ]
   ]
  },
+ "guests": [
+  {
+   "name": [
+    "葉丹",
+    "Dan Yeh"
+   ],
+   "sign": [
+    "焰隼",
+    "Fire Kestrel"
+   ],
+   "sheet": 1,
+   "car": "w02",
+   "color": "ff5939",
+   "style": "speed",
+   "before": [
+    "聽到我的排氣聲？那就得趕快換檔了。",
+    "Hear my exhaust? Better shift."
+   ],
+   "beaten": [
+    "你在我換檔的空檔鑽過去，真敢。",
+    "You passed me between shifts. Brave."
+   ],
+   "ahead": [
+    "剛才那聲回火，連我自己都嚇了一跳。",
+    "That backfire even made me jump."
+   ],
+   "kit": [
+    0,
+    1,
+    3,
+    5,
+    0,
+    4,
+    2
+   ]
+  },
+  {
+   "name": [
+    "阿洛",
+    "Alo"
+   ],
+   "sign": [
+    "潛流",
+    "Riptide"
+   ],
+   "sheet": 2,
+   "car": "w04",
+   "color": "26efdf",
+   "style": "rain",
+   "before": [
+    "水花會蓋住煞車點，盯著路邊的燈。",
+    "Follow the lamps if spray hides the braking point."
+   ],
+   "beaten": [
+    "我還在找路邊那盞燈，你就出彎了。",
+    "I was still looking for the lamp when you pulled away."
+   ],
+   "ahead": [
+    "這段路我夜班下工天天跑。換條路再比？",
+    "I drive this way home every night. Try another road?"
+   ],
+   "kit": [
+    0,
+    2,
+    4,
+    6,
+    0,
+    5,
+    3
+   ]
+  },
+  {
+   "name": [
+    "賀苒",
+    "Ran Ho"
+   ],
+   "sign": [
+    "蘭刃",
+    "Orchid Blade"
+   ],
+   "sheet": 3,
+   "car": "w06",
+   "color": "cbfa60",
+   "style": "brake",
+   "before": [
+    "我把煞車點往後挪了兩步。陪我試試？",
+    "I moved my brake marker back two steps. Race me?"
+   ],
+   "beaten": [
+    "晚那兩步，剛好把內線讓給你了。",
+    "Those two steps cost me the inside line."
+   ],
+   "ahead": [
+    "明天再往後挪一步好了。",
+    "One more step back tomorrow."
+   ],
+   "kit": [
+    0,
+    3,
+    5,
+    1,
+    0,
+    6,
+    4
+   ]
+  },
+  {
+   "name": [
+    "柯艾",
+    "Kai Cole"
+   ],
+   "sign": [
+    "黃斑",
+    "Sun Jaguar"
+   ],
+   "sheet": 4,
+   "car": "w08",
+   "color": "ffb937",
+   "style": "nitro",
+   "before": [
+    "前半段我會安靜一點。猜猜氮氣留在哪用？",
+    "A quiet start. Guess where I’ll use the boost."
+   ],
+   "beaten": [
+    "糟了，氮氣還剩半瓶就到終點了。",
+    "Half a bottle left at the line. Oops."
+   ],
+   "ahead": [
+    "有沒有看到？出彎才開氮氣。",
+    "See that? Boost on the way out."
+   ],
+   "kit": [
+    0,
+    4,
+    6,
+    2,
+    0,
+    1,
+    5
+   ]
+  },
+  {
+   "name": [
+    "白澪",
+    "Mio Bai"
+   ],
+   "sign": [
+    "霜爪",
+    "Snow Claw"
+   ],
+   "sheet": 5,
+   "car": "w10",
+   "color": "6cf0ff",
+   "style": "grip",
+   "before": [
+    "方向盤握輕一點，輪胎一滑就知道。",
+    "Light hands. You’ll feel the tyres slip."
+   ],
+   "beaten": [
+    "你出彎的車尾比我穩。胎壓打多少？",
+    "Steadier exit than mine. What pressures do you run?"
+   ],
+   "ahead": [
+    "剛剛滑了一下，還好救回來了。",
+    "Had to catch a little slide there."
+   ],
+   "kit": [
+    0,
+    5,
+    1,
+    3,
+    0,
+    2,
+    6
+   ]
+  },
+  {
+   "name": [
+    "岳峻",
+    "Jun Yue"
+   ],
+   "sign": [
+    "赤角",
+    "Red Horn"
+   ],
+   "sheet": 6,
+   "car": "w12",
+   "color": "fd7749",
+   "style": "drift",
+   "before": [
+    "這排胎是我自己換的，磨光也甘願。",
+    "Fitted these tyres myself. Time to wear them out."
+   ],
+   "beaten": [
+    "光顧著甩尾，讓你搶走一個車身。",
+    "One slide too many. You got a car length on me."
+   ],
+   "ahead": [
+    "你聞，這就是新輪胎的味道。",
+    "Smell that? Brand-new rubber."
+   ],
+   "kit": [
+    0,
+    6,
+    2,
+    4,
+    0,
+    3,
+    1
+   ]
+  },
+  {
+   "name": [
+    "夏羽",
+    "Yu Hsia"
+   ],
+   "sign": [
+    "振翅",
+    "Hummingbird"
+   ],
+   "sheet": 7,
+   "car": "w14",
+   "color": "48fac6",
+   "style": "line",
+   "before": [
+    "我妹在終點拍照，記得靠近一點！",
+    "My sister’s taking photos at the line. Stay close!"
+   ],
+   "beaten": [
+    "合照裡只剩我的車頭啦！",
+    "Only my bonnet made the photo!"
+   ],
+   "ahead": [
+    "照片我傳你。下次換你在前面。",
+    "I’ll send the photo. You take the lead next time."
+   ],
+   "kit": [
+    0,
+    1,
+    3,
+    5,
+    0,
+    4,
+    2
+   ]
+  },
+  {
+   "name": [
+    "瀨川律",
+    "Ritsu"
+   ],
+   "sign": [
+    "暮鴉",
+    "Dusk Raven"
+   ],
+   "sheet": 8,
+   "car": "w16",
+   "color": "ffc777",
+   "style": "block",
+   "before": [
+    "內線留了一點空位，你敢進來嗎？",
+    "Left you a gap inside. Going to take it?"
+   ],
+   "beaten": [
+    "居然繞外線。這一圈我想再看一次。",
+    "Round the outside! I need to see that again."
+   ],
+   "ahead": [
+    "空位是我故意留的。再來？",
+    "That gap was bait. Again?"
+   ],
+   "kit": [
+    0,
+    2,
+    4,
+    6,
+    0,
+    5,
+    3
+   ]
+  },
+  {
+   "name": [
+    "安海晴",
+    "Haru An"
+   ],
+   "sign": [
+    "浮光",
+    "Sea Glow"
+   ],
+   "sheet": 9,
+   "car": "w18",
+   "color": "ff8bcf",
+   "style": "rain",
+   "before": [
+    "我把儀表調暗了，這樣比較看得清楚路。",
+    "Dimmed the dash. Easier to read the road."
+   ],
+   "beaten": [
+    "被你超過的時候，剛好看見整片車貼。",
+    "Got a good look at your paint as you passed."
+   ],
+   "ahead": [
+    "待會兒一起繞回去看夜景吧。",
+    "Let’s drive back for the view."
+   ],
+   "kit": [
+    0,
+    3,
+    5,
+    1,
+    0,
+    6,
+    4
+   ]
+  },
+  {
+   "name": [
+    "尼可",
+    "Nico"
+   ],
+   "sign": [
+    "琥珀翼",
+    "Amber Wing"
+   ],
+   "sheet": 10,
+   "car": "w20",
+   "color": "ffab53",
+   "style": "speed",
+   "before": [
+    "我才剛換完齒比。直線上陪我拉一趟。",
+    "New gear ratios. Let’s try the straight."
+   ],
+   "beaten": [
+    "最高檔拉不完，得回去換短一點。",
+    "Didn’t top out. I’ll shorten that last gear."
+   ],
+   "ahead": [
+    "剛好在終點碰到紅線，漂亮！",
+    "Hit the redline right at the flag. Perfect!"
+   ],
+   "kit": [
+    0,
+    4,
+    6,
+    2,
+    0,
+    1,
+    5
+   ]
+  },
+  {
+   "name": [
+    "雷茵",
+    "Raine"
+   ],
+   "sign": [
+    "雷狼",
+    "Storm Wolf"
+   ],
+   "sheet": 11,
+   "car": "w22",
+   "color": "ba9dff",
+   "style": "nitro",
+   "before": [
+    "我倒數到三。你先別偷踩喔。",
+    "On three. No jumping the start."
+   ],
+   "beaten": [
+    "原來你留了一手，最後才加速。",
+    "You saved that burst for the very end."
+   ],
+   "ahead": [
+    "這趟起跑很順，連我都意外。",
+    "Surprised myself with that launch."
+   ],
+   "kit": [
+    0,
+    5,
+    1,
+    3,
+    0,
+    2,
+    6
+   ]
+  },
+  {
+   "name": [
+    "池叔",
+    "Uncle Chi"
+   ],
+   "sign": [
+    "游金",
+    "Gilt Koi"
+   ],
+   "sheet": 12,
+   "car": "w24",
+   "color": "66e8a8",
+   "style": "line",
+   "before": [
+    "車修了二十年，還是起跑前最緊張。",
+    "Twenty years in the shop. Still get the jitters."
+   ],
+   "beaten": [
+    "這手我得學。收工來車廠喝茶？",
+    "Teach me that move over tea at the shop?"
+   ],
+   "ahead": [
+    "跑得開心就好。走，吃碗麵。",
+    "That was fun. Let’s get noodles."
+   ],
+   "kit": [
+    0,
+    6,
+    2,
+    4,
+    0,
+    3,
+    1
+   ]
+  }
+ ],
  "stories": {
   "roster": [
    {
@@ -6673,6 +7095,15 @@
    }
   ],
   "slots": [
+   10,
+   7,
+   7,
+   7,
+   4,
+   7,
+   7
+  ],
+  "legacySlots": [
    10,
    4,
    4,
@@ -21870,10 +22301,12 @@
     9,
     2
    ],
-   "rain": false,
+   "rain": true,
    "length": 1760,
    "team": -1,
-   "week": 1
+   "week": 1,
+   "guest": 7,
+   "weather": 1
   },
   {
    "id": "a011",
@@ -21903,7 +22336,9 @@
    "rain": false,
    "length": 1865,
    "team": -1,
-   "week": 1
+   "week": 1,
+   "guest": 6,
+   "weather": 2
   },
   {
    "id": "a012",
@@ -21933,7 +22368,9 @@
    "rain": false,
    "length": 1970,
    "team": -1,
-   "week": 1
+   "week": 1,
+   "guest": 5,
+   "weather": 3
   },
   {
    "id": "a013",
@@ -21960,10 +22397,12 @@
     2,
     5
    ],
-   "rain": false,
+   "rain": true,
    "length": 2075,
    "team": -1,
-   "week": 1
+   "week": 1,
+   "guest": 4,
+   "weather": 1
   },
   {
    "id": "a014",
@@ -21993,7 +22432,9 @@
    "rain": false,
    "length": 2180,
    "team": -1,
-   "week": 1
+   "week": 1,
+   "guest": 3,
+   "weather": 2
   },
   {
    "id": "a015",
@@ -22020,10 +22461,12 @@
     4,
     7
    ],
-   "rain": true,
+   "rain": false,
    "length": 2285,
    "team": -1,
-   "week": 1
+   "week": 1,
+   "guest": 2,
+   "weather": 3
   },
   {
    "id": "a016",
@@ -22050,10 +22493,12 @@
     5,
     8
    ],
-   "rain": false,
+   "rain": true,
    "length": 2390,
    "team": -1,
-   "week": 1
+   "week": 1,
+   "guest": 1,
+   "weather": 1
   },
   {
    "id": "a017",
@@ -22079,7 +22524,9 @@
    "rain": false,
    "length": 2495,
    "team": -1,
-   "week": 1
+   "week": 1,
+   "guest": 0,
+   "weather": 2
   },
   {
    "id": "a020",
@@ -22109,7 +22556,9 @@
    "rain": false,
    "length": 2070,
    "team": -1,
-   "week": 2
+   "week": 2,
+   "guest": 8,
+   "weather": 2
   },
   {
    "id": "a021",
@@ -22139,7 +22588,9 @@
    "rain": false,
    "length": 2175,
    "team": -1,
-   "week": 2
+   "week": 2,
+   "guest": 7,
+   "weather": 3
   },
   {
    "id": "a022",
@@ -22166,10 +22617,12 @@
     8,
     1
    ],
-   "rain": false,
+   "rain": true,
    "length": 2280,
    "team": -1,
-   "week": 2
+   "week": 2,
+   "guest": 6,
+   "weather": 1
   },
   {
    "id": "a023",
@@ -22199,7 +22652,9 @@
    "rain": false,
    "length": 2385,
    "team": -1,
-   "week": 2
+   "week": 2,
+   "guest": 5,
+   "weather": 2
   },
   {
    "id": "a024",
@@ -22229,7 +22684,9 @@
    "rain": false,
    "length": 2490,
    "team": -1,
-   "week": 2
+   "week": 2,
+   "guest": 4,
+   "weather": 3
   },
   {
    "id": "a025",
@@ -22259,7 +22716,9 @@
    "rain": true,
    "length": 2595,
    "team": -1,
-   "week": 2
+   "week": 2,
+   "guest": 3,
+   "weather": 1
   },
   {
    "id": "a026",
@@ -22289,7 +22748,9 @@
    "rain": false,
    "length": 2700,
    "team": -1,
-   "week": 2
+   "week": 2,
+   "guest": 2,
+   "weather": 2
   },
   {
    "id": "a027",
@@ -22315,7 +22776,9 @@
    "rain": false,
    "length": 2805,
    "team": -1,
-   "week": 2
+   "week": 2,
+   "guest": 1,
+   "weather": 3
   },
   {
    "id": "a030",
@@ -22342,10 +22805,12 @@
     3,
     6
    ],
-   "rain": true,
+   "rain": false,
    "length": 3000,
    "team": -1,
-   "week": 3
+   "week": 3,
+   "guest": 9,
+   "weather": 3
   },
   {
    "id": "a031",
@@ -22375,7 +22840,9 @@
    "rain": true,
    "length": 3105,
    "team": -1,
-   "week": 3
+   "week": 3,
+   "guest": 8,
+   "weather": 1
   },
   {
    "id": "a032",
@@ -22402,10 +22869,12 @@
     5,
     8
    ],
-   "rain": true,
+   "rain": false,
    "length": 3210,
    "team": -1,
-   "week": 3
+   "week": 3,
+   "guest": 7,
+   "weather": 2
   },
   {
    "id": "a033",
@@ -22432,10 +22901,12 @@
     6,
     9
    ],
-   "rain": true,
+   "rain": false,
    "length": 3315,
    "team": -1,
-   "week": 3
+   "week": 3,
+   "guest": 6,
+   "weather": 3
   },
   {
    "id": "a034",
@@ -22465,7 +22936,9 @@
    "rain": true,
    "length": 3420,
    "team": -1,
-   "week": 3
+   "week": 3,
+   "guest": 5,
+   "weather": 1
   },
   {
    "id": "a035",
@@ -22492,10 +22965,12 @@
     8,
     1
    ],
-   "rain": true,
+   "rain": false,
    "length": 3525,
    "team": -1,
-   "week": 3
+   "week": 3,
+   "guest": 4,
+   "weather": 2
   },
   {
    "id": "a036",
@@ -22522,10 +22997,12 @@
     9,
     2
    ],
-   "rain": true,
+   "rain": false,
    "length": 3630,
    "team": -1,
-   "week": 3
+   "week": 3,
+   "guest": 3,
+   "weather": 3
   },
   {
    "id": "a037",
@@ -22551,7 +23028,9 @@
    "rain": true,
    "length": 3735,
    "team": -1,
-   "week": 3
+   "week": 3,
+   "guest": 2,
+   "weather": 1
   },
   {
    "id": "a040",
@@ -22578,10 +23057,12 @@
     0,
     3
    ],
-   "rain": false,
+   "rain": true,
    "length": 3620,
    "team": -1,
-   "week": 4
+   "week": 4,
+   "guest": 10,
+   "weather": 1
   },
   {
    "id": "a041",
@@ -22611,7 +23092,9 @@
    "rain": false,
    "length": 3725,
    "team": -1,
-   "week": 4
+   "week": 4,
+   "guest": 9,
+   "weather": 2
   },
   {
    "id": "a042",
@@ -22641,7 +23124,9 @@
    "rain": false,
    "length": 3830,
    "team": -1,
-   "week": 4
+   "week": 4,
+   "guest": 8,
+   "weather": 3
   },
   {
    "id": "a043",
@@ -22668,10 +23153,12 @@
     3,
     6
    ],
-   "rain": false,
+   "rain": true,
    "length": 3935,
    "team": -1,
-   "week": 4
+   "week": 4,
+   "guest": 7,
+   "weather": 1
   },
   {
    "id": "a044",
@@ -22701,7 +23188,9 @@
    "rain": false,
    "length": 4040,
    "team": -1,
-   "week": 4
+   "week": 4,
+   "guest": 6,
+   "weather": 2
   },
   {
    "id": "a045",
@@ -22728,10 +23217,12 @@
     5,
     8
    ],
-   "rain": true,
+   "rain": false,
    "length": 4145,
    "team": -1,
-   "week": 4
+   "week": 4,
+   "guest": 5,
+   "weather": 3
   },
   {
    "id": "a046",
@@ -22758,10 +23249,12 @@
     6,
     9
    ],
-   "rain": false,
+   "rain": true,
    "length": 4250,
    "team": -1,
-   "week": 4
+   "week": 4,
+   "guest": 4,
+   "weather": 1
   },
   {
    "id": "a047",
@@ -22787,7 +23280,9 @@
    "rain": false,
    "length": 4355,
    "team": -1,
-   "week": 4
+   "week": 4,
+   "guest": 3,
+   "weather": 2
   },
   {
    "id": "a050",
@@ -22817,7 +23312,9 @@
    "rain": false,
    "length": 1760,
    "team": -1,
-   "week": 5
+   "week": 5,
+   "guest": 11,
+   "weather": 2
   },
   {
    "id": "a051",
@@ -22847,7 +23344,9 @@
    "rain": false,
    "length": 1865,
    "team": -1,
-   "week": 5
+   "week": 5,
+   "guest": 10,
+   "weather": 3
   },
   {
    "id": "a052",
@@ -22874,10 +23373,12 @@
     9,
     2
    ],
-   "rain": false,
+   "rain": true,
    "length": 1970,
    "team": -1,
-   "week": 5
+   "week": 5,
+   "guest": 9,
+   "weather": 1
   },
   {
    "id": "a053",
@@ -22907,7 +23408,9 @@
    "rain": false,
    "length": 2075,
    "team": -1,
-   "week": 5
+   "week": 5,
+   "guest": 8,
+   "weather": 2
   },
   {
    "id": "a054",
@@ -22937,7 +23440,9 @@
    "rain": false,
    "length": 2180,
    "team": -1,
-   "week": 5
+   "week": 5,
+   "guest": 7,
+   "weather": 3
   },
   {
    "id": "a055",
@@ -22967,7 +23472,9 @@
    "rain": true,
    "length": 2285,
    "team": -1,
-   "week": 5
+   "week": 5,
+   "guest": 6,
+   "weather": 1
   },
   {
    "id": "a056",
@@ -22997,7 +23504,9 @@
    "rain": false,
    "length": 2390,
    "team": -1,
-   "week": 5
+   "week": 5,
+   "guest": 5,
+   "weather": 2
   },
   {
    "id": "a057",
@@ -23023,7 +23532,9 @@
    "rain": false,
    "length": 2495,
    "team": -1,
-   "week": 5
+   "week": 5,
+   "guest": 4,
+   "weather": 3
   },
   {
    "id": "a060",
@@ -23053,7 +23564,9 @@
    "rain": false,
    "length": 2070,
    "team": -1,
-   "week": 6
+   "week": 6,
+   "guest": 0,
+   "weather": 3
   },
   {
    "id": "a061",
@@ -23080,10 +23593,12 @@
     5,
     8
    ],
-   "rain": false,
+   "rain": true,
    "length": 2175,
    "team": -1,
-   "week": 6
+   "week": 6,
+   "guest": 11,
+   "weather": 1
   },
   {
    "id": "a062",
@@ -23113,7 +23628,9 @@
    "rain": false,
    "length": 2280,
    "team": -1,
-   "week": 6
+   "week": 6,
+   "guest": 10,
+   "weather": 2
   },
   {
    "id": "a063",
@@ -23143,7 +23660,9 @@
    "rain": false,
    "length": 2385,
    "team": -1,
-   "week": 6
+   "week": 6,
+   "guest": 9,
+   "weather": 3
   },
   {
    "id": "a064",
@@ -23170,10 +23689,12 @@
     8,
     1
    ],
-   "rain": false,
+   "rain": true,
    "length": 2490,
    "team": -1,
-   "week": 6
+   "week": 6,
+   "guest": 8,
+   "weather": 1
   },
   {
    "id": "a065",
@@ -23200,10 +23721,12 @@
     9,
     2
    ],
-   "rain": true,
+   "rain": false,
    "length": 2595,
    "team": -1,
-   "week": 6
+   "week": 6,
+   "guest": 7,
+   "weather": 2
   },
   {
    "id": "a066",
@@ -23233,7 +23756,9 @@
    "rain": false,
    "length": 2700,
    "team": -1,
-   "week": 6
+   "week": 6,
+   "guest": 6,
+   "weather": 3
   },
   {
    "id": "a067",
@@ -23256,10 +23781,12 @@
    "rivals": [
     10
    ],
-   "rain": false,
+   "rain": true,
    "length": 2805,
    "team": -1,
-   "week": 6
+   "week": 6,
+   "guest": 5,
+   "weather": 1
   },
   {
    "id": "a070",
@@ -23289,7 +23816,9 @@
    "rain": true,
    "length": 3000,
    "team": -1,
-   "week": 7
+   "week": 7,
+   "guest": 1,
+   "weather": 1
   },
   {
    "id": "a071",
@@ -23316,10 +23845,12 @@
     2,
     5
    ],
-   "rain": true,
+   "rain": false,
    "length": 3105,
    "team": -1,
-   "week": 7
+   "week": 7,
+   "guest": 0,
+   "weather": 2
   },
   {
    "id": "a072",
@@ -23346,10 +23877,12 @@
     3,
     6
    ],
-   "rain": true,
+   "rain": false,
    "length": 3210,
    "team": -1,
-   "week": 7
+   "week": 7,
+   "guest": 11,
+   "weather": 3
   },
   {
    "id": "a073",
@@ -23379,7 +23912,9 @@
    "rain": true,
    "length": 3315,
    "team": -1,
-   "week": 7
+   "week": 7,
+   "guest": 10,
+   "weather": 1
   },
   {
    "id": "a074",
@@ -23406,10 +23941,12 @@
     5,
     8
    ],
-   "rain": true,
+   "rain": false,
    "length": 3420,
    "team": -1,
-   "week": 7
+   "week": 7,
+   "guest": 9,
+   "weather": 2
   },
   {
    "id": "a075",
@@ -23436,10 +23973,12 @@
     6,
     9
    ],
-   "rain": true,
+   "rain": false,
    "length": 3525,
    "team": -1,
-   "week": 7
+   "week": 7,
+   "guest": 8,
+   "weather": 3
   },
   {
    "id": "a076",
@@ -23469,7 +24008,9 @@
    "rain": true,
    "length": 3630,
    "team": -1,
-   "week": 7
+   "week": 7,
+   "guest": 7,
+   "weather": 1
   },
   {
    "id": "a077",
@@ -23492,10 +24033,12 @@
    "rivals": [
     11
    ],
-   "rain": true,
+   "rain": false,
    "length": 3735,
    "team": -1,
-   "week": 7
+   "week": 7,
+   "guest": 6,
+   "weather": 2
   },
   {
    "id": "a080",
@@ -23525,7 +24068,9 @@
    "rain": false,
    "length": 3620,
    "team": -1,
-   "week": 8
+   "week": 8,
+   "guest": 2,
+   "weather": 2
   },
   {
    "id": "a081",
@@ -23555,7 +24100,9 @@
    "rain": false,
    "length": 3725,
    "team": -1,
-   "week": 8
+   "week": 8,
+   "guest": 1,
+   "weather": 3
   },
   {
    "id": "a082",
@@ -23582,10 +24129,12 @@
     0,
     3
    ],
-   "rain": false,
+   "rain": true,
    "length": 3830,
    "team": -1,
-   "week": 8
+   "week": 8,
+   "guest": 0,
+   "weather": 1
   },
   {
    "id": "a083",
@@ -23615,7 +24164,9 @@
    "rain": false,
    "length": 3935,
    "team": -1,
-   "week": 8
+   "week": 8,
+   "guest": 11,
+   "weather": 2
   },
   {
    "id": "a084",
@@ -23645,7 +24196,9 @@
    "rain": false,
    "length": 4040,
    "team": -1,
-   "week": 8
+   "week": 8,
+   "guest": 10,
+   "weather": 3
   },
   {
    "id": "a085",
@@ -23675,7 +24228,9 @@
    "rain": true,
    "length": 4145,
    "team": -1,
-   "week": 8
+   "week": 8,
+   "guest": 9,
+   "weather": 1
   },
   {
    "id": "a086",
@@ -23705,7 +24260,9 @@
    "rain": false,
    "length": 4250,
    "team": -1,
-   "week": 8
+   "week": 8,
+   "guest": 8,
+   "weather": 2
   },
   {
    "id": "a087",
@@ -23731,7 +24288,9 @@
    "rain": false,
    "length": 4355,
    "team": -1,
-   "week": 8
+   "week": 8,
+   "guest": 7,
+   "weather": 3
   },
   {
    "id": "a090",
@@ -23761,7 +24320,9 @@
    "rain": false,
    "length": 1760,
    "team": -1,
-   "week": 9
+   "week": 9,
+   "guest": 3,
+   "weather": 3
   },
   {
    "id": "a091",
@@ -23788,10 +24349,12 @@
     6,
     9
    ],
-   "rain": false,
+   "rain": true,
    "length": 1865,
    "team": -1,
-   "week": 9
+   "week": 9,
+   "guest": 2,
+   "weather": 1
   },
   {
    "id": "a092",
@@ -23821,7 +24384,9 @@
    "rain": false,
    "length": 1970,
    "team": -1,
-   "week": 9
+   "week": 9,
+   "guest": 1,
+   "weather": 2
   },
   {
    "id": "a093",
@@ -23851,7 +24416,9 @@
    "rain": false,
    "length": 2075,
    "team": -1,
-   "week": 9
+   "week": 9,
+   "guest": 0,
+   "weather": 3
   },
   {
    "id": "a094",
@@ -23878,10 +24445,12 @@
     9,
     2
    ],
-   "rain": false,
+   "rain": true,
    "length": 2180,
    "team": -1,
-   "week": 9
+   "week": 9,
+   "guest": 11,
+   "weather": 1
   },
   {
    "id": "a095",
@@ -23908,10 +24477,12 @@
     0,
     3
    ],
-   "rain": true,
+   "rain": false,
    "length": 2285,
    "team": -1,
-   "week": 9
+   "week": 9,
+   "guest": 10,
+   "weather": 2
   },
   {
    "id": "a096",
@@ -23941,7 +24512,9 @@
    "rain": false,
    "length": 2390,
    "team": -1,
-   "week": 9
+   "week": 9,
+   "guest": 9,
+   "weather": 3
   },
   {
    "id": "a097",
@@ -23964,10 +24537,12 @@
    "rivals": [
     13
    ],
-   "rain": false,
+   "rain": true,
    "length": 2495,
    "team": -1,
-   "week": 9
+   "week": 9,
+   "guest": 8,
+   "weather": 1
   },
   {
    "id": "a100",
@@ -23994,10 +24569,12 @@
     1,
     4
    ],
-   "rain": false,
+   "rain": true,
    "length": 2070,
    "team": -1,
-   "week": 10
+   "week": 10,
+   "guest": 4,
+   "weather": 1
   },
   {
    "id": "a101",
@@ -24027,7 +24604,9 @@
    "rain": false,
    "length": 2175,
    "team": -1,
-   "week": 10
+   "week": 10,
+   "guest": 3,
+   "weather": 2
   },
   {
    "id": "a102",
@@ -24057,7 +24636,9 @@
    "rain": false,
    "length": 2280,
    "team": -1,
-   "week": 10
+   "week": 10,
+   "guest": 2,
+   "weather": 3
   },
   {
    "id": "a103",
@@ -24084,10 +24665,12 @@
     4,
     7
    ],
-   "rain": false,
+   "rain": true,
    "length": 2385,
    "team": -1,
-   "week": 10
+   "week": 10,
+   "guest": 1,
+   "weather": 1
   },
   {
    "id": "a104",
@@ -24117,7 +24700,9 @@
    "rain": false,
    "length": 2490,
    "team": -1,
-   "week": 10
+   "week": 10,
+   "guest": 0,
+   "weather": 2
   },
   {
    "id": "a105",
@@ -24144,10 +24729,12 @@
     6,
     9
    ],
-   "rain": true,
+   "rain": false,
    "length": 2595,
    "team": -1,
-   "week": 10
+   "week": 10,
+   "guest": 11,
+   "weather": 3
   },
   {
    "id": "a106",
@@ -24174,10 +24761,12 @@
     7,
     0
    ],
-   "rain": false,
+   "rain": true,
    "length": 2700,
    "team": -1,
-   "week": 10
+   "week": 10,
+   "guest": 10,
+   "weather": 1
   },
   {
    "id": "a107",
@@ -24203,7 +24792,9 @@
    "rain": false,
    "length": 2805,
    "team": -1,
-   "week": 10
+   "week": 10,
+   "guest": 9,
+   "weather": 2
   },
   {
    "id": "a110",
@@ -24230,10 +24821,12 @@
     8,
     1
    ],
-   "rain": true,
+   "rain": false,
    "length": 3000,
    "team": -1,
-   "week": 11
+   "week": 11,
+   "guest": 5,
+   "weather": 2
   },
   {
    "id": "a111",
@@ -24260,10 +24853,12 @@
     9,
     2
    ],
-   "rain": true,
+   "rain": false,
    "length": 3105,
    "team": -1,
-   "week": 11
+   "week": 11,
+   "guest": 4,
+   "weather": 3
   },
   {
    "id": "a112",
@@ -24293,7 +24888,9 @@
    "rain": true,
    "length": 3210,
    "team": -1,
-   "week": 11
+   "week": 11,
+   "guest": 3,
+   "weather": 1
   },
   {
    "id": "a113",
@@ -24320,10 +24917,12 @@
     1,
     4
    ],
-   "rain": true,
+   "rain": false,
    "length": 3315,
    "team": -1,
-   "week": 11
+   "week": 11,
+   "guest": 2,
+   "weather": 2
   },
   {
    "id": "a114",
@@ -24350,10 +24949,12 @@
     2,
     5
    ],
-   "rain": true,
+   "rain": false,
    "length": 3420,
    "team": -1,
-   "week": 11
+   "week": 11,
+   "guest": 1,
+   "weather": 3
   },
   {
    "id": "a115",
@@ -24383,7 +24984,9 @@
    "rain": true,
    "length": 3525,
    "team": -1,
-   "week": 11
+   "week": 11,
+   "guest": 0,
+   "weather": 1
   },
   {
    "id": "a116",
@@ -24410,10 +25013,12 @@
     4,
     7
    ],
-   "rain": true,
+   "rain": false,
    "length": 3630,
    "team": -1,
-   "week": 11
+   "week": 11,
+   "guest": 11,
+   "weather": 2
   },
   {
    "id": "a117",
@@ -24436,10 +25041,12 @@
    "rivals": [
     15
    ],
-   "rain": true,
+   "rain": false,
    "length": 3735,
    "team": -1,
-   "week": 11
+   "week": 11,
+   "guest": 10,
+   "weather": 3
   },
   {
    "id": "a120",
@@ -24469,7 +25076,9 @@
    "rain": false,
    "length": 3620,
    "team": -1,
-   "week": 12
+   "week": 12,
+   "guest": 6,
+   "weather": 3
   },
   {
    "id": "a121",
@@ -24496,10 +25105,12 @@
     6,
     9
    ],
-   "rain": false,
+   "rain": true,
    "length": 3725,
    "team": -1,
-   "week": 12
+   "week": 12,
+   "guest": 5,
+   "weather": 1
   },
   {
    "id": "a122",
@@ -24529,7 +25140,9 @@
    "rain": false,
    "length": 3830,
    "team": -1,
-   "week": 12
+   "week": 12,
+   "guest": 4,
+   "weather": 2
   },
   {
    "id": "a123",
@@ -24559,7 +25172,9 @@
    "rain": false,
    "length": 3935,
    "team": -1,
-   "week": 12
+   "week": 12,
+   "guest": 3,
+   "weather": 3
   },
   {
    "id": "a124",
@@ -24586,10 +25201,12 @@
     9,
     2
    ],
-   "rain": false,
+   "rain": true,
    "length": 4040,
    "team": -1,
-   "week": 12
+   "week": 12,
+   "guest": 2,
+   "weather": 1
   },
   {
    "id": "a125",
@@ -24616,10 +25233,12 @@
     0,
     3
    ],
-   "rain": true,
+   "rain": false,
    "length": 4145,
    "team": -1,
-   "week": 12
+   "week": 12,
+   "guest": 1,
+   "weather": 2
   },
   {
    "id": "a126",
@@ -24649,7 +25268,9 @@
    "rain": false,
    "length": 4250,
    "team": -1,
-   "week": 12
+   "week": 12,
+   "guest": 0,
+   "weather": 3
   },
   {
    "id": "a127",
@@ -24672,10 +25293,12 @@
    "rivals": [
     10
    ],
-   "rain": false,
+   "rain": true,
    "length": 4355,
    "team": -1,
-   "week": 12
+   "week": 12,
+   "guest": 11,
+   "weather": 1
   },
   {
    "id": "play0",
@@ -30689,6 +31312,1118 @@
    "rarity": 3,
    "pct": 0.02,
    "adTier": true
+  },
+  "d73": {
+   "name": [
+    "焰隼・候場",
+    "Fire Kestrel Staging"
+   ],
+   "color": "ff5939",
+   "sheet": 1,
+   "tile": 0,
+   "theme": 12,
+   "shape": 0,
+   "stat": 0,
+   "via": "task",
+   "rarity": 1,
+   "pct": 0.011,
+   "task": {
+    "kind": "weekly",
+    "target": 1,
+    "label": [
+     "每週賽累計過關 1 場",
+     "Clear 1 weekly race"
+    ]
+   }
+  },
+  "d74": {
+   "name": [
+    "焰隼・收旗",
+    "Fire Kestrel Flag Drop"
+   ],
+   "color": "ff5939",
+   "sheet": 1,
+   "tile": 1,
+   "theme": 12,
+   "shape": 1,
+   "stat": 1,
+   "via": "gacha",
+   "rarity": 1,
+   "pct": 0.01
+  },
+  "d75": {
+   "name": [
+    "焰隼・逆風",
+    "Fire Kestrel Headwind"
+   ],
+   "color": "ff5939",
+   "sheet": 1,
+   "tile": 2,
+   "theme": 12,
+   "shape": 2,
+   "stat": 2,
+   "via": "gacha",
+   "rarity": 1,
+   "pct": 0.01
+  },
+  "d76": {
+   "name": [
+    "焰隼・圖騰",
+    "Fire Kestrel Crest"
+   ],
+   "color": "ff5939",
+   "sheet": 1,
+   "tile": 3,
+   "theme": 12,
+   "shape": 3,
+   "stat": 3,
+   "via": "task",
+   "rarity": 1,
+   "pct": 0.011,
+   "task": {
+    "kind": "weekly",
+    "target": 2,
+    "label": [
+     "每週賽累計過關 2 場",
+     "Clear 2 weekly races"
+    ]
+   }
+  },
+  "d77": {
+   "name": [
+    "焰隼・戰盔",
+    "Fire Kestrel Visor"
+   ],
+   "color": "ff5939",
+   "sheet": 1,
+   "tile": 4,
+   "theme": 12,
+   "shape": 4,
+   "stat": 4,
+   "via": "gacha",
+   "rarity": 2,
+   "pct": 0.014
+  },
+  "d78": {
+   "name": [
+    "焰隼・整車痛繪",
+    "Fire Kestrel Full Wrap"
+   ],
+   "color": "ff5939",
+   "sheet": 1,
+   "tile": 5,
+   "theme": 12,
+   "shape": 5,
+   "stat": 5,
+   "via": "gacha",
+   "rarity": 3,
+   "pct": 0.02,
+   "fullWrap": true,
+   "adTier": true
+  },
+  "d79": {
+   "name": [
+    "潛流・候場",
+    "Riptide Staging"
+   ],
+   "color": "26efdf",
+   "sheet": 2,
+   "tile": 0,
+   "theme": 13,
+   "shape": 0,
+   "stat": 1,
+   "via": "task",
+   "rarity": 1,
+   "pct": 0.011,
+   "task": {
+    "kind": "weekly",
+    "target": 4,
+    "label": [
+     "每週賽累計過關 4 場",
+     "Clear 4 weekly races"
+    ]
+   }
+  },
+  "d80": {
+   "name": [
+    "潛流・收旗",
+    "Riptide Flag Drop"
+   ],
+   "color": "26efdf",
+   "sheet": 2,
+   "tile": 1,
+   "theme": 13,
+   "shape": 1,
+   "stat": 2,
+   "via": "gacha",
+   "rarity": 1,
+   "pct": 0.01
+  },
+  "d81": {
+   "name": [
+    "潛流・逆風",
+    "Riptide Headwind"
+   ],
+   "color": "26efdf",
+   "sheet": 2,
+   "tile": 2,
+   "theme": 13,
+   "shape": 2,
+   "stat": 3,
+   "via": "task",
+   "rarity": 1,
+   "pct": 0.011,
+   "task": {
+    "kind": "weekly",
+    "target": 7,
+    "label": [
+     "每週賽累計過關 7 場",
+     "Clear 7 weekly races"
+    ]
+   }
+  },
+  "d82": {
+   "name": [
+    "潛流・圖騰",
+    "Riptide Crest"
+   ],
+   "color": "26efdf",
+   "sheet": 2,
+   "tile": 3,
+   "theme": 13,
+   "shape": 3,
+   "stat": 4,
+   "via": "task",
+   "rarity": 1,
+   "pct": 0.011,
+   "task": {
+    "kind": "weekly",
+    "target": 12,
+    "label": [
+     "每週賽累計過關 12 場",
+     "Clear 12 weekly races"
+    ]
+   }
+  },
+  "d83": {
+   "name": [
+    "潛流・戰盔",
+    "Riptide Visor"
+   ],
+   "color": "26efdf",
+   "sheet": 2,
+   "tile": 4,
+   "theme": 13,
+   "shape": 4,
+   "stat": 5,
+   "via": "gacha",
+   "rarity": 2,
+   "pct": 0.014
+  },
+  "d84": {
+   "name": [
+    "潛流・整車痛繪",
+    "Riptide Full Wrap"
+   ],
+   "color": "26efdf",
+   "sheet": 2,
+   "tile": 5,
+   "theme": 13,
+   "shape": 5,
+   "stat": 0,
+   "via": "gacha",
+   "rarity": 3,
+   "pct": 0.02,
+   "fullWrap": true,
+   "adTier": true
+  },
+  "d85": {
+   "name": [
+    "蘭刃・候場",
+    "Orchid Blade Staging"
+   ],
+   "color": "cbfa60",
+   "sheet": 3,
+   "tile": 0,
+   "theme": 14,
+   "shape": 0,
+   "stat": 2,
+   "via": "task",
+   "rarity": 1,
+   "pct": 0.011,
+   "task": {
+    "kind": "weekly",
+    "target": 18,
+    "label": [
+     "每週賽累計過關 18 場",
+     "Clear 18 weekly races"
+    ]
+   }
+  },
+  "d86": {
+   "name": [
+    "蘭刃・收旗",
+    "Orchid Blade Flag Drop"
+   ],
+   "color": "cbfa60",
+   "sheet": 3,
+   "tile": 1,
+   "theme": 14,
+   "shape": 1,
+   "stat": 3,
+   "via": "gacha",
+   "rarity": 1,
+   "pct": 0.01
+  },
+  "d87": {
+   "name": [
+    "蘭刃・逆風",
+    "Orchid Blade Headwind"
+   ],
+   "color": "cbfa60",
+   "sheet": 3,
+   "tile": 2,
+   "theme": 14,
+   "shape": 2,
+   "stat": 4,
+   "via": "gacha",
+   "rarity": 1,
+   "pct": 0.01
+  },
+  "d88": {
+   "name": [
+    "蘭刃・圖騰",
+    "Orchid Blade Crest"
+   ],
+   "color": "cbfa60",
+   "sheet": 3,
+   "tile": 3,
+   "theme": 14,
+   "shape": 3,
+   "stat": 5,
+   "via": "task",
+   "rarity": 1,
+   "pct": 0.011,
+   "task": {
+    "kind": "drift",
+    "target": 300,
+    "label": [
+     "累計甩尾 300 公尺",
+     "Drift 300 m in all"
+    ]
+   }
+  },
+  "d89": {
+   "name": [
+    "蘭刃・戰盔",
+    "Orchid Blade Visor"
+   ],
+   "color": "cbfa60",
+   "sheet": 3,
+   "tile": 4,
+   "theme": 14,
+   "shape": 4,
+   "stat": 0,
+   "via": "gacha",
+   "rarity": 2,
+   "pct": 0.014
+  },
+  "d90": {
+   "name": [
+    "蘭刃・整車痛繪",
+    "Orchid Blade Full Wrap"
+   ],
+   "color": "cbfa60",
+   "sheet": 3,
+   "tile": 5,
+   "theme": 14,
+   "shape": 5,
+   "stat": 1,
+   "via": "gacha",
+   "rarity": 3,
+   "pct": 0.02,
+   "fullWrap": true,
+   "adTier": true
+  },
+  "d91": {
+   "name": [
+    "黃斑・候場",
+    "Sun Jaguar Staging"
+   ],
+   "color": "ffb937",
+   "sheet": 4,
+   "tile": 0,
+   "theme": 15,
+   "shape": 0,
+   "stat": 3,
+   "via": "task",
+   "rarity": 1,
+   "pct": 0.011,
+   "task": {
+    "kind": "drift",
+    "target": 1200,
+    "label": [
+     "累計甩尾 1200 公尺",
+     "Drift 1200 m in all"
+    ]
+   }
+  },
+  "d92": {
+   "name": [
+    "黃斑・收旗",
+    "Sun Jaguar Flag Drop"
+   ],
+   "color": "ffb937",
+   "sheet": 4,
+   "tile": 1,
+   "theme": 15,
+   "shape": 1,
+   "stat": 4,
+   "via": "gacha",
+   "rarity": 1,
+   "pct": 0.01
+  },
+  "d93": {
+   "name": [
+    "黃斑・逆風",
+    "Sun Jaguar Headwind"
+   ],
+   "color": "ffb937",
+   "sheet": 4,
+   "tile": 2,
+   "theme": 15,
+   "shape": 2,
+   "stat": 5,
+   "via": "task",
+   "rarity": 1,
+   "pct": 0.011,
+   "task": {
+    "kind": "drift",
+    "target": 4000,
+    "label": [
+     "累計甩尾 4000 公尺",
+     "Drift 4000 m in all"
+    ]
+   }
+  },
+  "d94": {
+   "name": [
+    "黃斑・圖騰",
+    "Sun Jaguar Crest"
+   ],
+   "color": "ffb937",
+   "sheet": 4,
+   "tile": 3,
+   "theme": 15,
+   "shape": 3,
+   "stat": 0,
+   "via": "task",
+   "rarity": 1,
+   "pct": 0.011,
+   "task": {
+    "kind": "drift",
+    "target": 9000,
+    "label": [
+     "累計甩尾 9000 公尺",
+     "Drift 9000 m in all"
+    ]
+   }
+  },
+  "d95": {
+   "name": [
+    "黃斑・戰盔",
+    "Sun Jaguar Visor"
+   ],
+   "color": "ffb937",
+   "sheet": 4,
+   "tile": 4,
+   "theme": 15,
+   "shape": 4,
+   "stat": 1,
+   "via": "gacha",
+   "rarity": 2,
+   "pct": 0.014
+  },
+  "d96": {
+   "name": [
+    "黃斑・整車痛繪",
+    "Sun Jaguar Full Wrap"
+   ],
+   "color": "ffb937",
+   "sheet": 4,
+   "tile": 5,
+   "theme": 15,
+   "shape": 5,
+   "stat": 2,
+   "via": "gacha",
+   "rarity": 3,
+   "pct": 0.02,
+   "fullWrap": true,
+   "adTier": true
+  },
+  "d97": {
+   "name": [
+    "霜爪・候場",
+    "Snow Claw Staging"
+   ],
+   "color": "6cf0ff",
+   "sheet": 5,
+   "tile": 0,
+   "theme": 16,
+   "shape": 0,
+   "stat": 4,
+   "via": "task",
+   "rarity": 1,
+   "pct": 0.011,
+   "task": {
+    "kind": "drift",
+    "target": 18000,
+    "label": [
+     "累計甩尾 18000 公尺",
+     "Drift 18000 m in all"
+    ]
+   }
+  },
+  "d98": {
+   "name": [
+    "霜爪・收旗",
+    "Snow Claw Flag Drop"
+   ],
+   "color": "6cf0ff",
+   "sheet": 5,
+   "tile": 1,
+   "theme": 16,
+   "shape": 1,
+   "stat": 5,
+   "via": "gacha",
+   "rarity": 1,
+   "pct": 0.01
+  },
+  "d99": {
+   "name": [
+    "霜爪・逆風",
+    "Snow Claw Headwind"
+   ],
+   "color": "6cf0ff",
+   "sheet": 5,
+   "tile": 2,
+   "theme": 16,
+   "shape": 2,
+   "stat": 0,
+   "via": "gacha",
+   "rarity": 1,
+   "pct": 0.01
+  },
+  "d100": {
+   "name": [
+    "霜爪・圖騰",
+    "Snow Claw Crest"
+   ],
+   "color": "6cf0ff",
+   "sheet": 5,
+   "tile": 3,
+   "theme": 16,
+   "shape": 3,
+   "stat": 1,
+   "via": "task",
+   "rarity": 1,
+   "pct": 0.011,
+   "task": {
+    "kind": "chapter",
+    "target": 1,
+    "label": [
+     "主線過完第 1 章",
+     "Clear chapter 1"
+    ]
+   }
+  },
+  "d101": {
+   "name": [
+    "霜爪・戰盔",
+    "Snow Claw Visor"
+   ],
+   "color": "6cf0ff",
+   "sheet": 5,
+   "tile": 4,
+   "theme": 16,
+   "shape": 4,
+   "stat": 2,
+   "via": "gacha",
+   "rarity": 2,
+   "pct": 0.014
+  },
+  "d102": {
+   "name": [
+    "霜爪・整車痛繪",
+    "Snow Claw Full Wrap"
+   ],
+   "color": "6cf0ff",
+   "sheet": 5,
+   "tile": 5,
+   "theme": 16,
+   "shape": 5,
+   "stat": 3,
+   "via": "gacha",
+   "rarity": 3,
+   "pct": 0.02,
+   "fullWrap": true,
+   "adTier": true
+  },
+  "d103": {
+   "name": [
+    "赤角・候場",
+    "Red Horn Staging"
+   ],
+   "color": "fd7749",
+   "sheet": 6,
+   "tile": 0,
+   "theme": 17,
+   "shape": 0,
+   "stat": 5,
+   "via": "task",
+   "rarity": 1,
+   "pct": 0.011,
+   "task": {
+    "kind": "chapter",
+    "target": 2,
+    "label": [
+     "主線過完第 2 章",
+     "Clear chapter 2"
+    ]
+   }
+  },
+  "d104": {
+   "name": [
+    "赤角・收旗",
+    "Red Horn Flag Drop"
+   ],
+   "color": "fd7749",
+   "sheet": 6,
+   "tile": 1,
+   "theme": 17,
+   "shape": 1,
+   "stat": 0,
+   "via": "gacha",
+   "rarity": 1,
+   "pct": 0.01
+  },
+  "d105": {
+   "name": [
+    "赤角・逆風",
+    "Red Horn Headwind"
+   ],
+   "color": "fd7749",
+   "sheet": 6,
+   "tile": 2,
+   "theme": 17,
+   "shape": 2,
+   "stat": 1,
+   "via": "task",
+   "rarity": 1,
+   "pct": 0.011,
+   "task": {
+    "kind": "chapter",
+    "target": 4,
+    "label": [
+     "主線過完第 4 章",
+     "Clear chapter 4"
+    ]
+   }
+  },
+  "d106": {
+   "name": [
+    "赤角・圖騰",
+    "Red Horn Crest"
+   ],
+   "color": "fd7749",
+   "sheet": 6,
+   "tile": 3,
+   "theme": 17,
+   "shape": 3,
+   "stat": 2,
+   "via": "task",
+   "rarity": 1,
+   "pct": 0.011,
+   "task": {
+    "kind": "chapter",
+    "target": 6,
+    "label": [
+     "主線過完第 6 章",
+     "Clear chapter 6"
+    ]
+   }
+  },
+  "d107": {
+   "name": [
+    "赤角・戰盔",
+    "Red Horn Visor"
+   ],
+   "color": "fd7749",
+   "sheet": 6,
+   "tile": 4,
+   "theme": 17,
+   "shape": 4,
+   "stat": 3,
+   "via": "gacha",
+   "rarity": 2,
+   "pct": 0.014
+  },
+  "d108": {
+   "name": [
+    "赤角・整車痛繪",
+    "Red Horn Full Wrap"
+   ],
+   "color": "fd7749",
+   "sheet": 6,
+   "tile": 5,
+   "theme": 17,
+   "shape": 5,
+   "stat": 4,
+   "via": "gacha",
+   "rarity": 3,
+   "pct": 0.02,
+   "fullWrap": true,
+   "adTier": true
+  },
+  "d109": {
+   "name": [
+    "振翅・候場",
+    "Hummingbird Staging"
+   ],
+   "color": "48fac6",
+   "sheet": 7,
+   "tile": 0,
+   "theme": 18,
+   "shape": 0,
+   "stat": 0,
+   "via": "task",
+   "rarity": 1,
+   "pct": 0.011,
+   "task": {
+    "kind": "chapter",
+    "target": 8,
+    "label": [
+     "主線過完第 8 章",
+     "Clear chapter 8"
+    ]
+   }
+  },
+  "d110": {
+   "name": [
+    "振翅・收旗",
+    "Hummingbird Flag Drop"
+   ],
+   "color": "48fac6",
+   "sheet": 7,
+   "tile": 1,
+   "theme": 18,
+   "shape": 1,
+   "stat": 1,
+   "via": "gacha",
+   "rarity": 1,
+   "pct": 0.01
+  },
+  "d111": {
+   "name": [
+    "振翅・逆風",
+    "Hummingbird Headwind"
+   ],
+   "color": "48fac6",
+   "sheet": 7,
+   "tile": 2,
+   "theme": 18,
+   "shape": 2,
+   "stat": 2,
+   "via": "gacha",
+   "rarity": 1,
+   "pct": 0.01
+  },
+  "d112": {
+   "name": [
+    "振翅・圖騰",
+    "Hummingbird Crest"
+   ],
+   "color": "48fac6",
+   "sheet": 7,
+   "tile": 3,
+   "theme": 18,
+   "shape": 3,
+   "stat": 3,
+   "via": "task",
+   "rarity": 1,
+   "pct": 0.011,
+   "task": {
+    "kind": "trust",
+    "target": 5,
+    "label": [
+     "對手信任達 5 點",
+     "Reach 5 trust"
+    ]
+   }
+  },
+  "d113": {
+   "name": [
+    "振翅・戰盔",
+    "Hummingbird Visor"
+   ],
+   "color": "48fac6",
+   "sheet": 7,
+   "tile": 4,
+   "theme": 18,
+   "shape": 4,
+   "stat": 4,
+   "via": "gacha",
+   "rarity": 2,
+   "pct": 0.014
+  },
+  "d114": {
+   "name": [
+    "振翅・整車痛繪",
+    "Hummingbird Full Wrap"
+   ],
+   "color": "48fac6",
+   "sheet": 7,
+   "tile": 5,
+   "theme": 18,
+   "shape": 5,
+   "stat": 5,
+   "via": "gacha",
+   "rarity": 3,
+   "pct": 0.02,
+   "fullWrap": true,
+   "adTier": true
+  },
+  "d115": {
+   "name": [
+    "暮鴉・候場",
+    "Dusk Raven Staging"
+   ],
+   "color": "ffc777",
+   "sheet": 8,
+   "tile": 0,
+   "theme": 19,
+   "shape": 0,
+   "stat": 1,
+   "via": "task",
+   "rarity": 1,
+   "pct": 0.011,
+   "task": {
+    "kind": "trust",
+    "target": 20,
+    "label": [
+     "對手信任達 20 點",
+     "Reach 20 trust"
+    ]
+   }
+  },
+  "d116": {
+   "name": [
+    "暮鴉・收旗",
+    "Dusk Raven Flag Drop"
+   ],
+   "color": "ffc777",
+   "sheet": 8,
+   "tile": 1,
+   "theme": 19,
+   "shape": 1,
+   "stat": 2,
+   "via": "gacha",
+   "rarity": 1,
+   "pct": 0.01
+  },
+  "d117": {
+   "name": [
+    "暮鴉・逆風",
+    "Dusk Raven Headwind"
+   ],
+   "color": "ffc777",
+   "sheet": 8,
+   "tile": 2,
+   "theme": 19,
+   "shape": 2,
+   "stat": 3,
+   "via": "task",
+   "rarity": 1,
+   "pct": 0.011,
+   "task": {
+    "kind": "trust",
+    "target": 40,
+    "label": [
+     "對手信任達 40 點",
+     "Reach 40 trust"
+    ]
+   }
+  },
+  "d118": {
+   "name": [
+    "暮鴉・圖騰",
+    "Dusk Raven Crest"
+   ],
+   "color": "ffc777",
+   "sheet": 8,
+   "tile": 3,
+   "theme": 19,
+   "shape": 3,
+   "stat": 4,
+   "via": "task",
+   "rarity": 1,
+   "pct": 0.011,
+   "task": {
+    "kind": "trust",
+    "target": 60,
+    "label": [
+     "對手信任達 60 點",
+     "Reach 60 trust"
+    ]
+   }
+  },
+  "d119": {
+   "name": [
+    "暮鴉・戰盔",
+    "Dusk Raven Visor"
+   ],
+   "color": "ffc777",
+   "sheet": 8,
+   "tile": 4,
+   "theme": 19,
+   "shape": 4,
+   "stat": 5,
+   "via": "gacha",
+   "rarity": 2,
+   "pct": 0.014
+  },
+  "d120": {
+   "name": [
+    "暮鴉・整車痛繪",
+    "Dusk Raven Full Wrap"
+   ],
+   "color": "ffc777",
+   "sheet": 8,
+   "tile": 5,
+   "theme": 19,
+   "shape": 5,
+   "stat": 0,
+   "via": "gacha",
+   "rarity": 3,
+   "pct": 0.02,
+   "fullWrap": true,
+   "adTier": true
+  },
+  "d121": {
+   "name": [
+    "浮光・候場",
+    "Sea Glow Staging"
+   ],
+   "color": "ff8bcf",
+   "sheet": 9,
+   "tile": 0,
+   "theme": 20,
+   "shape": 0,
+   "stat": 2,
+   "via": "task",
+   "rarity": 1,
+   "pct": 0.011,
+   "task": {
+    "kind": "streak",
+    "target": 2,
+    "label": [
+     "連勝 2 場",
+     "Win 2 in a row"
+    ]
+   }
+  },
+  "d122": {
+   "name": [
+    "浮光・收旗",
+    "Sea Glow Flag Drop"
+   ],
+   "color": "ff8bcf",
+   "sheet": 9,
+   "tile": 1,
+   "theme": 20,
+   "shape": 1,
+   "stat": 3,
+   "via": "gacha",
+   "rarity": 1,
+   "pct": 0.01
+  },
+  "d123": {
+   "name": [
+    "浮光・逆風",
+    "Sea Glow Headwind"
+   ],
+   "color": "ff8bcf",
+   "sheet": 9,
+   "tile": 2,
+   "theme": 20,
+   "shape": 2,
+   "stat": 4,
+   "via": "gacha",
+   "rarity": 1,
+   "pct": 0.01
+  },
+  "d124": {
+   "name": [
+    "浮光・圖騰",
+    "Sea Glow Crest"
+   ],
+   "color": "ff8bcf",
+   "sheet": 9,
+   "tile": 3,
+   "theme": 20,
+   "shape": 3,
+   "stat": 5,
+   "via": "task",
+   "rarity": 1,
+   "pct": 0.011,
+   "task": {
+    "kind": "streak",
+    "target": 3,
+    "label": [
+     "連勝 3 場",
+     "Win 3 in a row"
+    ]
+   }
+  },
+  "d125": {
+   "name": [
+    "浮光・戰盔",
+    "Sea Glow Visor"
+   ],
+   "color": "ff8bcf",
+   "sheet": 9,
+   "tile": 4,
+   "theme": 20,
+   "shape": 4,
+   "stat": 0,
+   "via": "gacha",
+   "rarity": 2,
+   "pct": 0.014
+  },
+  "d126": {
+   "name": [
+    "浮光・整車痛繪",
+    "Sea Glow Full Wrap"
+   ],
+   "color": "ff8bcf",
+   "sheet": 9,
+   "tile": 5,
+   "theme": 20,
+   "shape": 5,
+   "stat": 1,
+   "via": "gacha",
+   "rarity": 3,
+   "pct": 0.02,
+   "fullWrap": true,
+   "adTier": true
+  },
+  "d127": {
+   "name": [
+    "琥珀翼・候場",
+    "Amber Wing Staging"
+   ],
+   "color": "ffab53",
+   "sheet": 10,
+   "tile": 0,
+   "theme": 21,
+   "shape": 0,
+   "stat": 3,
+   "via": "task",
+   "rarity": 1,
+   "pct": 0.011,
+   "task": {
+    "kind": "streak",
+    "target": 4,
+    "label": [
+     "連勝 4 場",
+     "Win 4 in a row"
+    ]
+   }
+  },
+  "d128": {
+   "name": [
+    "琥珀翼・收旗",
+    "Amber Wing Flag Drop"
+   ],
+   "color": "ffab53",
+   "sheet": 10,
+   "tile": 1,
+   "theme": 21,
+   "shape": 1,
+   "stat": 4,
+   "via": "gacha",
+   "rarity": 1,
+   "pct": 0.01
+  },
+  "d129": {
+   "name": [
+    "琥珀翼・逆風",
+    "Amber Wing Headwind"
+   ],
+   "color": "ffab53",
+   "sheet": 10,
+   "tile": 2,
+   "theme": 21,
+   "shape": 2,
+   "stat": 5,
+   "via": "gacha",
+   "rarity": 1,
+   "pct": 0.01
+  },
+  "d130": {
+   "name": [
+    "琥珀翼・圖騰",
+    "Amber Wing Crest"
+   ],
+   "color": "ffab53",
+   "sheet": 10,
+   "tile": 3,
+   "theme": 21,
+   "shape": 3,
+   "stat": 0,
+   "via": "task",
+   "rarity": 1,
+   "pct": 0.011,
+   "task": {
+    "kind": "streak",
+    "target": 6,
+    "label": [
+     "連勝 6 場",
+     "Win 6 in a row"
+    ]
+   }
+  },
+  "d131": {
+   "name": [
+    "琥珀翼・戰盔",
+    "Amber Wing Visor"
+   ],
+   "color": "ffab53",
+   "sheet": 10,
+   "tile": 4,
+   "theme": 21,
+   "shape": 4,
+   "stat": 1,
+   "via": "gacha",
+   "rarity": 2,
+   "pct": 0.014
+  },
+  "d132": {
+   "name": [
+    "琥珀翼・整車痛繪",
+    "Amber Wing Full Wrap"
+   ],
+   "color": "ffab53",
+   "sheet": 10,
+   "tile": 5,
+   "theme": 21,
+   "shape": 5,
+   "stat": 2,
+   "via": "gacha",
+   "rarity": 3,
+   "pct": 0.02,
+   "fullWrap": true,
+   "adTier": true
   }
  },
  "gachaDecal": {
@@ -30931,7 +32666,23 @@
    "d49",
    "d50",
    "d51",
-   "d52"
+   "d52",
+   "d74",
+   "d75",
+   "d80",
+   "d86",
+   "d87",
+   "d92",
+   "d98",
+   "d99",
+   "d104",
+   "d110",
+   "d111",
+   "d116",
+   "d122",
+   "d123",
+   "d128",
+   "d129"
   ],
   "epic": [
    "d53",
@@ -30947,7 +32698,17 @@
    "d63",
    "d64",
    "d65",
-   "d66"
+   "d66",
+   "d77",
+   "d83",
+   "d89",
+   "d95",
+   "d101",
+   "d107",
+   "d113",
+   "d119",
+   "d125",
+   "d131"
   ],
   "legendary": [
    "d67",
@@ -30955,7 +32716,17 @@
    "d69",
    "d70",
    "d71",
-   "d72"
+   "d72",
+   "d78",
+   "d84",
+   "d90",
+   "d96",
+   "d102",
+   "d108",
+   "d114",
+   "d120",
+   "d126",
+   "d132"
   ]
  },
  "bonuses": {
@@ -31044,6 +32815,20 @@
    {
     "stat": 3,
     "pct": 0.01
+   },
+   {
+    "stat": 0,
+    "pct": 0.01
+   },
+   {
+    "stat": 4,
+    "pct": 0.01
+   },
+   {
+    "stat": 1,
+    "pct": 0.005,
+    "stat2": 3,
+    "pct2": 0.005
    }
   ],
   "wing": [
@@ -31064,6 +32849,22 @@
     "pct": 0.008,
     "stat2": 3,
     "pct2": 0.008
+   },
+   {
+    "stat": 0,
+    "pct": 0.014
+   },
+   {
+    "stat": 2,
+    "pct": 0.008,
+    "stat2": 4,
+    "pct2": 0.008
+   },
+   {
+    "stat": 3,
+    "pct": 0.01,
+    "stat2": 2,
+    "pct2": 0.006
    }
   ],
   "aero": [
@@ -31079,6 +32880,94 @@
     "stat": 0,
     "pct": 0.01,
     "stat2": 1,
+    "pct2": 0.005
+   },
+   {
+    "stat": 3,
+    "pct": 0.015
+   },
+   {
+    "stat": 0,
+    "pct": 0.015
+   },
+   {
+    "stat": 4,
+    "pct": 0.01,
+    "stat2": 2,
+    "pct2": 0.005
+   },
+   {
+    "stat": 3,
+    "pct": 0.01,
+    "stat2": 0,
+    "pct2": 0.005
+   }
+  ],
+  "exhaust": [
+   {
+    "stat": -1,
+    "pct": 0
+   },
+   {
+    "stat": 1,
+    "pct": 0.01
+   },
+   {
+    "stat": 0,
+    "pct": 0.01
+   },
+   {
+    "stat": 5,
+    "pct": 0.01
+   },
+   {
+    "stat": 0,
+    "pct": 0.005,
+    "stat2": 1,
+    "pct2": 0.005
+   },
+   {
+    "stat": 1,
+    "pct": 0.005,
+    "stat2": 4,
+    "pct2": 0.005
+   },
+   {
+    "stat": 1,
+    "pct": 0.005,
+    "stat2": 5,
+    "pct2": 0.005
+   }
+  ],
+  "hood": [
+   {
+    "stat": -1,
+    "pct": 0
+   },
+   {
+    "stat": 1,
+    "pct": 0.01
+   },
+   {
+    "stat": 3,
+    "pct": 0.01
+   },
+   {
+    "stat": 2,
+    "pct": 0.01
+   },
+   {
+    "stat": 0,
+    "pct": 0.01
+   },
+   {
+    "stat": 4,
+    "pct": 0.01
+   },
+   {
+    "stat": 0,
+    "pct": 0.005,
+    "stat2": 5,
     "pct2": 0.005
    }
   ],

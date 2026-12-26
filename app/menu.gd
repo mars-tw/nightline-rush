@@ -8,6 +8,9 @@ const HOLD=3.
 var g
 var k
 var free_id="play0"
+var forecast=0
+const SKY_NAMES=[["原賽道天氣","Track weather"],["大雨","Downpour"],["起霧","Fog"],["下雪","Snow"]]
+const SKY_HINTS=[["天氣","Weather"],["積水，提前煞車","Wet · brake early"],["濕滑，彎前放慢","Damp · slow down"],["積雪，抓地最低","Snow · least grip"]]
 var copied=false
 var last_result={}
 var defeat_acted=false
@@ -72,7 +75,9 @@ func home():
 		ch=g.track if v.kind=="open" else int(v.ch)
 		rain=wet(v,ch)
 		rows[0]+="   "+g.ride_note(v)
-		rows[2]=l(g.C.places[ch])+"   "+t("%s 公尺","%s m")%g.comma(v.length)+"   "+(t("雨天，路面濕滑","Rain, slippery") if rain else t("乾地","Dry"))
+		var selected_sky=forecast if v.kind=="open" else int(v.get("weather",0))
+		var weather_note=l(SKY_NAMES[selected_sky]) if selected_sky else (t("雨天，路面濕滑","Rain, slippery") if rain else t("乾地","Dry"))
+		rows[2]=l(g.C.places[ch])+"   "+t("%s 公尺","%s m")%g.comma(v.length)+"   "+weather_note
 		rows[3]=prize(v)
 	elif next.size()>3:
 		ch=int(next[3].track);rain=ch in WET
@@ -90,7 +95,7 @@ func scene(ch):
 	g.shade(Color("060b16f2"),Color("070d1a80"))
 	g.ui.move_child(g.ui.get_child(-1),0)
 const WET=[10,13,15,16,17]
-func wet(v,ch):return bool(v.get("rain",false))||ch in WET
+func wet(v,ch):return bool(v.get("rain",false))||ch in WET||int(v.get("weather",0))>0||(v.kind=="open"&&forecast>0)
 # 出發卡的底圖：每條賽道一張遊戲裡的實景。
 # 只留最近用到的三張實景
 var photos=[]
@@ -155,6 +160,7 @@ func career():
 	elif int(g.p.cursor)>=82:apex()
 	else:details(g.story_now())
 const LISTS={"special":["黑峰特別賽","Black Apex events"],"side":["人物支線","Side races"],"tech":["許岑的工單","Cen’s jobs"],"event":["每週","Weekly"],"car":["指定車款","Featured cars"]}
+const Guests=preload("res://paddock.gd")
 func up(kind):return {"special":apex,"event":races,"open":free_run,"main":route,"apex":apex}.get(kind,route)
 func listing(kind):
 	g.clear("list",kind=="special")
@@ -169,7 +175,12 @@ func listing(kind):
 	var rows=k.grid(box,2)
 	for entry in list:
 		var ok=g.p.weekly.done.has(entry.id) if kind=="event" else g.p.wins.has(entry.id)
-		k.card(rows,l(entry.title),g.goal(entry.goal,entry),details.bind(entry),k.LIME if ok else k.AQUA,t("過了","Done") if ok else "")
+		if entry.has("guest"):
+			var guest=g.C.guests[int(entry.guest)]
+			var line=k.line(rows,4)
+			k.picture(line,Guests.tile(int(guest.sheet),0),52)
+			k.card(line,"%02d   "%(int(entry.stage)+1)+l(guest.name),l(SKY_NAMES[int(entry.weather)])+" · "+g.goal(entry.goal,entry),details.bind(entry),k.LIME if ok else Color(guest.color),t("過了","Done") if ok else "")
+		else:k.card(rows,l(entry.title),g.goal(entry.goal,entry),details.bind(entry),k.LIME if ok else k.AQUA,t("過了","Done") if ok else "")
 func week_end():
 	var last=Time.get_datetime_dict_from_unix_time(int(g.ctx.clock.expiry/1000)+int(Time.get_time_zone_from_system().bias)*60)
 	return t("%d 月 %d 日 %02d:%02d ","Changes on %s %d at %02d:%02d")%[last.month if !g.lang else "Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec".split("|")[last.month-1],last.day,last.hour,last.minute]
@@ -191,12 +202,17 @@ func details(v):
 	k.frame(l(v.title),up(v.kind) if v.kind in ["main","apex"] else listing.bind(v.kind))
 	var r=k.side(.44)
 	var left=k.scroll(null,10,k.rest(r))
-	k.say(left,l(g.C.places[v.ch])+"   "+t("%d 公尺","%d m")%int(v.length)+("   "+t("雨天","Rain") if v.rain else ""),16,k.LIME)
-	k.say(left,l(v.story),16)
+	var sky=int(v.get("weather",0))
+	var climate=l(SKY_NAMES[sky]) if sky else (t("雨天","Rain") if v.rain else "")
+	k.say(left,l(g.C.places[v.ch])+"   "+t("%d 公尺","%d m")%int(v.length)+"   "+climate,16,k.LIME)
+	if v.has("guest"):Guests.encounter(g,left,v)
+	else:k.say(left,l(v.story),16)
 	k.say(left,t("目標：","Goal: ")+g.goal(v.goal,v),17,k.GOLD)
+	if v.has("guest"):k.say(left,l(v.story),14,k.HINT)
 	k.road(left,v,int(v.ch),84.)
 	var names=[]
 	for i in v.rivals:names.append(l(g.C.npc[i].name))
+	if v.has("guest"):names[0]=l(g.C.guests[int(v.guest)].name)
 	if names:k.say(left,t("對手：","Rivals: ")+(t("、",", ")).join(names),14,k.HINT)
 	if v.kind=="car"&&v.stage==0:k.say(left,t("完賽 %d / 3 次","Finishes %d / 3")%mini(3,int(g.p.wins.get(v.id,0))),14,k.AQUA)
 	var box=k.panel(r,8)
@@ -233,9 +249,10 @@ func free_run():
 	k.key(left,t("彎道特訓","Corner school"),school,"plain",15)
 	var box=k.panel(r,8)
 	k.picker(box,t("賽道 %d / %d","Track %d / %d")%[g.track+1,g.C.places.size()],l(g.C.places[g.track]),func(d):g.track=posmod(g.track+d,g.C.places.size());free_run(),16)
-	k.road(box,v,g.track,84.)
+	k.picker(box,l(SKY_HINTS[forecast]),l(SKY_NAMES[forecast]),func(d):forecast=posmod(forecast+d,SKY_NAMES.size());free_run(),16)
+	if r.size.y>=285.:k.road(box,v,g.track,minf(84.,r.size.y-236.))
 	k.space(box)
-	k.say(box,g.ride_note(v),13,k.HINT,1)
+	if r.size.y>=236.:k.say(box,g.ride_note(v),13,k.HINT,1)
 	k.key(box,t("出賽","Race"),go.bind(false),"main",20,58)
 func school():
 	g.clear("school")
@@ -432,6 +449,9 @@ func results(z,keep_upgrade_fx=false):
 		defeat_after_pi=int(g.ctx.setup.pi)
 		defeat_note=""
 	g.clear("results",g.m.kind in ["apex","special"])
+	if z.ok&&g.highlight.ready(g):
+		podium_finish(z,keep_upgrade_fx)
+		return
 	scene(g.track if g.m.kind=="open" else int(g.m.ch))
 	k.frame(l(g.m.title),null,-1)
 	var is_defeat=!z.ok&&!(g.training&&g.drill)
@@ -446,12 +466,17 @@ func results(z,keep_upgrade_fx=false):
 	if beat:k.lit_icon(podium,flag,38 if is_defeat else 52,accent,beat,.06)
 	else:k.picture(podium,flag,38)
 	var rank=k.say(podium,g.placing(z.place),36 if is_defeat else 44,accent,0,true)
+	if g.highlight.ready(g):
+		var replay_button=k.key(podium,t("看重播","Replay"),g.highlight.play.bind(g),"on",15)
+		replay_button.size_flags_horizontal=Control.SIZE_FILL
+		replay_button.custom_minimum_size.x=84.
 	var outcome=k.say(left,t("過關了","Cleared") if z.ok else why(z),16 if is_defeat else 18,k.WHITE if z.ok else k.GOLD)
 	var times=k.say(left,t("%.2f 秒   甩尾 %d 公尺   碰撞 %d 次","%.2f s   Drift %d m   Hits %d")%[z.time,z.drift,z.hits],14 if is_defeat else 15)
 	var got=g.gained
 	var gold_line=t("+%s 金幣","+%s credits")%g.comma(z.gold)+("  "+t("（雙倍加強）","(2x boost)") if bool(z.get("boosted",false)) else "")
 	if got.get("metal",0)>0:gold_line+="   "+t("+%d 份材料","+%d materials")%got.metal
 	var payout=k.say(left,gold_line,15 if is_defeat else 16,k.GOLD)
+	if g.m.has("guest"):Guests.encounter(g,left,g.m,z)
 	if beat:
 		# 名次和獎勵全程顯示實際數字。操作升級卡重畫本頁時不重播入帳聲。
 		k.illuminate(beat,rank,0.,.12)
@@ -557,6 +582,57 @@ func results(z,keep_upgrade_fx=false):
 	if got.get("cars",[]).size():k.key(low,t("開這台","Drive it"),func():g.act({"op":"drive","id":got.cars[0]},g.garage))
 	k.key(low,t("升級配件","Upgrade"),g.yard.tuning)
 	k.key(low,t("回首頁","Home"),g.home)
+func podium_finish(z,returning):
+	# Show the real finish, with the player's wrap, kit and weather intact.
+	for n in g.ui.get_children():
+		if n is TextureRect:n.visible=false
+	g.highlight.settle(g,.265)
+	g.shade(Color("040c1b19"),Color("081020ab"))
+	k.frame(l(g.m.title),null,-1)
+	var r=k.side(.47,290.)
+	var view=k.rest(r)
+	var win=int(z.place)==1
+	var accent=k.GOLD if win else k.LIME
+	var header=k.panel(Rect2(view.position,Vector2(view.size.x,65)),1,Color("071120de"),Color.TRANSPARENT,6)
+	var line=k.line(header,6)
+	var beat=header.create_tween().set_parallel() if !returning else null
+	if beat:k.lit_icon(line,k.art("icon_races_on"),44,accent,beat,.04)
+	else:k.picture(line,k.art("icon_races_on"),44)
+	var rank=k.say(line,g.placing(z.place),32,accent,0,true)
+	var watch=k.key(line,t("看重播","Replay"),g.highlight.play.bind(g),"on",15,48)
+	watch.size_flags_horizontal=Control.SIZE_FILL
+	watch.custom_minimum_size.x=94.
+	var strip=k.panel(Rect2(view.position.x,view.end.y-45.,view.size.x,45.),0,Color("061124e6"),Color.TRANSPARENT,7)
+	k.say(strip,t("%.2f 秒   甩尾 %d 公尺   碰撞 %d 次","%.2f s   Drift %d m   Hits %d")%[z.time,z.drift,z.hits],14,k.WHITE,1)
+	var box=k.panel(r,6,Color("081326f2"),Color.TRANSPARENT,10)
+	var info=k.scroll(box,5)
+	var prize=k.say(info,t("奪冠","VICTORY") if win else t("達成目標","OBJECTIVE MET"),22,accent,0,true)
+	var got=g.gained
+	var money="+"+g.credits(z.gold)
+	if z.get("boosted",false):money+=t("（已加倍）"," (boost included)")
+	if got.get("metal",0)>0:money+=t("    材料 +%d","    Materials +%d")%int(got.metal)
+	var payout=k.say(info,money,15,k.WHITE)
+	var extras=rewards(got)
+	for id in got.get("cars",[]):extras.append(t("新車 ","New car ")+g.namecar(id))
+	if extras:k.say(info,t("、",", ").join(extras),13,k.AQUA)
+	if g.m.has("guest"):Guests.encounter(g,info,g.m,z)
+	if beat:
+		k.illuminate(beat,rank,0.,.12)
+		k.illuminate(beat,prize,.11)
+		k.illuminate(beat,payout,.23,.2)
+		beat.tween_callback(g.sound.play.bind("coin",-6.)).set_delay(.34)
+		if got.get("cars",[]):beat.tween_callback(g.sound.play.bind("unlock",-7.)).set_delay(.64)
+	var next=follow_up()
+	var action=k.line(box)
+	if next:k.key(action,t("下一場","Next race"),next[2],"main",18,51)
+	k.key(action,t("再跑一次","Again"),g.again,"plain" if next else "main",16,51)
+	var nav=k.line(box)
+	if got.get("cars",[]):k.key(nav,t("開這台","Drive it"),func():g.act({"op":"drive","id":got.cars[0]},g.garage),"gold",13)
+	elif g.m.kind=="open":k.key(nav,t("換賽道","Track"),free_run,"plain",14)
+	elif g.m.kind=="event":k.key(nav,t("每週賽事","Weekly"),listing.bind("event"),"plain",14)
+	k.key(nav,t("升級配件","Upgrade"),g.yard.tuning,"plain",14)
+	k.key(nav,t("回首頁","Home"),g.home,"plain",14)
+
 # 這場拿到的券和配件，車另外寫。
 func rewards(got):
 	var out=[]
@@ -570,7 +646,7 @@ func follow_up():
 	if g.m.kind=="open":return []
 	if g.m.kind in ["side","tech","event","car"]:
 		for v in g.C.missions:
-			if v.kind==g.m.kind&&g.ctx.allowed.has(v.id)&&!(g.p.weekly.done.has(v.id) if v.kind=="event" else g.p.wins.has(v.id))&&(v.kind!="car"||v.car==g.p.car):return [l(LISTS[v.kind]),l(v.title),g.go_race.bind(v)]
+			if v.kind==g.m.kind&&g.ctx.allowed.has(v.id)&&!(g.p.weekly.done.has(v.id) if v.kind=="event" else g.p.wins.has(v.id))&&(v.kind!="car"||v.car==g.p.car):return [l(LISTS[v.kind]),l(v.title),details.bind(v) if v.kind=="event" else g.go_race.bind(v)]
 	return g.next_up()
 
 # ---- 詢問 ----
@@ -740,9 +816,9 @@ func privacy():
 	var box=k.scroll(null,10,k.body)
 	k.say(box,t("車庫、進度和設定只存在這台手機，不用登入，也不會傳給我們。只有你自己按下看廣告時才會連線，由 Google AdMob 使用裝置識別碼、概略位置、互動與診斷資料提供非個人化廣告。獎勵無法轉讓或兌現。到設定選「刪除玩家資料」，或移除 App，就會清掉全部紀錄。","Your garage, progress and settings stay on this phone. There is no sign-in and nothing is sent to us. The game connects only when you choose to watch an ad. Google AdMob then uses device identifiers, approximate location, interactions and diagnostics to serve non-personalized ads. Rewards have no cash value. Delete everything from Settings, or by removing the app."),16)
 	var two=k.grid(box,2)
-	k.key(two,t("完整隱私權政策","Full privacy policy"),func():OS.shell_open(g.site+"/privacy"))
+	k.key(two,t("完整隱私權政策","Full privacy policy"),func():if DisplayServer.get_name()!="headless":OS.shell_open(g.site+"/privacy"))
 	k.key(two,t("廣告隱私選項","Ad privacy options"),func():g.native({"op":"privacy"}))
-	k.key(two,t("回報不當廣告","Report an ad"),func():OS.shell_open(g.site+"/support"))
+	k.key(two,t("回報不當廣告","Report an ad"),func():if DisplayServer.get_name()!="headless":OS.shell_open(g.site+"/support"))
 func journal():
 	g.clear("journal")
 	k.frame(t("車手紀錄","Driver record"),settings)

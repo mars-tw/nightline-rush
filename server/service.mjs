@@ -21,6 +21,8 @@ export function start(p,a,c,now,ranked=false,newKey=()=>crypto.randomUUID()){
  const track=m.kind==='open'&&Number.isInteger(a.track)&&a.track>=0&&a.track<C.places.length?a.track:m.ch
  const spec=setup(p,ranked,loan)
  spec.cornerAssist=a.cornerAssist!==false
+ // Only the four solo free-run modes allow the client to choose a weather front.
+ if(!ranked&&a.motion===3&&['play0','play3','play4','play5'].includes(m.id)&&[1,2,3].includes(a.forecast))spec.forecast=a.forecast
  if(!loan&&p.nextBoost>0)spec.nextBoost=true
  // Existing online queues keep their negotiated physics until every peer has upgraded.
  if(a.handling===20&&a.motion===3&&!['play1','play2','play3'].includes(m.id))spec.handling=20
@@ -31,7 +33,7 @@ export function start(p,a,c,now,ranked=false,newKey=()=>crypto.randomUUID()){
   if(a.chronicle===1){
    if(a.hull===1){
     spec.hull=1
-    if(!loan&&p.films?.[p.car])spec.film=p.films[p.car]
+    if(!loan)spec.film=p.films?.[p.car]??(p.wraps?.includes(0)?0:5)
    }
    // Main-story tuning is a property of the mission, never the player's inventory.
    const level=m.kind==='main'?Math.floor((m.order-1)/20):m.kind==='apex'?Math.min(3,Math.floor(m.stage/3)):null

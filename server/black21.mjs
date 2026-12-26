@@ -83,7 +83,8 @@ export function act21(p,a,c,now,key,setup){
   const custom=real&&p.cars.includes(car)?setup({...p,car}):null
   const v=custom?custom.stats:ref.stats
   const stats=v.map(n=>Math.round(90+clamp((n-78)*.24,-8,10)))
-  return {id:car,pi:real&&mode!=='relay'?Math.max(pi,custom.pi):pi,stats,kit:mode==='restore'?[0,j>=5?2:0,j>=7?3:0,j>=4?2:0,j===9?3:0]:p.bodykits[car]||ref.kit||[0,0,0,0,0],film:p.films?.[car]||0,finish21:d.finishes?.[car]||0,...(p.paint[car]?{paint:p.paint[car].sets[p.paint[car].active]}:{})}
+  const film=custom?(p.films?.[car]??(p.wraps?.includes(0)?0:5)):0
+  return {id:car,pi:real&&mode!=='relay'?Math.max(pi,custom.pi):pi,stats,kit:mode==='restore'?[0,j>=5?2:0,j>=7?3:0,j>=4?2:0,j===9?3:0]:p.bodykits[car]||ref.kit||[0,0,0,0,0],film,finish21:d.finishes?.[car]||0,...(p.paint[car]?{paint:p.paint[car].sets[p.paint[car].active]}:{})}
  }
  const focus=ch===7?[10,11,12,13,14,10,11,13,14,15][j]:ch*2+(j%2)
  const grade=elite?1:0

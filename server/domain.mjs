@@ -65,7 +65,7 @@ export function refresh(p,c){
   p.wraps=legacy?[0,1,2,3,4,5]:B.basicWraps.slice()
  }
  for(const f of Object.values(p.films||{}))if(Number.isInteger(f)&&f>=0&&f<=5&&!p.wraps.includes(f))p.wraps.push(f)
- p.shards??=0;p.decalPity??=0
+ p.shards??=0;p.decalPity??=0;p.commonRun??=0
  p.cosmetics27??={owned:[],mini:'',plate:'',horn:'',nitroColor:'',founder:false}
  p.cosmetics27.owned??=[]
  p.totalDrift??=0;p.winStreak??=0;p.bestStreak??=0;p.totalWeekly??=0
@@ -84,6 +84,10 @@ export function refresh(p,c){
  if(p.ink>0)p.metal+=Math.floor(p.ink)
  delete p.ink
 }
+function validKit(kit){
+ const limits=kit?.length===5?C.league.legacySlots:C.league.slots
+ return Array.isArray(kit)&&kit.length===limits.length&&limits.every((n,i)=>Number.isInteger(kit[i])&&kit[i]>=0&&kit[i]<n)
+}
 export function restore(text){
  let p
  try{p=JSON.parse(text)}catch{throw Error('backup')}
@@ -95,8 +99,10 @@ export function restore(text){
  ok(Array.isArray(p.parts)&&p.parts.length<20000&&p.parts.every(z=>plain(z)&&whole(z.id)&&whole(z.t,5)&&whole(z.slot,8)&&whole(z.level,10)&&z.level>0&&(z.locked===undefined||typeof z.locked==='boolean')&&Array.isArray(z.mods)&&z.mods.length<=3&&z.mods.every(m=>Array.isArray(m)&&whole(m[0],6)&&whole(m[1],10)))&&new Set(p.parts.map(z=>z.id)).size===p.parts.length&&p.parts.every(z=>z.id<=p.serial))
  ok([p.wins,p.bests,p.equip,p.paint,p.ads,p.daily,p.weekly,p.season].every(plain)&&Object.entries(p.wins).every(([id,n])=>Object.hasOwn(byId,id)&&whole(n)))
  ok([p.decals,p.endings,p.badges,p.grants].every(Array.isArray)&&p.decals.every(id=>Object.hasOwn(C.decals,id)))
+ if(p.bodykits!==undefined)ok(plain(p.bodykits)&&Object.entries(p.bodykits).every(([id,kit])=>Object.hasOwn(C.cars,id)&&validKit(kit)))
  if(p.shards!==undefined)ok(whole(p.shards,1e7))
  if(p.decalPity!==undefined)ok(whole(p.decalPity,GD.legendaryPity))
+ if(p.commonRun!==undefined)ok(whole(p.commonRun,9))
  if(p.ssTickets!==undefined)ok(whole(p.ssTickets,1000))
  if(p.nextBoost!==undefined)ok(whole(p.nextBoost,20))
  if(p.redeemed!==undefined)ok(Array.isArray(p.redeemed)&&p.redeemed.every(x=>typeof x==='string'&&x.length<=32))
@@ -151,13 +157,15 @@ export function setup(p,ranked=false,loan=0,carOverride=null){
  // Part set bonus (4+ or 6+ equipped parts from the same series)
  const maxSameSrc=Math.max(0,...Object.values(srcCounts))
  const partSetPct=maxSameSrc>=6?B.partSet6Pct:maxSameSrc>=4?B.partSet4Pct:0
- // Bodykit hardware bonuses (wheels, wing, aero) + set bonus
+ // Keep the original three-part set intact. Extra hardware has its own stat direction.
  const kit=p.bodykits?.[carId]||car.kit||[0,0,0,0,0]
  const kitPctByStat=[0,0,0,0,0,0]
  let kitPct=0
  kitPct+=addBonus(kitPctByStat,B.wheel[kit[1]||0])
  kitPct+=addBonus(kitPctByStat,B.wing[kit[2]||0])
  kitPct+=addBonus(kitPctByStat,B.aero[kit[3]||0])
+ kitPct+=addBonus(kitPctByStat,B.exhaust[kit[5]||0])
+ kitPct+=addBonus(kitPctByStat,B.hood[kit[6]||0])
  let kitSetPct=0
  if(kit[1]>0&&kit[2]>0&&kit[3]>0){
   const matched=(kit[1]===kit[2]&&(kit[3]===kit[1]||(kit[1]===3&&kit[3]===2)))
@@ -278,18 +286,18 @@ export function draw(p,a,c,r=rand){
   p.wallet[slot]-=n
   p.decalPity??=0;p.shards??=0;p.cosmetics27??={owned:[],mini:'',plate:'',horn:'',nitroColor:'',founder:false}
   const results=[]
-  let gotRarePlus=false
+  p.commonRun??=0
   for(let i=0;i<n;i++){
    p.decalPity++
    let rarity
    if(p.decalPity>=GD.legendaryPity){
     rarity=3
-   }else if(n===10&&i===9&&!gotRarePlus){
+   }else if(p.commonRun>=9){
     rarity=1+weighted(r,GD.rates.slice(1))
    }else{
     rarity=weighted(r,GD.rates)
    }
-   if(rarity>=1)gotRarePlus=true
+   p.commonRun=rarity===0?p.commonRun+1:0
    if(rarity===3)p.decalPity=0
    if(rarity===0){
     const item=take(GD.common,r)
@@ -478,7 +486,7 @@ export function apply(p,a,c,now,r=rand){
  case 'draw':return draw(p,a,c,r)
  case 'bodykit':{
   guard(owned(p,a.id)&&Object.hasOwn(C.cars,a.id),'car')
-  guard(Array.isArray(a.kit)&&a.kit.length===C.league.slots.length&&C.league.slots.every((n,i)=>Number.isInteger(a.kit[i])&&a.kit[i]>=0&&a.kit[i]<n))
+  guard(validKit(a.kit))
   if(a.film!==undefined){
    guard(Number.isInteger(a.film)&&a.film>=0&&a.film<=5)
    const allowedWrap=B.basicWraps.includes(a.film)||(p.wraps||[]).includes(a.film)||p.films?.[a.id]===a.film||p.gm

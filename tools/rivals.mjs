@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 import {design} from '../server/arcade.mjs'
 
-// Body, wheels, wing, floor, stripes. The same parts fit every chassis.
+// Positions 0..4 stay compatible with the original five-slot presets.
 export function rivals(places,missions,cars,npc){
  const palette=['','fc421e','0bcfb9','377cff','ecf5ff','ffb31d','b64cff','27293a','c5144c','96e531']
  const trims=['f5f9ff','151e32','092552','ffc052','e43448','273248','59eaff','fed15a','ffd9a8','102022']
@@ -37,5 +37,5 @@ export function rivals(places,missions,cars,npc){
     requires:stage?a.ids[0]:null,prize:stage?a.car:null})
   }
  })
- return {palette,trims,classes,slots:[palette.length,4,4,3,4]}
+ return {palette,trims,classes,slots:[palette.length,7,7,7,4,7,7],legacySlots:[palette.length,4,4,3,4]}
 }

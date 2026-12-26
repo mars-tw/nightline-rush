@@ -8,6 +8,7 @@ uniform vec2 driver;
 uniform vec4 traffic[5];
 uniform vec3 accent : source_color = vec3(.2,.93,1.);
 uniform float wet=0.;
+uniform float powder=0.;
 uniform float subway=0.;
 uniform float brake=0.;
 uniform float gas=0.;
@@ -123,6 +124,15 @@ void fragment(){
   float back=-dl.y-2.35;
   float pair=exp(-abs(abs(dl.x)-.50)*5.2);
   tar+=vec3(1.,.035,.02)*pair*smoothstep(-.25,.15,back)*exp(-max(0.,back)*.62)*damp*(.16+.34*brake)*mix(speck,1.,.35);
+ }
+ if(powder>0.){
+  // Wind-packed snow builds on the verge. The asphalt and painted lane stay visible in the wheel paths.
+  vec2 drift_uv=1.-abs(mod(st*vec2(.26,.146),2.)-1.);
+  vec3 frost=texture(atlas,drift_uv*.48+vec2(.01,.51)).rgb*vec3(.54,.68,.83);
+  float crest=smoothstep(2.9,6.75,w+1.14*freq+patches*.72);
+  float ridges=smoothstep(.22,.85,abs(mod(w+.62,2.21)-1.105)+scratches*.13);
+  float settled=mix(.17*ridges,.83,crest)*powder*(1.-inside)*(1.-stripe*.85);
+  tar=mix(tar,frost*(.72+grain*.31),settled);
  }
  ALBEDO=mix(tar,haze,fog*.86);
 }

@@ -98,5 +98,7 @@ for(const k of ['cars','decals']){
  for(const id of ids)assert.equal(spec.styles[k][id],hash(JSON.stringify(catalog[k][id])),'Update the editable source and manifest for '+id)
 }
 assert.equal(hash(local('tools/catalog.mjs')),spec.styles.sourceSha256)
+assert.equal(spec.styles.paddock.source,'tools/paddock.mjs')
+assert.equal(hash(local(spec.styles.paddock.source)),spec.styles.paddock.sha256)
 console.log('Verified editable sources:',listed.size,'files,',Object.keys(catalog.cars).length,'cars,',Object.keys(catalog.decals).length,'decals')
 

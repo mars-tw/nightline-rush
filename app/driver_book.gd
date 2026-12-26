@@ -114,6 +114,7 @@ func results():
 	if up:step+=1
 	g.clear("chapter_end",person==15)
 	show_build(r,forms[step])
+	if z.ok&&!g.replaying&&z.get("unlock","")==r.key:g.roster.arrive(r.key)
 	k.frame(label(g.m.title),null,-1)
 	var at=k.side(.52,310.)
 	k.aim(k.rest(at),.31)

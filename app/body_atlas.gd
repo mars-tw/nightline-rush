@@ -10,6 +10,8 @@ var view=0
 var groups=[]
 var last_id=""
 var mode_inspect=false
+var mode_story=true
+const Stories=preload("res://car_stories.gd")
 var roster_state={"filter":0,"drawer":"","selected":"","scroll":0}
 const CATEGORIES=[["legend"],["standard"],["rookie","story","rival","apex"],["weekly"],["season","tour","signature","black21"]]
 const ANGLES=[-.88,0.,.95,PI*.5]
@@ -20,6 +22,8 @@ func t(zh,en):return game.tr2(zh,en)
 func open(g,initial=""):
 	game=g
 	mode_inspect=false
+	mode_story=true
+	last_id=""
 	close_view=0
 	colour=0;lights=false
 	roster_state.drawer=""
@@ -32,6 +36,9 @@ func open(g,initial=""):
 			index=ids.find(initial)
 	if !initial.is_empty()&&g.C.cars.has(initial):
 		roster_state.selected=initial
+		if !g.roster.query(int(roster_state.filter)).has(initial):
+			roster_state.filter=0
+			roster_state.scroll=0
 	elif str(roster_state.selected).is_empty()||!g.C.cars.has(str(roster_state.selected)):
 		roster_state.selected=str(g.p.get("car","c01"))
 	draw()
@@ -123,12 +130,13 @@ func choose():
 	else:
 		game.yard.car_page()
 
-func draw():
+func draw(restart=false):
 	var g=game
 	var id=str(roster_state.selected)
 	if id.is_empty()||!g.C.cars.has(id):
 		id=str(g.p.get("car","c01"))
 		roster_state.selected=id
+	var changed=last_id!=id||restart
 	last_id=id
 	var car=g.C.cars[id].duplicate(true)
 	var plan=car.shell
@@ -139,6 +147,7 @@ func draw():
 	if mode_inspect:
 		draw_inspect(g,id,car,plan)
 		return
+	if changed:g.roster.arrive(id)
 	g.shade(Color("0a0e1800"),Color("090e1bd0"))
 	var k=g.kit
 	var owned_count=g.p.cars.size()
@@ -159,15 +168,69 @@ func draw():
 		word.add_theme_constant_override("outline_size",4)
 	var row=k.line(k.column(Rect2(free.position.x,free.end.y-50.,free.size.x,50.),0),8)
 	var btn_sz=13 if free.size.x<300. else 14
+	k.key(row,t("車款清單","Cars") if mode_story else t("故事與特性","Profile"),toggle_story,"on",btn_sz,48)
 	k.key(row,t("細節鑑賞","Inspect"),func():mode_inspect=true;close_view=0;draw(),"plain",btn_sz,48)
 	if held:
-		k.key(row,t("開這台","Drive") if id!=g.p.car else t("去車庫","In garage"),choose,"main",btn_sz,48)
+		k.key(row,t("開這台","Drive") if id!=g.p.car else t("去車庫","Garage"),choose,"main",btn_sz,48)
 	elif car.source=="legend":
-		k.key(row,t("去列傳","Story"),g.book.select.bind(int(car.owner)),"gold",btn_sz,48)
+		k.key(row,t("去列傳","Drivers"),g.book.select.bind(int(car.owner)),"gold",btn_sz,48)
+	if mode_story:
+		draw_story(r,car)
+		return
 	g.roster.build_panel(r,roster_state,func(card_id):
 		roster_state.selected=card_id
-		draw()
+		mode_story=true
+		draw(true)
 	,draw)
+
+func toggle_story():
+	mode_story=!mode_story
+	roster_state.drawer=""
+	draw()
+
+func draw_story(rect,car):
+	var g=game
+	var k=g.kit
+	var legend=car.source=="legend"
+	var accent=k.GOLD if legend else k.AQUA
+	var box=k.panel(rect,6,k.DEEP,Color(accent,.45),10)
+	var v=k.scroll(box,5)
+	var number=g.C.cars.keys().find(car.id)+1
+	var header=k.line(v,6)
+	k.tag(header,"#%03d"%number,17,accent,0,true)
+	k.say(header,(t("傳說   ","Legend   ") if legend else "")+g.l(car.livery.name),16,accent)
+	k.say(v,g.l(Stories.TALES[car.id]),15,k.WHITE)
+	k.say(v,g.l(car.shell.name)+t("   軸距 %d 公分","   Wheelbase %d cm")%int(car.shell.base),13,k.HINT)
+	# 同級名次與改裝後分數在左側。這裡依原廠六項數值算強項，尚未取得的車也能比較。
+	var best=car.stats.max()
+	var strongest=[]
+	var labels=[]
+	for i in car.stats.size():
+		if car.stats[i]!=best:continue
+		strongest.append(i)
+		labels.append(g.yard.stat_name(i))
+	var tips=[
+		t("早點把車身擺正，留足直線拉到極速。","Straighten up early and leave room to reach top speed."),
+		t("進彎前先減速，把加速留給出口。","Brake before the turn. Use that acceleration on exit."),
+		t("連續彎用小幅度轉向，提早瞄準下一個彎心。","Use small steering inputs and pick out the next apex early."),
+		t("濕地先收油，等輪胎抓穩再加速。","Ease off in the wet and let the tyres bite before accelerating."),
+		t("長彎用甩尾蓄力，出彎前記得回正。","Charge with a drift on a long bend. Straighten up before the exit."),
+		t("留一格氮氣，等車頭對正出口再噴。","Save a nitro charge until the nose points down the exit."),
+	]
+	var traits=t("原廠強項   ","Stock strengths   ")+t("、",", ").join(labels)
+	var tip=tips[strongest[0]]
+	if strongest.size()==6:
+		traits=t("原廠特性   六項均衡","Stock profile   Balanced")
+		tip=t("試著先煞車再入彎，比比看哪條線出彎最快。","Brake before turn-in and compare your exit speeds on different lines.")
+	k.say(v,traits,14,k.LIME)
+	k.say(v,tip,14,k.WHITE)
+	var grid=k.grid(v,3,4)
+	for i in car.stats.size():
+		k.say(grid,g.yard.stat_name(i)+" %d"%int(car.stats[i]),13,k.LIME if i in strongest else k.HINT)
+	var row=k.line(box,6)
+	k.key(row,t("上一台","Prev"),cycle.bind(-1),"plain",14)
+	if legend:k.key(row,t("重播登場","Replay"),draw.bind(true),"gold",14)
+	k.key(row,t("下一台","Next"),cycle.bind(1),"plain",14)
 
 func draw_inspect(g,id,car,plan):
 	if lights:

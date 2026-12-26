@@ -9,6 +9,7 @@ const digest=name=>{if(!/^(app|tools|skins)\/[a-zA-Z0-9_.\/-]+$/.test(name)||nam
 for(const a of spec.files){a.sha256=digest(a.path);a.sourceSha256=digest(a.source)}
 spec.coachwork.sourceSha256=digest(spec.coachwork.source)
 spec.styles.sourceSha256=digest(spec.styles.source)
+spec.styles.paddock.sha256=digest(spec.styles.paddock.source)
 for(const k of ['cars','decals'])spec.styles[k]=Object.fromEntries(Object.entries(catalog[k]).map(([id,v])=>[id,hash(JSON.stringify(v))]))
 writeFileSync('skins/manifest.json',JSON.stringify(spec,null,2)+'\n')
 

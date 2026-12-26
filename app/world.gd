@@ -56,6 +56,7 @@ func _ready():
 	add_child(edge)
 
 func clear():
+	camera.environment.fog_enabled=false
 	if car_root:
 		remove_child(car_root)
 		car_root.queue_free()
@@ -149,10 +150,10 @@ func shadow(root,r,length,offset,opacity):
 
 const Coach=preload("res://motors/coach.gd")
 func build_car(c:Dictionary,high=false,paint={},fit=[],number=-1):
-	var chosen=fit if fit is Array&&fit.size()==5 else c.get("kit",[0,0,0,0,0])
+	var chosen=fit if fit is Array&&fit.size() in [5,7] else c.get("kit",[])
 	var mods=[]
-	for i in 5:
-		mods.append(clampi(int(chosen[i]),0,int(library.league.slots[i])-1))
+	for i in library.league.slots.size():
+		mods.append(clampi(int(chosen[i]),0,int(library.league.slots[i])-1) if i<chosen.size() else 0)
 	c=c.duplicate()
 	c.fit=mods
 	if number>=0:c.number=number
@@ -182,19 +183,29 @@ func build_car(c:Dictionary,high=false,paint={},fit=[],number=-1):
 	if !is_garage&&!ride:
 		shadow(root,c.shell.width*.0148,c.shell.length*.0125,.015,.65)
 		if high:shadow(root,c.shell.width*.0113,c.shell.length*.0103,.023,.81)
-	if !paint.is_empty()&&!c.get("clay",false)&&!c.get("primer",false):
+	var guest=int(c.get("guest",-1))
+	if guest>=0:
+		apply_wrap(root,c,int(library.guests[guest].sheet),1.)
+	elif !paint.is_empty()&&!c.get("clay",false)&&!c.get("primer",false):
 		var v=library.decals.get(paint.decal,{})
-		if v:
+		if v.get("fullWrap",false):
+			apply_wrap(root,c,int(v.sheet),float(paint.alpha))
+		elif v:
 			var area=int(paint.position)
 			var mat=root.get_meta("moving_paint")
 			var anchor:Vector3=[mounts.Bonnet,mounts.Door,mounts.Canopy,mounts.Trunk][area]
 			anchor+=Vector3(0,0,paint.x*c.shell.base*.00175) if area==1 else Vector3(paint.x*c.shell.width*.00147,0,0)
 			var rad=deg_to_rad(paint.angle)
 			var size=[.76,.56,.66,.36][area]*paint.scale
-			mat.set_shader_parameter("badge_map",ART)
+			if v.has("sheet"):
+				mat.set_shader_parameter("badge_map",Prints.sheet(int(v.sheet)))
+				mat.set_shader_parameter("badge_grid",Vector2(3.,2.))
+				mat.set_shader_parameter("badge_tile",Vector4(int(v.tile)%3,int(v.tile)/3,paint.alpha,c.shell.belt*.01))
+			else:
+				mat.set_shader_parameter("badge_map",ART)
+				mat.set_shader_parameter("badge_tile",Vector4(int(v.theme)%4,floorf(float(v.theme)/4.),paint.alpha,c.shell.belt*.01))
 			mat.set_shader_parameter("badge_center",Vector4(anchor.x,anchor.y,anchor.z,float(area+1)))
 			mat.set_shader_parameter("badge_layout",Vector4(cos(rad),sin(rad),(-1. if paint.mirror else 1.)/size,1.21/size))
-			mat.set_shader_parameter("badge_tile",Vector4(int(v.theme)%4,floorf(float(v.theme)/4.),paint.alpha,c.shell.belt*.01))
 			mat.set_shader_parameter("badge_tint",Color.WHITE.lerp(Color(v.color),.05*v.shape))
 	if !is_garage&&ride:
 		var shell=Node3D.new()
@@ -208,6 +219,21 @@ func build_car(c:Dictionary,high=false,paint={},fit=[],number=-1):
 		root.add_child(shell)
 		root.set_meta("dimensions",root.scale)
 	return root
+
+const Prints=preload("res://paddock.gd")
+func apply_wrap(root,c,index,opacity):
+	var plan=c.shell
+	var ink=Prints.sheet(index)
+	var paint=root.get_meta("moving_paint")
+	var surfaces=[paint]
+	if root.has_meta("tail_coat")&&root.get_meta("tail_coat").shader.resource_path!="res://motors/trim29.gdshader":
+		surfaces.append(root.get_meta("tail_coat"))
+	for finish in surfaces:
+		finish.set_shader_parameter("badge_map",ink)
+		finish.set_shader_parameter("badge_center",Vector4(0.,0.,0.,5.))
+		finish.set_shader_parameter("badge_tile",Vector4(2.,1.,opacity,plan.belt*.01))
+		finish.set_shader_parameter("panels",Vector4(plan.width*.005,plan.belt*.01,plan.base*.005,plan.hood*.01))
+		finish.set_shader_parameter("ink_settings",Vector4(0.,0.,plan.fore*.01,plan.aft*.01))
 
 func garage(c,paint={},zoom=false,fit=[],wrap_id=0):
 	c=c.duplicate()
@@ -456,6 +482,7 @@ func build_track():
 # 車頂名牌。模擬端給的 alias 是代號，畫面上改放車手的名字。
 func racer(info,i):
 	var pick=1 if english else 0
+	if info.has("guest"):return str(library.guests[int(info.guest)].name[pick])
 	if info.get("police",false):return ["警車 %d","Police %d"][pick]%i
 	if !info.has("npc"):return ["玩家 %d","Player %d"][pick]%(i+1)
 	var who=str(library.npc[int(info.npc)].name[pick])
@@ -477,6 +504,7 @@ func race(data):
 	for i in data.grid.size():
 		var info=data.grid[i]
 		var entry=library.cars[info.id].duplicate()
+		if info.has("guest"):entry.guest=info.guest
 		entry.film=info.get("film",0)
 		if info.has("finish21"):entry.finish21=info.finish21
 		if info.get("police",false):entry.mark="PATROL";entry.film=5

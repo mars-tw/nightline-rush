@@ -20,7 +20,9 @@ const FILTERS=[
 	["t2","A 級","Class A"],
 	["t1","B 級","Class B"],
 	["t0","C 級","Class C"],
+	["legend","傳說車","Legends"],
 ]
+const Arrival=preload("res://legend_arrival.gd")
 
 var g
 var k
@@ -36,6 +38,11 @@ func init(game):
 
 func t(zh,en):return g.tr2(zh,en)
 func l(v):return g.l(v)
+
+func arrive(id):
+	if g.C.cars[id].source!="legend":return false
+	Arrival.play(g,g.C.cars[id])
+	return true
 
 # 用遊戲現有的性能分數計算每台車在同等級中的名次（標準競賽排名，不編數字）。
 func build_ranks():
@@ -135,6 +142,7 @@ func query(flt:int)->Array:
 			5:if int(c.tier)!=2:continue
 			6:if int(c.tier)!=1:continue
 			7:if int(c.tier)!=0:continue
+			8:if c.source!="legend":continue
 		out.append(id)
 	out.sort_custom(func(a,b):
 		var ca=g.C.cars[a];var cb=g.C.cars[b]

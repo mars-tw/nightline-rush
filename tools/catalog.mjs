@@ -113,9 +113,16 @@ const bonuses={
   {stat:-1,pct:0},{stat:0,pct:0.010},{stat:3,pct:0.010},{stat:2,pct:0.010},{stat:1,pct:0.010},
   {stat:5,pct:0.010},{stat:4,pct:0.010},{stat:0,pct:0.006,stat2:2,pct2:0.006},{stat:1,pct:0.006,stat2:5,pct2:0.006},{stat:4,pct:0.006,stat2:3,pct2:0.006}
  ],
- wheel:[{stat:-1,pct:0},{stat:1,pct:0.010},{stat:2,pct:0.010},{stat:3,pct:0.010}],
- wing:[{stat:-1,pct:0},{stat:4,pct:0.010},{stat:3,pct:0.012},{stat:0,pct:0.008,stat2:3,pct2:0.008}],
- aero:[{stat:-1,pct:0},{stat:2,pct:0.010},{stat:0,pct:0.010,stat2:1,pct2:0.005}],
+ wheel:[{stat:-1,pct:0},{stat:1,pct:0.010},{stat:2,pct:0.010},{stat:3,pct:0.010},
+  {stat:0,pct:0.010},{stat:4,pct:0.010},{stat:1,pct:0.005,stat2:3,pct2:0.005}],
+ wing:[{stat:-1,pct:0},{stat:4,pct:0.010},{stat:3,pct:0.012},{stat:0,pct:0.008,stat2:3,pct2:0.008},
+  {stat:0,pct:0.014},{stat:2,pct:0.008,stat2:4,pct2:0.008},{stat:3,pct:0.010,stat2:2,pct2:0.006}],
+ aero:[{stat:-1,pct:0},{stat:2,pct:0.010},{stat:0,pct:0.010,stat2:1,pct2:0.005},
+  {stat:3,pct:0.015},{stat:0,pct:0.015},{stat:4,pct:0.010,stat2:2,pct2:0.005},{stat:3,pct:0.010,stat2:0,pct2:0.005}],
+ exhaust:[{stat:-1,pct:0},{stat:1,pct:0.010},{stat:0,pct:0.010},{stat:5,pct:0.010},
+  {stat:0,pct:0.005,stat2:1,pct2:0.005},{stat:1,pct:0.005,stat2:4,pct2:0.005},{stat:1,pct:0.005,stat2:5,pct2:0.005}],
+ hood:[{stat:-1,pct:0},{stat:1,pct:0.010},{stat:3,pct:0.010},{stat:2,pct:0.010},
+  {stat:0,pct:0.010},{stat:4,pct:0.010},{stat:0,pct:0.005,stat2:5,pct2:0.005}],
  stripe:[{stat:-1,pct:0},{stat:1,pct:0.008},{stat:0,pct:0.008},{stat:2,pct:0.008}],
  film:[
   {stat:0,pct:0.012,basic:false,name:['車款痛繪','Signature Wrap']},
@@ -235,7 +242,9 @@ for(const c of Object.values(cars)){
  c.shell={belt:plan.belt,hood:plan.base*.5+plan.fore+plan.windshield,name:plan.name,shape:plan.shape,base:plan.base,fore:plan.fore,aft:plan.aft,width:plan.width,height:plan.height,length:plan.base+plan.fore+plan.aft,head:plan.head,tail:plan.lamps,feature:plan.feature}
 }
 import {campaign} from './black21/story.mjs'
-const data={black21:campaign(),stories,league,roads,teams,places,slots,tiers,cars,missions,weeks,decals,gachaDecal,bonuses,npc,endings,tour,scenery}
+import {paddock} from './paddock.mjs'
+const guests=paddock(weeks,missions,decals,gachaDecal)
+const data={black21:campaign(),guests,stories,league,roads,teams,places,slots,tiers,cars,missions,weeks,decals,gachaDecal,bonuses,npc,endings,tour,scenery}
 writeFileSync(new URL('../app/data/catalog.json',import.meta.url),JSON.stringify(data,null,1)+'\n')
 console.log('missions',missions.length,'cars',Object.keys(cars).length)
 

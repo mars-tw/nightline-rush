@@ -39,10 +39,13 @@ var withdrawn21=[]
 var drift_pull=0.
 var exit_lens=0.
 var lens:ShaderMaterial
+var director
 var low_fx=false
 var beads=0.
 var rain_clock=0.
 var overspray=0.
+var spray_distance=0.
+var front_fade=0.
 var flare_power=0.
 var heat=[]
 # 路面倒影的鏡頭：把追車鏡頭對著路面翻到下面去
@@ -81,6 +84,13 @@ func init(parent,track,cam):
 	root=parent;route=track;camera=cam
 	rng.seed=int(track.cfg.seed)+119
 	low_fx=track.compact
+	if route.forecast:
+		var env=camera.environment
+		env.fog_enabled=true
+		env.fog_sky_affect=1.
+		env.fog_light_color=[Color.WHITE,Color("596d86"),Color("8fa6b8"),Color("889eb8")][route.forecast]
+		env.fog_light_energy=.68 if route.night else .84
+		env.fog_density=0.
 	occlusion=vessel(false)
 	ribbon=vessel(false)
 	# 火焰圖後半段的亂流用作煙密度，不另載粒子圖集。
@@ -98,6 +108,9 @@ func attach_lens(material:ShaderMaterial,lite:bool):
 	low_fx=lite
 	lens.set_shader_parameter("drops",preload("res://art/ui/rain.png"))
 	lens.set_shader_parameter("glass",Vector4.ZERO)
+	lens.set_shader_parameter("squall",Vector4.ZERO)
+	lens.set_shader_parameter("economy",route.compact)
+	if route.forecast==3:lens.set_shader_parameter("flurries",load("res://art/terrain/flurries30.png"))
 
 func weather(dt,speed,distance):
 	# 離開雨區後留短暫水痕，倒數與暫停時不靠 shader TIME 自行往前跑。
@@ -107,7 +120,14 @@ func weather(dt,speed,distance):
 	rain_clock+=dt*(.53+wind*.85)
 	overspray=lerpf(overspray,wind,1.-exp(-dt*5.))
 	flare_power=(.26 if route.night else .12)+beads*.51+(.24 if route.underground(distance) else 0.)
-	if lens&&route.night:
+	if route.forecast:
+		var target=float(route.front_strength)
+		front_fade=lerpf(front_fade,target,1.-exp(-dt*7.)) if init_done else target
+		var air=front_fade if route.forecast!=2 else maxf(.115,front_fade)
+		camera.environment.fog_density=air*[0.,.006,.019,.009][route.forecast]
+		spray_distance+=dt*(.32+wind*1.26)
+		if lens:lens.set_shader_parameter("squall",Vector4(float(route.forecast),front_fade,spray_distance,time))
+	if lens&&(route.night||route.forecast):
 		lens.set_shader_parameter("glass",Vector4(beads,rain_clock,overspray,0. if low_fx else 1.))
 
 func follow(cars,idx,dt,input,vehicles,tires):
@@ -156,6 +176,7 @@ func follow(cars,idx,dt,input,vehicles,tires):
 	camera.rotate_object_local(Vector3.FORWARD,lean+impact*.028*sin(time*62.))
 	var f=minf(76.,52.8+ratio*12.4+dash*8.4+kick*.95+drift_pull*2.9+release*1.3+exit_lens*1.8)
 	camera.fov=lerpf(camera.fov,f,1.-exp(-dt*9.2)) if init_done else f
+	if director:director.frame_camera(camera,route,me)
 	occlusion.clear_surfaces()
 	occlusion.surface_begin(Mesh.PRIMITIVE_TRIANGLES)
 	for i in cars.size():
@@ -174,6 +195,14 @@ func follow(cars,idx,dt,input,vehicles,tires):
 		if i!=idx&&gap< -2.5&&absf(k[1]-side)<1.92:c.visible=false
 		# 已經落到後面、只剩車尾貼在鏡頭邊的，不畫出來擋住搖桿和按鍵。
 		if i!=idx&&gap< -1.8&&absf(k[1]-side)<4.6:c.visible=false
+		if director&&i!=idx:
+			# 迎面拍攝時，讓鏡頭看到後方追上來的車。正好穿過鏡位的車暫時剔除。
+			c.visible=director.shot!=3&&gap> -76.&&gap<120.
+			if c.visible&&absf(gap)<15.:
+				var other=route.loc(d,k[1],.69)
+				var target=route.loc(dist,me[1],.69)
+				var closest=Geometry3D.get_closest_point_to_segment(other,camera.position,target)
+				if other.distance_to(closest)<1.98:c.visible=false
 		# 盤溫由制動負載累積，鬆開後按車速與雨量散熱，車停著不會越踩越紅。
 		var braking=(input&12)!=0 if i==idx else k[2]<c.get_meta("last_pace",k[2])-dt*5.
 		c.set_meta("last_pace",k[2])
@@ -366,14 +395,14 @@ func effects(k,car,inputs,dt,pack,player,vehicles):
 	glow.surface_begin(Mesh.PRIMITIVE_TRIANGLES)
 	for side in [-1,1]:
 		var emitter=shell.to_global(car.get_meta("mounts")["LampL" if side<0 else "LampR"])
-		var strength=.95 if brake else .46
+		var strength=0. if director&&director.shot==1 else (.95 if brake else .46)
 		emitter+=camera.basis.z*.036
-		if brake&&k[2]>16:
+		if brake&&k[2]>16&&strength>0.:
 			var brake_tail=rear*minf(.88,k[2]*.010)+axle*k[4]*.49
 			sprite(glow,emitter+brake_tail*.42,brake_tail*1.4,up*.14,Color(1.,.12,.036,.52))
 		sprite(glow,emitter,right*(1.08+flare_power),up*(.40+.58*flare_power),Color(1.,.13,.052,strength))
 		sprite(glow,emitter,right*(1.48+flare_power),up*.096,Color(1.,.33,.14,strength*.95))
-		if throttle>.01||kick>.15:
+		if strength>0.&&(throttle>.01||kick>.15):
 			var tip=shell.to_global(car.get_meta("mounts")["JetL" if side<0 else "JetR"])
 			var fire=maxf(throttle,kick*1.15)
 			var amber=throttle<.75

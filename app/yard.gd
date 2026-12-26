@@ -27,6 +27,9 @@ var ad_return_cb:Callable
 var ss_pick=""
 var ss_scroll=0
 var codex_tab=0
+var print_driver=0
+var print_cell=5
+const Prints=preload("res://paddock.gd")
 
 func init(game):
 	g=game;k=g.kit
@@ -56,6 +59,7 @@ func is_part_protected(item):
 	return false
 func decal_tex(id):
 	var d=g.C.decals[id]
+	if d.has("sheet"):return Prints.tile(int(d.sheet),int(d.tile))
 	var img=AtlasTexture.new()
 	img.atlas=load("res://art/livery.png")
 	var n=int(d.theme)
@@ -106,7 +110,8 @@ func preview_setup(car_id,kit_arr,wrap_idx):
 	var part_set_pct=float(B.partSet6Pct) if max_src>=6 else (float(B.partSet4Pct) if max_src>=4 else 0.)
 	var kit_stat=[0.,0.,0.,0.,0.,0.]
 	var kit_pct=0.
-	for pair in [[B.wheel,int(kit_arr[1])],[B.wing,int(kit_arr[2])],[B.aero,int(kit_arr[3])]]:
+	for pair in [[B.wheel,int(kit_arr[1])],[B.wing,int(kit_arr[2])],[B.aero,int(kit_arr[3])],
+			[B.exhaust,int(kit_arr[5]) if kit_arr.size()>5 else 0],[B.hood,int(kit_arr[6]) if kit_arr.size()>6 else 0]]:
 		var e=pair[0][pair[1]]
 		if int(e.get("stat",-1))>=0:
 			kit_stat[int(e.stat)]+=float(e.pct);kit_pct+=float(e.pct)
@@ -227,14 +232,15 @@ func car_page():
 		word.add_theme_color_override("font_outline_color",Color("050a16d8"))
 		word.add_theme_constant_override("outline_size",4)
 	if changed:
-		# 鏡頭由遠推近。旋轉留給手勢，燈具直接改這台車的發光材質。
-		var eye=g.world.camera
-		beat.tween_property(eye,"fov",eye.fov,.5).from(eye.fov+5.).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
-		for coat in g.world.hero.get_meta("coats",[]):
-			var light=coat.get_shader_parameter("lamp")
-			if light==null||light<=0.:continue
-			beat.tween_property(coat,"shader_parameter/lamp",light*1.8,.16).from(light*.32)
-			beat.tween_property(coat,"shader_parameter/lamp",light,.32).from(light*1.8).set_delay(.16)
+		# 傳說車的入場與一般選車分開，避免兩段鏡頭與燈光互搶。
+		if !g.roster.arrive(id):
+			var eye=g.world.camera
+			beat.tween_property(eye,"fov",eye.fov,.5).from(eye.fov+5.).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+			for coat in g.world.hero.get_meta("coats",[]):
+				var light=coat.get_shader_parameter("lamp")
+				if light==null||light<=0.:continue
+				beat.tween_property(coat,"shader_parameter/lamp",light*1.8,.16).from(light*.32)
+				beat.tween_property(coat,"shader_parameter/lamp",light,.32).from(light*1.8).set_delay(.16)
 		k.illuminate(beat,info_lbl,.045)
 		k.illuminate(beat,sub_lbl,.105)
 		beat.tween_method(func(amount):
@@ -402,11 +408,15 @@ func bulk_scrap_page():
 			g.toast(t("拆解完成：共 %d 件，獲得 %d 份材料。","Scrapped %d parts for %d materials.")%[n,m]))) if victims.size()>0 else null,"danger" if victims.size()>0 else "plain",16,52)
 
 # ---- 貼紙 ----
-func paint_editor():
+func paint_editor(wanted=""):
 	if g.p.decals.is_empty():g.toast(t("還沒有痛貼。到收藏抽卡或完成任務解鎖就能用。","No decals yet. Earn them from tasks or Decal draws."));return
 	var cur=g.active_paint(g.p.car)
 	editing={"op":"paint","position":int(cur.get("position",0)),"slot":int(g.p.paint.get(g.p.car,{}).get("active",0)),"x":float(cur.get("x",0.)),"angle":int(cur.get("angle",0)),"decal":str(cur.get("decal",g.p.decals[0])),"alpha":float(cur.get("alpha",1.)),"scale":float(cur.get("scale",1.)),"mirror":bool(cur.get("mirror",false))}
 	if !g.p.decals.has(editing.decal):editing.decal=g.p.decals[0]
+	if wanted!=""&&g.p.decals.has(wanted):
+		editing.decal=wanted
+		editing.position=1
+		editing.scale=1.25;editing.alpha=1.;editing.x=0.;editing.angle=0;editing.mirror=false
 	paint_page()
 func edit(field,d):
 	match field:
@@ -425,13 +435,18 @@ func edit(field,d):
 func paint_page():
 	g.clear("paint")
 	var p=g.p
-	g.world.garage(g.C.cars[p.car],editing,true,g.saved_kit(p.car),g.saved_film(p.car))
-	g.world.garage_angle=[3.65,-.82,3.15,0.0][editing.position]
-	g.world.camera.position=Vector3(5.8,6.4 if editing.position!=1 else 2.3,5.9)
-	g.world.camera.look_at(Vector3(1.6,.02,-1.63))
+	var wrap=g.C.decals[editing.decal].get("fullWrap",false)
+	if wrap:
+		g.world.showpiece(g.C.cars[p.car],editing,g.saved_kit(p.car),g.saved_film(p.car),k.size.x/k.size.y,.27,.72,.46)
+		g.world.garage_angle=-.47
+	else:
+		g.world.garage(g.C.cars[p.car],editing,true,g.saved_kit(p.car),g.saved_film(p.car))
+		g.world.garage_angle=[3.65,-.82,3.15,0.0][editing.position]
+		g.world.camera.position=Vector3(5.8,6.4 if editing.position!=1 else 2.3,5.9)
+		g.world.camera.look_at(Vector3(1.6,.02,-1.63))
 	k.frame(t("痛車貼紙","Decals"),garage)
 	var r=k.side(.46)
-	k.aim(k.rest(r),.31)
+	if !wrap:k.aim(k.rest(r),.31)
 	var box=k.panel(r,8)
 	var d_info=g.C.decals[editing.decal]
 	k.say(box,l(d_info.name)+"   "+bonus_text(d_info)+("  "+t("限定痛貼","Special") if bool(d_info.get("adTier",false)) else ""),14,k.LIME)
@@ -439,6 +454,7 @@ func paint_page():
 	var names=t("貼紙|部位|存在第幾組|大小|左右位置|旋轉|透明度|鏡像","Decal|Area|Saved set|Size|Position|Angle|Opacity|Mirror").split("|")
 	var fields=["decal","position","slot","scale","x","angle","alpha","mirror"]
 	for i in 8:
+		if wrap&&i not in [0,2,6]:continue
 		var x=editing[fields[i]]
 		match i:
 			0:x=l(g.C.decals[x].name)
@@ -458,11 +474,19 @@ func begin_kit(id):
 	kit_car=id
 	kit_values=g.saved_kit(id)
 	film_id=g.saved_film(id)
-	kit_angle=-.73
+	kit_tab=3
+	kit_angle=-.89
 	kit_page()
+
+func inspect_slot(i):
+	kit_tab=i
+	# 鏡頭從車尾開始，換零件時直接對準安裝位置。拖曳仍可自由轉車。
+	kit_angle=[-.93,-1.42,-.56,-.89,-2.48,-.39,-2.62,-1.18][i]
+	kit_page()
+
 func edit_slot(i,d):
 	kit_angle=g.world.garage_angle
-	if i==5:
+	if i==7:
 		var unlocked_wraps=[]
 		for wi in 6:
 			if has_wrap(wi):unlocked_wraps.append(wi)
@@ -470,11 +494,7 @@ func edit_slot(i,d):
 		var idx=unlocked_wraps.find(film_id)
 		if idx<0:idx=0
 		film_id=unlocked_wraps[posmod(idx+d,unlocked_wraps.size())]
-		kit_angle=-.71
 		kit_page();return
-	if i==2:kit_angle=-.33
-	elif i==1||i==3:kit_angle=-.99
-	elif i==4:kit_angle=2.64
 	kit_values[i]=posmod(int(kit_values[i])+d,int(g.C.league.slots[i]))
 	kit_page()
 func exit_kit():
@@ -489,39 +509,76 @@ func kit_page():
 	g.clear("bodykit")
 	g.world.garage(g.C.cars[kit_car].duplicate(),g.active_paint(kit_car),true,kit_values,film_id)
 	g.world.garage_angle=kit_angle
+	g.world.hero.rotation.y=kit_angle
 	k.frame(t("外觀與改裝   ","Looks & Aero   ")+g.namecar(kit_car),exit_kit)
-	var r=k.side(.50,310.)
+	var r=k.side(.47,286.)
 	var free=k.rest(r)
-	k.aim(free,.31)
+	k.aim(free,.5)
+	var stats_height=104. if free.size.x>=342. else 118.
+	var eye=g.world.camera
+	var plan=g.C.cars[kit_car].shell
+	var frame_width=sqrt(pow(plan.length*.01,2)+pow(plan.width*.01,2))+.72
+	var wide=minf(k.size.x,k.size.y*16./9.)
+	var height=wide*9./16.
+	var span=maxf(frame_width*height/free.size.x,2.65*height/maxf(120.,free.size.y-stats_height))
+	if kit_tab==6:span*=1.18
+	var y_target=(.54 if kit_tab==6 else .70)+(free.get_center().y-stats_height*.5-k.size.y*.5)*span/height
+	eye.fov=28.
+	eye.position=Vector3(0.,y_target,0.)+Vector3(0.,.37 if kit_tab==6 else (.13 if kit_tab==5 else .21),1.).normalized()*span/(2.*tan(deg_to_rad(14.)))
+	eye.look_at(Vector3(0.,y_target,0.))
 	var before=preview_setup(kit_car,g.saved_kit(kit_car),g.saved_film(kit_car))
 	var after=preview_setup(kit_car,kit_values,film_id)
 	var pi_diff=int(after.pi)-int(before.pi)
-	# 左下方顯示即時性能對照與能力條
-	var stat_panel=k.panel(Rect2(free.position.x,free.end.y-176.,free.size.x,176.),3,k.DEEP,k.LIME if pi_diff>0 else Color("677c9850"),8)
+	# 六條能力分成兩欄，保留側裙與排氣管的視野。
+	var stat_panel=k.panel(Rect2(free.position.x,free.end.y-stats_height,free.size.x,stats_height),2,k.DEEP,k.LIME if pi_diff>0 else Color("677c9850"),8)
 	var pi_line=g.rating(after.pi)
 	if pi_diff!=0:pi_line+="  (%+d)"%pi_diff
 	pi_line+="  "+t("改裝 +%.1f%% · 造型 +%.1f%%/5%%","Kit +%.1f%% · Style +%.1f%%/5%%")%[after.kit_pct+after.kit_set_pct,after.cos_pct]
 	k.say(stat_panel,pi_line,13,k.LIME if pi_diff>=0 else k.CORAL)
-	if after.kit_set_pct>0.05:
-		k.say(stat_panel,t("套裝加成生效：全能力 +%.1f%%","Kit set bonus active: +%.1f%% all stats")%after.kit_set_pct,12,k.GOLD)
-	var s_names=t("極速|加速|操控|抓地|甩尾|氮氣","Speed|Power|Handling|Grip|Drift|Nitro").split("|")
+	var s_names=t("極速|加速|操控|抓地|甩尾|氮氣","SPD|ACC|HDL|GRIP|DRIFT|N2O").split("|")
+	var meters=k.grid(stat_panel,2,3)
+	var change=stat_panel.create_tween().set_parallel()
+	change.tween_property(eye,"fov",28.,.26).from(29.1).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
 	for i in 6:
 		var d=float(after.stats[i])-float(before.stats[i])
 		var shown="%.0f"%float(after.stats[i])+((" %+.1f"%d) if absf(d)>=0.05 else "")
-		k.meter(stat_panel,s_names[i],float(after.stats[i]),125.,shown)
-	var box=k.panel(r,8)
-	var v=k.scroll(box,k.GAP)
+		var row=k.line(meters,3)
+		var shade=k.LIME if d>=.05 else (k.CORAL if d<=-.05 else k.AQUA)
+		k.tag(row,s_names[i],12,k.HINT)
+		var bar=k.progress(row,float(before.stats[i])/125.,shade)
+		bar.custom_minimum_size.x=22.
+		k.tag(row,shown,12,shade,2)
+		change.tween_method(func(amount):
+			bar.fill=amount
+			bar.queue_redraw()
+		,float(before.stats[i])/125.,float(after.stats[i])/125.,.24).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	var box=k.panel(r,5,k.DEEP,k.AQUA.darkened(.68),8)
+	var v=k.scroll(box,5)
 	var B=g.C.bonuses
-	var names=t("車漆|輪圈|尾翼|下空力套件|賽車拉線|車身塗裝","Paint|Wheels|Wing|Aero|Stripes|Wrap").split("|")
-	var choices=["|".join(g.paint_names()),t("原廠|鍛造五爪|白金雙肋|燻黑渦扇","Factory|Bronze 5|Twin 8|Turbofan"),t("原廠|低尾鴨翼|單層競技翼|雙層高尾翼","Factory|Ducktail|Club wing|Double GT"),t("原廠|側裙與前鏟|尾擴散器與風刀","Factory|Street lip|Diffuser kit"),t("原廠|單線|雙線|側肩拉線","Factory|Single|Twin|Shoulders"),l(g.C.cars[kit_car].livery.name)+t("|墨潮基本|閃電基本|花枝彩繪|銀鱗彩繪|輕量純色","|Breaker|Voltage|Plum bloom|Silver scale|Solid")]
-	var tables=[B.paint,B.wheel,B.wing,B.aero,B.stripe,B.film]
-	for i in 6:
-		var n=int(kit_values[i]) if i<5 else film_id
-		var label=choices[i].split("|")[n]
-		var btxt=bonus_text(tables[i][n])
-		k.picker(v,names[i]+"  ("+btxt+")",label,func(d):edit_slot(i,d),14)
+	var names=t("車漆|輪框|尾翼|大包圍|拉線|排氣|引擎蓋|塗裝","Paint|Rims|Wing|Aero|Stripes|Tips|Hood|Wrap").split("|")
+	var choices=["|".join(g.paint_names()),
+		t("原廠|鍛造五爪|白金雙肋|燻黑渦扇|古銅雙五輻|鈦藍九輻|雪銀雙七輻","Factory|Bronze five|Platinum Y8|Smoke fan|Copper Y5|Blue nine|Ice Y7"),
+		t("原廠|低尾鴨翼|單層競技翼|雙層高尾翼|後掠刀鋒|海鷗曲翼|長橋雙翼","Factory|Ducktail|Club wing|Double GT|Swept blade|Gull wing|Twin bridge"),
+		t("原廠|側裙與前鏟|尾擴散器與風刀|寬體拱眉|低趴長唇|鯊鰓側裙|耐久賽寬體","Factory|Street lip|Diffuser fins|Wide arches|Long splitter|Gill skirts|Endurance"),
+		t("原廠|單線|雙線|側肩拉線","Factory|Single|Twin|Shoulders"),
+		t("原廠|鈦合金圓管|扁橢圓尾嘴|六角切面|斜切梯形|雙邊四出|雙邊六出","Factory|Titanium|Oval|Hex tips|Trapezoid|Quad tips|Six tips"),
+		t("原廠|中央進氣口|雙側散熱鰭|雙孔低風阻|橫向百葉|三孔直吸|雙層導流罩","Factory|Ram scoop|Twin vents|Twin ducts|Louvres|Triple intake|Split cowl"),
+		l(g.C.cars[kit_car].livery.name)+t("|墨潮基本|閃電基本|花枝彩繪|銀鱗彩繪|輕量純色","|Breaker|Voltage|Plum bloom|Silver scale|Solid")]
+	var tables=[B.paint,B.wheel,B.wing,B.aero,B.stripe,B.exhaust,B.hood,B.film]
+	for group in [[3,2,1,5],[6,0,4,7]]:
+		var tabs=k.line(v,4)
+		for i in group:k.key(tabs,names[i],inspect_slot.bind(i),"on" if kit_tab==i else "plain",14)
+	var n=int(kit_values[kit_tab]) if kit_tab<7 else film_id
+	var label=choices[kit_tab].split("|")[n]
+	if kit_tab==1&&n>0&&g.world.hero.get_meta("wheel_style")==7:
+		label=[t("古銅十二輻","Copper twelve"),t("鈦藍十二輻","Blue twelve"),t("雪銀十二輻","Ice twelve")][n-4]
+	var btxt=bonus_text(tables[kit_tab][n])
+	k.picker(v,btxt,label,func(d):edit_slot(kit_tab,d),15)
+	var tip=t("輪框、尾翼、大包圍湊齊就有套裝加成","Fit rims, wing and aero for a set bonus")
+	if after.kit_set_pct>0.05:tip=t("套裝加成　全能力 +%.1f%%","Set bonus   All stats +%.1f%%")%after.kit_set_pct
+	k.say(v,tip,13,k.GOLD,1)
 	var low=k.line(box)
-	k.key(low,t("飾品與喇叭","Trims & Horn"),cosmetics_page,"plain",14,48)
+	k.key(low,t("飾品與喇叭","Trims & Horn"),cosmetics_page,"plain",13,48)
 	k.key(low,t("還原原廠","Factory"),func():kit_values=g.factory_kit(kit_car);film_id=5 if !has_wrap(0) else 0;kit_page(),"plain",14,48)
 	k.key(low,t("儲存","Save"),save_kit,"main",16,48)
 
@@ -622,12 +679,12 @@ func show_decal_pool(v,box):
 	if decal_ticket_slot==2&&t_game<=0&&t_ad>0:decal_ticket_slot=3
 	var tickets=t_game if decal_ticket_slot==2 else t_ad
 	var head=k.line(v)
-	var showcase_id=gd.legendary[0]
+	var showcase_id="d"+str(78+6*((int(g.ctx.week.id)-1)%10))
 	k.picture(head,decal_tex(showcase_id),64)
 	var wcol=k.stack(head,2)
-	k.say(wcol,t("痛貼與車身飾品抽卡","Decal & Trim Draws"),18,k.WHITE)
+	k.key(wcol,t("車手系列・預覽整車塗裝","Preview driver wraps"),print_album,"on",15,44)
 	k.say(wcol,t("普通 %d%% · 稀有 %d%% · 史詩 %d%% · 傳說 %d%%","Common %d%% · Rare %d%% · Epic %d%% · Legendary %d%%")%[int(r[0]),int(r[1]),int(r[2]),int(r[3])],13,k.GOLD)
-	k.say(v,t("60 抽保底傳說痛貼：還差 %d 抽（%d / 60）   十連必出稀有以上","60-draw Legendary pity: %d left (%d / 60)   10-draw guarantees Rare+")%[pity_left,pity_cur],14,k.LIME)
+	k.say(v,t("最多再抽 %d 次出傳說（%d / 60），%d 次內出稀有以上。單抽和十連一起算。","Legendary in ≤%d (%d / 60), Rare+ in ≤%d. Singles and ten-pulls count.")%[pity_left,pity_cur,10-int(p.get("commonRun",0))],14,k.LIME)
 	k.say(v,t("抽到重複自動轉成貼紙碎片（目前 %d 碎片），可換指定痛貼。普通獎含小金幣、材料、小貼紙、車牌框、喇叭聲與氮氣色。","Duplicates convert to Decal Shards (%d owned) to redeem any decal. Common prizes include credits, materials, mini stickers, plate frames, horns & nitro flames.")%shards,13,k.HINT)
 	var t_row=k.line(v)
 	k.key(t_row,t("用配件券（%d 張）","Use Part Tickets (%d)")%t_game,func():decal_ticket_slot=2;show_pool(),"on" if decal_ticket_slot==2 else "plain",13,48)
@@ -644,10 +701,10 @@ func show_decal_pool(v,box):
 
 func decal_odds_page():
 	g.clear("decal_odds")
-	k.frame(t("痛貼獎池完整內容與機率","Decal Pool & Exact Odds"),show_pool)
+	k.frame(t("痛貼獎池與基礎機率","Decal Pool & Base Odds"),show_pool)
 	var gd=g.C.gachaDecal
 	var box=k.scroll(null,8,k.body)
-	k.say(box,t("以下機率與抽卡程式共用同一份設定表。十連至少 1 個稀有以上，60 抽保底傳說痛貼，重複轉貼紙碎片（普通 2 / 稀有 10 / 史詩 25 / 傳說 60）。","Odds below come directly from the draw config. 10-draw guarantees Rare+, 60-draw guarantees Legendary. Duplicates convert to shards (2/10/25/60)."),14,k.HINT)
+	k.say(box,t("以下是每抽的基礎機率。連續 9 次普通獎，下一抽只抽稀有以上。連續 59 次沒抽到傳說，下一抽必得傳說。重複飾品與痛貼轉為 2、10、25 或 60 碎片。","Base rates below. After nine Commons, the next pull is Rare or better. After 59 pulls without a Legendary, the next is Legendary. Duplicate items yield 2/10/25/60 shards."),14,k.HINT)
 	var tiers_meta=[
 		[t("傳說痛貼（總機率 %d%%，每款 %.3f%%）","Legendary Decals (%d%% total, %.3f%% each)")%[int(gd.rates[3]),float(gd.rates[3])/gd.legendary.size()],gd.legendary,k.CORAL,true],
 		[t("史詩痛貼（總機率 %d%%，每款 %.3f%%）","Epic Decals (%d%% total, %.3f%% each)")%[int(gd.rates[2]),float(gd.rates[2])/gd.epic.size()],gd.epic,Color("b69aff"),true],
@@ -712,7 +769,10 @@ func decal_codex():
 	var p=g.p
 	k.frame(t("痛貼圖鑑與任務   %d / %d","Decal Index & Tasks   %d / %d")%[p.decals.size(),g.C.decals.size()],show_pool)
 	var top=k.column(k.body,8)
-	k.tabs(top,[t("任務解鎖（28 款）","Task Decals (28)"),t("抽卡獎池（44 款）","Gacha Decals (44)")],codex_tab,func(i):codex_tab=i;decal_codex(),15)
+	var n=g.C.decals.values().filter(func(d):return d.via=="task").size()
+	k.tabs(top,[t("任務 %d","Tasks %d")%n,t("抽卡 %d","Draws %d")%(g.C.decals.size()-n),t("車手系列","Drivers")],codex_tab,func(i):
+		if i==2:print_album()
+		else:codex_tab=i;decal_codex(),15)
 	var sc=k.scroll(top,8)
 	var grid=k.grid(sc,2)
 	for did in g.C.decals:
@@ -733,6 +793,57 @@ func decal_codex():
 			var r_col=[k.WHITE,k.AQUA,Color("b69aff"),k.CORAL][clampi(int(d.get("rarity",1)),0,3)]
 			var r_name=t("普通|稀有|史詩|傳說","Common|Rare|Epic|Legendary").split("|")[clampi(int(d.get("rarity",1)),0,3)]
 			k.card(grid,l(d.name),r_name+" · "+bonus_text(d)+t(" · 痛貼抽卡或碎片兌換"," · Decal draw or Shard shop"),null,r_col,t("已擁有","Owned") if has else t("未取得","Locked"),"plain",14,60)
+
+func print_album():
+	g.clear("wrap_preview")
+	var guest=g.C.guests[print_driver]
+	var first=73+6*print_driver
+	var did="d"+str(first+print_cell)
+	var d=g.C.decals[did]
+	var id=g.p.car
+	var owned=g.p.decals.has(did)
+	var k_count=0
+	for i in 6:
+		if g.p.decals.has("d"+str(first+i)):k_count+=1
+	var preview={"position":1,"scale":1.25,"angle":0,"x":0.,"mirror":false,"alpha":1.,"decal":did}
+	k.frame(t("車手系列","Driver prints")+"    /    "+l(guest.sign)+"   %d / 6"%k_count,decal_codex)
+	var r=k.side(.44,275.)
+	var zone=k.rest(r)
+	g.world.showpiece(g.C.cars[id],preview,g.saved_kit(id),g.saved_film(id),k.size.x/k.size.y,zone.get_center().x/k.size.x,.72,zone.size.x/k.size.x*.91)
+	g.world.garage_angle=-.40
+	var head=k.column(Rect2(zone.position,Vector2(zone.size.x,56.)))
+	k.picker(head,"%02d / 10"%(print_driver+1),l(guest.name),func(step):print_driver=posmod(print_driver+step,10);print_album(),17)
+	var box=k.panel(r,6)
+	var strip=k.scroll(box,5)
+	var row=k.grid(strip,3,4)
+	for i in 6:
+		var card_id="d"+str(first+i)
+		var choice=k.key(row,"",func():print_cell=i;print_album(),"gold" if print_cell==i else "plain",14,clampf((r.size.y-146.)*.5,48.,116.))
+		choice.set_meta("say",l(g.C.decals[card_id].name))
+		var art=k.picture(choice,decal_tex(card_id),0)
+		art.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+		art.offset_left=3.;art.offset_top=3.;art.offset_right=-3.;art.offset_bottom=-3.
+	var label=l(d.name)+"   "+bonus_text(d)
+	k.say(strip,label,15,k.GOLD if int(d.rarity)==3 else k.WHITE)
+	var action=null
+	var caption=""
+	if owned:
+		caption=t("貼到我的車","Fit to my car")
+		action=paint_editor.bind(did)
+	elif d.via=="task":
+		var prog=decal_task_progress(did)
+		caption=l(d.task.label)+"   %d / %d"%[mini(prog[0],prog[1]),prog[1]]
+		if prog[0]>=prog[1]:
+			action=func():g.act({"op":"claim_decal","id":did},print_album)
+			caption=t("領取痛貼","Claim decal")
+	else:
+		var cost=int(g.C.gachaDecal.shardCost[int(d.rarity)])
+		caption=t("去抽卡  ·  也可用 %d 碎片換","Draws  ·  or %d shards")%cost
+		action=func():pool=5;show_pool()
+		if int(g.p.shards)>=cost:
+			caption=t("用 %d 碎片兌換","Redeem for %d shards")%cost
+			action=func():g.confirm(t("確定用 %d 碎片換%s？","Spend %d shards on %s?")%[cost,l(d.name)],func():g.act({"op":"exchange_decal","id":did},print_album),print_album)
+	k.key(box,caption,action,"main" if action is Callable else "plain",14,48)
 
 # ---- 廣告獎勵對話框（支援從收藏、改裝、戰敗結算任一頁觸發）----
 func ad_dialog(return_cb=null):

@@ -38,7 +38,20 @@ export function design(cfg){
  return {...cfg,arcade:2,bends}
 }
 // Road water follows the same distance profile for every driver, including replays.
+// Two wave lengths make the front build up and break up along the route.
+// The 820 m tunnel cycle and portal ramps match the road shader.
+export function exposure(q,d){
+ const {phase,tunnel}=q.front
+ let strength=.79+.14*Math.sin(d/111+phase)+.07*Math.sin(d/53+phase*.5)
+ if(tunnel){
+  const u=(d+tunnel)%820
+  const t=clamp(Math.min((u-56)/36,(235-u)/39),0,1)
+  strength*=1-.8*t*t*(3-2*t)
+ }
+ return strength
+}
 export function wetness(q,d){
+ if(q.front)return exposure(q,d)*q.front.water
  if(!q.storm)return q.wet?1:0
  const [start,rise,hold,fall]=q.storm
  const t=clamp(Math.min((d-start)/rise,(start+rise+hold+fall-d)/fall),0,1)
@@ -137,8 +150,10 @@ function transmission(k){
 }
 export function integrate(s,k,o,input,ai){
  const q=s.cfg,st=o.stats,curve=curvature(q,k.d),turn=clamp(input.steer||0,-1,1)
- const wet=o.style==='rain'?0:wetness(q,k.d)
- const grip=(.84+.002*st[3])*(1-.09*wet)
+ // The rain specialty only applies to legacy rain missions. All drivers face
+ // the same grip loss at the same metre in a selected weather front.
+ const loss=q.front?q.front.loss*exposure(q,k.d):o.style==='rain'?0:.09*wetness(q,k.d)
+ const grip=(.84+.002*st[3])*(1-loss)
  const sport=q.handling===20
  const steerPower=.85+.00185*st[2]
  const fast=clamp((k.v-12)/32,0,1)

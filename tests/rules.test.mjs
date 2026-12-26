@@ -21,7 +21,7 @@ test('catalog IDs, routes, names, ownership and schedules',()=>{
   assert(m.title.length===2&&m.story.length===2&&m.story.every(Boolean))
   for(const n of m.rivals)assert(C.cars[C.npc[n].car])
  }
- assert.equal(Object.keys(C.decals).length,72)
+ assert.equal(Object.keys(C.decals).length,132)
  assert.equal(C.weeks.length,12)
  assert.equal(new Set(C.weeks.flatMap(w=>w.fleet)).size,24)
  assert.equal(Object.values(C.cars).filter(v=>v.retired).length,2)

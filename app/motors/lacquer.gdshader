@@ -224,6 +224,10 @@ void fragment(){
    finish+=lit*canopy*smoothstep(.05,.4,p.y);
   }
  }
+ if(badge_center.w>4.5){
+  vec3 satin=color*(.48+.28*top+.13*warm+.16*key)*mix(.63,1.,canopy);
+  finish=mix(finish,satin,.64-.22*fresnel);
+ }
  if(part==17){
   // 車尾細節（碳纖、柵網、燈筒）都在貼圖裡，光和反射跟著賽道走
   vec3 light=vec3(.46,.52,.64)+vec3(.30,.35,.42)*top+vec3(.40,.31,.21)*warm+vec3(.95,.80,.58)*reach*.45;

@@ -17,6 +17,18 @@ export function makeRace(m,humans,npcs,track){
  const motion=humans[0]?.motion||1,arcade=motion===2||motion===3
  if(!humans.every(x=>(x.motion||1)===motion))throw Error('mixed motion')
  const cfg=arcade?design(rules(m,track)):rules(m,track),grid=humans.map((o,i)=>({...o,h:true,slot:i}))
+ // Weekly weather comes from the mission. Practice stores its choice in the run
+ // so a finish replay cannot change grip by submitting a different forecast.
+ const sky=m.kind==='event'?m.weather:m.kind==='open'?humans[0].forecast:0
+ if(motion===3&&humans.length===1&&!humans[0].bp&&[1,2,3].includes(sky)){
+  cfg.forecast=sky
+  cfg.reflectWet=cfg.wet
+  cfg.wet=true
+  cfg.front={
+   phase:cfg.seed%19, tunnel:cfg.track>=9&&![13,17].includes(cfg.track)?0:cfg.track===17?730:[0,2,3,6].includes(cfg.track)?555:180,
+   loss:[0,.15,.055,.23][sky], water:[0,1,.4,.64][sky]
+  }
+ }
  const series=motion===3&&humans[0].series===1
  if(!humans.every(x=>(x.series===1)===series))throw Error('mixed series')
  if(series)cfg.series=1
@@ -83,6 +95,12 @@ export function makeRace(m,humans,npcs,track){
     spec.lead=true
    }
    spec.tactics=data.tactic
+  }
+  if(m.kind==='event'&&grid.length===humans.length&&Number.isInteger(m.guest)){
+   const guest=fleet.guests[m.guest]
+   // Keep the event's original rating and AI error budget, independent of collection progress.
+   Object.assign(spec,{guest:m.guest,id:guest.car,alias:guest.name[1],style:guest.style,kit:guest.kit.slice(),number:31+m.guest,film:5})
+   delete spec.tactics
   }
   grid.push(spec)
  }
@@ -231,7 +249,8 @@ export function result(s,i){
  const myTime=+(s.m?s.m.rawTicks*.05:k.t).toFixed(3)
  const leadTime=leader?.t?+leader.t.toFixed(3):myTime
  const gap=leader===k?0:+Math.max(0,myTime-leadTime).toFixed(3)
- return {...(s.m?{bp:{...s.m}}:{}),place:list.indexOf(k)+1,humanPlace:list.filter(c=>s.grid[c.i].h).indexOf(k)+1,time:myTime,winnerTime:leadTime,gap,drift:Math.floor(k.drift),hits:k.hits,boost:k.boost,track:s.cfg.track,car:s.grid[i].id,...(s.cfg.challenge?{score:Math.floor(k.score)}:{})}
+ const guest=list.findIndex(car=>s.grid[car.i].guest!==undefined)
+ return {...(s.m?{bp:{...s.m}}:{}),place:list.indexOf(k)+1,humanPlace:list.filter(c=>s.grid[c.i].h).indexOf(k)+1,time:myTime,winnerTime:leadTime,gap,drift:Math.floor(k.drift),hits:k.hits,boost:k.boost,track:s.cfg.track,car:s.grid[i].id,...(guest>=0?{guestPlace:guest+1}:{}),...(s.cfg.challenge?{score:Math.floor(k.score)}:{})}
 }
 export function frame(s){
  return {type:'state',tick:s.tick,...(s.m?{black21:{...s.m,out:s.m.out.slice()}}:{}),order:order(s).map(k=>k.i),cars:s.cars.map(k=>[k.d,k.x,k.v,k.side,k.slip,k.n,k.item,k.shield,k.thrust,k.slow,k.drift,k.hits,k.boost,k.t,...(s.cfg.arcade?extraFrame(k):[]),...(s.cfg.challenge?[Math.floor(k.score),k.checkpoint,k.lastCheck,k.feedback]:[]),...(s.cfg.series?[k.bump||0]:[])].map(x=>Math.round(x*100)/100))}

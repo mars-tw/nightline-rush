@@ -12,6 +12,7 @@ static var lamp_spots={}
 static var compat_shader:Shader
 static var finish_map:ImageTexture
 static var footprints:PackedByteArray
+static var track_hardware:PackedScene
 static func response():
 	if !finish_map:
 		footprints=FileAccess.get_file_as_bytes("res://data/response.bin")
@@ -43,7 +44,12 @@ const PART={"tire":1,"bead":1,"disc":2,"rim":3,"milled":4,"barrel":5,"caliper":6
 static func wheel_style(c):
 	if c.get("primer",false):return 0
 	var option=int(c.get("fit",[0,0])[1])
-	if option!=0:return option
+	var stock=stock_wheel(c)
+	# Reserve the 12-spoke die for cars already wearing one of the new castings.
+	if option!=0:return 7 if option==stock else option
+	return stock
+
+static func stock_wheel(c):
 	match str(c.shell.shape):
 		"prototype","crown","bridge","mid","longnose":return 4
 		"hatch","brake","estate","kamm","box":return 5
@@ -72,6 +78,13 @@ static func film_on(out,c):
 	out.set_shader_parameter("ink_settings",Vector4(strength,1. if custom else 0.,body.fore*.01,body.hood*.01))
 
 static func coat(key:String,c:Dictionary,studio:bool):
+	if key=="kit30":
+		var hardware=ShaderMaterial.new()
+		hardware.shader=preload("res://motors/kit30.gdshader")
+		hardware.set_shader_parameter("studio",load("res://art/garage.png" if studio else "res://art/harbor.png"))
+		hardware.set_shader_parameter("body",Color(c.spray if int(c.fit[0]) else c.color))
+		hardware.set_shader_parameter("pin",Color(c.contrast if int(c.fit[0]) else c.get("accent","e5b566")))
+		return hardware
 	if key=="trim29":
 		var trim=ShaderMaterial.new()
 		trim.shader=load("res://motors/trim29.gdshader")
@@ -107,7 +120,7 @@ static func coat(key:String,c:Dictionary,studio:bool):
 	if mods[0]>0:
 		if key=="paint":vals=[c.spray,.94,.42]
 		if key=="accent":vals=[c.contrast,.76,.66]
-	if key=="rim"&&mods[1]>0:vals=[["","d29647","e4ecff","384359"][mods[1]],.85,.88]
+	if key=="rim"&&mods[1]>0:vals=[["","d29647","e4ecff","384359","be7942","608ece","eff6ff"][mods[1]],.85,.88]
 	if c.get("primer",false):
 		if key=="paint":vals=["adb6c2",.78,.52]
 		if key=="accent"||key=="rim":vals=["5d6877",.68,.58]
@@ -145,7 +158,14 @@ static func coat(key:String,c:Dictionary,studio:bool):
 				float u=horizon.y+atan(r.x,-r.z)/horizon.z;
 				vec3 env=texture(studio,vec2(1.-abs(mod(u,2.)-1.),clamp(horizon.x-.58*r.y,.01,.98))).rgb;
 				vec3 light=vec3(.36,.41,.51)*(.43+max(0.,n.y));
-				vec3 paint_col=marked_paint(wrap_ink(pigment,fitpos),fitpos)*(light+.09+lamp)+(env*.55+vec3(.13,.21,.32)*rim*rim)*gloss*gloss;
+				vec3 ink=marked_paint(wrap_ink(pigment,fitpos),fitpos);
+				vec3 reflection=(env*.55+vec3(.13,.21,.32)*rim*rim)*gloss*gloss;
+				vec3 paint_col=ink*(light+.09+lamp)+reflection;
+				if(badge_center.w>4.5){
+					// The satin print diffuses the broad reflection. Keep a narrow
+					// gloss on panel edges, so the face stays legible in the garage.
+					paint_col=ink*(vec3(.59)+light*.41)+reflection*(.12+.38*rim*rim);
+				}
 				if(is_tail){
 					vec4 td=texture(tail_map,UV);
 					vec4 tr=texture(tail_nrm,UV);
@@ -202,6 +222,52 @@ static func mark(root,caption,xyz,angles,sz,col):
 	n.render_priority=4
 	root.add_child(n)
 
+# Assemble only the selected upgrades. The finished car uses one additional
+# surface even when it has all four body components and six tailpipes.
+static func fit_hardware(root,parts,c,kit,labels):
+	var wing=int(kit[2])
+	var aero=int(kit[3])
+	var exhaust=int(kit[5]) if kit.size()>5 else 0
+	var hood=int(kit[6]) if kit.size()>6 else 0
+	if wing<=3&&aero<=2&&exhaust==0&&hood==0:return
+	if !track_hardware:track_hardware=load("res://motors/platform/kit30.glb")
+	var models=track_hardware.instantiate()
+	var batch=SurfaceTool.new()
+	batch.begin(Mesh.PRIMITIVE_TRIANGLES)
+	if wing>3:
+		var mount=parts.get_node("Wing3")
+		var extent=mount.get_aabb().size
+		var fit=Basis.from_scale(Vector3(extent.x/1.98,extent.y/.684,1.))
+		batch.append_from(models.get_node("Blade"+str(wing)).mesh,0,Transform3D(fit,mount.position))
+	if aero>2:
+		var mount=parts.get_node("Aero2")
+		var extent=mount.get_aabb().size
+		var fit=Basis.from_scale(Vector3(extent.x/2.038,1.,extent.z/4.795))
+		var at=Vector3(0.,0.,mount.position.z)
+		batch.append_from(models.get_node("Floor"+str(aero)).mesh,0,Transform3D(fit,at))
+		if aero in [3,6]:
+			for axle in ["FrontR","RearR"]:
+				var hub=root.get_node(axle).position
+				var width=(absf(hub.x)+.155)/.93
+				var flare=Basis.from_scale(Vector3(width,1.,1.))
+				batch.append_from(models.get_node("Flare"+str(aero)).mesh,0,Transform3D(flare,Vector3(0.,0.,hub.z)))
+	if exhaust:
+		for end in ["JetL","JetR"]:
+			var lip=labels[end]
+			batch.append_from(models.get_node("Tail"+str(exhaust)).mesh,0,Transform3D(Basis.IDENTITY,lip))
+			labels[end]=lip+Vector3.BACK*.104
+	if hood:
+		var mark=models.get_node("Mount_"+c.id)
+		var fit=Basis(Vector3.RIGHT,Vector3.UP,Vector3(0.,mark.position.y,mark.scale.z))
+		var at=Vector3(0.,mark.position.x,mark.position.z)
+		batch.append_from(models.get_node("Bonnet"+str(hood)).mesh,0,Transform3D(fit,at))
+	var panel=MeshInstance3D.new()
+	panel.name="TrackHardware"
+	panel.mesh=batch.commit()
+	panel.mesh.surface_set_material(0,models.get_node("Blade4").mesh.surface_get_material(0))
+	root.add_child(panel)
+	models.free()
+
 static func assemble(c:Dictionary,high:bool,studio:bool,tires:Array):
 	var special=c.id in ["zero","legend15"]
 	var gt=int(c.tier)>=4||c.source=="rival"
@@ -231,9 +297,11 @@ static func assemble(c:Dictionary,high:bool,studio:bool,tires:Array):
 		if !c.get("clay",false)&&ResourceLoader.exists(trim_path):
 			root.add_child(load(trim_path).instantiate())
 		var parts=load("res://motors/platform/Parts/"+c.id+".glb").instantiate()
+		fit_hardware(root,parts,c,kit,labels)
 		for prefix in ["Wing","Aero","Stripe"]:
 			var slot=int(kit[{"Wing":2,"Aero":3,"Stripe":4}[prefix]])
 			if slot==0&&prefix!="Wing":continue
+			if (prefix=="Wing"&&slot>3)||(prefix=="Aero"&&slot>2):continue
 			var part=parts.get_node(prefix+str(slot))
 			part.owner=null
 			parts.remove_child(part)
@@ -306,7 +374,7 @@ static func assemble(c:Dictionary,high:bool,studio:bool,tires:Array):
 			dict.trim.set_shader_parameter("wires",list)
 			dict.trim.set_shader_parameter("wire_count",mini(12,list.size()))
 	for whirl in root.find_children("Whirl","",true,false):
-		var finish=dict.get("rim",dict.get("milled"))
+		var finish=dict.get("rim",dict.get("rolling",dict.get("milled")))
 		if finish:whirl.material_override.set_shader_parameter("pigment",finish.get_shader_parameter("pigment"))
 	root.set_meta("coats",dict.values())
 	root.set_meta("moving_paint",dict.get("paint"))

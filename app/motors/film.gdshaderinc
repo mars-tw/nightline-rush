@@ -73,8 +73,38 @@ uniform vec4 badge_center=vec4(0.0); // xyz, area code + 1
 uniform vec4 badge_layout=vec4(0.0); // cos, sin, signed inverse size, inverse size
 uniform vec4 badge_tile=vec4(0.0); // atlas column, row, strength, lower limit
 uniform vec3 badge_tint:source_color=vec3(1.0);
+uniform vec2 badge_grid=vec2(4.,3.);
+// Ink lives below the existing coat. One lookup, irrespective of the panel.
+// The print at the back is the helmet, the bonnet and roof share the mascot.
+vec3 paddock_wrap(vec3 basecoat,vec3 p){
+ float belt=panels.y;
+ float side=abs(p.x)/panels.x;
+ float h=max(.58,belt-.12);
+ float wheelbase=panels.z;
+ float z=p.z+wheelbase+ink_settings.z;
+ bool rear=p.z>wheelbase+.44*ink_settings.w;
+ bool hood=z<panels.w+.02;
+ vec2 tile=vec2(2.,1.);
+ vec2 uv;
+ if(side>.69 && p.y<belt+.085){
+  // Compress the outside of the print across the wheel arches. Keep the
+  // central portrait close to 1:1 between the handles and sill.
+  float d=-p.z/(1.15*h);
+  uv=vec2(.5+.495*d*inversesqrt(.37+d*d),.45-(p.y-belt*.51-.06)/h);
+ }else if(rear){
+  tile.x=1.;
+  uv=vec2(.5+p.x/(2.*panels.x),.5-(p.y-.51*belt)/h);
+ }else{
+  tile.x=0.;
+  float v=hood?z/max(.48,panels.w):(p.z+.15)/max(1.,wheelbase*1.4)+.5;
+  uv=vec2(.5-p.x/(1.84*panels.x),1.-v);
+ }
+ vec3 ink=texture(badge_map,(tile+clamp(uv,vec2(.023),vec2(.977)))/vec2(3.,2.)).rgb;
+ return mix(basecoat,ink*1.23,badge_tile.z*.97);
+}
 vec3 marked_paint(vec3 basecoat,vec3 p){
  if(badge_center.w<.5)return basecoat;
+ if(badge_center.w>4.5)return paddock_wrap(basecoat,p);
  vec3 d=p-badge_center.xyz;
  bool door=badge_center.w==2.;
  float surface=door?smoothstep(.0,.13,abs(p.x)-badge_center.x+.18):smoothstep(-.24,-.068,d.y);
@@ -82,6 +112,6 @@ vec3 marked_paint(vec3 basecoat,vec3 p){
  vec2 q=door?vec2(-d.z,-d.y):vec2(d.x,d.z);
  q=vec2(dot(q,badge_layout.xy),dot(q,vec2(-badge_layout.y,badge_layout.x)))*badge_layout.zw;
  float alpha=1.-smoothstep(.406,.49,max(abs(q.x),abs(q.y)));
- vec4 ink=texture(badge_map,(clamp(q,vec2(-.485),vec2(.485))+.5+badge_tile.xy)/vec2(4.,3.));
+ vec4 ink=texture(badge_map,(clamp(q,vec2(-.485),vec2(.485))+.5+badge_tile.xy)/badge_grid);
  return mix(basecoat,ink.rgb*badge_tint,ink.a*alpha*badge_tile.z*surface);
 }

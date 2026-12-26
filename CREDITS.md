@@ -22,6 +22,8 @@
 
 - 29 版的白石城、港區與大阪街景、山林岩叢及四段天空使用 OpenAI 圖像生成工具製作底圖。街屋依立面量測窗框、雨棚及外梯位置，以 Blender 編製各級模型，沿用本作橋梁及吊車。其餘 83 台車尾依原車定位點調整既有配件，使用原有尾部圖集。選車、結算與抽卡沿用本作授權音效。素材索引見 skins/source/landscape29.json、quarters29.py、trim29.py。可授權的重製與組合部分依 CC BY-SA 4.0 提供，純生成素材不主張排他權。
 
+- 30 版的車手表情、痛貼與雪花紋理由 OpenAI 內建影像工具生成。角色設定、構圖與圖集分區見 skins/source/paddock30.json。車身塗裝沿用本作車漆材質，依車型調整圖案。改裝配件以 Blender 5.2 製作，重建檔在 skins/source/kit30.py。可授權的編排和模型依 CC BY-SA 4.0 提供，純生成素材不主張排他權。
+
 ## Black Apex / Second Ten (21)
 
 Original additional body profiles, geometry, sockets, six mechanical assemblies, eight wrap paintings and sixteen character expression sets by Nightline Rush / mars-tw. CC BY-SA 4.0. The six original texture sheets were generated using OpenAI image generation. Source PNGs, prompts and layout metadata are supplied with the artwork. See docs/BLACK21.md for the rebuild sequence and skins/manifest.json for individual source paths. No third-party vehicle body or character assets are required by this chapter.

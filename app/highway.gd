@@ -347,8 +347,8 @@ func challenge_marks(d,test):
 		var name=("Gate" if english else "通過") if test.goal=="gate" else (("Drift" if english else "甩尾區") if test.goal=="zone" else "%d km/h"%int(test.speed))
 		text_sign(at_d-.25,middle,4.76,name,.011,tint)
 
-# 路面看起來多濕，只管畫面，抓地照 cfg.wet。有街景的城市夜裡一直帶著潮氣，招牌才映得出來。
-func damp():return 1. if cfg.wet else (.62 if vista&&vista.street else .23)
+# 只有基隆、台北的乾地原本帶潮氣。其餘新街區維持原天候，避免乾地額外繪製整個倒影視窗。
+func damp():return 1. if cfg.wet else (.62 if int(cfg.track) in [0,14] else .23)
 # 夠濕才值得多拍一次倒影
 func shiny():return night||damp()>.4
 func wetness(d:float):

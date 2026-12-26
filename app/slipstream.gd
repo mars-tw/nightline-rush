@@ -38,6 +38,13 @@ var rolling=0.
 var withdrawn21=[]
 var drift_pull=0.
 var exit_lens=0.
+var lens:ShaderMaterial
+var low_fx=false
+var beads=0.
+var rain_clock=0.
+var overspray=0.
+var flare_power=0.
+var heat=[]
 # 路面倒影的鏡頭：把追車鏡頭對著路面翻到下面去
 var eye:Camera3D
 # 畫面高度幾點，名牌用它換算成固定大小
@@ -56,27 +63,52 @@ static func film(additive):
 	m.transparency=BaseMaterial3D.TRANSPARENCY_ALPHA
 	m.depth_draw_mode=BaseMaterial3D.DEPTH_DRAW_DISABLED
 	m.render_priority=2 if additive else 1
-	if additive:m.blend_mode=BaseMaterial3D.BLEND_MODE_ADD
+	if additive:
+		m.blend_mode=BaseMaterial3D.BLEND_MODE_ADD
+		m.albedo_texture=preload("res://art/ui/flare.png")
 	return m
-func vessel(additive:bool):
+func vessel(additive:bool,material:Material=null):
 	var draw=MeshInstance3D.new()
 	var mesh=ImmediateMesh.new()
 	draw.mesh=mesh
 	draw.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	draw.extra_cull_margin=250
-	draw.material_override=film(additive)
+	draw.material_override=material if material else film(additive)
 	root.add_child(draw)
 	return mesh
 
 func init(parent,track,cam):
 	root=parent;route=track;camera=cam
 	rng.seed=int(track.cfg.seed)+119
+	low_fx=track.compact
 	occlusion=vessel(false)
 	ribbon=vessel(false)
-	smoke=vessel(false)
+	# 火焰圖後半段的亂流用作煙密度，不另載粒子圖集。
+	var vapour=ShaderMaterial.new()
+	vapour.shader=preload("res://street24/spray29.gdshader")
+	vapour.set_shader_parameter("wisps",preload("res://street24/jet.png"))
+	vapour.render_priority=1
+	smoke=vessel(false,vapour)
 	glow=vessel(true)
 	jets=load("res://jet24.gd").new().setup(root)
 	return self
+
+func attach_lens(material:ShaderMaterial,lite:bool):
+	lens=material
+	low_fx=lite
+	lens.set_shader_parameter("drops",preload("res://art/ui/rain.png"))
+	lens.set_shader_parameter("glass",Vector4.ZERO)
+
+func weather(dt,speed,distance):
+	# 離開雨區後留短暫水痕，倒數與暫停時不靠 shader TIME 自行往前跑。
+	var rain=smoothstep(.12,.96,route.rainfall)
+	var wind=clampf(speed/64.,0.,1.3)
+	beads=lerpf(beads,rain,1.-exp(-dt*(8. if rain>beads else 1.7+wind)))
+	rain_clock+=dt*(.53+wind*.85)
+	overspray=lerpf(overspray,wind,1.-exp(-dt*5.))
+	flare_power=(.26 if route.night else .12)+beads*.51+(.24 if route.underground(distance) else 0.)
+	if lens&&route.night:
+		lens.set_shader_parameter("glass",Vector4(beads,rain_clock,overspray,0. if low_fx else 1.))
 
 func follow(cars,idx,dt,input,vehicles,tires):
 	dt=clampf(dt,.001,.10)
@@ -135,16 +167,22 @@ func follow(cars,idx,dt,input,vehicles,tires):
 		if i==springs.size():
 			springs.append([Vector3.ZERO,Vector3.ZERO,0.])
 			footprints.append([])
+			heat.append(0.)
 		var gap=d-dist
 		c.visible=gap>-8.0&&gap<187.&&i not in withdrawn21
 		# A chasing rival behind our bumper must never pass through the chase lens.
 		if i!=idx&&gap< -2.5&&absf(k[1]-side)<1.92:c.visible=false
 		# 已經落到後面、只剩車尾貼在鏡頭邊的，不畫出來擋住搖桿和按鍵。
 		if i!=idx&&gap< -1.8&&absf(k[1]-side)<4.6:c.visible=false
-		if !c.visible:continue
-		var stop_lamp=c.get_meta("stop_lamp")
+		# 盤溫由制動負載累積，鬆開後按車速與雨量散熱，車停著不會越踩越紅。
 		var braking=(input&12)!=0 if i==idx else k[2]<c.get_meta("last_pace",k[2])-dt*5.
 		c.set_meta("last_pace",k[2])
+		var load_factor=smoothstep(6.,49.,k[2]) if braking else 0.
+		if i==idx&&!(input&4):load_factor*=.56
+		var cooling=.32+minf(.55,k[2]*.006)+route.rainfall*.23
+		heat[i]=clampf(heat[i]*exp(-dt*cooling)+dt*2.15*load_factor,0.,1.)
+		if !c.visible:continue
+		var stop_lamp=c.get_meta("stop_lamp")
 		if stop_lamp:
 			var pulse=route.cfg.has("black21")&&route.cfg.black21.mode=="hunt"&&i!=idx
 			stop_lamp.set_shader_parameter("lamp",(3. if sin(time*19+i)>0. else .28) if pulse else (2.5 if braking else .72))
@@ -155,10 +193,14 @@ func follow(cars,idx,dt,input,vehicles,tires):
 		var clearcoat=c.get_meta("moving_paint")
 		if clearcoat:
 			clearcoat.set_shader_parameter("travel",d)
-			if c.has_meta("tail_coat"):c.get_meta("tail_coat").set_shader_parameter("travel",d)
 			var water=route.wetness(d) if !covered else 0.
 			var hue=route.color.srgb_to_linear()
-			clearcoat.set_shader_parameter("light_bank",Vector4(hue.r,hue.g,hue.b,water))
+			var bank_light=Vector4(hue.r,hue.g,hue.b,water)
+			clearcoat.set_shader_parameter("light_bank",bank_light)
+			if c.has_meta("tail_coat"):
+				var trim=c.get_meta("tail_coat")
+				trim.set_shader_parameter("travel",d)
+				trim.set_shader_parameter("light_bank",bank_light)
 		# 先把車擺好再算名字，大小和位置才是這一格的
 		seat(c,k,i,tires,dt,i==idx)
 		if i!=idx:
@@ -186,6 +228,7 @@ func follow(cars,idx,dt,input,vehicles,tires):
 		while tails.size()<5:tails.append(Vector4(0,-800,0,0))
 		route.mat.set_shader_parameter("traffic",tails)
 	route.update(me,input)
+	weather(dt,v,dist)
 	if is_instance_valid(eye):under(dist)
 	effects(me,vehicles[idx],input,dt,cars,idx,vehicles)
 	init_done=true
@@ -234,20 +277,15 @@ func soft(mesh,p,r,u,c):
 		mesh.surface_add_vertex(p+r*cos(a)+u*sin(a))
 		mesh.surface_add_vertex(p+r*cos(b)+u*sin(b))
 
-# 煙貼著路面：從路面淡入，最濃的地方離地至少半個煙團高。剛冒出來的煙很低，
-# 只把下半截壓扁的話，最濃的那一排會貼在地上，變成一條水平切邊。
-func haze(mesh,p,r,u,c,height):
-	var tall=u.length()
-	var rise=maxf(height,tall*.55)
-	p+=u/maxf(.01,tall)*(rise-height)
-	var low=minf(1.,rise/maxf(.01,tall))
-	for step in range(12):
-		var a=TAU*step/12.
-		var b=TAU*(step+1)/12.
-		mesh.surface_set_color(c);mesh.surface_add_vertex(p)
-		mesh.surface_set_color(Color(c,0.0))
-		mesh.surface_add_vertex(p+r*cos(a)+u*sin(a)*(1. if sin(a)>0. else low))
-		mesh.surface_add_vertex(p+r*cos(b)+u*sin(b)*(1. if sin(b)>0. else low))
+# 輪胎煙與車燈都沿用原有批次。材質分別取亂流密度與算好的眩光。
+func sprite(mesh,p,r,u,tint):
+	mesh.surface_set_color(tint)
+	mesh.surface_set_uv(Vector2.ZERO);mesh.surface_add_vertex(p-r+u)
+	mesh.surface_set_uv(Vector2.RIGHT);mesh.surface_add_vertex(p+r+u)
+	mesh.surface_set_uv(Vector2.ONE);mesh.surface_add_vertex(p+r-u)
+	mesh.surface_add_vertex(p+r-u)
+	mesh.surface_set_uv(Vector2.DOWN);mesh.surface_add_vertex(p-r-u)
+	mesh.surface_set_uv(Vector2.ZERO);mesh.surface_add_vertex(p-r+u)
 
 func effects(k,car,inputs,dt,pack,player,vehicles):
 	var d:float=k[0]
@@ -267,11 +305,14 @@ func effects(k,car,inputs,dt,pack,player,vehicles):
 			stripes.append([time,wheel_marks,tyres])
 		wheel_marks=tyres
 		# 車子停著（暫停後倒數）就不冒煙，不然會在原地堆成一團
-		if time-last_puff>.036&&(puffs.is_empty()||tyres[0].distance_to(puff_spot)>.25):
+		if time-last_puff>(.049 if low_fx else .022)&&(puffs.is_empty()||tyres[0].distance_to(puff_spot)>.25):
 			puff_spot=tyres[0]
 			for side in [-1,1]:
 				var patch=tyres[0 if side<0 else 1]
-				puffs.append([time,patch+Vector3.UP*.10,Vector3(0,1.03-route.rainfall*.46,0)+rear*(.76+skid*1.24)+axle*(1.21*side+float(k[4])*1.53+rng.randf_range(-.5,.5)),rng.randf_range(.42,.76),.16+.39*skid])
+				var water=route.moisture if !route.underground(d) else 0.
+				var sideways=side*(1.34+water*.87)+float(k[4])*1.53+rng.randf_range(-.5,.5)
+				var gust=Vector3.UP*(1.12-water*.57)+rear*(.76+skid*1.24)+axle*sideways
+				puffs.append([time,patch, gust,rng.randf_range(.42,.72),.17+.53*skid,water,side])
 			last_puff=time
 	else:wheel_marks=[]  # Older stripes still own the previous tyre pair.
 	if absf(impact)>.29&&time-last_spark>.115:
@@ -284,7 +325,7 @@ func effects(k,car,inputs,dt,pack,player,vehicles):
 			sparks.append([time,point,
 				rear*rng.randf_range(3,17)+Vector3.UP*rng.randf_range(1,4)+axle*rng.randf_range(-2.,2.)])
 	while stripes.size()&&time-stripes[0][0]>2.6:stripes.pop_front()
-	while puffs.size()&&time-puffs[0][0]>.95:puffs.pop_front()
+	while puffs.size()&&(time-puffs[0][0]>.72||puffs.size()>(18 if low_fx else 32)):puffs.pop_front()
 	while sparks.size()&&time-sparks[0][0]>.41:sparks.pop_front()
 	ribbon.clear_surfaces()
 	if stripes:
@@ -299,46 +340,58 @@ func effects(k,car,inputs,dt,pack,player,vehicles):
 				quad(ribbon,p+r,p-r,q-r,q+r,col,col)
 		ribbon.surface_end()
 	smoke.clear_surfaces()
+	var emitting=false
 	if puffs.size()>0:
-		smoke.surface_begin(Mesh.PRIMITIVE_TRIANGLES)
 		for puff in puffs:
 			var t=time-puff[0]
-			var r=.48+t*2.83
+			if t>=puff[3]:continue
+			var age=t/puff[3]
 			var p=puff[1]+t*puff[2]
-			var opacity=maxf(0.,(1.-t/puff[3]))*puff[4]
-			var height=.08+t*puff[2].y
-			opacity*=smoothstep(0.,.07,t)   # 剛離開輪胎時淡入
-			haze(smoke,p,right*r*1.54,up*r*.85,Color(.72,.79,.91,opacity*.74),height)
-			haze(smoke,p+up*.23+right*r*.40,right*r*.82,up*r*.69,Color(.62,.71,.82,opacity*.49),height+.21)
-		smoke.surface_end()
+			var gap=(camera.global_position-p).dot(camera.basis.z)
+			# 鏡頭穿過煙尾前先退淡，避免整個畫面被近處半透明貼圖填滿。
+			if gap<.75:continue
+			var fade=smoothstep(.75,2.5,gap)*smoothstep(0.,.043,t)*(1.-age)
+			var mist=puff[5]
+			var width=.37+t*(2.65+mist)
+			var rise=(.22+t*2.43)*(1.-.33*mist)
+			var crest=up*rise+right*(puff[6]*rise*.36)
+			if !emitting:
+				smoke.surface_begin(Mesh.PRIMITIVE_TRIANGLES)
+				emitting=true
+			# RGB 傳給著色器當作壽命、路面含水量、圖格的索引。
+			sprite(smoke,p+up*rise*.85,right*(width*puff[6]),crest,Color(age,mist,fposmod(puff[0]*7.73,1.),fade*puff[4]))
+	if emitting:smoke.surface_end()
 	jets.begin()
 	glow.clear_surfaces()
 	glow.surface_begin(Mesh.PRIMITIVE_TRIANGLES)
 	for side in [-1,1]:
 		var emitter=shell.to_global(car.get_meta("mounts")["LampL" if side<0 else "LampR"])
-		var strength=.89 if brake else .22
+		var strength=.95 if brake else .46
+		emitter+=camera.basis.z*.036
 		if brake&&k[2]>16:
 			var brake_tail=rear*minf(.88,k[2]*.010)+axle*k[4]*.49
-			soft(glow,emitter+brake_tail*.42,brake_tail*.61,up*.039,Color(1.,.023,.014,.37))
-		soft(glow,emitter,right*.59,up*.106,Color(1.,.033,.016,strength))
-		soft(glow,emitter,right*.86,up*.032,Color(1.,.13,.045,strength*.91))
+			sprite(glow,emitter+brake_tail*.42,brake_tail*1.4,up*.14,Color(1.,.12,.036,.52))
+		sprite(glow,emitter,right*(1.08+flare_power),up*(.40+.58*flare_power),Color(1.,.13,.052,strength))
+		sprite(glow,emitter,right*(1.48+flare_power),up*.096,Color(1.,.33,.14,strength*.95))
 		if throttle>.01||kick>.15:
 			var tip=shell.to_global(car.get_meta("mounts")["JetL" if side<0 else "JetR"])
 			var fire=maxf(throttle,kick*1.15)
-			var dir=rear*fire*(.87+.19*sin(76.*time+side))
-			var tint=Color("28ceff") if throttle>.1 else Color("ff9223")
-			soft(glow,tip,right*.24*fire,up*.20*fire,Color(tint,.32))
-			jets.add(tip,rear.normalized(),camera.global_position,camera.global_basis.x,time,fire,0. if throttle>.1 else 1.,side+1)
+			var amber=throttle<.75
+			var tint=Color("ff9223") if amber else Color("28ceff")
+			sprite(glow,tip,right*.79*fire,up*.62*fire,Color(tint,.73))
+			jets.add(tip,rear.normalized(),camera.global_position,right,time,fire,1. if amber else 0.,side+1)
 	for i in vehicles.size():
 		var opponent=vehicles[i]
 		if i==player||!opponent.visible||pack[i][0]<d+1.||pack[i][0]>d+58.:continue
 		for side in [-1,1]:
 			var p=opponent.get_node("Suspension").to_global(opponent.get_meta("mounts")["LampL" if side<0 else "LampR"])
-			soft(glow,p,right*.58,up*.17,Color(1.,.028,.013,.51))
+			sprite(glow,p+camera.basis.z*.065,right*(1.2+flare_power),up*(.55+.34*flare_power),Color(1.,.13,.05,.82))
 			if pack[i][16]>.05:
 				var tip=opponent.get_node("Suspension").to_global(opponent.get_meta("mounts")["JetL" if side<0 else "JetR"])
-				soft(glow,tip,right*.28,up*.22,Color(.046,.5,1.,.32))
-				jets.add(tip,opponent.global_basis.z.normalized(),camera.global_position,camera.global_basis.x,time,pack[i][16],0.,i*2+side+3)
+				var exit_fire=pack[i][16]<.75
+				sprite(glow,tip,right*.76,up*.64,Color("ff9223aa") if exit_fire else Color("28ceffaa"))
+				jets.add(tip,opponent.global_basis.z.normalized(),camera.global_position,right,time,pack[i][16],1. if exit_fire else 0.,i*2+side+3)
+	glow.surface_set_uv(Vector2(.5,.5))
 	for spark in sparks:
 		var t=time-spark[0]
 		var point=spark[1]+spark[2]*t-Vector3.UP*6*t*t
@@ -390,7 +443,10 @@ func seat(c,k,i,tires,dt,hero):
 	soft(occlusion,origin+up*.024,axis*1.75,forward*3.75,Color(.005,.006,.019,.98))
 	var loading=clampf(.43+absf(load)*5.+absf(pitch)*6.5,.1,.96)
 	var rubber=c.get_meta("tire_finish")
-	if rubber:rubber.set_shader_parameter("patch_length",Coach.contact_size(loading))
+	var ember=smoothstep(.14,.97,heat[i])
+	if rubber:
+		rubber.set_shader_parameter("patch_length",Coach.contact_size(loading))
+		if !route.compact:rubber.set_shader_parameter("disc_heat",ember)
 	for j in 4:
 		var tire=tires[4*i+j]
 		var radius:float=tire.get_meta("rest").y*scale3.y
@@ -399,6 +455,7 @@ func seat(c,k,i,tires,dt,hero):
 		tire.position=c.to_local(patch+up*radius)
 		Coach.roll(tire,steering,-st[2]/radius)
 		var whirl=tire.get_node_or_null("Upright/Whirl")
+		if whirl&&k[2]>13.&&(hero||route.compact):whirl.material_override.set_shader_parameter("disc_heat",ember)
 		if whirl&&whirl.visible!=(k[2]>13.):
 			whirl.visible=k[2]>13.
 			for part in tire.get_children():

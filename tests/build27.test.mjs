@@ -165,8 +165,8 @@ test('offline redeem codes: salted hashes only, 5-fail 60s lockout, expiry, no r
  const locked=apply(p,{op:'redeem',code:'2222-3333-4444-5555'},c,T+30000)
  assert.equal(locked.redeemError,'code_locked')
  // If local secrets file is present (dev machine only), verify real codes end-to-end without logging plaintext
- const secretPath='C:\\Users\\digimkt\\.secrets\\nightline-codes.txt'
- if(existsSync(secretPath)){
+ const secretPath=process.env.NIGHTLINE_TEST_CODES
+ if(secretPath && existsSync(secretPath)){
   const lines=readFileSync(secretPath,'utf8').trim().split(/\r?\n/).map(l=>l.split('\t'))
   const gmCode=lines[0][1],founderCode=lines[2][1],evCode=lines[3][1],reviewCode=lines[8][1]
   // Check lowercase + spaces work, expired founder fails, duplicate fails

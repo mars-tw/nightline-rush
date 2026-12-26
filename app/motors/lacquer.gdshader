@@ -25,6 +25,7 @@ varying vec3 car_y;
 uniform sampler2D brdf : filter_linear, repeat_disable;
 uniform vec3 caliper_color:source_color=vec3(.7,.02,.01);
 uniform float patch_length=.087;
+uniform float disc_heat=0.;
 // 引擎蓋頭燈：這個範圍裡的燈具往下貼回車殼
 uniform float sink=0.;
 uniform vec3 lamp_low;
@@ -190,6 +191,21 @@ void fragment(){
   float tone=dot(finish,vec3(.3,.5,.2));
   finish=max(vec3(0.),mix(vec3(tone),finish,1.34))*mix(.34,.96,smoothstep(.04,.62,tone));
   finish+=max(vec3(0.),env-vec3(.10))*(.10+.75*fresnel)*canopy*smoothstep(-.10,.35,r.y);
+  // 近車清漆層。地平線的反射跟車走，較近的窗與招牌隨車身曲率掃過。
+  if(depth<18. && covered<.5){
+   float wet=light_bank.w;
+   float facing=dot(car_x,r);
+   float station=travel-p.z+facing*2.6;
+   float offset=mix(.07,.24,street);
+   float around=u+facing*.085+station*offset*.057;
+   vec2 pane_uv=vec2(1.-abs(mod(around,2.)-1.),clamp(v+.105*shoulder,.03,.97));
+   vec3 panes=textureLod(studio,pane_uv,1.95-wet*.86).rgb;
+   float horizon_gloss=1.-smoothstep(.045,.48,abs(r.y-.105));
+   float coat_gloss=gloss*(.24+.76*shoulder)*(.33+.67*fresnel);
+   float strength=coat_gloss*(.30+.56*wet)*(1.-smoothstep(9.,18.,depth));
+   vec3 highlights=panes*(.62+1.8*horizon_gloss)+max(panes-.25,vec3(.0))*.86;
+   finish+=highlights*strength+light_bank.rgb*strength*.12*horizon_gloss;
+  }
   if(street>.5){
    // 兩側招牌的顏色掃過車身：每 13 公尺換一塊，左右不同
    float mark=(travel-p.z)/13.;
@@ -242,6 +258,10 @@ void fragment(){
    finish+=rotor*ao*vec3(.145,.159,.17)*(.39+.45*key+.34*line_gloss(r.y-.12,12.));
    finish*=1.-.77*holes;
    finish*=.52+.48*(1.-smoothstep(.136,.191,rad));
+   // 高溫從外緣的摩擦帶向內擴散，通風孔、輪轂保留暗部。
+   float annulus=smoothstep(.102,.146,rad)*(1.-smoothstep(.175,.198,rad));
+   vec3 iron=mix(vec3(.86,.022,.006),vec3(2.35,.31,.032),disc_heat*disc_heat);
+   finish+=iron*disc_heat*annulus*(.57+.59*cut)*(1.-.94*holes);
   }else if(wheel==7){
    finish=vec3(.002,.002,.003)*ao;
   }else{
@@ -257,6 +277,7 @@ void fragment(){
    finish=(keypaint+(sheen+polish_env)*rimshine+cool*contour*.15*matte)*ao*roll;
    float burnish=line_gloss(rad-.256,185.)+.62*line_gloss(rad-.249,270.);
    finish+=ao*matte*(cool*.33*burnish+gold*.21*line_gloss(r.y-.19-.15*r.x,51.))*roll;
+   if(wheel==5||wheel==6)finish+=vec3(.34,.043,.008)*disc_heat*disc_heat*ao;
   }
  }else if(part>=8&&part<=14){
   // Smoked bezel, cold optical glass, warm die, and a separate deep red stop-light housing.

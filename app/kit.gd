@@ -652,6 +652,24 @@ func picture(parent,texture,side_length):
 	v.mouse_filter=Control.MOUSE_FILTER_IGNORE
 	parent.add_child(v)
 	return v
+# 結算旗、車鑰匙與獎品共用原有的背光貼圖。只改亮度，不會攔截觸控或影響排版。
+func lit_icon(parent,texture,side,tint,beat,at=0.):
+	var pic=picture(parent,texture,side)
+	var halo=picture(pic,art("flare"),0)
+	halo.show_behind_parent=true
+	halo.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	halo.offset_left=-side*.45;halo.offset_right=side*.45
+	halo.offset_top=-side*.45;halo.offset_bottom=side*.45
+	halo.modulate=Color(tint,.12)
+	beat.tween_property(halo,"modulate:a",.94,.14).set_delay(at)
+	beat.tween_property(halo,"modulate:a",.24,.38).from(.94).set_delay(at+.14)
+	return pic
+
+# 每頁共用一條綁在頁面節點的時間軸。離開時跟著節點釋放，延後的音效也會取消。
+func illuminate(beat,node,at,duration=.18):
+	node.modulate.a=.32
+	beat.tween_property(node,"modulate:a",1.,duration).set_delay(at).set_trans(Tween.TRANS_SINE)
+
 func stars(n):return g.tr2("%d 顆星","%d of 3 stars")%int(n)
 # 三顆金屬星，拿到幾顆亮幾顆。
 func star_row(parent,n,sz=26):

@@ -103,6 +103,9 @@ func stretch(vista,hwy,d,s,a,b,r,t):
 		vista.beam(a+fa*19.6,a+fa*19.6+y*.95,.05,Color("7f90a3"))
 	else:hwy.plane(a+fa*(edge-.1)+y*-.12,a+fa*(edge+28.)+y*-1.6,b+fb*(edge+28.)+y*-1.6,b+fb*(edge-.1)+y*-.12,Color("0f131e"),Color("0f131e"))
 	if via&&s>0&&!hwy.underground(d)&&!hwy.underground(d+32.):
+		# 隧道中沒有橋墩，出隧道時由當前位置續接，不能補蓋到洞內。
+		if v_at<d-4.:v_at=d
+		if cross_at<d-4.:cross_at=d+72.
 		if d>=v_at:
 			var vm=v_at+16.
 			v_at+=32.
@@ -202,12 +205,13 @@ func plan():
 			for at in masts:
 				if side==0||(at.basis.z.dot(waiting[0][1].basis.z)*waiting[0][3]*side>0. if waiting.size() else side>0):todo.append(["part","crane_0",at])
 			for v in viaducts:
-				if side==0||v[2]==0||v[2]==side:todo.append(["part",v[0],v[1]])
+				# 橫跨道路的橋面只併入右側一次。
+				if side==0||side==v[2]||(v[2]==0&&side>0):todo.append(["part",v[0],v[1]])
 			for i in waiting.size():
 				var item=waiting[i]
 				if side!=0&&item[3]!=side:continue
 				todo.append(["part",item[0]+"_"+str(tier if item[2] else (3 if tier==0 else 4)),item[1]])
-				if item[2]&&tier<2:todo.append(["signs",item[0],item[1],numbers[i],tier>0])
+				if item[2]&&tier<2&&!info.signs.is_empty():todo.append(["signs",item[0],item[1],numbers[i],tier>0])
 			todo.append(["close",tier]);todo.append(["show",tier])
 	todo.append(["done"])
 var made:ArrayMesh

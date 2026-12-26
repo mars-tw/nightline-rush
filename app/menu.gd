@@ -439,13 +439,31 @@ func results(z,keep_upgrade_fx=false):
 	var left_area=k.rest(r)
 	var left_rect=Rect2(left_area.position,Vector2(left_area.size.x,maxf(120.,left_area.size.y-124.))) if is_defeat else left_area
 	var left=k.scroll(null,5 if is_defeat else 6,left_rect)
-	k.say(left,g.placing(z.place),36 if is_defeat else 44,k.LIME if z.ok else k.GOLD,0,true)
-	k.say(left,t("過關了","Cleared") if z.ok else why(z),16 if is_defeat else 18,k.WHITE if z.ok else k.GOLD)
-	k.say(left,t("%.2f 秒   甩尾 %d 公尺   碰撞 %d 次","%.2f s   Drift %d m   Hits %d")%[z.time,z.drift,z.hits],14 if is_defeat else 15)
+	var podium=k.line(left,8)
+	var beat=left.create_tween().set_parallel() if !keep_upgrade_fx else null
+	var accent=k.LIME if z.ok else k.GOLD
+	var flag=k.art("icon_races_on" if z.ok else "icon_races")
+	if beat:k.lit_icon(podium,flag,38 if is_defeat else 52,accent,beat,.06)
+	else:k.picture(podium,flag,38)
+	var rank=k.say(podium,g.placing(z.place),36 if is_defeat else 44,accent,0,true)
+	var outcome=k.say(left,t("過關了","Cleared") if z.ok else why(z),16 if is_defeat else 18,k.WHITE if z.ok else k.GOLD)
+	var times=k.say(left,t("%.2f 秒   甩尾 %d 公尺   碰撞 %d 次","%.2f s   Drift %d m   Hits %d")%[z.time,z.drift,z.hits],14 if is_defeat else 15)
 	var got=g.gained
 	var gold_line=t("+%s 金幣","+%s credits")%g.comma(z.gold)+("  "+t("（雙倍加強）","(2x boost)") if bool(z.get("boosted",false)) else "")
 	if got.get("metal",0)>0:gold_line+="   "+t("+%d 份材料","+%d materials")%got.metal
-	k.say(left,gold_line,15 if is_defeat else 16,k.GOLD)
+	var payout=k.say(left,gold_line,15 if is_defeat else 16,k.GOLD)
+	if beat:
+		# 名次和獎勵全程顯示實際數字。操作升級卡重畫本頁時不重播入帳聲。
+		k.illuminate(beat,rank,0.,.12)
+		k.illuminate(beat,outcome,.085)
+		k.illuminate(beat,times,.16)
+		k.illuminate(beat,payout,.28,.26)
+		if z.gold>0||got.get("metal",0)>0:
+			beat.tween_callback(g.sound.play.bind("coin",-6.)).set_delay(.42)
+		elif is_defeat:
+			beat.tween_callback(g.sound.play.bind("ui_back",-10.)).set_delay(.28)
+		if got.get("cars",[]).size()>0:
+			beat.tween_callback(g.sound.play.bind("unlock",-7.)).set_delay(.74)
 	var won=rewards(got)
 	if won:k.say(left,t("拿到 ","You got ")+t("、",", ").join(won),14,k.AQUA)
 	for id in got.get("cars",[]):k.say(left,t("%s 開回車庫了！","The %s is yours!")%g.namecar(id),17,k.LIME)

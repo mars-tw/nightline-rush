@@ -6683,6 +6683,798 @@
       "rebuild": "How each file was made, including which images were AI generated, is listed in skins/source/street24.json.",
       "sha256": "90dac1fbbcd94292fef9250138735092c0ee6a79ee7a73b52c938951bc42b791",
       "sourceSha256": "dfced34153e1eaa7745fd837426f73a2bf54991af55336cac4b5a368b906a508"
+    },
+    {
+      "path": "app/motors/tail24/trim29/c11.glb",
+      "source": "skins/source/trim29.py",
+      "author": "Nightline Rush / mars-tw",
+      "license": "CC-BY-SA-4.0",
+      "rebuild": "python -B skins/source/trim29.py ; refit the original Race hardware to this car.",
+      "sha256": "28de6336829a4b38e25f1b1165eaf4656bf2bfa3cb869b79bf2647d7ac674469",
+      "sourceSha256": "943c552b02ab291496f8d71f8f699f5945ef6f16b3046aafa0eb34e725fee306"
+    },
+    {
+      "path": "app/motors/tail24/trim29/c12.glb",
+      "source": "skins/source/trim29.py",
+      "author": "Nightline Rush / mars-tw",
+      "license": "CC-BY-SA-4.0",
+      "rebuild": "python -B skins/source/trim29.py ; refit the original Race hardware to this car.",
+      "sha256": "700e4890b6c5f3985b2de10db8f76bbc87513854cb73924c5c826233f9b633a6",
+      "sourceSha256": "943c552b02ab291496f8d71f8f699f5945ef6f16b3046aafa0eb34e725fee306"
+    },
+    {
+      "path": "app/motors/tail24/trim29/c13.glb",
+      "source": "skins/source/trim29.py",
+      "author": "Nightline Rush / mars-tw",
+      "license": "CC-BY-SA-4.0",
+      "rebuild": "python -B skins/source/trim29.py ; refit the original Race hardware to this car.",
+      "sha256": "79c3eeffeb84c9acfa82b43272d636c9345a9ff751acb10b1049263401bad088",
+      "sourceSha256": "943c552b02ab291496f8d71f8f699f5945ef6f16b3046aafa0eb34e725fee306"
+    },
+    {
+      "path": "app/motors/tail24/trim29/c14.glb",
+      "source": "skins/source/trim29.py",
+      "author": "Nightline Rush / mars-tw",
+      "license": "CC-BY-SA-4.0",
+      "rebuild": "python -B skins/source/trim29.py ; refit the original Race hardware to this car.",
+      "sha256": "5900ef8eb16f3f049e14eb15373b3128835b35cbcd0949f0cb2ffc3cf3c0f638",
+      "sourceSha256": "943c552b02ab291496f8d71f8f699f5945ef6f16b3046aafa0eb34e725fee306"
+    },
+    {
+      "path": "app/motors/tail24/trim29/c15.glb",
+      "source": "skins/source/trim29.py",
+      "author": "Nightline Rush / mars-tw",
+      "license": "CC-BY-SA-4.0",
+      "rebuild": "python -B skins/source/trim29.py ; refit the original Race hardware to this car.",
+      "sha256": "46326a4454b40a153655fa200cbcaf17d72f6ac9ea8deaa0c9311a1991f4069e",
+      "sourceSha256": "943c552b02ab291496f8d71f8f699f5945ef6f16b3046aafa0eb34e725fee306"
+    },
+    {
+      "path": "app/motors/tail24/trim29/c16.glb",
+      "source": "skins/source/trim29.py",
+      "author": "Nightline Rush / mars-tw",
+      "license": "CC-BY-SA-4.0",
+      "rebuild": "python -B skins/source/trim29.py ; refit the original Race hardware to this car.",
+      "sha256": "e364ab8b416108c4448c40db9d5fb27b410bfdf20c39ffeb77afef360702b325",
+      "sourceSha256": "943c552b02ab291496f8d71f8f699f5945ef6f16b3046aafa0eb34e725fee306"
+    },
+    {
+      "path": "app/motors/tail24/trim29/c17.glb",
+      "source": "skins/source/trim29.py",
+      "author": "Nightline Rush / mars-tw",
+      "license": "CC-BY-SA-4.0",
+      "rebuild": "python -B skins/source/trim29.py ; refit the original Race hardware to this car.",
+      "sha256": "aa48559f246e4532c4994e21ab72d61c896069d91e993afa87e3020d6af17e25",
+      "sourceSha256": "943c552b02ab291496f8d71f8f699f5945ef6f16b3046aafa0eb34e725fee306"
+    },
+    {
+      "path": "app/motors/tail24/trim29/c18.glb",
+      "source": "skins/source/trim29.py",
+      "author": "Nightline Rush / mars-tw",
+      "license": "CC-BY-SA-4.0",
+      "rebuild": "python -B skins/source/trim29.py ; refit the original Race hardware to this car.",
+      "sha256": "f6f93e01406c1165a916357399c4c92d74bc4c42431aa2bd17a77d1214497960",
+      "sourceSha256": "943c552b02ab291496f8d71f8f699f5945ef6f16b3046aafa0eb34e725fee306"
+    },
+    {
+      "path": "app/motors/tail24/trim29/c19.glb",
+      "source": "skins/source/trim29.py",
+      "author": "Nightline Rush / mars-tw",
+      "license": "CC-BY-SA-4.0",
+      "rebuild": "python -B skins/source/trim29.py ; refit the original Race hardware to this car.",
+      "sha256": "eac8e1095a257af81f7596a87ac9ad2dd0ed6645192acae631fd51be93016e24",
+      "sourceSha256": "943c552b02ab291496f8d71f8f699f5945ef6f16b3046aafa0eb34e725fee306"
+    },
+    {
+      "path": "app/motors/tail24/trim29/c20.glb",
+      "source": "skins/source/trim29.py",
+      "author": "Nightline Rush / mars-tw",
+      "license": "CC-BY-SA-4.0",
+      "rebuild": "python -B skins/source/trim29.py ; refit the original Race hardware to this car.",
+      "sha256": "6e89cb24ee2be78bcf3c5a4607cc94055697e2316d6943c201cf7c09fc501a8d",
+      "sourceSha256": "943c552b02ab291496f8d71f8f699f5945ef6f16b3046aafa0eb34e725fee306"
+    },
+    {
+      "path": "app/motors/tail24/trim29/c21.glb",
+      "source": "skins/source/trim29.py",
+      "author": "Nightline Rush / mars-tw",
+      "license": "CC-BY-SA-4.0",
+      "rebuild": "python -B skins/source/trim29.py ; refit the original Race hardware to this car.",
+      "sha256": "599f676e4c4f94dde887fde356edf6b97a878aef8807b3ca94dccc850a7e9724",
+      "sourceSha256": "943c552b02ab291496f8d71f8f699f5945ef6f16b3046aafa0eb34e725fee306"
+    },
+    {
+      "path": "app/motors/tail24/trim29/c22.glb",
+      "source": "skins/source/trim29.py",
+      "author": "Nightline Rush / mars-tw",
+      "license": "CC-BY-SA-4.0",
+      "rebuild": "python -B skins/source/trim29.py ; refit the original Race hardware to this car.",
+      "sha256": "a6fa88b5e9ef2e7d26d6473b123141839f88d75a3db75a5f2089b343c7611713",
+      "sourceSha256": "943c552b02ab291496f8d71f8f699f5945ef6f16b3046aafa0eb34e725fee306"
+    },
+    {
+      "path": "app/motors/tail24/trim29/c23.glb",
+      "source": "skins/source/trim29.py",
+      "author": "Nightline Rush / mars-tw",
+      "license": "CC-BY-SA-4.0",
+      "rebuild": "python -B skins/source/trim29.py ; refit the original Race hardware to this car.",
+      "sha256": "3e9db160525177f4dc0352f1a6fd41df8d4fefc7b7e82e9ad4ce599185e4347d",
+      "sourceSha256": "943c552b02ab291496f8d71f8f699f5945ef6f16b3046aafa0eb34e725fee306"
+    },
+    {
+      "path": "app/motors/tail24/trim29/c24.glb",
+      "source": "skins/source/trim29.py",
+      "author": "Nightline Rush / mars-tw",
+      "license": "CC-BY-SA-4.0",
+      "rebuild": "python -B skins/source/trim29.py ; refit the original Race hardware to this car.",
+      "sha256": "8125e08c33a08f43759b564c766d65c8a1867c744f1c6c47a9d4d9a54a52ff19",
+      "sourceSha256": "943c552b02ab291496f8d71f8f699f5945ef6f16b3046aafa0eb34e725fee306"
+    },
+    {
+      "path": "app/motors/tail24/trim29/n1.glb",
+      "source": "skins/source/trim29.py",
+      "author": "Nightline Rush / mars-tw",
+      "license": "CC-BY-SA-4.0",
+      "rebuild": "python -B skins/source/trim29.py ; refit the original Race hardware to this car.",
+      "sha256": "5463d09fe82c506885164ff05d6acf26d6a8dbc5bc906969c8de5e1bc1f530ff",
+      "sourceSha256": "943c552b02ab291496f8d71f8f699f5945ef6f16b3046aafa0eb34e725fee306"
+    },
+    {
+      "path": "app/motors/tail24/trim29/n2.glb",
+      "source": "skins/source/trim29.py",
+      "author": "Nightline Rush / mars-tw",
+      "license": "CC-BY-SA-4.0",
+      "rebuild": "python -B skins/source/trim29.py ; refit the original Race hardware to this car.",
+      "sha256": "58de0a171b0babeaebcba891ae980560e0cd4b57821fb2ed33b19b3bc14a4fee",
+      "sourceSha256": "943c552b02ab291496f8d71f8f699f5945ef6f16b3046aafa0eb34e725fee306"
+    },
+    {
+      "path": "app/motors/tail24/trim29/n3.glb",
+      "source": "skins/source/trim29.py",
+      "author": "Nightline Rush / mars-tw",
+      "license": "CC-BY-SA-4.0",
+      "rebuild": "python -B skins/source/trim29.py ; refit the original Race hardware to this car.",
+      "sha256": "e802e1beb16a89bacafc1d552fc562017f14cc68ff53b5e52f451908f8f2e3b1",
+      "sourceSha256": "943c552b02ab291496f8d71f8f699f5945ef6f16b3046aafa0eb34e725fee306"
+    },
+    {
+      "path": "app/motors/tail24/trim29/story0.glb",
+      "source": "skins/source/trim29.py",
+      "author": "Nightline Rush / mars-tw",
+      "license": "CC-BY-SA-4.0",
+      "rebuild": "python -B skins/source/trim29.py ; refit the original Race hardware to this car.",
+      "sha256": "700b3e8dd53eefa5a0a160b020e5cff207a6468cdd0c2d338fb5ba8ac6900b4c",
+      "sourceSha256": "943c552b02ab291496f8d71f8f699f5945ef6f16b3046aafa0eb34e725fee306"
+    },
+    {
+      "path": "app/motors/tail24/trim29/story1.glb",
+      "source": "skins/source/trim29.py",
+      "author": "Nightline Rush / mars-tw",
+      "license": "CC-BY-SA-4.0",
+      "rebuild": "python -B skins/source/trim29.py ; refit the original Race hardware to this car.",
+      "sha256": "3c1d25d3c2dfa99d1a9064e395e0f8bc5d50b0b5f284d59673a1491b84d2f9f8",
+      "sourceSha256": "943c552b02ab291496f8d71f8f699f5945ef6f16b3046aafa0eb34e725fee306"
+    },
+    {
+      "path": "app/motors/tail24/trim29/story2.glb",
+      "source": "skins/source/trim29.py",
+      "author": "Nightline Rush / mars-tw",
+      "license": "CC-BY-SA-4.0",
+      "rebuild": "python -B skins/source/trim29.py ; refit the original Race hardware to this car.",
+      "sha256": "225983a52e9771cee940a9049298148848586fe7d94fb9cf7061bf0a749f0623",
+      "sourceSha256": "943c552b02ab291496f8d71f8f699f5945ef6f16b3046aafa0eb34e725fee306"
+    },
+    {
+      "path": "app/motors/tail24/trim29/story3.glb",
+      "source": "skins/source/trim29.py",
+      "author": "Nightline Rush / mars-tw",
+      "license": "CC-BY-SA-4.0",
+      "rebuild": "python -B skins/source/trim29.py ; refit the original Race hardware to this car.",
+      "sha256": "676cb8dda5411b0f1379336d63d363c0616f5dae92c004c4ade75a653651bfd1",
+      "sourceSha256": "943c552b02ab291496f8d71f8f699f5945ef6f16b3046aafa0eb34e725fee306"
+    },
+    {
+      "path": "app/motors/tail24/trim29/story4.glb",
+      "source": "skins/source/trim29.py",
+      "author": "Nightline Rush / mars-tw",
+      "license": "CC-BY-SA-4.0",
+      "rebuild": "python -B skins/source/trim29.py ; refit the original Race hardware to this car.",
+      "sha256": "3e5d268b1ab335317121228f8caf8cf19d5225023d847a2a2d9e185edec02874",
+      "sourceSha256": "943c552b02ab291496f8d71f8f699f5945ef6f16b3046aafa0eb34e725fee306"
+    },
+    {
+      "path": "app/motors/tail24/trim29/boss1.glb",
+      "source": "skins/source/trim29.py",
+      "author": "Nightline Rush / mars-tw",
+      "license": "CC-BY-SA-4.0",
+      "rebuild": "python -B skins/source/trim29.py ; refit the original Race hardware to this car.",
+      "sha256": "c6509bd62d0cc153d190eead974ee7d9f2666d097cbf41c3d5b065d446232c1f",
+      "sourceSha256": "943c552b02ab291496f8d71f8f699f5945ef6f16b3046aafa0eb34e725fee306"
+    },
+    {
+      "path": "app/motors/tail24/trim29/boss2.glb",
+      "source": "skins/source/trim29.py",
+      "author": "Nightline Rush / mars-tw",
+      "license": "CC-BY-SA-4.0",
+      "rebuild": "python -B skins/source/trim29.py ; refit the original Race hardware to this car.",
+      "sha256": "c00d1ba83963ca92a52436851a388f85dd78f6c2468a19a85941804335d100e0",
+      "sourceSha256": "943c552b02ab291496f8d71f8f699f5945ef6f16b3046aafa0eb34e725fee306"
+    },
+    {
+      "path": "app/motors/tail24/trim29/boss3.glb",
+      "source": "skins/source/trim29.py",
+      "author": "Nightline Rush / mars-tw",
+      "license": "CC-BY-SA-4.0",
+      "rebuild": "python -B skins/source/trim29.py ; refit the original Race hardware to this car.",
+      "sha256": "7512ff193c2fd4da5756debf45428e96b59e1950799068dfac956ad8888ccf18",
+      "sourceSha256": "943c552b02ab291496f8d71f8f699f5945ef6f16b3046aafa0eb34e725fee306"
+    },
+    {
+      "path": "app/motors/tail24/trim29/boss4.glb",
+      "source": "skins/source/trim29.py",
+      "author": "Nightline Rush / mars-tw",
+      "license": "CC-BY-SA-4.0",
+      "rebuild": "python -B skins/source/trim29.py ; refit the original Race hardware to this car.",
+      "sha256": "65a00c69494910799294a80190cf3dea4f2c8573a82b482046bdbe4e3a878452",
+      "sourceSha256": "943c552b02ab291496f8d71f8f699f5945ef6f16b3046aafa0eb34e725fee306"
+    },
+    {
+      "path": "app/motors/tail24/trim29/w01.glb",
+      "source": "skins/source/trim29.py",
+      "author": "Nightline Rush / mars-tw",
+      "license": "CC-BY-SA-4.0",
+      "rebuild": "python -B skins/source/trim29.py ; refit the original Race hardware to this car.",
+      "sha256": "6f55acc4be9d118cd407fddad3400087db9252f384a06abf519ce56c48e80689",
+      "sourceSha256": "943c552b02ab291496f8d71f8f699f5945ef6f16b3046aafa0eb34e725fee306"
+    },
+    {
+      "path": "app/motors/tail24/trim29/w02.glb",
+      "source": "skins/source/trim29.py",
+      "author": "Nightline Rush / mars-tw",
+      "license": "CC-BY-SA-4.0",
+      "rebuild": "python -B skins/source/trim29.py ; refit the original Race hardware to this car.",
+      "sha256": "f765777de331f3b929c1c090cbadb6b99dddee2c5a4362eaa02da48d147fcfea",
+      "sourceSha256": "943c552b02ab291496f8d71f8f699f5945ef6f16b3046aafa0eb34e725fee306"
+    },
+    {
+      "path": "app/motors/tail24/trim29/w03.glb",
+      "source": "skins/source/trim29.py",
+      "author": "Nightline Rush / mars-tw",
+      "license": "CC-BY-SA-4.0",
+      "rebuild": "python -B skins/source/trim29.py ; refit the original Race hardware to this car.",
+      "sha256": "83c5385633f23e93a62233e6f2377c57adf499294cd1599ee130919c6d5391a3",
+      "sourceSha256": "943c552b02ab291496f8d71f8f699f5945ef6f16b3046aafa0eb34e725fee306"
+    },
+    {
+      "path": "app/motors/tail24/trim29/w04.glb",
+      "source": "skins/source/trim29.py",
+      "author": "Nightline Rush / mars-tw",
+      "license": "CC-BY-SA-4.0",
+      "rebuild": "python -B skins/source/trim29.py ; refit the original Race hardware to this car.",
+      "sha256": "2b14ecda906b1260e2a49ba58f003d03f1c0f5fbf18d6ab891c49cfed50a25c8",
+      "sourceSha256": "943c552b02ab291496f8d71f8f699f5945ef6f16b3046aafa0eb34e725fee306"
+    },
+    {
+      "path": "app/motors/tail24/trim29/w05.glb",
+      "source": "skins/source/trim29.py",
+      "author": "Nightline Rush / mars-tw",
+      "license": "CC-BY-SA-4.0",
+      "rebuild": "python -B skins/source/trim29.py ; refit the original Race hardware to this car.",
+      "sha256": "2394857a8425619c92b7539326c4c4432474aad348831984691df25cc2738dc7",
+      "sourceSha256": "943c552b02ab291496f8d71f8f699f5945ef6f16b3046aafa0eb34e725fee306"
+    },
+    {
+      "path": "app/motors/tail24/trim29/w06.glb",
+      "source": "skins/source/trim29.py",
+      "author": "Nightline Rush / mars-tw",
+      "license": "CC-BY-SA-4.0",
+      "rebuild": "python -B skins/source/trim29.py ; refit the original Race hardware to this car.",
+      "sha256": "b353053664b1f352848e6e5b8062c78b69b06e40db7186eda299d0d937b9bd13",
+      "sourceSha256": "943c552b02ab291496f8d71f8f699f5945ef6f16b3046aafa0eb34e725fee306"
+    },
+    {
+      "path": "app/motors/tail24/trim29/w07.glb",
+      "source": "skins/source/trim29.py",
+      "author": "Nightline Rush / mars-tw",
+      "license": "CC-BY-SA-4.0",
+      "rebuild": "python -B skins/source/trim29.py ; refit the original Race hardware to this car.",
+      "sha256": "7f2a1b2db54af2dbcdd0443027aff409fecb5085daa59e33055bfb8bb1a1aea2",
+      "sourceSha256": "943c552b02ab291496f8d71f8f699f5945ef6f16b3046aafa0eb34e725fee306"
+    },
+    {
+      "path": "app/motors/tail24/trim29/w08.glb",
+      "source": "skins/source/trim29.py",
+      "author": "Nightline Rush / mars-tw",
+      "license": "CC-BY-SA-4.0",
+      "rebuild": "python -B skins/source/trim29.py ; refit the original Race hardware to this car.",
+      "sha256": "9115af66554185e8d4e6fb1abd49904df304769ff0e020603efbc241c37cc39b",
+      "sourceSha256": "943c552b02ab291496f8d71f8f699f5945ef6f16b3046aafa0eb34e725fee306"
+    },
+    {
+      "path": "app/motors/tail24/trim29/w09.glb",
+      "source": "skins/source/trim29.py",
+      "author": "Nightline Rush / mars-tw",
+      "license": "CC-BY-SA-4.0",
+      "rebuild": "python -B skins/source/trim29.py ; refit the original Race hardware to this car.",
+      "sha256": "32aae804fd3bd3cd76deba8b4a5e6585e5ba98aba1e24e71ea7f32b7b81c7785",
+      "sourceSha256": "943c552b02ab291496f8d71f8f699f5945ef6f16b3046aafa0eb34e725fee306"
+    },
+    {
+      "path": "app/motors/tail24/trim29/w10.glb",
+      "source": "skins/source/trim29.py",
+      "author": "Nightline Rush / mars-tw",
+      "license": "CC-BY-SA-4.0",
+      "rebuild": "python -B skins/source/trim29.py ; refit the original Race hardware to this car.",
+      "sha256": "6c71484703cfed7b8989aad8b43a89eec742f1cce0b965d0990ec2b6be2e4fde",
+      "sourceSha256": "943c552b02ab291496f8d71f8f699f5945ef6f16b3046aafa0eb34e725fee306"
+    },
+    {
+      "path": "app/motors/tail24/trim29/w11.glb",
+      "source": "skins/source/trim29.py",
+      "author": "Nightline Rush / mars-tw",
+      "license": "CC-BY-SA-4.0",
+      "rebuild": "python -B skins/source/trim29.py ; refit the original Race hardware to this car.",
+      "sha256": "340c74bab0b9b70857120ded618424d4cb00f649c7bdc46bb2bc15cc54e1a829",
+      "sourceSha256": "943c552b02ab291496f8d71f8f699f5945ef6f16b3046aafa0eb34e725fee306"
+    },
+    {
+      "path": "app/motors/tail24/trim29/w12.glb",
+      "source": "skins/source/trim29.py",
+      "author": "Nightline Rush / mars-tw",
+      "license": "CC-BY-SA-4.0",
+      "rebuild": "python -B skins/source/trim29.py ; refit the original Race hardware to this car.",
+      "sha256": "f1a7f25e24d41ee6a9afa3a3fe3d0e93fa8e5123635cb15825822d666abe26d0",
+      "sourceSha256": "943c552b02ab291496f8d71f8f699f5945ef6f16b3046aafa0eb34e725fee306"
+    },
+    {
+      "path": "app/motors/tail24/trim29/w13.glb",
+      "source": "skins/source/trim29.py",
+      "author": "Nightline Rush / mars-tw",
+      "license": "CC-BY-SA-4.0",
+      "rebuild": "python -B skins/source/trim29.py ; refit the original Race hardware to this car.",
+      "sha256": "ced37bfe986b2f7930aba794e843ba4d97f75760d9e3ca5514474565fb0ee411",
+      "sourceSha256": "943c552b02ab291496f8d71f8f699f5945ef6f16b3046aafa0eb34e725fee306"
+    },
+    {
+      "path": "app/motors/tail24/trim29/w14.glb",
+      "source": "skins/source/trim29.py",
+      "author": "Nightline Rush / mars-tw",
+      "license": "CC-BY-SA-4.0",
+      "rebuild": "python -B skins/source/trim29.py ; refit the original Race hardware to this car.",
+      "sha256": "e6e3e454175502f0bd311b155ee19b2fd0042085f48c008d35cfc8da52c6f233",
+      "sourceSha256": "943c552b02ab291496f8d71f8f699f5945ef6f16b3046aafa0eb34e725fee306"
+    },
+    {
+      "path": "app/motors/tail24/trim29/w15.glb",
+      "source": "skins/source/trim29.py",
+      "author": "Nightline Rush / mars-tw",
+      "license": "CC-BY-SA-4.0",
+      "rebuild": "python -B skins/source/trim29.py ; refit the original Race hardware to this car.",
+      "sha256": "fb0133f5da1d099993326e8d959e1da5a83b02cb3ac31e621322b4a811db2846",
+      "sourceSha256": "943c552b02ab291496f8d71f8f699f5945ef6f16b3046aafa0eb34e725fee306"
+    },
+    {
+      "path": "app/motors/tail24/trim29/w16.glb",
+      "source": "skins/source/trim29.py",
+      "author": "Nightline Rush / mars-tw",
+      "license": "CC-BY-SA-4.0",
+      "rebuild": "python -B skins/source/trim29.py ; refit the original Race hardware to this car.",
+      "sha256": "787ac5538ae3cf02c4644a992e4eb96e0c759c9019a1049e3bf3903b214cc390",
+      "sourceSha256": "943c552b02ab291496f8d71f8f699f5945ef6f16b3046aafa0eb34e725fee306"
+    },
+    {
+      "path": "app/motors/tail24/trim29/w17.glb",
+      "source": "skins/source/trim29.py",
+      "author": "Nightline Rush / mars-tw",
+      "license": "CC-BY-SA-4.0",
+      "rebuild": "python -B skins/source/trim29.py ; refit the original Race hardware to this car.",
+      "sha256": "557e9c75573fde317b79d3607e56e0260a0f426268fb90db5085bf22962ffe96",
+      "sourceSha256": "943c552b02ab291496f8d71f8f699f5945ef6f16b3046aafa0eb34e725fee306"
+    },
+    {
+      "path": "app/motors/tail24/trim29/w18.glb",
+      "source": "skins/source/trim29.py",
+      "author": "Nightline Rush / mars-tw",
+      "license": "CC-BY-SA-4.0",
+      "rebuild": "python -B skins/source/trim29.py ; refit the original Race hardware to this car.",
+      "sha256": "88d688184dd8d9e0c71ed75dd7466185c07c8c09e4e83391b6c19c334faa0467",
+      "sourceSha256": "943c552b02ab291496f8d71f8f699f5945ef6f16b3046aafa0eb34e725fee306"
+    },
+    {
+      "path": "app/motors/tail24/trim29/w19.glb",
+      "source": "skins/source/trim29.py",
+      "author": "Nightline Rush / mars-tw",
+      "license": "CC-BY-SA-4.0",
+      "rebuild": "python -B skins/source/trim29.py ; refit the original Race hardware to this car.",
+      "sha256": "a11c63ebdca0b5a486d52d6bc59c2b6583309f4bb33ae8dd33339a64181134d4",
+      "sourceSha256": "943c552b02ab291496f8d71f8f699f5945ef6f16b3046aafa0eb34e725fee306"
+    },
+    {
+      "path": "app/motors/tail24/trim29/w20.glb",
+      "source": "skins/source/trim29.py",
+      "author": "Nightline Rush / mars-tw",
+      "license": "CC-BY-SA-4.0",
+      "rebuild": "python -B skins/source/trim29.py ; refit the original Race hardware to this car.",
+      "sha256": "1223a64e82f47eb1c410f2376943af75b46c5b07cd873d2fa54fc1da739cbdff",
+      "sourceSha256": "943c552b02ab291496f8d71f8f699f5945ef6f16b3046aafa0eb34e725fee306"
+    },
+    {
+      "path": "app/motors/tail24/trim29/w21.glb",
+      "source": "skins/source/trim29.py",
+      "author": "Nightline Rush / mars-tw",
+      "license": "CC-BY-SA-4.0",
+      "rebuild": "python -B skins/source/trim29.py ; refit the original Race hardware to this car.",
+      "sha256": "44c361531c7d9cd8a5c8f5ced1cc19332527a54851d12113f36f334a3e356351",
+      "sourceSha256": "943c552b02ab291496f8d71f8f699f5945ef6f16b3046aafa0eb34e725fee306"
+    },
+    {
+      "path": "app/motors/tail24/trim29/w22.glb",
+      "source": "skins/source/trim29.py",
+      "author": "Nightline Rush / mars-tw",
+      "license": "CC-BY-SA-4.0",
+      "rebuild": "python -B skins/source/trim29.py ; refit the original Race hardware to this car.",
+      "sha256": "324ba8893a5277af3b68646fbf597ffaa5731da6acd03f0330ec5fa5633271a6",
+      "sourceSha256": "943c552b02ab291496f8d71f8f699f5945ef6f16b3046aafa0eb34e725fee306"
+    },
+    {
+      "path": "app/motors/tail24/trim29/w23.glb",
+      "source": "skins/source/trim29.py",
+      "author": "Nightline Rush / mars-tw",
+      "license": "CC-BY-SA-4.0",
+      "rebuild": "python -B skins/source/trim29.py ; refit the original Race hardware to this car.",
+      "sha256": "1473b5973aa02dd83291f31d7e58a789d0cd9270b0a73b3307ba2614c663554d",
+      "sourceSha256": "943c552b02ab291496f8d71f8f699f5945ef6f16b3046aafa0eb34e725fee306"
+    },
+    {
+      "path": "app/motors/tail24/trim29/w24.glb",
+      "source": "skins/source/trim29.py",
+      "author": "Nightline Rush / mars-tw",
+      "license": "CC-BY-SA-4.0",
+      "rebuild": "python -B skins/source/trim29.py ; refit the original Race hardware to this car.",
+      "sha256": "e9933bc06ea9541719eeaa21e5f9f2c2f71fda4a34444a83d61c846ba6f5da44",
+      "sourceSha256": "943c552b02ab291496f8d71f8f699f5945ef6f16b3046aafa0eb34e725fee306"
+    },
+    {
+      "path": "app/motors/tail24/trim29/season0.glb",
+      "source": "skins/source/trim29.py",
+      "author": "Nightline Rush / mars-tw",
+      "license": "CC-BY-SA-4.0",
+      "rebuild": "python -B skins/source/trim29.py ; refit the original Race hardware to this car.",
+      "sha256": "3bb2a0142657e5e5fa422a29e04f763ed6254e78d6cd40322ad269b246f50861",
+      "sourceSha256": "943c552b02ab291496f8d71f8f699f5945ef6f16b3046aafa0eb34e725fee306"
+    },
+    {
+      "path": "app/motors/tail24/trim29/season1.glb",
+      "source": "skins/source/trim29.py",
+      "author": "Nightline Rush / mars-tw",
+      "license": "CC-BY-SA-4.0",
+      "rebuild": "python -B skins/source/trim29.py ; refit the original Race hardware to this car.",
+      "sha256": "b46a59025ec73a647a50d973b707dbde9ad2fef24bbb01e53fd35b6c371e059d",
+      "sourceSha256": "943c552b02ab291496f8d71f8f699f5945ef6f16b3046aafa0eb34e725fee306"
+    },
+    {
+      "path": "app/motors/tail24/trim29/season2.glb",
+      "source": "skins/source/trim29.py",
+      "author": "Nightline Rush / mars-tw",
+      "license": "CC-BY-SA-4.0",
+      "rebuild": "python -B skins/source/trim29.py ; refit the original Race hardware to this car.",
+      "sha256": "f553c2b33167b819226671c4a5ccc5f14486ca7ab80fbfa1f564a92eb24f539f",
+      "sourceSha256": "943c552b02ab291496f8d71f8f699f5945ef6f16b3046aafa0eb34e725fee306"
+    },
+    {
+      "path": "app/motors/tail24/trim29/r01.glb",
+      "source": "skins/source/trim29.py",
+      "author": "Nightline Rush / mars-tw",
+      "license": "CC-BY-SA-4.0",
+      "rebuild": "python -B skins/source/trim29.py ; refit the original Race hardware to this car.",
+      "sha256": "9734607efbd08b43af3228a3baf8f356d65727b361fc6f5a095cfbe5363931e4",
+      "sourceSha256": "943c552b02ab291496f8d71f8f699f5945ef6f16b3046aafa0eb34e725fee306"
+    },
+    {
+      "path": "app/motors/tail24/trim29/r02.glb",
+      "source": "skins/source/trim29.py",
+      "author": "Nightline Rush / mars-tw",
+      "license": "CC-BY-SA-4.0",
+      "rebuild": "python -B skins/source/trim29.py ; refit the original Race hardware to this car.",
+      "sha256": "99e519ab043f74d3ec276d48ff257017b28d50b05e6334c4145ce8b77f28aa94",
+      "sourceSha256": "943c552b02ab291496f8d71f8f699f5945ef6f16b3046aafa0eb34e725fee306"
+    },
+    {
+      "path": "app/motors/tail24/trim29/r03.glb",
+      "source": "skins/source/trim29.py",
+      "author": "Nightline Rush / mars-tw",
+      "license": "CC-BY-SA-4.0",
+      "rebuild": "python -B skins/source/trim29.py ; refit the original Race hardware to this car.",
+      "sha256": "35d78b1bf7db4e5b1c5d078558cb0f8cd39ccc129021eb8762f2434ffd795542",
+      "sourceSha256": "943c552b02ab291496f8d71f8f699f5945ef6f16b3046aafa0eb34e725fee306"
+    },
+    {
+      "path": "app/motors/tail24/trim29/ace01.glb",
+      "source": "skins/source/trim29.py",
+      "author": "Nightline Rush / mars-tw",
+      "license": "CC-BY-SA-4.0",
+      "rebuild": "python -B skins/source/trim29.py ; refit the original Race hardware to this car.",
+      "sha256": "8153dadb83369795ea6042607ef32b47c473333510446b69d4a77abfc69943a2",
+      "sourceSha256": "943c552b02ab291496f8d71f8f699f5945ef6f16b3046aafa0eb34e725fee306"
+    },
+    {
+      "path": "app/motors/tail24/trim29/ace02.glb",
+      "source": "skins/source/trim29.py",
+      "author": "Nightline Rush / mars-tw",
+      "license": "CC-BY-SA-4.0",
+      "rebuild": "python -B skins/source/trim29.py ; refit the original Race hardware to this car.",
+      "sha256": "7a78d74bc7a8316e597dc67385ee801145e818a54296810be10097e6252b952e",
+      "sourceSha256": "943c552b02ab291496f8d71f8f699f5945ef6f16b3046aafa0eb34e725fee306"
+    },
+    {
+      "path": "app/motors/tail24/trim29/ace03.glb",
+      "source": "skins/source/trim29.py",
+      "author": "Nightline Rush / mars-tw",
+      "license": "CC-BY-SA-4.0",
+      "rebuild": "python -B skins/source/trim29.py ; refit the original Race hardware to this car.",
+      "sha256": "2a384798842be3cb2c29fabe789d984d93a443d82771b2bbf43dc5af6af307f9",
+      "sourceSha256": "943c552b02ab291496f8d71f8f699f5945ef6f16b3046aafa0eb34e725fee306"
+    },
+    {
+      "path": "app/motors/tail24/trim29/legend00.glb",
+      "source": "skins/source/trim29.py",
+      "author": "Nightline Rush / mars-tw",
+      "license": "CC-BY-SA-4.0",
+      "rebuild": "python -B skins/source/trim29.py ; refit the original Race hardware to this car.",
+      "sha256": "2afee78fe08d675e45eb486a70a4faeb7dbbeb70cf92e311477d8415ba815987",
+      "sourceSha256": "943c552b02ab291496f8d71f8f699f5945ef6f16b3046aafa0eb34e725fee306"
+    },
+    {
+      "path": "app/motors/tail24/trim29/legend01.glb",
+      "source": "skins/source/trim29.py",
+      "author": "Nightline Rush / mars-tw",
+      "license": "CC-BY-SA-4.0",
+      "rebuild": "python -B skins/source/trim29.py ; refit the original Race hardware to this car.",
+      "sha256": "bb490e0241347895799da82b943861d40a6f16131c1a90262568d67a645e674f",
+      "sourceSha256": "943c552b02ab291496f8d71f8f699f5945ef6f16b3046aafa0eb34e725fee306"
+    },
+    {
+      "path": "app/motors/tail24/trim29/legend02.glb",
+      "source": "skins/source/trim29.py",
+      "author": "Nightline Rush / mars-tw",
+      "license": "CC-BY-SA-4.0",
+      "rebuild": "python -B skins/source/trim29.py ; refit the original Race hardware to this car.",
+      "sha256": "ad18e8ab8517e6ceb80d4c1456e1c39eb84395b4e19301e0212da746d16ff011",
+      "sourceSha256": "943c552b02ab291496f8d71f8f699f5945ef6f16b3046aafa0eb34e725fee306"
+    },
+    {
+      "path": "app/motors/tail24/trim29/legend03.glb",
+      "source": "skins/source/trim29.py",
+      "author": "Nightline Rush / mars-tw",
+      "license": "CC-BY-SA-4.0",
+      "rebuild": "python -B skins/source/trim29.py ; refit the original Race hardware to this car.",
+      "sha256": "fe9a3e7d6514dd8972309771f0c2ecbb109417c33429285aad5dd8e5cfee68e4",
+      "sourceSha256": "943c552b02ab291496f8d71f8f699f5945ef6f16b3046aafa0eb34e725fee306"
+    },
+    {
+      "path": "app/motors/tail24/trim29/legend04.glb",
+      "source": "skins/source/trim29.py",
+      "author": "Nightline Rush / mars-tw",
+      "license": "CC-BY-SA-4.0",
+      "rebuild": "python -B skins/source/trim29.py ; refit the original Race hardware to this car.",
+      "sha256": "f11308060d36ff0b68afef8277fe57cd55cd549091c304ec85388416240f0736",
+      "sourceSha256": "943c552b02ab291496f8d71f8f699f5945ef6f16b3046aafa0eb34e725fee306"
+    },
+    {
+      "path": "app/motors/tail24/trim29/legend05.glb",
+      "source": "skins/source/trim29.py",
+      "author": "Nightline Rush / mars-tw",
+      "license": "CC-BY-SA-4.0",
+      "rebuild": "python -B skins/source/trim29.py ; refit the original Race hardware to this car.",
+      "sha256": "fcda9f9b80d895967279bb15244457f5a2cefa71be43ace71906426221babbea",
+      "sourceSha256": "943c552b02ab291496f8d71f8f699f5945ef6f16b3046aafa0eb34e725fee306"
+    },
+    {
+      "path": "app/motors/tail24/trim29/legend06.glb",
+      "source": "skins/source/trim29.py",
+      "author": "Nightline Rush / mars-tw",
+      "license": "CC-BY-SA-4.0",
+      "rebuild": "python -B skins/source/trim29.py ; refit the original Race hardware to this car.",
+      "sha256": "3b2b6c97f8fb341268526b57ee4f212390088bac5ca7a3a935cd1fc4f27ab26e",
+      "sourceSha256": "943c552b02ab291496f8d71f8f699f5945ef6f16b3046aafa0eb34e725fee306"
+    },
+    {
+      "path": "app/motors/tail24/trim29/legend07.glb",
+      "source": "skins/source/trim29.py",
+      "author": "Nightline Rush / mars-tw",
+      "license": "CC-BY-SA-4.0",
+      "rebuild": "python -B skins/source/trim29.py ; refit the original Race hardware to this car.",
+      "sha256": "4610ba983973d4a9c93791fae8f91e36f43c8224f14eb9448bb013d8b59e4414",
+      "sourceSha256": "943c552b02ab291496f8d71f8f699f5945ef6f16b3046aafa0eb34e725fee306"
+    },
+    {
+      "path": "app/motors/tail24/trim29/legend08.glb",
+      "source": "skins/source/trim29.py",
+      "author": "Nightline Rush / mars-tw",
+      "license": "CC-BY-SA-4.0",
+      "rebuild": "python -B skins/source/trim29.py ; refit the original Race hardware to this car.",
+      "sha256": "5e78f180cbb67880c34b7bbf5937fda2176d5ff437e08136aa37d0ec0d42a10a",
+      "sourceSha256": "943c552b02ab291496f8d71f8f699f5945ef6f16b3046aafa0eb34e725fee306"
+    },
+    {
+      "path": "app/motors/tail24/trim29/legend09.glb",
+      "source": "skins/source/trim29.py",
+      "author": "Nightline Rush / mars-tw",
+      "license": "CC-BY-SA-4.0",
+      "rebuild": "python -B skins/source/trim29.py ; refit the original Race hardware to this car.",
+      "sha256": "00a9ca785030d61b4f26194edc841fb1af37dc9258c0f7a76cc094b85fdabe3d",
+      "sourceSha256": "943c552b02ab291496f8d71f8f699f5945ef6f16b3046aafa0eb34e725fee306"
+    },
+    {
+      "path": "app/motors/tail24/trim29/legend10.glb",
+      "source": "skins/source/trim29.py",
+      "author": "Nightline Rush / mars-tw",
+      "license": "CC-BY-SA-4.0",
+      "rebuild": "python -B skins/source/trim29.py ; refit the original Race hardware to this car.",
+      "sha256": "f71944a0eed84715b99858c016c9ec8bf33f77f09e0ddf3de040da34ee55ae8d",
+      "sourceSha256": "943c552b02ab291496f8d71f8f699f5945ef6f16b3046aafa0eb34e725fee306"
+    },
+    {
+      "path": "app/motors/tail24/trim29/legend11.glb",
+      "source": "skins/source/trim29.py",
+      "author": "Nightline Rush / mars-tw",
+      "license": "CC-BY-SA-4.0",
+      "rebuild": "python -B skins/source/trim29.py ; refit the original Race hardware to this car.",
+      "sha256": "e084210bfcb0c60d389f3668aff103132da82d8bf869528d6baf9560a11f4c74",
+      "sourceSha256": "943c552b02ab291496f8d71f8f699f5945ef6f16b3046aafa0eb34e725fee306"
+    },
+    {
+      "path": "app/motors/tail24/trim29/legend12.glb",
+      "source": "skins/source/trim29.py",
+      "author": "Nightline Rush / mars-tw",
+      "license": "CC-BY-SA-4.0",
+      "rebuild": "python -B skins/source/trim29.py ; refit the original Race hardware to this car.",
+      "sha256": "727da4a907f6ad7c4ede27f552e6d8fbea98c08e5000dc3f8bbb3a33c8ee935d",
+      "sourceSha256": "943c552b02ab291496f8d71f8f699f5945ef6f16b3046aafa0eb34e725fee306"
+    },
+    {
+      "path": "app/motors/tail24/trim29/legend13.glb",
+      "source": "skins/source/trim29.py",
+      "author": "Nightline Rush / mars-tw",
+      "license": "CC-BY-SA-4.0",
+      "rebuild": "python -B skins/source/trim29.py ; refit the original Race hardware to this car.",
+      "sha256": "231cf1dcedd0cdbcfcbe27449f1a86b9a18cb97f3c262213ae41fce5e11d7d1b",
+      "sourceSha256": "943c552b02ab291496f8d71f8f699f5945ef6f16b3046aafa0eb34e725fee306"
+    },
+    {
+      "path": "app/motors/tail24/trim29/legend14.glb",
+      "source": "skins/source/trim29.py",
+      "author": "Nightline Rush / mars-tw",
+      "license": "CC-BY-SA-4.0",
+      "rebuild": "python -B skins/source/trim29.py ; refit the original Race hardware to this car.",
+      "sha256": "d4b6bf131b33729d98a257bbeb47b3cc2aa3123e9e556f320419e259546ee3db",
+      "sourceSha256": "943c552b02ab291496f8d71f8f699f5945ef6f16b3046aafa0eb34e725fee306"
+    },
+    {
+      "path": "app/motors/tail24/trim29/legend15.glb",
+      "source": "skins/source/trim29.py",
+      "author": "Nightline Rush / mars-tw",
+      "license": "CC-BY-SA-4.0",
+      "rebuild": "python -B skins/source/trim29.py ; refit the original Race hardware to this car.",
+      "sha256": "be19b6e63582c252d457235f2d59cecd62e6b1867698eac290ad33618af01f81",
+      "sourceSha256": "943c552b02ab291496f8d71f8f699f5945ef6f16b3046aafa0eb34e725fee306"
+    },
+    {
+      "path": "app/motors/tail24/trim29/bp01.glb",
+      "source": "skins/source/trim29.py",
+      "author": "Nightline Rush / mars-tw",
+      "license": "CC-BY-SA-4.0",
+      "rebuild": "python -B skins/source/trim29.py ; refit the original Race hardware to this car.",
+      "sha256": "7fdb94daca1387d07262b6bf44f14d5d332b3ee65567abbfc29ac3f70d917d69",
+      "sourceSha256": "943c552b02ab291496f8d71f8f699f5945ef6f16b3046aafa0eb34e725fee306"
+    },
+    {
+      "path": "app/motors/tail24/trim29/bp02.glb",
+      "source": "skins/source/trim29.py",
+      "author": "Nightline Rush / mars-tw",
+      "license": "CC-BY-SA-4.0",
+      "rebuild": "python -B skins/source/trim29.py ; refit the original Race hardware to this car.",
+      "sha256": "22c73178acdc8cee022d5a78427389160bab43e172e99e4a378eb62234367be7",
+      "sourceSha256": "943c552b02ab291496f8d71f8f699f5945ef6f16b3046aafa0eb34e725fee306"
+    },
+    {
+      "path": "app/motors/tail24/trim29/bp03.glb",
+      "source": "skins/source/trim29.py",
+      "author": "Nightline Rush / mars-tw",
+      "license": "CC-BY-SA-4.0",
+      "rebuild": "python -B skins/source/trim29.py ; refit the original Race hardware to this car.",
+      "sha256": "8775a874ebea3e7ed82496a868bd3f32c47996bbb17cae95b160d9daa66e3af6",
+      "sourceSha256": "943c552b02ab291496f8d71f8f699f5945ef6f16b3046aafa0eb34e725fee306"
+    },
+    {
+      "path": "app/motors/tail24/trim29/bp04.glb",
+      "source": "skins/source/trim29.py",
+      "author": "Nightline Rush / mars-tw",
+      "license": "CC-BY-SA-4.0",
+      "rebuild": "python -B skins/source/trim29.py ; refit the original Race hardware to this car.",
+      "sha256": "fe8a1652a377a6e267e424f186a0923656a09caeb7698e49aa41b1d768f79a0b",
+      "sourceSha256": "943c552b02ab291496f8d71f8f699f5945ef6f16b3046aafa0eb34e725fee306"
+    },
+    {
+      "path": "app/motors/tail24/trim29/bp05.glb",
+      "source": "skins/source/trim29.py",
+      "author": "Nightline Rush / mars-tw",
+      "license": "CC-BY-SA-4.0",
+      "rebuild": "python -B skins/source/trim29.py ; refit the original Race hardware to this car.",
+      "sha256": "391aebd90c8f099a0780634715d87dc4e01595c84edeae00f3a1fe072a0c047e",
+      "sourceSha256": "943c552b02ab291496f8d71f8f699f5945ef6f16b3046aafa0eb34e725fee306"
+    },
+    {
+      "path": "app/motors/tail24/trim29/bp06.glb",
+      "source": "skins/source/trim29.py",
+      "author": "Nightline Rush / mars-tw",
+      "license": "CC-BY-SA-4.0",
+      "rebuild": "python -B skins/source/trim29.py ; refit the original Race hardware to this car.",
+      "sha256": "a00624b9e1bc9bb86fe63cc07801060b5250b5124a4e61d03c9f883e3440eaa2",
+      "sourceSha256": "943c552b02ab291496f8d71f8f699f5945ef6f16b3046aafa0eb34e725fee306"
+    },
+    {
+      "path": "app/motors/tail24/trim29/bp07.glb",
+      "source": "skins/source/trim29.py",
+      "author": "Nightline Rush / mars-tw",
+      "license": "CC-BY-SA-4.0",
+      "rebuild": "python -B skins/source/trim29.py ; refit the original Race hardware to this car.",
+      "sha256": "b6058f8ac8b9a7035e50f2e69abcab7a5999804757bcbaa8c8ab0c29806295ff",
+      "sourceSha256": "943c552b02ab291496f8d71f8f699f5945ef6f16b3046aafa0eb34e725fee306"
+    },
+    {
+      "path": "app/motors/tail24/trim29/bp08.glb",
+      "source": "skins/source/trim29.py",
+      "author": "Nightline Rush / mars-tw",
+      "license": "CC-BY-SA-4.0",
+      "rebuild": "python -B skins/source/trim29.py ; refit the original Race hardware to this car.",
+      "sha256": "bca7f03d0bf1b88d673886487c44cd6b0ec2eefb622a0794a8c1c118676268d9",
+      "sourceSha256": "943c552b02ab291496f8d71f8f699f5945ef6f16b3046aafa0eb34e725fee306"
+    },
+    {
+      "path": "app/art/terrain/skies29.png",
+      "source": "skins/source/landscape29.json",
+      "author": "Nightline Rush / mars-tw",
+      "license": "CC-BY-SA-4.0",
+      "rebuild": "Edit the original generated texture with the tile and projection notes in the source.",
+      "sha256": "690176d3aea4f19c023e523e9ae7187a01d54c6f9c50ad423a52ec4ea4255fdf",
+      "sourceSha256": "1d9029e2fcfb7088ddcc25e64ef2a577c509a54cca1d49683d956735f6cf0b93"
+    },
+    {
+      "path": "app/art/terrain/undergrowth29.png",
+      "source": "skins/source/landscape29.json",
+      "author": "Nightline Rush / mars-tw",
+      "license": "CC-BY-SA-4.0",
+      "rebuild": "Edit the original generated texture with the tile and projection notes in the source.",
+      "sha256": "37a444ec5dc7bfceb0bbed9a407b8f7b434c7ec958029d7682c5602759532716",
+      "sourceSha256": "1d9029e2fcfb7088ddcc25e64ef2a577c509a54cca1d49683d956735f6cf0b93"
+    },
+    {
+      "path": "app/street24/quarters29.png",
+      "source": "skins/source/landscape29.json",
+      "author": "Nightline Rush / mars-tw",
+      "license": "CC-BY-SA-4.0",
+      "rebuild": "Edit the original generated texture with the tile and projection notes in the source.",
+      "sha256": "92ca446fe200a6076bdcefe11fcc5b3043849dda29b59aa15254e1c711fb6c52",
+      "sourceSha256": "1d9029e2fcfb7088ddcc25e64ef2a577c509a54cca1d49683d956735f6cf0b93"
+    },
+    {
+      "path": "app/data/quarters29.json",
+      "source": "skins/source/quarters29.py",
+      "author": "Nightline Rush / mars-tw",
+      "license": "CC-BY-SA-4.0",
+      "rebuild": "Use Blender 5.2 -b -P skins/source/quarters29.py to register the 3x3 atlas and assemble the LOD bank.",
+      "sha256": "c502590f90527d7846737e813168903368967e283d60a411ef078258288254b9",
+      "sourceSha256": "efa8a7c158b4d522a7c681127bf34104c90c276d5fd7c9e4a5e233db4c93e5ec"
+    },
+    {
+      "path": "app/data/street24_quarters29.bin",
+      "source": "skins/source/quarters29.py",
+      "author": "Nightline Rush / mars-tw",
+      "license": "CC-BY-SA-4.0",
+      "rebuild": "Use Blender 5.2 -b -P skins/source/quarters29.py to register the 3x3 atlas and assemble the LOD bank.",
+      "sha256": "e974cce07271e4fa220844f2593b62dd5a259f134ae3b0e041fbeaa812fdccf9",
+      "sourceSha256": "efa8a7c158b4d522a7c681127bf34104c90c276d5fd7c9e4a5e233db4c93e5ec"
     }
   ],
   "styles": {

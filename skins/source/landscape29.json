@@ -1,0 +1,61 @@
+{
+  "project": "Nightline Rush",
+  "author": "Nightline Rush / mars-tw",
+  "license": "CC-BY-SA-4.0",
+  "generation": {
+    "tool": "OpenAI image_gen",
+    "requestedModel": "gpt-image-2",
+    "returnedModelId": null,
+    "disclosure": "The built-in image tool returned output files without an independent model identifier. No exclusive claim to raw generated imagery."
+  },
+  "layers": [
+    {
+      "file": "app/street24/quarters29.png",
+      "projection": "Orthographic 3x3, square tiles. Geometry profiles, bay registration and UVs in quarters29.py. Inset .009 per side.",
+      "rows": [
+        [
+          "Limestone arcade",
+          "Ochre shutters with balcony gardens",
+          "Colonnade"
+        ],
+        [
+          "Brick loft",
+          "Steel shutters",
+          "Glazed catwalk"
+        ],
+        [
+          "Lantern shop",
+          "Neon service loft",
+          "Tiled exterior stairs"
+        ]
+      ],
+      "prompt": "No people, sky, words or logos. Nine front-facing commercial wall elevations in three city styles at blue hour. Italian hillside, industrial American port and Japanese bay district."
+    },
+    {
+      "file": "app/art/terrain/skies29.png",
+      "projection": "Four equirectangular strips. See band29 in horizon.gdshader for the local vertical remapping.",
+      "rows": [
+        "Italian hills at sunset",
+        "Aurora above alpine snow",
+        "Morning mountain mist",
+        "Moonlit sea cliffs"
+      ],
+      "prompt": "Wide horizontal cloud and landscape lighting study in four equal bands. Keep the horizon towards the lower third of each strip. No landmarks, signage or roads."
+    },
+    {
+      "file": "app/art/terrain/undergrowth29.png",
+      "projection": "RGBA cutouts. Cluster bounds in landscape.gd. UV2.x selects the detail texture.",
+      "rows": [
+        [
+          "Rock pine",
+          "Cliff grass"
+        ],
+        [
+          "Winter spruces",
+          "Fern log"
+        ]
+      ],
+      "prompt": "Four separate botanical cutouts, realistic natural lighting on weathered slate, grasses and greenery, snow and ferns. No ground plane or sky."
+    }
+  ]
+}

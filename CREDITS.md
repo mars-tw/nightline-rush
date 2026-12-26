@@ -20,6 +20,8 @@
 - 24 版的 45 種音效（app/audio/night，119 個檔）由 Nightline Rush / mars-tw 疊合而成，來源有三種：實錄、AI 產生的聲音、自製合成音。實錄是 Kenney（kenney.nl）的 Impact Sounds、Sci-Fi Sounds、UI Pack 共 48 個，以及 Joseph SARDIN（BigSoundBank.com）0154、0187、0189、0291、0303、0495、0616、1290、1295、1296、1524、1526、1714、1771、1776、2358、2369、2987 共 18 個，都是 CC0 公眾領域。AI 原檔 31 個由 EzAudio s3_xl 產生（程式與權重 MIT），用在 13 種音效，包含高轉引擎、頂級車引擎、甩尾、煞車、重撞和會車。每個聲音用了哪些原檔、AI 的描述文字，都列在 skins/source/sounds.json。純 AI 生成的部分不主張排他權。
 - 1.0.1 的導覽圖示、碳纖面板、出發鍵、雨和車燈眩光由 Nightline Rush / mars-tw 製作，用 Blender 5.2 的 Cycles 以處理器算圖，腳本是 tools/ui/render.py。車頭與輪圈圖示直接使用遊戲自己的車模。首頁出發卡的 18 張底圖是遊戲內賽道的實景，做法在 tools/ui/cards.py。
 
+- 29 版的白石城、港區與大阪街景、山林岩叢及四段天空使用 OpenAI 圖像生成工具製作底圖。街屋依立面量測窗框、雨棚及外梯位置，以 Blender 編製各級模型，沿用本作橋梁及吊車。其餘 83 台車尾依原車定位點調整既有配件，使用原有尾部圖集。選車、結算與抽卡沿用本作授權音效。素材索引見 skins/source/landscape29.json、quarters29.py、trim29.py。可授權的重製與組合部分依 CC BY-SA 4.0 提供，純生成素材不主張排他權。
+
 ## Black Apex / Second Ten (21)
 
 Original additional body profiles, geometry, sockets, six mechanical assemblies, eight wrap paintings and sixteen character expression sets by Nightline Rush / mars-tw. CC BY-SA 4.0. The six original texture sheets were generated using OpenAI image generation. Source PNGs, prompts and layout metadata are supplied with the artwork. See docs/BLACK21.md for the rebuild sequence and skins/manifest.json for individual source paths. No third-party vehicle body or character assets are required by this chapter.

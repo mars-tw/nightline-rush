@@ -72,6 +72,19 @@ static func film_on(out,c):
 	out.set_shader_parameter("ink_settings",Vector4(strength,1. if custom else 0.,body.fore*.01,body.hood*.01))
 
 static func coat(key:String,c:Dictionary,studio:bool):
+	if key=="trim29":
+		var trim=ShaderMaterial.new()
+		trim.shader=load("res://motors/trim29.gdshader")
+		trim.set_shader_parameter("sheet",load("res://motors/tail24/c04_map.png"))
+		trim.set_shader_parameter("studio",load("res://art/garage.png" if studio else "res://art/harbor.png"))
+		var anodized="b7d9fa"
+		match c.shell.shape:
+			"prototype","crown","bridge":anodized="ebba67"
+			"brake","hatch","estate","kamm":anodized="70bdff"
+			"longnose","muscle","box":anodized="ebcdb1"
+			"mid","targa","arc":anodized="a9aafa"
+		trim.set_shader_parameter("alloy",Color(anodized))
+		return trim
 	var batch=key=="rolling"
 	var model=int(c.model)
 	var boss=c.id=="zero"
@@ -213,6 +226,10 @@ static func assemble(c:Dictionary,high:bool,studio:bool,tires:Array):
 	if neutral:kit=[0,0,0,0,0]
 	root.set_meta("fit",kit)
 	if !neutral:
+		# 每款只讀自己的一個配件網格，車尾已整合進車殼的十二款沿用原先版本。
+		var trim_path="res://motors/tail24/trim29/"+c.id+".glb"
+		if !c.get("clay",false)&&ResourceLoader.exists(trim_path):
+			root.add_child(load(trim_path).instantiate())
 		var parts=load("res://motors/platform/Parts/"+c.id+".glb").instantiate()
 		for prefix in ["Wing","Aero","Stripe"]:
 			var slot=int(kit[{"Wing":2,"Aero":3,"Stripe":4}[prefix]])
@@ -295,6 +312,7 @@ static func assemble(c:Dictionary,high:bool,studio:bool,tires:Array):
 	root.set_meta("moving_paint",dict.get("paint"))
 	root.set_meta("tire_finish",dict.get("rolling"))
 	if dict.has("tail24"):root.set_meta("tail_coat",dict.tail24)
+	elif dict.has("trim29"):root.set_meta("tail_coat",dict.trim29)
 	root.set_meta("stop_lamp",dict.get("tail24",dict.get("led")))
 	if neutral||c.get("clay",false):return root
 	var code="000" if special else str(int(c.get("number",int(c.model)+1))).pad_zeros(2)

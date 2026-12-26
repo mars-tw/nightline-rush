@@ -23,17 +23,38 @@ const Y=Vector3.UP
 const STEEL=Color("5e7085")
 const WHITE=Color.WHITE
 
+# 同一套圖集，前排、後排分開安排。南港只在岸側設貨棧，大阪的外梯店面朝向港池。
+const BLOCKS={
+	3:{"left":[0,1,0,2,1,2,0],"right":[2,1,1,0,2,0],"rear":[1,0,2],"haze":"846576","setback":12.6,"edge":18.2},
+	6:{"left":[4,3,3,5,4,5],"right":[5,4,3,5],"rear":[5,3,5,4],"haze":"465e75","setback":14.2,"edge":21.4,"viaduct":true,"harbour":true},
+	11:{"left":[4,4,3,5,4],"right":[5,4,4,3],"rear":[4,5],"haze":"694d60","setback":14.8,"edge":20.5,"harbour":true},
+	17:{"left":[6,7,8],"right":[7,6,6,8,7,8,6],"rear":[8,7,7,8],"haze":"492952","setback":12.9,"edge":17.8}
+}
+func district():
+	var town=JSON.parse_string(FileAccess.get_file_as_string("res://data/quarters29.json"))
+	town.merge(BLOCKS[kind])
+	town.near=town.setback-.3
+	town.low=["q4"]
+	town.signs=[]
+	town.pave=[2800.,2530.,80.,100.]
+	for key in ["left","right","rear"]:
+		town[key]=town[key].map(func(n):return "q"+str(n))
+	return town
+
 func setup(root,track,settings,compact):
 	kind=int(track)
 	quality=!compact
 	forested=kind in [1,4,7,8,10,13,16]
-	var land="ridge" if forested else ("coast" if kind in [2,5,9,12,15] else "dock")
+	var land="ridge" if forested||kind==3 else ("coast" if kind in [2,5,9,12,15] else "dock")
 	var plan=settings[land]
 	params=Vector3(plan.horizon,plan.yaw,plan.azimuthSpan)
 	mist=Color("8095b1") if forested else (Color("8a7384") if land=="coast" else Color("66556a"))
 	if kind in [12,13,14]:
 		mist=[Color("e7a489"),Color("80a8a5"),Color("60437e")][kind-12]
 	if kind>=15:mist=[Color("214268"),Color("526681"),Color("462949")][kind-15]
+	if kind in [7,10]:mist=Color("7492ae")
+	if kind==4:mist=Color("537777")
+	if kind==9:mist=Color("99657a")
 	panorama=load("res://art/terrain/"+land+".png")
 	var towns=JSON.parse_string(FileAccess.get_file_as_string("res://data/street24.json"))
 	if towns.has(str(kind)):
@@ -41,16 +62,25 @@ func setup(root,track,settings,compact):
 		street=load("res://street24/street24.gd").new().setup(town.city,town)
 		panorama=load("res://street24/"+town.city+"_sky.png")
 		params=Vector3(town.sky[0],town.sky[1],town.sky[2]);mist=Color(town.haze)
+	elif BLOCKS.has(kind):
+		var town=district()
+		street=load("res://street24/street24.gd").new().setup("quarters29",town)
+		mist=Color(town.haze)
 	materials=load("res://art/terrain/surfaces.png")
 	ground_mat.shader=TERRAIN
 	ground_mat.set_shader_parameter("atlas",materials)
 	ground_mat.set_shader_parameter("skyline",panorama)
 	ground_mat.set_shader_parameter("sky_params",params)
 	ground_mat.set_shader_parameter("haze",mist)
+	ground_mat.set_shader_parameter("snow_level",1. if kind in [7,10] else 0.)
+	ground_mat.set_shader_parameter("salt",1. if kind in [2,5,9,16] else 0.)
 	if forested||land=="coast":
 		uv=settings.fir.uv
 		leaf_mat.shader=CANOPY
 		leaf_mat.set_shader_parameter("trees",load("res://art/terrain/fir.png"))
+		if forested||kind in [2,5,9]:
+			leaf_mat.set_shader_parameter("detail",load("res://art/terrain/undergrowth29.png"))
+		leaf_mat.set_shader_parameter("tundra",1. if kind in [7,10] else 0.)
 		leaf_mat.set_shader_parameter("haze",mist)
 	sky=MeshInstance3D.new()
 	var cylinder=CylinderMesh.new()
@@ -64,6 +94,9 @@ func setup(root,track,settings,compact):
 	layer.shader=HORIZON
 	layer.set_shader_parameter("skyline",panorama)
 	layer.set_shader_parameter("district",float(kind))
+	if forested||kind in [2,3,5,9]:
+		layer.set_shader_parameter("clouds",load("res://art/terrain/skies29.png"))
+		layer.set_shader_parameter("band29",0. if kind==3 else (1. if kind in [7,10] else (3. if kind in [2,5,9] else 2.)))
 	layer.set_shader_parameter("projection",params)
 	layer.set_shader_parameter("haze",mist)
 	sky.mesh=cylinder;sky.material_override=layer
@@ -104,21 +137,37 @@ func finish(parent):
 	if panels:branch_node(surface,ground_mat,parent)
 	if branches:branch_node(forest,leaf_mat,parent)
 
-func tree(base,across,along,height,slot,brightness=1.):
+func tree(base,across,along,height,slot,brightness=1.,far_layer=false):
 	var region=uv[slot]
 	var w=height*(region[1]-region[0])
 	var top=base+Y*height
 	var tint=Color(.80,.92,1.)*brightness
 	# Two planes cross in 3D, rooted at the same trunk, so side views retain depth.
-	for x in [across,along]:
+	for x in ([across] if far_layer else [across,along]):
 		var extent=x*w
-		quad(forest,base-extent,base+extent,top+extent,top-extent,Vector2(region[0],.997),Vector2(region[1],.001),Vector2.ZERO,tint)
+		quad(forest,base-extent,base+extent,top+extent,top-extent,Vector2(region[0],.997),Vector2(region[1],.001),Vector2(0.,1. if far_layer else 0.),tint)
 		branches+=1
+
+# 近景岩叢和林蔭同批送出，UV2 區分圖集。兩片繞同一株根部交叉，山坡上不會露出底邊。
+const CLUSTERS=[
+	Vector4(.006,.004,.488,.481),Vector4(.508,.012,.994,.492),
+	Vector4(.004,.512,.453,.98),Vector4(.49,.515,.995,.976)
+]
+func outcrop(p,r,f,s,h,index,phase):
+	var u=CLUSTERS[index]
+	var left=u.x if phase%2==0 else u.z
+	var right=u.z if phase%2==0 else u.x
+	for edge in [r+s*f*.39,f-s*r*.39]:
+		var w=edge*h*.49
+		var top=p+Y*h
+		quad(forest,p-w,p+w,top+w,top-w,Vector2(left,u.w),Vector2(right,u.y),Vector2(1.,0.),Color(.88,.96,1.))
+		branches+=1
+		if !quality:break
 
 func rockpoint(base,r,d,s,j):
 	var h=j*.17
 	var dz=cos(d*.076+sin(j*.8))*.9+.76*sin(d*.18+j*.43)+.32*cos(1.4*j+d*.44)
-	var width=9.7+5.2*h+dz*(.82+.35*h)
+	var width=maxf(8.46,9.8+5.2*h+dz*(.91+.41*h)+sin(d*.17+j*.7)*.43)
 	var top=9.5+4.6*sin(d*.038)+3.3*cos(d*.077)
 	return base+r*s*width+Y*(h*top-.5+sin(j*1.88+d*.11)*.42)
 
@@ -127,6 +176,11 @@ func cliff(d,s,a,b,r,t,forward,random):
 		slab(rockpoint(a,r,d,s,j),rockpoint(b,t,d+4,s,j),rockpoint(b,t,d+4,s,j+1),rockpoint(a,r,d,s,j+1),d,j*2,4,2,0)
 	if d%8==0:tree(rockpoint(a,r,d,s,6)-Y*1.7,r,forward,random.randf_range(4.,8.),2,.6)
 	if d%12==0:tree(a+r*s*9.6-Y*.68,r,forward,random.randf_range(2.,5.),2,.58)
+	if posmod(d,16)==4:
+		var h=3.35+.68*sin(d*.38)
+		outcrop(a+r*s*10.35-Y*.62,r,forward,s,h,3 if kind==13 else 1,floori(d/16.))
+	if quality&&posmod(d,24)==12:
+		outcrop(rockpoint(a,r,d,s,6)-Y*1.42,r,forward,s,5.6,0,floori(d/24.))
 
 func mountain(d,s,a,b,r,t,forward,random):
 	var snow=kind in [7,10]
@@ -141,6 +195,14 @@ func mountain(d,s,a,b,r,t,forward,random):
 	slab(start-Y*.22,end-Y*.22,tip,foot,d,0,4,1.1,1 if snow else 0)
 	slab(foot,tip,far,top,d,1.1,4,5,1 if snow else 0)
 	slab(top,far,far+s*t*17.-Y*12.,top+s*r*17.-Y*12.,d,6.,4,12.,1 if snow else 0)
+	# 先放低矮的坡面植物，留出遠山缺口。使用固定里程，避免改變原有樹列的亂數順序。
+	if posmod(d+4*s,12)==0:
+		var cluster=2 if snow else (3 if kind in [4,13,16] else 0)
+		var height=(4.3 if snow else 3.72)+.74*sin(d*.19+s)
+		outcrop(a+s*r*10.75+Y*(h-.63),r,forward,s,height,cluster,floori(d/12.))
+	if quality&&d%8==0&&cos(d*.029+s)>.04:
+		var rise=3.6*sin(d*.044+s*1.7)
+		tree(a+s*r*(33.+3.*sin(d*.11))-Y*(7.-rise),r,forward,22.+4.4*cos(d*.14+s),0 if snow else 2,.75,true)
 	if sin(d*.026+s*1.58)>.67:return
 	for j in (2 if quality else 1):
 		var ext=random.randf_range(10.7,16.3) if !j else random.randf_range(17.6,24.)
@@ -209,18 +271,6 @@ func port(hwy,d,s,a,b,r,t,f,random):
 		var lamp=high+r*s*off-Y*.5
 		hwy.plane(lamp-r*.29,lamp+r*.29,lamp+r*.29+Y*.3,lamp-r*.29+Y*.3,Color("ffdb9a"))
 
-func city(d,s,a,r,f,random):
-	if d%24!=0:return
-	var w=random.randf_range(12.5,21.)
-	var h=random.randf_range(14.,52.)
-	var p=a+r*s*random.randf_range(26.,42.)-Y*9.-f*9.
-	var x=r*s*w
-	var z=f*19.
-	var id=random.randf()*100
-	for seg in [[p,p+x],[p,p+z],[p+z,p+x+z],[p+x,p+x+z]]:
-		slab(seg[0],seg[1],seg[1]+Y*h,seg[0]+Y*h,0,0,w,h,5,WHITE,id)
-		beam(seg[0]+Y*h,seg[1]+Y*h,.15,STEEL)
-
 func stretch(hwy,d,s,a,b,r,t,f,tunnel,random):
 	# Concrete K-rail, a folded steel W-beam, posts and retroreflective studs.
 	var p=a+s*r*7.43
@@ -249,8 +299,10 @@ func stretch(hwy,d,s,a,b,r,t,f,tunnel,random):
 			var tip=a+r*s*7.94
 			beam(tip,tip+Y*1.49,.072,STEEL)
 			beam(tip+Y*1.14,tip+Y*1.50,.089,Color("ffbf48"))
-	elif kind==17:
-		if s>0:midnight(hwy,d,s,a,b,r,t,f,random)
+	elif kind in [11,17]:
+		if (s>0)==(kind==17):
+			street.stretch(self,hwy,d,s,a,b,r,t)
+			if kind==17:midnight(hwy,d,s,a,b,r,t,f)
 		else:port(hwy,d,s,a,b,r,t,f,random)
 	elif kind==12:viaduct(hwy,d,s,a,b,r,t,f)
 	elif kind==13:
@@ -258,13 +310,10 @@ func stretch(hwy,d,s,a,b,r,t,f,tunnel,random):
 		if posmod(d,300)<100:cliff(d,s,a,b,r,t,f,random)
 		else:cedars(hwy,d,s,a,r,f)
 	elif street:street.stretch(self,hwy,d,s,a,b,r,t)
-	elif kind==14:midnight(hwy,d,s,a,b,r,t,f,random)
 	elif forested:mountain(d,s,a,b,r,t,f,random)
 	elif kind in [2,5,9,12,15]:
 		if s<0:cliff(d,s,a,b,r,t,f,random)
 		else:ocean(s,a,b,r,t)
-	elif kind==11:port(hwy,d,s,a,b,r,t,f,random)
-	else:city(d,s,a,r,f,random)
 
 # Cable-stayed bridge. Use the actual road anchors so the cables end at the parapet.
 func viaduct(hwy,d,s,a,b,r,t,f):
@@ -314,8 +363,7 @@ func cedars(hwy,d,s,a,r,f):
 		hwy.plane(p-r*.19+Y*1.46,p+r*.19+Y*1.46,p+r*.19+Y*2.01,p-r*.19+Y*2.01,Color("ffc253"))
 		beam(p+Y*2.02-r*.28,p+Y*2.02+r*.28,.069,STEEL)
 
-func midnight(hwy,d,s,a,b,r,t,f,random):
-	city(d,s,a,r,f,random)
+func midnight(hwy,d,s,a,b,r,t,f):
 	var tint=Color("f44394") if s>0 else Color("35e0f2")
 	var foot=a+s*r*9.64
 	var last=b+s*t*9.64
@@ -326,13 +374,6 @@ func midnight(hwy,d,s,a,b,r,t,f,random):
 		var p=foot+Y*ht
 		beam(foot,p+Y*4.5,.19,STEEL)
 		beam(p,p+Y*3.75,.087,tint)
-		var signbase=p-r*s*.64
-		for n in 4:
-			var o=signbase+Y*n*.79
-			hwy.plane(o-r*.57,o+r*.57,o+r*.57+Y*.68,o-r*.57+Y*.68,Color("12152e"))
-			o-=f*.06
-			var offset=sin(d+n)*.28
-			hwy.plane(o-r*.42+Y*.17,o+r*(.46+offset)+Y*.17,o+r*(.46+offset)+Y*.48,o-r*.42+Y*.48,tint)
 	if d%96==0:
 		var tilt=foot+Y*8.74-r*s*3.2
 		beam(foot,tilt,.32,Color("324265"))
@@ -340,13 +381,6 @@ func midnight(hwy,d,s,a,b,r,t,f,random):
 		var inner=tilt-Y*.39-r*s*.15
 		beam(inner,inner-s*r*6.35,.102,tint)
 		beam(foot-s*r*.6,inner,.10,tint)
-	if posmod(d,240)<68:
-		var x=foot+Y*6.46
-		var y=last+Y*6.46
-		slab(x,y,y+t*s*13.,x+r*s*13.,d,0.,4.,13.,2)
-		beam(x,y,.09,tint)
-		if d%16==0:beam(foot,x,.32,STEEL)
-
 
 # Stay cables converge at each pylon. Sample the curved deck at the actual cable foot.
 func starport(hwy,d,s,a,b,r,t,f):

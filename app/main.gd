@@ -459,6 +459,7 @@ func watch_race(dt):
 	# 平均不到 50 格，或每十格就有一格慢到 40 格以下，就降一段；不到 38 格一次降兩段
 	if pace<50.||race_slow>race_frames*.1:
 		race_tier=mini(race_tier+(2 if pace<38. else 1),RACE_LAST)
+		if world.ride:world.ride.low_fx=race_tier>1
 		print("NL_RACE_TIER ",race_tier," ",roundi(pace))
 		if race_tier==1:road_vp_size()
 		else:dry_road()
@@ -744,7 +745,7 @@ func boot():
 # 新玩家直接進第一場，只編比賽用的，首頁用的留到看成績時在背後編。老玩家先看到首頁，先編首頁的。
 # 清單要和畫面上實際用到的一致，tests/mailbox.gd 的 inventory 會核對。
 const LOOK_BOTH=["motors/lacquer.gdshader","sign"]
-const LOOK_RACE=["horizon.gdshader","asphalt.gdshader","track_trim.gdshader","verge.gdshader","street24.gdshader","rim24.gdshader","jet24.gdshader","smoke","glow","tag","velocity.gdshader"]
+const LOOK_RACE=["horizon.gdshader","asphalt.gdshader","track_trim.gdshader","verge.gdshader","street24.gdshader","rim24.gdshader","jet24.gdshader","street24/spray29.gdshader","smoke","glow","tag","velocity.gdshader"]
 const LOOK_HOME=["motors/polished_floor.gdshader","flare","motors/showroom.gdshader","art/ui/card.gdshader","art/ui/wet.gdshader"]
 const LOOK_LATER=["canopy.gdshader"]   # 山路和海邊的樹，第一場沒有
 const LOOK_FLAT=["velocity.gdshader","motors/showroom.gdshader","art/ui/card.gdshader","art/ui/wet.gdshader"]
@@ -1086,7 +1087,9 @@ func handle_packet(data):
 			sound.tune=VOICES.get(str(ride_car.shell.shape),1.)
 			sound.wet=1. if packet.cfg.wet else 0.
 			sound.race_start()
-			if world.ride&&!is_compatibility:scene_view.material=screen_fx
+			if world.ride&&!is_compatibility:
+				world.ride.attach_lens(screen_fx,race_tier>1)
+				scene_view.material=screen_fx
 			build_hud()
 			meter.start(world.vehicles)
 			race_time=0.;race_frames=0;race_slow=0

@@ -7,6 +7,7 @@ var car_index=0
 var roster_state={"filter":0,"drawer":"","selected":"","scroll":0}
 var filter_ready=false
 var last_car_index=-1
+var presented_car=""
 var slot=0
 var part_index=0
 var lock=-1
@@ -173,6 +174,7 @@ func garage():
 		filter_ready=true
 	car_page()
 func car_page():
+	var entering=g.current!="garage"
 	g.clear("garage")
 	var p=g.p
 	if car_index!=last_car_index&&car_index>=0&&car_index<p.cars.size():
@@ -197,7 +199,14 @@ func car_page():
 	var free=k.rest(r)
 	k.aim(free,.31)
 	var head_box=k.column(Rect2(free.position.x,free.position.y,free.size.x,126.),2)
-	var name_lbl=k.say(head_box,g.namecar(id),18,k.WHITE)
+	var changed=entering||id!=presented_car
+	presented_car=id
+	var beat=head_box.create_tween().set_parallel() if changed else null
+	var title=k.line(head_box,6)
+	var key_tex=k.art("icon_draws_on" if owned else "icon_draws")
+	if changed:k.lit_icon(title,key_tex,26,k.LIME if mine else k.AQUA,beat)
+	else:k.picture(title,key_tex,26)
+	var name_lbl=k.say(title,g.namecar(id),19,k.WHITE)
 	var pi_now=g.roster.effective_pi(id)
 	var bd=g.ctx.setup.get("breakdown",{}) if mine&&g.ctx.has("setup") else {}
 	var bonus_tag=""
@@ -207,6 +216,8 @@ func car_page():
 		if pct_tot>0.05:bonus_tag+="  "+t("造型改裝 +%.1f%%","Style +%.1f%%")%pct_tot
 		if ad_pct>0.05:bonus_tag+="  "+t("限定 +%.1f%%","Special +%.1f%%")%ad_pct
 	var info_lbl=k.say(head_box,g.grade(car.tier)+"  "+g.rating(pi_now)+"  "+g.roster.rank_text(id)+bonus_tag,13,k.LIME)
+	var power=clampf(float(pi_now)/1080.,0.,1.)
+	var meter=k.progress(head_box,0. if changed else power,k.LIME if mine else k.AQUA)
 	var stats=g.roster.effective_stats(id)
 	var sub_lbl=k.say(head_box,t("極速 %.0f  加速 %.0f  操控 %.0f  抓地 %.0f  甩尾 %.0f","Speed %.0f  Power %.0f  Handling %.0f  Grip %.0f  Drift %.0f")%[float(stats[0]),float(stats[1]),float(stats[2]),float(stats[3]),float(stats[4])] if owned else g.roster.obtain_text(id),12,k.HINT if owned else k.GOLD)
 	var labels=[name_lbl,info_lbl,sub_lbl]
@@ -215,6 +226,24 @@ func car_page():
 	for word in labels:
 		word.add_theme_color_override("font_outline_color",Color("050a16d8"))
 		word.add_theme_constant_override("outline_size",4)
+	if changed:
+		# 鏡頭由遠推近。旋轉留給手勢，燈具直接改這台車的發光材質。
+		var eye=g.world.camera
+		beat.tween_property(eye,"fov",eye.fov,.5).from(eye.fov+5.).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+		for coat in g.world.hero.get_meta("coats",[]):
+			var light=coat.get_shader_parameter("lamp")
+			if light==null||light<=0.:continue
+			beat.tween_property(coat,"shader_parameter/lamp",light*1.8,.16).from(light*.32)
+			beat.tween_property(coat,"shader_parameter/lamp",light,.32).from(light*1.8).set_delay(.16)
+		k.illuminate(beat,info_lbl,.045)
+		k.illuminate(beat,sub_lbl,.105)
+		beat.tween_method(func(amount):
+			meter.fill=amount
+			meter.queue_redraw()
+		,0.,power,.42).set_delay(.045).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+		if mine&&!entering:g.sound.play("car_door")
+		else:g.sound.play("near_miss",-13.)
+		if mine:beat.tween_callback(g.sound.play.bind("ui_confirm",-8.)).set_delay(.28)
 	var ss_cnt=int(p.get("ssTickets",0))
 	var act_y=free.end.y-(104. if ss_cnt>0 else 50.)
 	if ss_cnt>0:
@@ -228,7 +257,6 @@ func car_page():
 		k.key(act_row,t("圖鑑","Index"),func():g.atlas.open(g,id),"plain",btn_sz,48)
 	elif owned:
 		k.key(act_row,t("開這台","Drive"),func():
-			g.sound.play("car_door")
 			g.act({"op":"drive","id":id},car_page),"main",btn_sz,48)
 		k.key(act_row,t("外觀","Looks"),begin_kit.bind(id),"plain",btn_sz,48)
 		k.key(act_row,t("圖鑑","Index"),func():g.atlas.open(g,id),"plain",btn_sz,48)
@@ -240,7 +268,6 @@ func car_page():
 			car_index=g.p.cars.find(card_id)
 			last_car_index=car_index
 			if card_id!=g.p.car:
-				g.sound.play("car_door")
 				g.act({"op":"drive","id":card_id},car_page)
 				return
 		car_page()
@@ -774,6 +801,7 @@ func drawn():
 		var sub=""
 		var tier=1
 		var icon_tex=null
+		var car_id=""
 		var icon_tint=Color.WHITE
 		var col=k.WHITE
 		if z is Dictionary&&z.has("kind")&&(z.kind=="common"||z.kind=="decal"):
@@ -793,7 +821,10 @@ func drawn():
 				sub=t("%s痛貼 · 重複換 +%d 貼紙碎片","%s · Duplicate +%d shards")%[r_names[rar],int(z.shards)] if bool(z.get("dup",false)) else ("%s · %s"%[r_names[rar],bonus_text(di)])
 		elif z is Dictionary:
 			title=part_label(z);tier=int(z.t);col=g.RANKS[tier]
+			icon_tex=k.art("icon_garage_on")
 		elif g.C.cars.has(z):
+			car_id=str(z)
+			icon_tex=k.art("icon_draws_on")
 			title=g.namecar(z);tier=int(g.C.cars[z].tier);col=g.RANKS[tier];sub=g.grade(tier)
 			if seen.has(z):sub=t("已經有了，換成 12 份材料","Already owned. 12 materials instead")
 			else:seen.append(z)
@@ -801,19 +832,36 @@ func drawn():
 			title=l(g.C.decals[z].name);tier=4;col=k.CORAL;icon_tex=decal_tex(z)
 		else:
 			title=t("%s 份材料","%s materials")%str(z).trim_prefix("metal");col=g.RANKS[1]
-		results.append([tier,title,sub,icon_tex,icon_tint,col])
+			icon_tex=k.art("icon_tasks_on")
+		results.append([tier,title,sub,icon_tex,icon_tint,col,car_id])
 	results.sort_custom(func(x,y):return x[0]>y[0])
 	var foot=k.body.end.y-56
-	var list=k.grid(k.scroll(null,k.GAP,Rect2(k.body.position,Vector2(k.body.size.x,foot-k.body.position.y-8))),3 if k.body.size.x>560 else 2)
-	for r in results:
-		var v=k.panel(list,4,k.PANEL,r[5],10)
-		var row=k.line(v,8)
-		if r[3]!=null:
-			var pic=k.picture(row,r[3],44)
-			pic.modulate=r[4]
+	var zone=Rect2(k.body.position,Vector2(k.body.size.x,foot-k.body.position.y-8))
+	var single=results.size()==1
+	var list=k.grid(k.scroll(null,k.GAP,zone),1 if single else (3 if zone.size.x>630 else 2))
+	var beat=list.create_tween().set_parallel() if !results.is_empty() else null
+	# 排序與獎項和原本相同。新手百抽只讓前九張依序亮起，不替每張卡各跑一條動畫。
+	if beat:
+		var rare=results[0][0]>=3
+		g.sound.play("unlock" if rare else "charge_1",-7.)
+		beat.tween_callback(g.sound.play.bind("charge_2" if rare else "ui_confirm",-6.)).set_delay(.43 if rare else .16)
+	for i in results.size():
+		var r=results[i]
+		var delay=.045*i
+		var accent=k.PANEL.lerp(r[5],.12 if i==0 else .035)
+		var v=k.panel(list,4,accent,r[5],12 if single else 9)
+		var row=k.line(v,14 if single else 8)
+		var side=clampf(zone.size.y-32.,74.,144.) if single else 44.
+		var pic=k.lit_icon(row,r[3],side,r[5],beat,delay+.075) if i<3 else k.picture(row,r[3],side)
+		pic.self_modulate=r[4]
+		if r[6]!="":
+			pic.custom_minimum_size.x=minf(side*2.,zone.size.x*.45) if single else 64.
+			g.roster.queue_thumb(pic,r[6])
 		var col=k.stack(row,2)
-		k.say(col,r[1],14,r[5])
-		if r[2]:k.say(col,r[2],12,k.HINT)
+		col.alignment=BoxContainer.ALIGNMENT_CENTER
+		k.say(col,r[1],22 if single else 14,r[5])
+		if r[2]:k.say(col,r[2],16 if single else 12,k.HINT)
+		if i<9:k.illuminate(beat,v.get_parent(),delay,.22)
 	var half=(k.body.size.x-8)*.5
 	k.place(t("再抽","Draw again"),show_pool,Rect2(k.body.position.x,foot,half,54),"main",18)
 	k.place(t("去車庫","Garage"),garage,Rect2(k.body.position.x+half+8,foot,half,54),"plain",17)

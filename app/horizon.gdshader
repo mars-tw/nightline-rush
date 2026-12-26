@@ -6,6 +6,7 @@ uniform float band29=-1.;
 uniform vec3 projection=vec3(.53,.51,3.74);
 uniform vec3 haze:source_color;
 uniform float district=0.;
+uniform vec3 leg_tone:source_color=vec3(1.0);
 uniform float shower=0.;
 varying vec3 direction;
 void vertex(){
@@ -50,5 +51,5 @@ void fragment(){
   col=col*vec3(.23,.34,.56)+band*(district==17.?vec3(.14,.036,.093):vec3(.014,.082,.16));
   col=mix(col,haze,(.06+.31*shower)*band);
  }
- ALBEDO=mix(col,haze,.085*exp(-abs(ray.y)*5.));
+ ALBEDO=leg_tone*mix(col,haze,.085*exp(-abs(ray.y)*5.));
 }

@@ -21,8 +21,8 @@ export function start(p,a,c,now,ranked=false,newKey=()=>crypto.randomUUID()){
  const track=m.kind==='open'&&Number.isInteger(a.track)&&a.track>=0&&a.track<C.places.length?a.track:m.ch
  const spec=setup(p,ranked,loan)
  spec.cornerAssist=a.cornerAssist!==false
- // Only the four solo free-run modes allow the client to choose a weather front.
- if(!ranked&&a.motion===3&&['play0','play3','play4','play5'].includes(m.id)&&[1,2,3].includes(a.forecast))spec.forecast=a.forecast
+ // Only the solo free-run modes allow the client to choose a weather front.
+ if(!ranked&&a.motion===3&&['play0','play3','play4','play5','play6'].includes(m.id)&&[1,2,3].includes(a.forecast))spec.forecast=a.forecast
  if(!loan&&p.nextBoost>0)spec.nextBoost=true
  // Existing online queues keep their negotiated physics until every peer has upgraded.
  if(a.handling===20&&a.motion===3&&!['play1','play2','play3'].includes(m.id))spec.handling=20

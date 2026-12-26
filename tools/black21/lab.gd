@@ -1,8 +1,8 @@
 extends Node
 # 只放進實機驗收包：遊戲原封不動，由這支程式像玩家一樣點按鈕、用觸控區開車。
-# 第一輪不錄影：第一次打開直接進第一場，跑完看成績，回首頁停十秒量倒影的幀率，
-# 再進第二關（六車同場）量十六秒，量完就離開。新手第一場只看得到三台，另外記在 first_race。
-# 第二輪全程錄影：首頁停十秒 → 按「出發」 → 完整一場比賽，中途暫停再繼續 → 結算 → 回首頁。
+# 完整賽事各超過兩分鐘。實機額度的一個 Game Loop 只量同一場的開場，不加速、不改物理。
+# 第一輪首關六車，預熱兩秒、量十六秒，不錄影。暫停離開後量首頁十秒。
+# 第二輪首頁開始錄影，點「繼續」重跑首關，量完同一段後暫停、繼續、離開回首頁。
 const RESULTS="user://GameLoopResults"
 const STEP_US=92000
 var g
@@ -41,45 +41,62 @@ func tap(look_or_text):
 			await get_tree().process_frame
 		notes.append("tap "+name.left(20));return true
 	notes.append("missing "+look_or_text);return false
+# 兩輪都必須重新啟動量測，不能沿用上輪已完成的報表。
+func sample_grid():
+	if not (await until(func():return g.current=="race"&&!g.first_race_frame&&!g.busy,50.)):return false
+	if !g.meter.armed||g.m.id!="m01":
+		notes.append("unexpected race "+str(g.m.id))
+		return false
+	if not (await until(func():return g.current!="race"||!g.meter.armed,40.)):return false
+	if g.current!="race"||g.meter.intervals.is_empty()||g.meter.last_report.is_empty():return false
+	var report=g.meter.last_report
+	notes.append("pass %d  %d visible  %.2fs"%[lap,report.peak_visible,report.seconds])
+	return report.cars==6&&report.peak_visible==6&&report.seconds>=16.
+func exit_to_home():
+	if not (await tap(g.tr2("暫停","Pause"))):return false
+	await rest(.85)
+	if !g.paused||not (await tap(g.tr2("離開","Leave"))):return false
+	await rest(.85)
+	if not (await tap(g.tr2("離開這場","Leave race"))):return false
+	return await until(func():return g.current=="home",10.)
+func sample_both():
+	if not (await sample_grid()):return false
+	measured=summary(false)
+	put("intervals.json",{"microseconds":Array(g.meter.intervals)})
+	if not (await exit_to_home()):return false
+	measured.home=await measure_home()
+	put("unrecorded.json",measured)
+	clip=FileAccess.open("user://six-car.mjpg",FileAccess.WRITE)
+	if !clip:return false
+	lap=2
+	began=Time.get_ticks_usec();due=began
+	await rest(10.)
+	if not (await tap(g.tr2("繼續","Continue"))):return false
+	if not (await sample_grid()):return false
+	recorded=summary(true)
+	if not (await tap(g.tr2("暫停","Pause"))):return false
+	await rest(.4)
+	if !g.paused:return false
+	var tick=int(g.snap.tick)
+	await rest(1.2)
+	var moved=int(g.snap.tick)-tick
+	notes.append("paused %s, moved %d ticks"%[g.paused,moved])
+	if moved!=0||not (await tap(g.tr2("繼續","Resume"))):return false
+	if not (await until(func():return !g.paused&&int(g.snap.tick)>tick+40,12.)):return false
+	if not (await exit_to_home()):return false
+	await rest(2.)
+	return true
+var recorded={}
 func run():
 	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(RESULTS))
-	await until(func():return g.current=="race"&&!g.first_race_frame,60.)
-	notes.append("first launch: "+g.current)
-	await until(func():return g.current=="results"&&!g.busy,90.)
-	var first=summary(false)
-	await rest(1.);await tap(g.tr2("回首頁","Home"));await until(func():return g.current=="home")
-	var idle=await measure_home()
-	await tap(g.tr2("繼續","Continue"))
-	await until(func():return g.current=="race"&&!g.first_race_frame,60.)
-	await until(func():return g.current!="race"||!g.meter.armed&&!g.meter.last_report.is_empty()&&int(g.snap.tick)>40,60.)
-	measured=summary(false)
-	measured.home=idle;measured.first_race=first
-	put("intervals.json",{"microseconds":Array(g.meter.intervals)})
-	if g.current=="race":
-		await tap(g.tr2("暫停","Pause"));await rest(.7)
-		await tap(g.tr2("離開","Leave"));await rest(.7)
-		await tap(g.tr2("離開這場","Leave race"))
-	else:await tap(g.tr2("回首頁","Home"))
-	await until(func():return g.current!="race",10.)
-	if g.current!="home":g.home()
-	put("unrecorded.json",measured)
-	lap=2;clip=FileAccess.open("user://six-car.mjpg",FileAccess.WRITE)
-	began=Time.get_ticks_usec();due=began
-	await rest(10.);await tap(g.tr2("繼續","Continue"))
-	await until(func():return g.current=="race"&&!g.first_race_frame,60.)
-	# 量完十八秒才暫停，暫停的時間不算進幀率
-	await until(func():return g.current!="race"||!g.meter.armed&&!g.meter.last_report.is_empty()&&int(g.snap.tick)>40,60.)
-	if g.current=="race"&&!g.busy:
-		var tick=int(g.snap.tick)
-		await tap(g.tr2("暫停","Pause"));await rest(1.6)
-		notes.append("paused %s, moved %d ticks"%[g.paused,int(g.snap.tick)-tick])
-		await tap("main")
-	await until(func():return g.current in ["results","choice"]&&!g.busy,90.)
-	var recorded=summary(true)
-	await rest(3.);await tap(g.tr2("回首頁","Home"));await until(func():return g.current=="home");await rest(2.)
-	lap=3;await until(func():return !writing,5.)
-	clip.close()
-	put("capture-index.json",{"frames":frames,"columns":["relative_us","jpeg_bytes","tick","mask"],"recorded_pass":recorded,"measured_pass":measured,"steps":notes,"stalls":stalls,"stall_columns":["ms_since_open","gap_ms","lap","page","loading","saving"]})
+	var ok=await sample_both()
+	lap=3
+	if not (await until(func():return !writing,5.)):ok=false
+	if clip:clip.close()
+	if !ok:
+		notes.append("incomplete sample on "+g.current)
+		recorded={} # 未完成時明確拒收，不把第一次的報表當成錄影輪。
+	put("capture-index.json",{"complete":ok,"frames":frames,"columns":["relative_us","jpeg_bytes","tick","mask"],"recorded_pass":recorded,"measured_pass":measured,"steps":notes,"stalls":stalls,"stall_columns":["ms_since_open","gap_ms","lap","page","loading","saving"]})
 	print("NL_LAB ",JSON.stringify(notes)," frames ",frames.size()," stalls ",JSON.stringify(stalls.slice(0,40)))
 	g.native({"op":"stop"})
 # 首頁停十秒，一格一格記時間。reflection 是停完時倒影還在不在，不在就是自動降級了。
@@ -124,7 +141,8 @@ func drive():
 	var x=float(row[1])
 	var curve=g.world.ride.route.curve(float(row[0])+v*.16)
 	var steer=clampf(clampf(curve*v*v*.021,-.79,.79)+(clampf(curve*104.,-1.4,1.4)-x)*.23-float(row[3])*.066,-1.,1.)
-	var sweep=absf(curve)>.004&&v>25.&&absf(x)<4.7
+	# 起步先輕踩煞車半秒，讓前排離開盲區，量測時能看見五名對手。
+	var sweep=int(g.snap.tick)<10||(absf(curve)>.004&&v>25.&&absf(x)<4.7)
 	if sweep&&steer*curve>0.:steer=signf(curve)*maxf(.45,absf(steer))
 	if !pad.fingers.has(41):pad.contact(41,pad.stick,true)
 	pad.contact(41,pad.stick+Vector2(steer*86.*pad.button_scale,0.),true,true)

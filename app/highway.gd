@@ -16,6 +16,7 @@ var offset=120.0
 var root:Node3D
 var section= -48
 var stream_nodes=[]
+var pavement=[]
 var keep_finish=false
 var current_section:Node3D
 var compact=false
@@ -66,6 +67,10 @@ func init(data):
 		if int(cfg.track)==15:y=6.8*sin((d-64.)/144.)+.72*sin(d/42.)
 		if int(cfg.track)==16:y=7.3*sin(d/138.)+2.9*sin(d/48.)+.91*sin(d/19.)
 		if int(cfg.track)==17:y=2.8*cos((d+17.)/87.)+1.1*sin(d/35.)
+		if cfg.has("sectors"):
+			# One crest and two different grades across the entire course.
+			var progress=clampf(d/cfg.length,0.,1.)
+			y+=(4.+int(cfg.track)%5)*sin(PI*progress)*sin(progress*PI*3.5+int(cfg.track)*.6)
 		p.y=y
 		positions.append(p)
 		rights.append(Vector3(cos(yaw),-bank,sin(yaw)).normalized())
@@ -172,21 +177,25 @@ func tarmac():
 	mat.set_shader_parameter("accent",color)
 	mat.set_shader_parameter("wet",damp())
 	mat.set_shader_parameter("subway",metro)
-	for batch in range(0,positions.size()-1,96):
-		var builder=SurfaceTool.new()
-		builder.begin(Mesh.PRIMITIVE_TRIANGLES)
-		for j in range(batch,mini(batch+96,positions.size()-1)):
-			for k in [0,1,2,2,3,0]:
-				var i=j+int(k==1||k==2)
-				var x=7.48 if k>=2 else -7.48
-				builder.set_uv(Vector2(x,i*step-offset))
-				builder.add_vertex(positions[i]+rights[i]*x)
-		var part=MeshInstance3D.new()
-		part.mesh=builder.commit()
-		part.material_override=mat
-		part.layers=4   # 倒影鏡頭不看路面自己
-		part.visibility_range_end=350
-		root.add_child(part)
+
+# Keep only the paved segments near the player. Share a 192 m surface
+# between two scenery chunks, as in the original road draw budget.
+func pave(from_m,to_m):
+	var builder=SurfaceTool.new()
+	builder.begin(Mesh.PRIMITIVE_TRIANGLES)
+	for j in range(at(from_m),at(to_m)):
+		for k in [0,1,2,2,3,0]:
+			var i=j+int(k==1||k==2)
+			var x=7.48 if k>=2 else -7.48
+			builder.set_uv(Vector2(x,i*step-offset))
+			builder.add_vertex(positions[i]+rights[i]*x)
+	var part=MeshInstance3D.new()
+	part.mesh=builder.commit()
+	part.material_override=mat
+	part.layers=4
+	part.visibility_range_end=350
+	root.add_child(part)
+	pavement.append([to_m,part])
 
 func arrow(d,s,at_x,top):
 	var x=right(d)*-s
@@ -221,6 +230,9 @@ func girder(d,mode):
 		var p=r+x*j*3.9-z*.2
 		plane(p-x*1.32-y*.03,p+x*1.32-y*.03,p+x*1.32+y*.05,p-x*1.32+y*.05,WHITE)
 	var names=["NIGHTLINE     "+("Start" if english else "起點"),"NIGHTLINE     "+("Finish" if english else "終點"),("Sector %d" if english else "第 %d 路段")%(1+int(d/416)),"NIGHTLINE   RUSH"]
+	if mode>=2&&cfg.has("sectors"):
+		var which=clampi(floori(d*5./cfg.length),0,4)
+		names[mode]=cfg.sectors[which].name[int(english)]
 	text_sign(d-.19,0,top+.72,names[mode],.0093,WHITE)
 	if mode<=1:
 		for j in 28:
@@ -267,6 +279,8 @@ func open_job():
 	vista.begin()
 	current_section=Node3D.new()
 	root.add_child(current_section)
+	if section==-48:pave(-120,48)
+	elif posmod(section-48,192)==0:pave(section,section+192)
 	begin()
 # 做一小步，整段完成回傳 true
 func work_job():
@@ -397,11 +411,19 @@ func update(car: Array,inputs:int):
 	elif night:
 		mat.set_shader_parameter("wet",moisture)
 		sky.material_override.set_shader_parameter("shower",rainfall)
+	if cfg.has("sectors"):
+		var leg=clampf(car[0]*5./cfg.length,0.,4.)
+		var j=floori(leg)
+		var palette=[Color.WHITE,Color("d2d8ff"),Color("ffedca"),Color("c4eaff"),Color("ffdfef")]
+		var tone=palette[j].lerp(palette[mini(4,j+1)],smoothstep(.84,1.,leg-j))
+		sky.material_override.set_shader_parameter("leg_tone",tone)
 	var need=car[0]+(214 if compact else 350)
 	if section<need-40.:extend(need)
 	else:grow(need+STRIDE)
 	# 只在衝線前暫留最後數段。已駛離的區段先隱藏，重播才回到鏡頭內。
 	var retain=keep_finish&&car[0]>=cfg.length-420.
+	while pavement.size()&&pavement[0][0]<car[0]-(420. if retain else 90.):
+		pavement.pop_front()[1].queue_free()
 	while stream_nodes.size()&&stream_nodes[0][0]<car[0]-(420. if retain else 90.):
 		var old=stream_nodes.pop_front()
 		old[1].queue_free()

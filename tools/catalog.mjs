@@ -211,7 +211,7 @@ const stories=chronicles(cars,npc,missions)
 // New circuits append only. Save files and records retain every older index.
 places.push(['高雄・星港跨海橋','Kaohsiung · Starport'],['花蓮・斷崖霧線','Hualien · Mistline'],['大阪・環灣隧道','Osaka · Bayside'])
 // The route map on the briefing pages draws the same bends the race uses. The rules live in server/arcade.mjs.
-import {roads} from '../server/arcade.mjs'
+import {roads,extendCalendar} from '../server/routes31.mjs'
 import {fleet21} from './black21/fleet.mjs'
 fleet21(cars)
 const blueprints=JSON.parse(readFileSync(new URL('../skins/source/coachwork.json',import.meta.url))).cars
@@ -245,6 +245,7 @@ import {campaign} from './black21/story.mjs'
 import {paddock} from './paddock.mjs'
 const guests=paddock(weeks,missions,decals,gachaDecal)
 const data={black21:campaign(),guests,stories,league,roads,teams,places,slots,tiers,cars,missions,weeks,decals,gachaDecal,bonuses,npc,endings,tour,scenery}
+extendCalendar(data)
 writeFileSync(new URL('../app/data/catalog.json',import.meta.url),JSON.stringify(data,null,1)+'\n')
 console.log('missions',missions.length,'cars',Object.keys(cars).length)
 

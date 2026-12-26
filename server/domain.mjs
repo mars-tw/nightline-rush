@@ -23,7 +23,7 @@ export function clock(now,epoch){
 }
 export function profile(){
  const starter=B.starterCar||'c06'
- return {version:2,bodykits:{},tour:{},car:starter,cars:[starter],gold:5000,metal:20,xp:0,rating:1000,
+ return {version:2,intro31:0,introTuned:false,races31:0,bodykits:{},tour:{},car:starter,cars:[starter],gold:5000,metal:20,xp:0,rating:1000,
   wallet:[100,3,5,0],pity:[0,0,0,0,0,0],draws:0,parts:[],serial:0,equip:{},paint:{},decals:[],
   wraps:B.basicWraps.slice(),shards:0,decalPity:0,cosmetics27:{owned:[],mini:'',plate:'',horn:'',nitroColor:'',founder:false},
   totalDrift:0,winStreak:0,bestStreak:0,totalWeekly:0,nextBoost:0,lossStreak:{id:'',n:0},
@@ -47,6 +47,7 @@ export function partScore(item){
 }
 export function isPartProtected(p,item){
  if(!item)return true
+ if(item.src==='intro31'&&p.intro31===3)return true
  if(item.locked)return true
  if(item.src==='black21'||item.src==='weekly'||item.t>=5)return true
  return Object.values(p.equip||{}).some(v=>Number(v)===Number(item.id))
@@ -57,8 +58,48 @@ export function rotation(ctx){
  return {...a,fleet:a.fleet.filter(x=>!C.cars[x].retired)}
 }
 export function turn(was,now,slack=0){return !(was>=0)||now>was?'new':now<was-slack?'back':''}
+function equippedPart(p){
+ return p.parts.find(item=>p.equip[item.slot]===item.id)
+}
+// Six goals, with the original eight reward IDs. When two old goals merge,
+// pay only the missing component, even across backup/restore.
+function collectTasks(p,c){
+ const d=p.daily,w=p.weekly,ids=[]
+ const ready=[d.n>=1,d.drift>=30,d.nitro>=1,d.nitro>=1,w.n>=5,w.tracks.length>=3,w.top>=3,w.top>=3]
+ for(const [i,done] of ready.entries()){
+  const claimed=(i<4?d:w).claims
+  if(!done||claimed.includes(i))continue
+  claimed.push(i);ids.push(i)
+  if(i===0)p.gold+=3000
+  if(i===1||i===6)p.metal+=i===1?10:30
+  if(i===2||i===5)p.wallet[2]+=i===2?1:5
+  if(i===3||i===4)p.wallet[1]+=i===3?1:5
+  if(i===7)badge(p,'tech-'+c.cycle)
+ }
+ return ids
+}
 export function refresh(p,c){
  p.tour??={};p.bodykits??={};p.version=2
+ // New profiles explicitly start at zero. Every older profile, including
+ // one that never finished a race, keeps immediate access to Race World.
+ p.intro31??=4
+ p.introTuned=!!equippedPart(p)
+ p.races31??=Object.entries(p.wins||{}).reduce((n,[id,wins])=>n+(id==='ex10'?0:wins),0)
+ // Old times and gate counts cannot be compared with these routes. Keep the
+ // archive in the save itself, including when the player moves via backup.
+ if(!p.legacy31){
+  const archive=p.legacy31={bests:p.bests||{},tour:{}}
+  p.bests={}
+  for(const [id,record] of Object.entries(p.tour)){
+   archive.tour[id]={fastest:record.fastest||0,score:record.score||0,tries:record.tries||0}
+   record.fastest=record.score=record.tries=0
+  }
+  if(p.season.cup){
+   archive.cup=p.season.cup;archive.season=p.season.id
+   delete p.season.cup
+  }
+ }
+ p.trackBests??={}
  // Preserve everything existing players already owned or used (wraps, decals, cars).
  if(!Array.isArray(p.wraps)){
   const legacy=Object.keys(p.wins||{}).length>0||(p.xp||0)>0||(p.cars||[]).length>1||Object.keys(p.films||{}).length>0
@@ -81,6 +122,8 @@ export function refresh(p,c){
  if(weekly==='back')p.weekly.id=c.cycle
  if(season==='new')p.season={id:c.season,points:0}
  if(season==='back')p.season.id=c.season
+ p.daily.nitro??=0
+ collectTasks(p,c)
  if(p.ink>0)p.metal+=Math.floor(p.ink)
  delete p.ink
 }
@@ -98,6 +141,10 @@ export function restore(text){
  ok(Array.isArray(p.wallet)&&p.wallet.length===4&&p.wallet.every(v=>whole(v,1e6))&&Array.isArray(p.pity)&&p.pity.length===6&&p.pity.every(v=>whole(v,100)))
  ok(Array.isArray(p.parts)&&p.parts.length<20000&&p.parts.every(z=>plain(z)&&whole(z.id)&&whole(z.t,5)&&whole(z.slot,8)&&whole(z.level,10)&&z.level>0&&(z.locked===undefined||typeof z.locked==='boolean')&&Array.isArray(z.mods)&&z.mods.length<=3&&z.mods.every(m=>Array.isArray(m)&&whole(m[0],6)&&whole(m[1],10)))&&new Set(p.parts.map(z=>z.id)).size===p.parts.length&&p.parts.every(z=>z.id<=p.serial))
  ok([p.wins,p.bests,p.equip,p.paint,p.ads,p.daily,p.weekly,p.season].every(plain)&&Object.entries(p.wins).every(([id,n])=>Object.hasOwn(byId,id)&&whole(n)))
+ if(p.legacy31!==undefined)ok(plain(p.legacy31)&&plain(p.legacy31.bests)&&plain(p.legacy31.tour))
+ if(p.trackBests!==undefined)ok(plain(p.trackBests)&&Object.values(p.trackBests).every(plain))
+ if(p.intro31!==undefined)ok(whole(p.intro31,4))
+ if(p.races31!==undefined)ok(whole(p.races31))
  ok([p.decals,p.endings,p.badges,p.grants].every(Array.isArray)&&p.decals.every(id=>Object.hasOwn(C.decals,id)))
  if(p.bodykits!==undefined)ok(plain(p.bodykits)&&Object.entries(p.bodykits).every(([id,kit])=>Object.hasOwn(C.cars,id)&&validKit(kit)))
  if(p.shards!==undefined)ok(whole(p.shards,1e7))
@@ -238,7 +285,7 @@ export function decalTaskProgress(p,id){
  if(!d||d.via!=='task'||!d.task)return [0,0]
  const t=d.task
  let cur=0
- if(t.kind==='chapter')cur=Math.floor(Math.max(0,(p.cursor||1)-1)/10)
+ if(t.kind==='chapter')cur=Math.floor(Math.max(p.races31||0,(p.cursor||1)-1)/10)
  else if(t.kind==='trust')cur=p.trust||0
  else if(t.kind==='drift')cur=Math.floor(p.totalDrift||0)
  else if(t.kind==='streak')cur=p.bestStreak||0
@@ -252,21 +299,13 @@ export function unlocked(p,m,c){
  if(!m)return false
  switch(m.kind){
  case 'main':return m.order===p.cursor&&(m.team<0||p.team===m.team)
- case 'side':return (m.person>=10?p.ex>m.person-8:p.cursor>1+Math.floor(m.person/2)*10||p.endings.length>0)
-    &&(!m.stage||m.stage===1||p.wins['s'+String(m.person).padStart(2,'0')+(m.stage-2)])
+ case 'side':return !m.stage||m.stage===1||p.wins['s'+String(m.person).padStart(2,'0')+(m.stage-2)]
  case 'tech':return !m.stage||p.wins['t'+m.slot+(m.stage-1)]
  case 'car':return owned(p,m.car)&&(!m.stage||(m.stage===1?p.wins['v'+m.car+0]>=3:p.wins['v'+m.car+1]))
  case 'special':return p.wins.ex12>0&&(m.stage!==4||c.anniversary)
  case 'event':return m.week===c.w
- case 'apex':return p.endings.some(x=>x<9)&&p.ex>=m.stage+1
- case 'chronicle':{
-  if(m.requires)return p.wins[m.requires]>0
-  if(p.wins[m.id]>0)return true
-  const r=C.stories.roster[m.person]
-  const n=storyProgress(p).filter(v=>v===4).length
-  if(m.person===15)return p.ex>=10||n>=8&&[0,13,14].every(i=>p.wins[C.stories.roster[i].ids[3]]>0)
-  return n>=r.need||(r.act===1&&p.cursor>20)||(r.act===2&&p.cursor>50)||(r.act===3&&p.ex>=2)
- }
+ case 'apex':return p.ex>=m.stage+1
+ case 'chronicle':return !m.requires||p.wins[m.requires]>0
  case 'contract':return !m.requires||p.wins[m.requires]>0
  case 'tour':return m.requires.every(id=>p.wins[id]>0)
  case 'open':return true
@@ -361,15 +400,29 @@ export function draw(p,a,c,r=rand){
  return results
 }
 export function passed(m,res){
+ if(res.dnf||res.time>m.timeLimit)return false
  if(m.challenge)return Number.isFinite(res.score)&&res.score>=m.challenge.target&&(!m.challenge.place||res.place<=m.challenge.place)
  const driftNeed=m.driftGoal??100,cleanMax=m.cleanMax??2
  return {finish:true,podium:res.place<=3,win:res.place===1,drift:res.drift>=driftNeed,clean:res.hits<=cleanMax,boost:res.boost>=1}[m.goal]===true
 }
 const uniq=(l,x)=>{if(!l.includes(x))l.push(x)}
+// v30 capped speed at 125 m/s with up to 4% inside-line gain. Even a
+// perfect old run took at least oldLength / 130 s. Only time reconstructed
+// by the race engine counts, never menu time, pauses or an unfinished run.
+export function racePay(amount,seconds,oldLength){
+ if(!oldLength)return amount
+ return Math.max(amount,Math.ceil(amount*seconds*130/oldLength))
+}
 export function finish(p,m,res,c,players=1,ranked=false,r=rand,boosted=false){
- guard(res.time>0&&res.place>=1&&res.place<=6)
- const {id,kind:k,stage:j}=m, first=!p.wins[id],ok=passed(m,res)
- let bonus=0,unlock='',earned=0,starGain=0,record=false,freeBoost=false
+ guard(Number.isFinite(res.time)&&res.time>0&&res.place>=1&&res.place<=6)
+ const {id,kind:k,stage:j}=m, first=!p.wins[id]
+ const ok=passed(m,res)&&(id!=='m04'||p.intro31===4||!!equippedPart(p))
+ if(res.dnf||res.time>m.timeLimit){
+  p.winStreak=0
+  return {...res,dnf:true,ok:false,gold:0,first:false,boosted:false,freeBoost:false,unlock:'',bonus:0,earned:0,starGain:0,record:false,fastest:0}
+ }
+ const pay=amount=>racePay(amount,res.time,m.oldLength)
+ let bonus=0,unlock='',earned=0,starGain=0,record=false,freeBoost=false,introDone=false
  if(k==='chronicle'){
   guard(unlocked(p,m,c)&&res.track===m.ch,'locked')
   if(ok&&first){
@@ -398,13 +451,13 @@ export function finish(p,m,res,c,players=1,ranked=false,r=rand,boosted=false){
   if(ok){
    record=!saved.fastest||res.time<saved.fastest
    if(record)saved.fastest=res.time
-   const clean=res.hits<=2
+   const clean=res.hits<=(m.cleanMax??Math.ceil(2*m.length/m.oldLength))
    const expert=m.goal==='zone'?res.score>=Math.ceil(m.challenge.target*1.4):res.score>=Math.min(m.challenge.marks.length,m.challenge.target+1)
    earned=1+Number(clean)+Number(expert)
    starGain=Math.max(0,earned-saved.stars)
    saved.stars=Math.max(saved.stars,earned)
    bonus=first?m.bonus:0
-   p.metal+=starGain*3
+   p.metal+=pay(starGain*3)
    if(first){
     if(m.prize){grant(p,m.prize);unlock=m.prize;badge(p,'tape-'+m.district)}
     else part(p,Math.min(4,m.district+2),m.slot,'tour',r,id)
@@ -412,19 +465,28 @@ export function finish(p,m,res,c,players=1,ranked=false,r=rand,boosted=false){
   }
  }
  const factor=k!=='open'?1:players===1?.4:m.id==='play1'?1:.4+.1*players
- let gold=bonus+Math.round((800+(6-res.place)*120)*factor)
+ bonus=pay(bonus)
+ let gold=bonus+pay(Math.round((800+(6-res.place)*120)*factor))
+ const cup=k==='special'&&ok?'cup-'+j+'-'+(j<2?c.cycle:j===2?c.month:c.season):null
+ if(cup&&!p.badges.includes(cup)){gold+=pay(5000);p.metal+=pay(10)}
  if(boosted&&p.nextBoost>0){
   gold*=2
   p.nextBoost=Math.max(0,p.nextBoost-1)
  }
- p.gold+=gold;p.xp+=Math.round(100*factor);p.metal+=Math.ceil(4*factor)
+ p.gold+=gold;p.xp+=pay(Math.round(100*factor));p.metal+=pay(Math.ceil(4*factor))
  p.totalDrift=(p.totalDrift||0)+Math.floor(res.drift||0)
  const d=p.daily,w=p.weekly
+ p.races31=(p.races31||0)+1
+ if(res.boost>0)d.nitro=1
  d.n++;d.drift+=Math.floor(res.drift);uniq(d.cars,res.car||p.car);w.n++;uniq(w.tracks,res.track??m.ch)
  if(res.place<=3)w.top++
  if(p.offline&&res.hits<=2)d.clean=(d.clean||0)+1
  if(players>=2){d.online++;if(ranked)p.rating=Math.max(0,p.rating+Math.round(24*((players+1)/2-res.humanPlace)/(players-1)))}
  p.bests[id]=Math.min(p.bests[id]||1e6,res.time)
+ if(k==='open'&&Number.isInteger(res.track)){
+  const best=p.trackBests[id]??={}
+  best[res.track]=Math.min(best[res.track]||1e6,res.time)
+ }
  p.lossStreak??={id:'',n:0}
  if(ok){
   p.wins[id]=(p.wins[id]||0)+1
@@ -432,6 +494,15 @@ export function finish(p,m,res,c,players=1,ranked=false,r=rand,boosted=false){
   p.bestStreak=Math.max(p.bestStreak||0,p.winStreak)
   p.lossStreak={id:'',n:0}
   if(k==='main'){
+   if(p.intro31<4&&m.order===p.intro31+1){
+    p.intro31++
+    introDone=p.intro31===4
+    if(p.intro31===3){
+     const gift=part(p,2,0,'intro31',r,'intro31')
+     gift.locked=true
+     p.introTuned=!!equippedPart(p)
+    }
+   }
    p.cursor++;p.points+=res.place===1?3:res.place<=3?2:1
    if(first){
     p.wallet[2]++;if(j===9)p.wallet[1]+=3
@@ -443,7 +514,7 @@ export function finish(p,m,res,c,players=1,ranked=false,r=rand,boosted=false){
    }
    if(j===9&&p.draws===100){const x=['n1','n2','n3'].find(v=>!owned(p,v));if(x)grant(p,x)}
   }
-  if(k==='tech'){w.tech++;if(first){p.metal+=12;if(j===2)part(p,3,m.slot,'tech',r,id)}}
+  if(k==='tech'){w.tech++;if(first){p.metal+=pay(12);if(j===2)part(p,3,m.slot,'tech',r,id)}}
   if(k==='side'&&first){p.trust+=5;badge(p,id);if(j===3)part(p,3,m.person%9,'side',r,id)}
   if(k==='event'){
    p.totalWeekly=(p.totalWeekly||0)+1
@@ -452,9 +523,8 @@ export function finish(p,m,res,c,players=1,ranked=false,r=rand,boosted=false){
     if(p.season.points===160)grant(p,'season'+c.season%3)}
   }
   if(k==='car'){if(j!==0||p.wins[id]>=3)badge(p,id)}
-  if(k==='special'){
-   const label='cup-'+j+'-'+(j<2?c.cycle:j===2?c.month:c.season)
-   if(!p.badges.includes(label)){badge(p,label);p.gold+=5000;p.metal+=10}
+  if(cup){
+   badge(p,cup)
    if(j===3)p.season.cup=Math.min(p.season.cup||1e6,res.time)
   }
   if(k==='apex'){
@@ -478,11 +548,21 @@ export function finish(p,m,res,c,players=1,ranked=false,r=rand,boosted=false){
   }
  }
  if(k==='chronicle'&&ok&&first&&storyProgress(p).every(v=>v===4))badge(p,'full-grid')
- return {gold,ok,first:ok&&first,boosted:!!boosted,freeBoost,...res,...(k==='contract'||k==='chronicle'?{unlock,bonus}:{}),...(k==='tour'?{bonus,unlock,earned,starGain,record,fastest:p.tour[id].fastest}:{})}
+ const autoClaims=collectTasks(p,c),taskGold=autoClaims.includes(0)?3000:0
+ return {gold:gold+taskGold,autoClaims,taskGold,introDone,ok,first:ok&&first,boosted:!!boosted,freeBoost,...res,...(k==='contract'||k==='chronicle'?{unlock,bonus}:{}),...(k==='tour'?{bonus,unlock,earned,starGain,record,fastest:p.tour[id].fastest}:{})}
 }
 export function apply(p,a,c,now,r=rand){
  const item=p.parts.find(x=>x.id===a.id)
  switch(a.op){
+ case 'introTune':{
+  guard(p.intro31===3,'locked')
+  const installed=equippedPart(p)
+  const engine=installed||p.parts.find(z=>z.src==='intro31'&&z.slot===0)
+  guard(engine,'locked')
+  if(!installed)p.equip[0]=engine.id
+  p.introTuned=true
+  return {introTuned:true,part:engine.id}
+ }
  case 'draw':return draw(p,a,c,r)
  case 'bodykit':{
   guard(owned(p,a.id)&&Object.hasOwn(C.cars,a.id),'car')
@@ -603,7 +683,7 @@ export function apply(p,a,c,now,r=rand){
    return {scrapped:victims.length,metal:gained}
   }
   guard(item);const price=250*item.level
-  if(a.mode==='equip')p.equip[item.slot]=item.id
+  if(a.mode==='equip'){p.equip[item.slot]=item.id;p.introTuned=true}
   else if(a.mode==='lock'){item.locked=typeof a.locked==='boolean'?a.locked:!item.locked}
   else if(a.mode==='upgrade'){guard(item.level<10&&p.gold>=price&&p.metal>=2,'funds');p.gold-=price;p.metal-=2;item.level++}
   else if(a.mode==='roll'){guard(item.src!=='black21','locked');guard(p.metal>=8&&item.mods.length&&Number.isInteger(a.lock)&&a.lock>=-1&&a.lock<item.mods.length,'funds')
@@ -630,18 +710,7 @@ export function apply(p,a,c,now,r=rand){
  case 'legacy':guard(p.ex===13&&[0,1,2].includes(a.id));uniq(p.endings,9+a.id);p.ex=14;break
  case 'rookie':{
   guard(p.draws===100&&['n1','n2','n3'].includes(a.id)&&!owned(p,a.id)&&Object.keys(p.wins).filter(x=>x.startsWith('t')).length>=3*p.cars.filter(x=>x[0]==='n').length,'locked');grant(p,a.id);break}
- case 'claim':{
-  const {daily:d,weekly:w}=p, i=a.id,arr=i<4?d:w
-  guard(Number.isInteger(i))
-  guard([d.n>=3,d.drift>=1500,d.cars.length>=2,p.offline?d.clean>=1:d.online>=1,w.n>=15,w.tracks.length>=5,w.top>=5,w.tech>=1][i]&&!arr.claims.includes(i),'locked')
-  arr.claims.push(i)
-  if(!i)p.gold+=3000
-  if(i===1||i===6)p.metal+=i===1?10:30
-  if(i===2||i===5)p.wallet[2]+=i===2?1:5
-  if(i===3||i===4)p.wallet[1]+=i===3?1:5
-  if(i===7)badge(p,'tech-'+c.cycle)
-  break
- }
+ case 'claim':throw Error('locked') // paid automatically at settlement
  default:throw Error('unknown')
  }
  return []

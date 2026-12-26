@@ -36,9 +36,18 @@ func tour_map():
 	var top=k.scroll(box,8)
 	k.road(top,v,int(a.ch),84.)
 	k.say(top,g.objective(v),15,ink)
-	var rec=g.score_info(focus)
-	k.say(top,(t("跑過 %d 次，最佳 %d","%d runs, best %d")%[rec.tries,rec.score] if rec.tries else t("還沒跑過","No attempts yet")) if can else g.requirements(v),14,k.HINT if can else k.GOLD)
+	if can:best_scores(top,focus)
+	else:k.say(top,g.requirements(v),14,k.GOLD)
 	if can:k.key(box,t("看這一場","Open this race"),tour_brief.bind(v),"main",18,54)
+func best_scores(parent,id):
+	var old=g.p.get("legacy31",{}).get("tour",{}).get(id,{})
+	for rec in [g.score_info(id),old]:
+		if rec.is_empty():continue
+		var previous=is_same(rec,old)
+		var label=t("舊賽道　","Old track · ") if previous else t("新賽道　","New track · ")
+		label+=t("跑過 %d 次，最佳 %d","%d runs, best %d")%[rec.tries,rec.score] if rec.tries else t("還沒跑過","No attempts yet")
+		if rec.fastest:label+=t("　最快過關 %.3f 秒"," · Best clear %.3f s")%rec.fastest
+		k.say(parent,label,14,k.HINT if previous else k.AQUA)
 func tour_brief(v):
 	if !g.ctx.allowed.has(v.id):return
 	g.m=v;g.mode="tour";region=int(v.district);focus=v.id
@@ -51,9 +60,9 @@ func tour_brief(v):
 	k.say(left,(l(a.intro)+" " if v.stage==0 else "")+l(v.story),16)
 	k.say(left,t("目標：","Goal: ")+g.objective(v),16,k.GOLD)
 	var reward=g.namecar(v.prize) if v.prize else l(g.C.slots[v.slot])+" "+g.C.tiers[2+region]+t(" 級"," class")
-	k.say(left,t("第一次過關送 %s 和 %s 金幣","First clear: %s and %s credits")%[reward,g.comma(v.bonus)] if !g.p.wins.has(v.id) else t("獎勵領過了，可以重跑刷新紀錄","Prize claimed. Replay for a better record."),14,k.AQUA)
+	k.say(left,t("第一次過關送 %s 和至少 %s 金幣","First clear: %s and at least %s credits")%[reward,g.comma(ceili(v.bonus*120.*130./v.oldLength))] if !g.p.wins.has(v.id) else t("獎勵領過了，可以重跑刷新紀錄","Prize claimed. Replay for a better record."),14,k.AQUA)
 	var expert=ceili(v.challenge.target*1.4) if v.goal=="zone" else mini(v.challenge.marks.size(),int(v.challenge.target)+1)
-	k.say(left,t("過關一顆星，碰撞 2 次以內再一顆，達到 %d %s再一顆。每顆新的星星送 3 份材料。","One star for a clear, one for 2 hits or fewer, one for reaching %d %s. Each new star gives 3 materials.")%[expert,t("公尺","m") if v.goal=="zone" else t("道門","gates")],14,k.HINT)
+	k.say(left,t("過關一顆星，碰撞 %d 次以內再一顆，達到 %d %s再一顆。新拿到的星星會加送材料。","One star for a clear, one for %d hits or fewer, one for reaching %d %s. New stars earn extra materials.")%[int(v.get("cleanMax",ceili(2.*v.length/v.oldLength))),expert,t("公尺","m") if v.goal=="zone" else t("道門","gates")],14,k.HINT)
 	var box=k.panel(r,8)
 	k.road(box,v,int(a.ch),64.)
 	var weak=g.better_loan(v)
@@ -100,10 +109,11 @@ func tour_results(z):
 		k.say(left,g.placing(z.place),42,k.LIME if z.ok else k.CORAL,0,true)
 		k.say(left,t("過關了","Cleared") if z.ok else t("這次沒過","Not this time"),20)
 		if z.ok:k.star_row(left,z.earned)
-		if !z.ok:k.say(left,t("目標是%s，這次 %d。","The goal was to %s. You got %d.")%[g.objective(g.m) if !g.lang else g.objective(g.m).to_lower(),int(z.score)],15,k.GOLD)
+		if z.get("dnf",false):k.say(left,g.menu.why(z),15,k.GOLD)
+		elif !z.ok:k.say(left,t("目標是%s，這次 %d。","The goal was to %s. You got %d.")%[g.objective(g.m) if !g.lang else g.objective(g.m).to_lower(),int(z.score)],15,k.GOLD)
 		else:k.say(left,(t("甩尾 %d 公尺","Drift %d m")%int(z.score) if g.m.goal=="zone" else t("過了 %d 道門","%d gates")%int(z.score))+("   "+t("新紀錄 %.2f 秒","New record %.2f s")%z.fastest if z.record else ""),15)
 		k.say(left,t("%.2f 秒   碰撞 %d 次","%.2f s   Hits %d")%[z.time,z.hits],15,k.HINT)
-		k.say(left,t("+%s 金幣","+%s credits")%g.comma(z.gold)+("   "+t("+%d 份材料","+%d materials")%(3*int(z.starGain)) if z.starGain else "")+("   "+t("拿到一件配件","New part") if z.ok&&z.first else ""),16,k.GOLD)
+		k.say(left,t("+%s 金幣","+%s credits")%g.comma(z.gold)+("   "+t("+%d 份材料","+%d materials")%int(g.gained.metal) if g.gained.get("metal",0)>0 else "")+("   "+t("拿到一件配件","New part") if z.ok&&z.first else ""),16,k.GOLD)
 	var box=k.panel(r,8)
 	if prize:
 		var v=k.scroll(box,8)
@@ -167,6 +177,7 @@ func contract_result():
 	var box=k.panel(at,8)
 	var v=k.scroll(box,8)
 	k.say(v,g.placing(z.place)+"   "+t("%.2f 秒","%.2f s")%z.time,30,k.LIME if z.ok else k.CORAL,0,true)
+	if z.get("dnf",false):k.say(v,g.menu.why(z),15,k.CORAL)
 	var earned=z.get("unlock","")==a.car
 	k.say(v,t("換一條進彎的線，再跑一次。","Try a different line into the bends.") if !z.ok else (t("資格賽過了，決賽在等你。","Qualified. The final is waiting.") if g.m.stage==0 else (t("%s 開回車庫了！","The %s is yours!")%g.C.cars[a.car].name if earned else t("又贏一次。這台車你早就有了。","Won again. You already own this one."))),16,k.GOLD)
 	k.say(v,t("+%s 金幣   甩尾 %d 公尺","+%s credits   Drift %d m")%[g.comma(z.gold),z.drift],15)

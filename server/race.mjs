@@ -1,3 +1,4 @@
+import {course,speedLimit} from './routes31.mjs'
 import {setupArena,initArena,behavior,bpStep} from './black21-drive.mjs'
 import {design,dynamics,integrate,pilot,extraFrame} from './arcade.mjs'
 import fleet from '../app/data/catalog.json' with {type:'json'}
@@ -6,8 +7,10 @@ const clamp=(n,l,h)=>Math.min(h,Math.max(l,n))
 export function rules(m,track=m.ch){
  if(!Number.isInteger(track)||track<0||track>=fleet.places.length)throw Error('unknown circuit')
  const seed=m.seed
+ const road=course(track)
+ const length=m.id==='play6'?m.length:m.kind==='open'&&m.oldLength?road.length:m.length
  const storm=[[76,169,264,258],[0,117,426,206],[354,212,400,312]][track-15]
- return {length:m.length,track,...(storm?{storm,handling:20}:{}),...(m.id==='play5'?{specRace:true}:{}),seed:track>=9&&!m.challenge?[3702,7408,9690,12402,13807,14422,15043,16024,17093][track-9]:seed,wet:!!m.rain||track===10||track===13||!!storm,...(m.challenge?{challenge:m.challenge}:{}),items:m.id==='play3',a:30+track*2,b:8+(seed%6),f:89+(seed%23),g:39+(track%4)*4,phase:seed%12}
+ return {length,track,...(m.story31?{story31:true}:{}),timeLimit:m.timeLimit??240,...(length>=8000?{sectors:road.sectors}:{}),...(storm?{storm,handling:20}:{}),...(m.id==='play5'?{specRace:true}:{}),seed:track>=9&&!m.challenge?[3702,7408,9690,12402,13807,14422,15043,16024,17093][track-9]:seed,wet:!!m.rain||track===10||track===13||!!storm,...(m.challenge?{challenge:m.challenge}:{}),items:m.id==='play3',a:30+track*2,b:8+(seed%6),f:89+(seed%23),g:39+(track%4)*4,phase:seed%12}
 }
 export function bend(q,d){
  return -q.a/Math.pow(q.f,2)*Math.sin(d/q.f+q.phase)-q.b/Math.pow(q.g,2)*Math.sin(d/q.g)
@@ -121,6 +124,17 @@ export function makeRace(m,humans,npcs,track){
    o.dimensions={nose:(p.base*.5+p.fore+8)/100,tail:(p.base*.5+p.aft+9)/100,half:p.width/200}
   }
  }
+ // Match the first pair by performance before the start. They still have to
+ // steer, brake, spend their own nitro and survive contact like the player.
+ if(cfg.sectors&&humans.length===1&&humans[0].bp?.mode!=='survive'){
+  const h=grid[0]
+  const first=humans[0].bp?.mode==='crew'?3:1
+  for(const o of grid.slice(first,first+2)){
+   const weight=o.slot===first?1:.968
+   o.pacePI=h.pi
+   o.paceBase=(40+h.pi*.040+h.stats[0]*.115)*(1+.045*(h.edge||0))*weight
+  }
+ }
  if(motion===3)cfg.arcade=3
  const cars=grid.map((o,i)=>({...(arcade?dynamics():{}),i,d:-((Math.floor((grid.length-1-i)/2))*6),x:i%2?2:-2,v:0,side:0,slip:0,n:o.nextBoost?100:70,boost:0,drift:0,hits:0,lock:0,t:0,thrust:0,shield:0,slow:0,item:0,pick:0}))
  if(hull)for(const k of cars){
@@ -174,6 +188,15 @@ export function step(s,inputs=[]){
   const turn=clamp(Number(u.steer)||0,-1,1),st=o.stats
   const curve=bend(q,k.d), slide=u.drift&&k.v>12
   if(!q.arcade)k.slip=slide?turn:0
+  const radioTick=s.m?s.m.rawTicks+1:s.tick
+  if(q.sectors&&radioTick%480===0){
+   // Shared service radio every 24 s, using the simulation clock, including replay.
+   const leg=(radioTick/480)%4
+   if(leg===1)k.n=Math.min(100,k.n+33)
+   if(leg===2)k.shield=Math.max(k.shield,61)
+   if(leg===3){k.n=Math.min(100,k.n+18);k.thrust=Math.max(k.thrust,21)}
+   if(!leg)k.n=Math.min(100,k.n+50)
+  }
   if(q.items&&Math.floor((k.d+30)/320)>k.pick){
    k.pick++;if(!k.item)k.item=1+(q.seed+k.pick*7+k.i*3)%5
   }
@@ -222,9 +245,12 @@ export function step(s,inputs=[]){
    k.x=Math.sign(k.x)*6.15;k.side=-k.side*.3
    if(!k.lock&&!k.shield){k.v*=.72;k.hits++;k.lock=18}
   }
+  k.v=Math.min(k.v,speedLimit(q,k.d))
   k.d+=k.v/20
   if(k.d>=q.length)k.t=(s.tick-(k.d-q.length)/Math.max(.01,k.v/20))/20
  }
+ // A timeout is not a finish. Never award a win/record for standing still.
+ if(s.tick>=q.timeLimit*20)for(const k of cars)if(!k.t){k.t=q.timeLimit;k.dnf=true}
  if(q.series){s.touching??=new Set();resolveContacts(cars,s.touching);if(s.m)bpStep(s);return}
  for(let i=0;i<cars.length;i++)for(const b of cars.slice(i+1)){
   const a=cars[i]
@@ -250,7 +276,7 @@ export function result(s,i){
  const leadTime=leader?.t?+leader.t.toFixed(3):myTime
  const gap=leader===k?0:+Math.max(0,myTime-leadTime).toFixed(3)
  const guest=list.findIndex(car=>s.grid[car.i].guest!==undefined)
- return {...(s.m?{bp:{...s.m}}:{}),place:list.indexOf(k)+1,humanPlace:list.filter(c=>s.grid[c.i].h).indexOf(k)+1,time:myTime,winnerTime:leadTime,gap,drift:Math.floor(k.drift),hits:k.hits,boost:k.boost,track:s.cfg.track,car:s.grid[i].id,...(guest>=0?{guestPlace:guest+1}:{}),...(s.cfg.challenge?{score:Math.floor(k.score)}:{})}
+ return {...(k.dnf?{dnf:true}:{}),...(s.m?{bp:{...s.m}}:{}),place:list.indexOf(k)+1,humanPlace:list.filter(c=>s.grid[c.i].h).indexOf(k)+1,time:myTime,winnerTime:leadTime,gap,drift:Math.floor(k.drift),hits:k.hits,boost:k.boost,track:s.cfg.track,car:s.grid[i].id,...(guest>=0?{guestPlace:guest+1}:{}),...(s.cfg.challenge?{score:Math.floor(k.score)}:{})}
 }
 export function frame(s){
  return {type:'state',tick:s.tick,...(s.m?{black21:{...s.m,out:s.m.out.slice()}}:{}),order:order(s).map(k=>k.i),cars:s.cars.map(k=>[k.d,k.x,k.v,k.side,k.slip,k.n,k.item,k.shield,k.thrust,k.slow,k.drift,k.hits,k.boost,k.t,...(s.cfg.arcade?extraFrame(k):[]),...(s.cfg.challenge?[Math.floor(k.score),k.checkpoint,k.lastCheck,k.feedback]:[]),...(s.cfg.series?[k.bump||0]:[])].map(x=>Math.round(x*100)/100))}

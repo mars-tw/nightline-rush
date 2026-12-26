@@ -51,6 +51,7 @@ func part_score(item):
 	var ad_extra=base*float(g.C.bonuses.adPartExtraPct)*8. if int(item.t)==5 else 0.
 	return base+mods+ad_extra
 func is_part_protected(item):
+	if item.src=="intro31"&&int(g.p.get("intro31",4))==3:return true
 	if bool(item.get("locked",false)):return true
 	var src=str(item.get("src",""))
 	if src in ["black21","weekly"]||int(item.t)>=5:return true
@@ -752,13 +753,16 @@ func shard_shop():
 					shard_shop()
 					g.toast(t("已兌換痛貼：","Redeemed decal: ")+l(d.name))) if can else null,pair[3],t("已擁有","Owned") if has else t("%d 碎片","%d sh.")%cost,"plain",14,56)
 
+func decal_task_label(d):
+	if d.task.kind=="chapter":return t("累計完賽 %d 場","Finish %d races")%(int(d.task.target)*10)
+	return l(d.task.label)
 func decal_task_progress(did):
 	var d=g.C.decals[did]
 	var tk=d.get("task",{})
 	if tk.is_empty():return [0,0]
 	var cur=0
 	match str(tk.kind):
-		"chapter":cur=int(maxi(0,int(g.p.cursor)-1)/10)
+		"chapter":return [maxi(int(g.p.get("races31",0)),int(g.p.cursor)-1),int(tk.target)*10]
 		"trust":cur=int(g.p.trust)
 		"drift":cur=int(g.p.get("totalDrift",0))
 		"streak":cur=int(g.p.get("bestStreak",0))
@@ -783,7 +787,7 @@ func decal_codex():
 		if is_task:
 			var prog=decal_task_progress(did)
 			var ready=!has&&prog[0]>=prog[1]
-			var sub=l(d.task.label)+"  (%s / %s)\n"%[g.comma(mini(prog[0],prog[1])),g.comma(prog[1])]+bonus_text(d)
+			var sub=decal_task_label(d)+"  (%s / %s)\n"%[g.comma(mini(prog[0],prog[1])),g.comma(prog[1])]+bonus_text(d)
 			k.card(grid,l(d.name),sub,(func():
 				g.sound.play("coin")
 				g.act({"op":"claim_decal","id":did},func():
@@ -832,7 +836,7 @@ func print_album():
 		action=paint_editor.bind(did)
 	elif d.via=="task":
 		var prog=decal_task_progress(did)
-		caption=l(d.task.label)+"   %d / %d"%[mini(prog[0],prog[1]),prog[1]]
+		caption=decal_task_label(d)+"   %d / %d"%[mini(prog[0],prog[1]),prog[1]]
 		if prog[0]>=prog[1]:
 			action=func():g.act({"op":"claim_decal","id":did},print_album)
 			caption=t("領取痛貼","Claim decal")

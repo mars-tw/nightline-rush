@@ -613,20 +613,18 @@ func volume_panel(parent,title=""):
 	return box
 # 賽道圖。彎道照 server/arcade.mjs 的 design() 算，和真正開的那一場一樣。
 const NIGHT_SEEDS=[3702,7408,9690,12402,13807,14422,15043,16024,17093]
-func bends(track,seed_value,length):
+func bends(track,_seed_value,length):
 	var seq=g.C.roads.layouts[int(g.C.roads.pick[track])]
-	var stretch=1.+(int(seed_value)%5-2)*.025
-	var flip=1. if track==0||int(seed_value)%2==0 else -1.
 	var out=[]
 	var d=0.
 	var before=0.
 	var i=0
-	while d<length+220:
-		var row=seq[i%seq.size()]
+	while i<seq.size()&&d<length+220:
+		var row=seq[i]
 		i+=1
-		d+=floorf(row[0]*stretch+.5)
-		var span=floorf(row[1]*stretch+.5)
-		var turn=deg_to_rad(row[2])*flip
+		d+=row[0]
+		var span=row[1]
+		var turn=deg_to_rad(row[2])
 		out.append([d,span,before,turn-before])
 		d+=span;before=turn
 	return out
@@ -638,7 +636,8 @@ func road(parent,v,track,h=110.):
 	d.size=Vector2(260,h)
 	parent.add_child(d)
 	var seed_value=int(v.seed) if track<9||v.has("challenge") else NIGHT_SEEDS[track-9]
-	var cfg={"track":track,"seed":seed_value,"phase":seed_value%12,"length":v.length,"bends":bends(track,seed_value,v.length)}
+	var length_m=g.C.roads.lengths[track] if v.get("kind","")=="open"&&v.id!="play6" else v.length
+	var cfg={"track":track,"seed":seed_value,"phase":seed_value%12,"length":length_m,"bends":bends(track,seed_value,length_m)}
 	if v.has("challenge"):cfg.challenge=v.challenge
 	d.bind(load("res://highway.gd").new().init(cfg),cfg,true)
 	return d

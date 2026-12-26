@@ -48,12 +48,7 @@ func select(index):
 	step=mini(laps(g.C.stories.roster[person]),3)
 	open_stage(step)
 
-func gate_reason(r):
-	if person==15&&!g.ctx.allowed.has(r.ids[0]):
-		return t("跑完 8 條列傳，其中要有許岑、Zero 和 Selena。或是把黑峰島跑到第 10 關。","Finish 8 stories including Cen, Zero and Selena, or reach stage 10 on Black Apex.")
-	if !g.ctx.allowed.has(r.ids[0]):
-		var alt=["",t("主線第 20 關","story race 20"),t("主線第 50 關","story race 50"),t("黑峰島第 1 關","Black Apex stage 1")][r.act]
-		return t("跑完 %d 條列傳，或是過了%s，這組車手就會開放。你現在跑完 %d 條。","Finish %d driver stories or clear %s to meet these drivers. You have finished %d.")%[int(r.need),alt,total()]
+func gate_reason(_r):
 	return t("先過上一章，故事才接得下去。","Clear the previous chapter to continue the story.")
 
 func show_build(r,form):
@@ -91,7 +86,7 @@ func open_stage(which):
 	k.say(v,label(m.story) if ok else gate_reason(r),15)
 	k.say(v,t("目標：","Goal: ")+(g.objective(m) if m.has("challenge") else g.goal(m.goal,m)),15,g.LIME)
 	k.say(v,label(r.tip),14,g.GOLD)
-	k.say(v,t("過關了，可以重跑","Cleared. Replay any time.") if won(m.id) else (t("第一次跑贏就拿走這台車","Win it to take this car") if step==3 else t("過關看下一階改裝","Clear it to see the next build"))+t("，+%s 金幣",", +%s credits")%g.comma(m.bonus),14,g.HINT)
+	k.say(v,t("過關了，可以重跑","Cleared. Replay any time.") if won(m.id) else (t("第一次跑贏就拿走這台車","Win it to take this car") if step==3 else t("過關看下一階改裝","Clear it to see the next build"))+t("，至少 +%s 金幣",", at least +%s credits")%g.comma(m.bonus),14,g.HINT)
 	k.key(box,t("出賽，開他的車   ","Race in their car   ")+g.rating(form_pi()),race if ok else null,"main",17,54)
 
 func form_pi():return g.C.npc[person].career.forms[step].pi

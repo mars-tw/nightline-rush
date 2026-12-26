@@ -30,7 +30,7 @@ export function initArena(s,b){
   if(b.mode==='apex'&&i===1){d.lead=true;d.skill+=b.elite?6:2}
   if(b.mode==='survive')d.skill-=b.elite?0:7
  }
- s.cars[0].shield=22
+ s.cars[0].shield=b.mode==='cargo'?100:22
 }
 export function behavior(s,k,u){
  const b=s.cfg.black21,p=s.cars[0],m=s.m
@@ -88,7 +88,7 @@ export function bpStep(s){
   for(const z of b.zones)if(cross(z)&&k.v>=24){m.escaped++;m.heat=Math.max(1,m.heat-1.6)}
  }
  if(b.mode==='cargo'){
-  m.integrity=Math.max(0,m.integrity-Math.ceil(damage))
+  m.integrity=Math.max(0,m.integrity-Math.ceil(damage*Math.sqrt(b.oldLength/b.length)))
   if(m.integrity<b.minCargo)fail('cargo')
  }
  if(b.mode==='relay'&&!m.swapped&&cross(b.length/2)){
@@ -100,6 +100,7 @@ export function bpStep(s){
   k.slip=0;k.side=0;k.n=Math.max(60,k.n);k.v=Math.max(27,k.v)
  }
  const sorted=()=>s.cars.filter(c=>!m.out.includes(c.i)).sort((a,b)=>a.t&&b.t?a.t-b.t:a.t?-1:b.t?1:b.d-a.d||a.i-b.i)
+ if(k.dnf)fail('time')
  if(b.mode==='survive'){
   m.remaining=(600-m.rawTicks%600)/20
   if(m.rawTicks%600===0){
@@ -108,7 +109,7 @@ export function bpStep(s){
    if(!loser.i)fail('knockout')
    else if(m.out.length===5)k.t=s.tick*.05
   }
- }else if(m.rawTicks>b.limit*20)fail('time')
+ }else if(!k.t&&m.rawTicks>=b.limit*20)fail('time')
  const order=sorted()
  if(b.mode==='crew'){
   m.points=[0,0]
@@ -122,8 +123,8 @@ export function bpStep(s){
   if(b.mode==='restore'){
    if(b.exam==='speed'&&m.fast<(b.elite?239:210))fail('speed')
    if(b.exam==='brake'&&!m.brake)fail('brake')
-   if(b.exam==='drift'&&k.drift<(b.elite?240:110))fail('drift')
-   if(b.exam==='grip'&&k.hits>(b.elite?4:7))fail('grip')
+   if(b.exam==='drift'&&k.drift<b.driftGoal)fail('drift')
+   if(b.exam==='grip'&&k.hits>b.cleanMax)fail('grip')
   }
   if(b.mode==='apex'&&rank>(b.duel||b.elite?1:3))fail('place')
   if(b.elite&&m.breach>1)fail('barrier')

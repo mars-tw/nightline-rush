@@ -823,7 +823,7 @@ func raise_curtain():
 	curtain.add_child(words)
 	add_child(curtain)
 	return curtain
-func is_new():return p.wins.is_empty()&&int(p.xp)==0&&int(p.draws)==0&&int(p.daily.n)==0
+func is_new():return int(p.get("intro31",4))==0&&p.wins.is_empty()&&int(p.xp)==0&&int(p.draws)==0&&int(p.daily.n)==0
 
 # ---- 頁面入口 ----
 func home():menu.home();stock(true)
@@ -936,6 +936,9 @@ func ride_note(v):
 	if v.kind in ["contract","chronicle"]||v.id=="play5":return tr2("這場用指定的車","This race uses a set car")
 	return tr2("開你的 %s","In your %s")%namecar(p.car)
 func go_race(v):
+	if v.id=="m04"&&int(p.get("intro31",4))==3&&!p.get("introTuned",false):
+		menu.intro_tune()
+		return
 	m=v;mode=m.kind
 	if m.kind=="chronicle":
 		book.person=int(m.person);book.step=int(m.stage)
@@ -944,6 +947,9 @@ func go_race(v):
 	if m.kind in ["contract","chronicle"]:track=int(m.ch)
 	start_race(better_loan(m))
 func start_race(loan):
+	if m.id=="m04"&&int(p.get("intro31",4))==3&&!p.get("introTuned",false):
+		menu.intro_tune()
+		return
 	use_loan=loan
 	act({"op":"start","id":m.id,"loan":loan,"track":track,"motion":3,"tour":1,"cornerAssist":bool(preferences.get("corner_assist",true)),"forecast":menu.forecast if m.kind=="open"&&!training else 0},connect_race)
 func connect_race():
@@ -953,6 +959,7 @@ func connect_race():
 	var v=kit.column(Rect2(kit.left()+14,kit.size.y*.24,kit.right()-kit.left()-28,kit.size.y*.6),10)
 	kit.say(v,l(m.title) if !black.running else black.stage_name(black.index),24,LIME)
 	kit.say(v,tr2("正在暖胎，馬上就好…","Warming the tyres…"),16,WHITE)
+	if m.kind=="open":kit.say(v,tr2("對手是電腦車手","Computer opponents"),16,AQUA)
 	if m.kind!="open":kit.say(v,tr2("目標：","Goal: ")+(objective(m) if m.has("challenge") else goal(m.goal,m)),16,GOLD)
 	kit.place(tr2("取消","Cancel"),stop_race,Rect2(kit.left()+14,kit.bottom()-58,140,50),"plain",16)
 	native({"op":"race","run":ctx.out,"code":""})
@@ -977,7 +984,7 @@ func leave_race():
 	elif m.kind=="chronicle":book.open_stage(int(m.stage))
 	elif m.kind=="contract":tour.contracts()
 	elif m.kind=="tour":tour.tour_map()
-	elif m.kind=="open":menu.free_run()
+	elif m.kind=="open":menu.free_run(m.id=="play6")
 	elif is_new():home()
 	else:details(m)
 
@@ -1159,6 +1166,11 @@ func build_hud():
 	if packet.cfg.has("series"):
 		meta.hit=txt(mid-120,under+58,240,24,"",15,CORAL,false,1)
 		meta.hit_left=0.
+	if packet.cfg.has("sectors"):
+		meta.radio=txt(mid-169,under+57,338,25,"",16,AQUA,false,1)
+		meta.radio.add_theme_constant_override("outline_size",5)
+		meta.radio.add_theme_color_override("font_outline_color",INK)
+		meta.cue=0
 	var b=kit.metal(Rect2(kit.right()-50,y,50,48),pause_race,"quiet","key",tr2("暫停","Pause"))
 	var bars=kit.picture(b,kit.art("icon_pause"),30)
 	bars.position=Vector2(10,9);bars.size=Vector2(30,30)
@@ -1271,6 +1283,38 @@ func watch_goal(car,dt):
 	meta.goal.add_theme_color_override("font_color",LIME)
 	if countdown<=0.:meta.goal_left-=dt
 	if meta.goal_left<=0.:meta.goal.visible=false
+# Timing is shared with server/race.mjs. Use simulation ticks so pause and
+# replay cannot trigger the same call twice. Impact warnings take priority.
+func road_radio(car):
+	var q=packet.cfg
+	var z=clampi(floori(car[0]*5./q.length),0,4)
+	var name=l(q.sectors[z].name)
+	var tick=int(snap.black21.rawTicks if snap.has("black21") else snap.tick)
+	var cue=floori(tick/480.)
+	var words=""
+	var tint=AQUA
+	if cue>0&&tick%480<62:
+		words=[tr2("氮氣補給 +50","Nitro +50"),tr2("氮氣補給 +33","Nitro +33"),tr2("護盾啟動 3 秒","Shield for 3 s"),tr2("加速！氮氣 +18","Boost! Nitro +18")][cue%4]
+		if cue>int(meta.cue):
+			sound.play("lap",-4.)
+			meta.cue=cue
+	elif car[0]>q.length-480.:
+		words=tr2("最後直線，衝！","Final push!")
+		tint=LIME
+	elif car[0]>=q.straight[0]-90.&&car[0]<q.straight[0]+135.:
+		words=tr2("直線，開氮氣！","Straight · hit nitro!")
+	else:
+		for turn in [q.cut,q.signature]:
+			var dist=turn[0]-car[0]
+			if dist>210.||dist< -turn[1]*.62:continue
+			var inside=tr2("靠右","Right") if turn[2]>0 else tr2("靠左","Left")
+			words=inside+("  "+tr2("切內線","Inside cut") if turn==q.cut else "  "+tr2("貼彎心補氮氣","Apex nitro"))
+			tint=GOLD
+		if words==""&&car[0]-q.sectors[z].at<180.:
+			words=tr2("第 %d 段","Sector %d")%(z+1)
+	meta.radio.text=name+"   "+words if words!="" else ""
+	meta.radio.modulate=tint
+	meta.radio.visible=countdown< -1.&&meta.get("hit_left",0.)<=0.
 func render_race(dt):
 	if packet.cfg.has("black21"):black.update_race()
 	if world.ride:world.ride.names=countdown<=-.8
@@ -1297,6 +1341,7 @@ func render_race(dt):
 			meta.hit.text=impact_text;meta.hit_left=.46
 		meta.hit_left=maxf(0.,meta.hit_left-dt)
 		meta.hit.modulate.a=minf(1.,meta.hit_left*6.)
+	if meta.has("radio"):road_radio(car)
 	if meta.has("lesson"):
 		drill.update(snap.tick,snap.cars[player])
 		meta.lesson.text="%d / %d     %s"%[drill.score,drill.bends.size(),drill.prompt(car,lang==1)]

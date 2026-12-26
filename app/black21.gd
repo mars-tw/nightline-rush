@@ -130,7 +130,7 @@ func chapter(n):
 func daily():
 	title("bp_daily",t("午夜委託","Night jobs"),hub)
 	var box=k.scroll(null,k.GAP,k.body)
-	k.say(box,t("每天半夜 12 點換三件新委託（台灣時間）。每件過關拿 1,700 金幣和 6 份材料。","Three new jobs at midnight, Taiwan time. Each one you clear pays 1,700 credits and 6 materials."),15,GOLD)
+	k.say(box,t("每天半夜 12 點換三件新委託（台灣時間）。每件至少有 1,700 金幣和 6 份材料，跑完依時間結算。","Three new jobs at midnight, Taiwan time. Each clear pays at least 1,700 credits and 6 materials, based on race time."),15,GOLD)
 	for n in 3:
 		var j=save.daily.jobs[n]
 		var i=int(j.level)
@@ -169,6 +169,9 @@ func route():
 	if index==79:return [8,15,8][step_index()]
 	if index==19:return [1,13,14][step_index()]
 	return int(db.stages[index].track)
+func route_scale():
+	var old=1880+step_index()*185 if index in [19,79] else 3050+160*(index%10%4)+ch*45
+	return float(g.C.roads.lengths[route()])/old
 func objective():
 	match mode():
 		0:return t("時速 87 以上，衝過至少一道藍門。被兩台車夾住，五秒開不動就失敗。","Hit at least one blue gate at 87 km/h or more. If two cars pin you for five seconds, you fail.")
@@ -176,7 +179,7 @@ func objective():
 		2:return t("每 30 秒淘汰最後一名。撐過五輪，留到最後就贏。","Last place is cut every 30 seconds. Survive all five and be the last one running.")
 		3:return t("時間內送到，貨物完整度至少剩 %d%%。追撞、擦撞都會扣。","Deliver in time with at least %d%% of the cargo intact. Every bump costs you.")%(74 if elite else 55)
 		4:return t("跑到一半會自動換第二台車，計時停 1.2 秒。兩台接力，跑進前 %d 名。","You switch to the second car automatically at halfway. The timer pauses for 1.2s. Finish in the top %d.")%(2 if elite else 3)
-		5:return [t("把時速拉到 %d km/h","Reach %d km/h")%(239 if elite else 210),t("時速 80 以上，在直線踩一次煞車。","Tap the brake once on a straight, above 80 km/h."),t("整場甩尾加起來滿 %d 公尺","Drift %d m in total")%(240 if elite else 110),t("測抓地力，整場最多碰 %d 次。","Grip test. No more than %d hits.")%(4 if elite else 7)][index%10%4]
+		5:return [t("把時速拉到 %d km/h","Reach %d km/h")%(239 if elite else 210),t("時速 80 以上，在直線踩一次煞車。","Tap the brake once on a straight, above 80 km/h."),t("整場甩尾加起來滿 %d 公尺","Drift %d m in total")%(10*ceili((24 if elite else 11)*route_scale())),t("測抓地力，整場最多碰 %d 次。","Grip test. No more than %d hits.")%ceili((4 if elite else 7)*route_scale())][index%10%4]
 	return t("一對一，贏過軒割。","One on one. Beat Xuan.") if index==79&&step_index()==2 else (t("拿第一。","Take first place.") if elite else t("衝出黑峰車隊，跑進前三名。","Break through the Black Apex grid. Finish top three."))
 func brief():
 	var act=db.acts[ch]
@@ -190,15 +193,24 @@ func brief():
 	var words=k.stack(top,2)
 	k.say(words,l(g.C.npc[who].name)+t("，%d 號車",", car %d")%int(g.C.npc[who].number),16,GOLD)
 	k.say(words,l(g.C.places[route()])+"   "+l(db.acts[mode()].mode)+(t("   第 %d 場，共 3 場","   Race %d of 3")%(step_index()+1) if index in [19,79] else ""),14,CYAN)
+	var length=int(g.C.roads.lengths[route()])
+	var limit=150 if mode()==2 else mini(240,ceili(length/(55. if elite else 50.))+(7 if mode()==3 else 12))
+	k.say(left,t("%s 公尺　限時 %d 秒","%s m · %d s limit")%[g.comma(length),limit],15,CYAN)
+	if job<0:
+		var best=save.get("bests",{}).get(("e" if elite else "n")+"%d-%d"%[index,step_index()],0)
+		if best:k.say(left,t("最佳 %.2f 秒","Best %.2f s")%best,14,CYAN)
 	k.say(left,objective(),16)
 	var note=t("第一次過關送","First clear gives")+" "+l(db.pieces[index%10])
 	if index%10==7&&job<0:note=l(act.leads[maxi(0,val(save.choice,ch)-1)])
 	if elite:
 		var prize=db.parts[ch*3+[3,7,9].find(index%10)]
 		note=l(prize.name)+t("：",": ")+(t("你有了，重複的換成 12 份材料","you own it, duplicates become 12 materials") if has(save.collection,index) else t("四分之一機會掉落，最多再 %d 場一定給","25%% drop, guaranteed within %d more")%(4-val(save.pity,index)))
-	if job>=0:note=t("過關拿 1,700 金幣和 6 份材料","Clear it for 1,700 credits and 6 materials")
+	if job>=0:note=t("過關至少拿 1,700 金幣和 6 份材料","Clear it for at least 1,700 credits and 6 materials")
 	k.say(left,note,15,GOLD)
-	k.say(left,t("看到紅色路障就閃，精英挑戰最多撞一次。","Dodge the red barricades. Elite runs allow only one hit.") if elite||mode() in [0,2] else t("三顆星：過關、碰撞 2 次以內、跑得夠快","Three stars: clear it, 2 hits or fewer, and be quick"),14,DIM)
+	if elite:k.say(left,t("看到紅色路障就閃，精英挑戰最多撞一次。","Dodge the red barricades. Elite runs allow only one hit."),14,DIM)
+	elif job<0:
+		var pace=t("跑超過 %d 公尺","over %d m")%floori(length*.65) if mode()==2 else t("%.1f 秒內完賽","finish within %.1f s")%(floorf((length/61.+9.)*10.)/10.)
+		k.say(left,t("三星條件為過關、碰撞最多 %d 次、%s。","Three stars for a clear, no more than %d hits, and %s.")%[2 if mode()==2 else ceili(2*route_scale()),pace],14,DIM)
 	var box=k.panel(r,8)
 	if mode()==4:
 		for j in 2:k.card(box,g.namecar(pair[j]),t("第 %d 棒，按一下換車","Leg %d. Tap to change")%(j+1),change_car.bind(j),CYAN,"","plain",16,54)
@@ -402,7 +414,7 @@ func summary():
 		note=l(r.part.name) if r.has("part") else (t("這件你有了，換成 12 份材料","You already had this one, so here are 12 materials") if r.get("duplicate",false) else t("這次沒掉，最多再 %d 次一定給。","Nothing this time. Guaranteed within %d more clears.")%(4-val(save.pity,index)))
 	else:
 		k.star_row(left,r.stars)
-		note=(t("拿到 ","Collected ")+l(db.pieces[index%10]) if r.first else t("已記錄最佳成績","Personal best saved"))
+		note=(t("拿到 ","Collected ")+l(db.pieces[index%10]) if r.first else t("最佳 %.2f 秒","Best %.2f s")%r.get("best",r.time))
 		if r.has("evidence"):note+="\n"+l(db.acts[ch].proof)
 		if r.has("cosmetic"):note+="\n"+t("工坊已解鎖三星外觀","Workshop finish unlocked")
 	k.say(left,note,16,GOLD)
@@ -469,7 +481,7 @@ func update_race():
 			msg=t("換第二台了","Second car") if switched else t("再 %d 公尺換車","Swap in %d m")%maxi(0,int(b.length*.5-dist))
 			if m.switch>0:note=t("換車！   ","Swapped!   ")+g.namecar(b.second.id)
 		"restore":
-			msg={"speed":t("最快時速 %.0f","Top speed %.0f km/h")%m.fast,"brake":t("煞車沒問題","Brakes are good") if m.brake else t("時速 80 以上踩一次煞車","Brake once above 80 km/h"),"drift":t("甩尾 %d 公尺","Drift %d m")%g.pos[0][10],"grip":t("碰撞 %d 次","Hits %d")%g.pos[0][11]}[b.exam]
+			msg={"speed":t("最快時速 %.0f","Top speed %.0f km/h")%m.fast,"brake":t("煞車沒問題","Brakes are good") if m.brake else t("時速 80 以上踩一次煞車","Brake once above 80 km/h"),"drift":t("甩尾 %d / %d 公尺","Drift %d / %d m")%[g.pos[0][10],b.driftGoal],"grip":t("碰撞 %d / %d 次","Hits %d / %d")%[g.pos[0][11],b.cleanMax]}[b.exam]
 		"apex":
 			msg=l(g.C.npc[b.focus].name)+"   "+(t("拿第一","Finish first") if b.duel||b.elite else t("跑進前三名","Finish top three"))
 	for barrier in b.barriers:

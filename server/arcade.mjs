@@ -2,41 +2,9 @@
 // Renderers integrate this same heading on a fixed two-metre arc-length grid.
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v))
 const sign=Math.sign
-const rad=Math.PI/180
-const layouts=[
- [[104,132,52],[40,166,-29],[44,104,-64],[105,195,40],[23,125,9],[138,135,-46],[22,137,13],[80,118,0]],
- [[78,106,-49],[25,156,46],[31,119,4],[16,96,-35],[24,153,67],[58,192,-51],[35,130,13],[69,100,0]],
- [[118,170,-39],[45,136,17],[135,184,71],[72,210,-30],[68,152,5],[48,112,-45],[57,145,0]],
- [[72,124,51],[24,130,-14],[28,106,33],[52,176,-64],[23,120,-6],[38,115,39],[42,94,0]],
- [[104,124,38],[34,167,-42],[97,145,29],[38,122,-16],[46,158,-56],[85,183,24],[32,152,53],[48,116,0]],
- [[64,140,-58],[18,159,47],[24,125,-12],[27,117,46],[26,170,-51],[24,145,14],[16,96,54],[19,134,-18],[45,126,0]],
- [[135,138,38],[81,150,-21],[89,148,31],[76,157,-42],[42,128,7],[125,146,48],[85,160,-28],[91,150,0]],
- [[164,180,32],[82,144,-30],[26,168,49],[190,155,6],[61,149,-49],[80,164,0]],
- [[70,133,-62],[24,126,28],[24,125,-27],[54,155,72],[28,168,-43],[78,122,3],[26,118,0]],
- [[98,155,55],[56,160,-19],[106,135,-69],[74,153,27],[29,116,66],[97,174,-9],[40,146,0]],
- // Paired bridge sweepers, cliff switchbacks, and a late-apex tunnel exit.
- [[72,123,35],[19,140,-32],[42,158,46],[84,180,-12],[26,147,-63],[40,154,8],[96,132,0]],
- [[64,108,-43],[27,159,55],[30,142,-47],[40,97,-8],[29,128,57],[36,167,-55],[52,124,0]],
- [[146,193,27],[47,115,-26],[25,147,38],[130,183,-46],[35,107,-8],[24,114,44],[135,173,0]]
-]
-const pick=[0,1,2,3,2,3,0,1,1,4,5,6,7,8,9,10,11,12]
-export const roads={layouts,pick}
-export function design(cfg){
- const seq=layouts[pick[cfg.track]]
- if(!seq)throw Error('unknown circuit')
- const distanceScale=1+(cfg.seed%5-2)*.025
- const flip=cfg.track===0?1:cfg.seed%2===0?1:-1
- const bends=[]
- let d=0,prev=0,i=0
- while(d<cfg.length+220){
-  const [gap,len,angle]=seq[i++%seq.length]
-  d+=Math.round(gap*distanceScale)
-  const span=Math.round(len*distanceScale),end=angle*rad*flip
-  bends.push([d,span,prev,end-prev])
-  d+=span;prev=end
- }
- return {...cfg,arcade:2,bends}
-}
+import {speedLimit,longDesign} from './routes31.mjs'
+export {roads} from './routes31.mjs'
+export const design=longDesign
 // Road water follows the same distance profile for every driver, including replays.
 // Two wave lengths make the front build up and break up along the route.
 // The 820 m tunnel cycle and portal ramps match the road shader.
@@ -137,7 +105,24 @@ function aim(s,k,o){
  const slow=wide>plan.brake&&k.v>52&&road>=wide*.85&&!slide
  return {steer,drift:slide,brake:slow,nitro:!slow&&!miss&&!slide&&((fire&&k.n>plan.reserve)||(finish&&k.n>2&&straight)),use:true,err:miss}
 }
-export function pilot(s,k,o){return aim(s,k,o)}
+export function pilot(s,k,o){
+ const u=aim(s,k,o)
+ if(!o.paceBase)return u
+ const r=curvature(s.cfg,k.d+k.v*.13),gap=s.cars[0].d-k.d
+ const charge=k.d<145||k.d>s.cfg.length-1900||gap>14
+ // Keep the chase pair clear of the outer rail at boost speed. The leading
+ // driver takes a late apex, the wing car takes the opposite entry.
+ const grip=(.84+.002*o.stats[3])*(1-.09*wetness(s.cfg,k.d))
+ const pull=clamp(r*k.v*k.v*.23/grip,-9.6,9.6)
+ let lane=(k.i%2?2.2:-2.2)+clamp(175*r,-1.65,1.65)
+ const ahead=s.cars.find(v=>v!==k&&!v.t&&v.d>=k.d&&v.d-k.d<17&&Math.abs(v.x-lane)<2.35)
+ if(ahead)lane=clamp(ahead.x+(ahead.x>0?-2.75:2.75),-4.4,4.4)
+ u.steer=clamp((lane-k.x)*.32-.056*k.side+pull/(14*(1-.23*Math.abs(k.slip))),-1,1)
+ u.drift=Math.abs(r)>.0023&&k.v>24&&(!u.err||k.v>74)
+ u.brake=!u.drift&&Math.abs(r)>.006&&k.v>65
+ u.nitro=!u.brake&&k.n>(charge?2:24)&&(charge||Math.abs(r)<.0016)
+ return u
+}
 function transmission(k){
  const gears=[0,18,30,44,59,76,94,122]
  if(k.shift>0)k.shift--
@@ -251,17 +236,25 @@ export function integrate(s,k,o,input,ai){
  k.n=clamp(k.n+(boost?-1.43:loaded?.64:.14+.21*k.drafting),0,100)
  // A tuned car should feel tuned: rating above the field adds pull and pace, and shrugs off a brush with the wall.
  const edge=o.edge||0
- const vbase=(40+o.pi*.040+st[0]*.115)*(1+.045*edge)
+ const vbase=o.paceBase||(40+o.pi*.040+st[0]*.115)*(1+.045*edge)
  let top=vbase*(1+k.gas*(.186+st[5]*.001)+k.drafting*.046)
- if(ai&&!q.specRace)top*=(.693+.245*(o.skill||60)/100+(o.style==='speed'?.012:0))*(input.err?.82:1)
+ if(o.paceBase){
+  // Low-pass drafting pressure fades completely in the final 1.8 km.
+  // No warping, forced passes, extra energy or changes to player controls.
+  const shadow=clamp((s.cars[0].d-k.d)/75,-1,1)*clamp((q.length-k.d-1800)/650,0,1)
+  k.pressure=(k.pressure||0)*.98+shadow*.02
+  top*=(.978+.00020*o.skill+.049*k.pressure)*(input.err?.94:1)
+ }else if(ai&&!q.specRace)top*=(.693+.245*(o.skill||60)/100+(o.style==='speed'?.012:0))*(input.err?.82:1)
  const turnLoad=Math.max(0,Math.abs(angleDemand)-(14+slide*16)*grip)
  top*=1-clamp(turnLoad*.0075,0,.37)
  if(k.slow>0)top*=.67
- const throttle=(6.3+o.pi*.005+st[1]*.052)*(1+.3*edge)*(1+.44*(1-fast))*(ai&&!q.specRace?.89:1)
+ const tuned=o.paceBase?clamp((o.pacePI-750)/330,0,1):edge
+ const throttle=(6.3+(o.pacePI??o.pi)*.005+st[1]*.052)*(1+.3*tuned)*(1+.44*(1-fast))*(ai&&!q.specRace&&!o.paceBase?.89:1)
  const releasePush=sport&&k.exit>0&&boost?4.5:0
  const push=throttle*(k.shift>0?.46:1)*(1-(k.scrub||0)*.28)+k.gas*14+2.8*k.drafting+releasePush
  const dv=input.brake?-Math.min(k.v,1.38+.0025*st[3]):(autoBrake>0?-Math.min(k.v,autoBrake*(1.25+.002*st[3])):clamp(top-k.v,-1.36,push*.05)-scrubLoss)
- k.v=clamp(k.v+dv,0,125)
+ const limit=speedLimit(q,k.d)
+ k.v=clamp(k.v+dv,0,Math.min(125,limit))
  k.impact*=.67
  if(Math.abs(k.x)>(k.edge??6.42)){
   const signWall=sign(k.x)
@@ -272,7 +265,18 @@ export function integrate(s,k,o,input,ai){
   k.exit=0;k.slideFor=0;k.charge=0;k.slip*=.28
  }
  transmission(k)
- const advance=k.v*.05*Math.max(.87,Math.cos(k.travel))*(1-(sport?.032:.047)*slide*slide)*(1+clamp(curve*k.x,-.04,.04))
+ // The tight line saves road distance through the inside of the linked
+ // bend. The late apex trades guardrail clearance for a clean exit boost.
+ let line=1
+ if(q.cut){
+  const [z,n,side]=q.cut
+  if(k.d>=z&&k.d<z+n&&k.x*side>2.85&&!k.lock)line+=.038
+  const [entry,span,inside]=q.signature
+  if(k.d<entry+span*.55&&k.d+k.v*.05>=entry+span*.55&&k.x*inside>3.1&&!k.lock){
+   k.thrust=Math.max(k.thrust,32);k.n=Math.min(100,k.n+28)
+  }
+ }
+ const advance=Math.min(limit*.05,line*k.v*.05*Math.max(.87,Math.cos(k.travel))*(1-(sport?.032:.047)*slide*slide)*(1+clamp(curve*k.x,-.04,.04)))
  k.d+=advance
  if(k.d>=q.length)k.t=(s.tick-(k.d-q.length)/Math.max(.01,advance))*.05
 }

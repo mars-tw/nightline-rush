@@ -1,4 +1,5 @@
 import {readFileSync,writeFileSync} from 'node:fs'
+import {duels34} from './duels34.mjs'
 const split=s=>s.split('|'), pair=(z,e)=>[z,e], pad=n=>String(n).padStart(2,'0')
 const teams=[['赤弦','Crimson Chord'],['蒼穹','Skyline Works'],['逆光','Afterlight']]
 const places=[['台灣・基隆港','Keelung'],['日本・榛山','Haruna Ridge'],['澳洲・金岸','Gold Coast'],['義大利・白石城','Pietra'],['德國・松林環道','Pine Ring'],['英國・霧灣','Mist Bay'],['美國・港區高架','West Harbor'],['加拿大・極光谷','Aurora Valley'],['黑峰島','Black Apex']]
@@ -244,7 +245,7 @@ for(const c of Object.values(cars)){
 import {campaign} from './black21/story.mjs'
 import {paddock} from './paddock.mjs'
 const guests=paddock(weeks,missions,decals,gachaDecal)
-const data={black21:campaign(),guests,stories,league,roads,teams,places,slots,tiers,cars,missions,weeks,decals,gachaDecal,bonuses,npc,endings,tour,scenery}
+const data={black21:campaign(),guests,stories,league,roads,teams,places,slots,tiers,cars,missions,weeks,decals,gachaDecal,bonuses,npc,endings,tour,scenery,duels34}
 extendCalendar(data)
 writeFileSync(new URL('../app/data/catalog.json',import.meta.url),JSON.stringify(data,null,1)+'\n')
 console.log('missions',missions.length,'cars',Object.keys(cars).length)

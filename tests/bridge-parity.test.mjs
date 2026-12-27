@@ -8,8 +8,8 @@ test('leaving a race keeps saved results and ad events',()=>{
  if(java){const s=body(java,'private void stop()');assert.doesNotMatch(s,/pending\.clear/);assert.match(s,/pending\.removeIf\(packet -> packet\.kind != KEEP\)/)}
 })
 test('every request the game sends is handled on both platforms',()=>{
- const scripts=['main','menu','yard','tour','black21','driver_book'].map(f=>readFileSync('app/'+f+'.gd','utf8')).join('\n'),ops=new Set([...scripts.matchAll(/native\(\{"op":"(\w+)"/g)].map(m=>m[1]))
- for(const op of ['config','deviceCareer','race','input','pause','hold','stop','prepareAd','ad','privacy'])assert.ok(ops.has(op),op)
+ const scripts=['main','menu','yard','tour','black21','driver_book','photos35','events35'].map(f=>readFileSync('app/'+f+'.gd','utf8')).join('\n'),ops=new Set([...scripts.matchAll(/native\(\{"op":"(\w+)"/g)].map(m=>m[1]))
+ for(const op of ['config','deviceCareer','race','input','pause','hold','stop','prepareAd','ad','privacy','shareShot'])assert.ok(ops.has(op),op)
  for(const op of ops){assert.match(swift,new RegExp('case "'+op+'"'),'iPhone '+op);if(java)assert.match(java,new RegExp('case "'+op+'"'),'Android '+op)}
 })
 test('pausing stops the race clock and leaving clears it, on both platforms',()=>{
@@ -17,7 +17,7 @@ test('pausing stops the race clock and leaving clears it, on both platforms',()=
  if(java){assert.match(java,/stepping \|\| paused\) return;/);assert.match(body(java,'private void stop()'),/paused = false/)}
 })
 test('the game runs without any server: no sign-in, no matchmaking, no requests of its own',()=>{
- const all=swift+['main','menu','yard','tour','kit','black21','driver_book','body_atlas'].map(f=>readFileSync('app/'+f+'.gd','utf8')).join('\n')+(java||'')
+ const all=swift+['main','menu','yard','tour','kit','black21','driver_book','body_atlas','photos35','events35'].map(f=>readFileSync('app/'+f+'.gd','utf8')).join('\n')+(java||'')
  for(const word of ['GameKit','GKMatch','GKLocalPlayer','Game Center','HTTPRequest','WebSocket','URLSession','HttpURLConnection','ServerSideVerification','/api"'])assert(!all.includes(word),word)
  assert.match(readFileSync('app/export_presets.cfg','utf8'),/entitlements\/game_center=false/)
 })

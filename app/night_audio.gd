@@ -17,6 +17,7 @@ var grade := "street"; var engine_db := -4.0; var tune := 1.0                   
 var sfx_vol := 1.0
 var engine_vol := 1.0
 var _set := {}; var _s := {}; var _loop := {}; var _base_v := {}; var _last := {}; var _when := {}; var _busy := {}
+var weight35:=.43
 var _gear := 1; var _stage := 0; var _skid := false; var _exit := 0.0; var _impact := 0.0; var _rub := 0.0; var _count := 9; var _thunder := 0.0; var _held := false
 var _preview_at := {"sfx": -9.0, "engine": -9.0}
 
@@ -101,8 +102,11 @@ func drive(car: Array, mask: int, power: float, dt: float, countdown: float, bre
 	if float(car[21]) > 0.0 and _exit <= 0.0: play("boost")
 	_exit = float(car[21])
 	var gear := int(car[19])
-	if gear != _gear and countdown <= 0.0: play("shift_up" if gear > _gear else "shift_down", -2.0)
-	if grade == "top" and gear < _gear and countdown <= 0.0: play("backfire")          # 頂級車降檔會回火
+	if gear != _gear and countdown <= 0.0:
+		var up := gear > _gear
+		play("shift_up" if up else "shift_down", lerpf(-2.4,-.65,weight35))
+		if speed > 11.0:
+			play("backfire", (-7. if up else -3.) + (1.5 if grade=="top" else 0.))
 	_gear = gear
 	var hit := absf(float(car[17]))                                                  # 撞護欄：剛撞上那一下重擊，之後貼著磨
 	if hit > 0.78 and _impact <= 0.78: play("crash_heavy")
@@ -145,4 +149,5 @@ func play(n: String, db := 0.0) -> void:
 	var k: int = _s[n].size(); var i := randi() % k
 	if k > 1 and i == int(_last.get(n, -1)): i = (i + 1 + randi() % (k - 1)) % k
 	_last[n] = i; var p := AudioStreamPlayer.new(); p.stream = _s[n][i]; p.volume_db = db + linear_to_db(scale) - randf() * float(e.gain); p.pitch_scale = 1.0 + randf_range(-1.0, 1.0) * float(e.pitch)
+	if n in ["shift_up","shift_down","backfire"]: p.pitch_scale *= lerpf(1.12,.85,weight35)
 	add_child(p); on.append(p); p.finished.connect(func() -> void: on.erase(p); p.queue_free()); p.play()

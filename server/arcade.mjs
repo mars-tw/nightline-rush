@@ -110,6 +110,7 @@ function aim(s,k,o){
 export function pilot(s,k,o){
  const u=aim(s,k,o)
  if(!o.paceBase)return u
+ if(s.event35&&k.i===1)u.styleNitro=u.nitro
  const r=curvature(s.cfg,k.d+k.v*.13),gap=s.cars[0].d-k.d
  const charge=k.d<145||k.d>s.cfg.length-1900||gap>14
  // Keep the chase pair clear of the outer rail at boost speed. The leading
@@ -144,6 +145,9 @@ export function integrate(s,k,o,input,ai){
  const loss=q.front?q.front.loss*exposure(q,k.d):o.style==='rain'?0:.09*wetness(q,k.d)
  const grip=(.84+.002*st[3])*(1-loss)
  const sport=q.handling===20
+ // The current offline chassis has finite turn-in and recovery. Cap the
+ // response to keep even a short wheelbase stable during opposite lock.
+ const response=k.mass35?clamp(1420/k.mass35,.74,1.28):1
  const steerPower=.85+.00185*st[2]
  const fast=clamp((k.v-12)/32,0,1)
  const angleDemand=curve*k.v*k.v
@@ -154,13 +158,13 @@ export function integrate(s,k,o,input,ai){
  if(k.exit>0)k.exit--
  if(k.lock>0)k.lock--
  // Fast initial bite and a quicker unwind. Do not use player PI or collection to select assistance.
- k.wheel+=(turn-k.wheel)*(sport?(counter?.66:turn===0?.57:.46):(counter?.54:.37))
+ k.wheel+=(turn-k.wheel)*(sport?(counter?.66:turn===0?.57:.46):(counter?.54:.37))*response
  if(keeping||initiate){
   const direction=keeping?sign(k.slip):sign(turn)
   const limit=clamp(.43+Math.abs(curve)*22+.16*fast+st[4]*.0009,.42,.97)
   const yaw=direction*limit*(counter?.18:Math.abs(turn)<.1?.62:1)
-  k.slip+=(yaw-k.slip)*(sport?(counter?.52:.255):(counter?.4:.21))
- }else k.slip*=counter?.55:.76
+  k.slip+=(yaw-k.slip)*(sport?(counter?.52:.255):(counter?.4:.21))*response
+ }else k.slip*=(counter?.55:.76)+(1-response)*.2
  if(Math.abs(k.slip)<.025)k.slip=0
  const slide=Math.abs(k.slip)
  // Auto corner-brake assist (default on for humans unless disabled in settings): gently feathers brake right before sharp bends
@@ -209,7 +213,7 @@ export function integrate(s,k,o,input,ai){
  const follow=sport&&slide>.18&&k.slip*curve>0?slide*clamp(1-Math.abs(turn)*.25,.55,1):0
  const sideTarget=turning*(1-slide*.38)-flow*(1-slide*.18-.19*follow)+pushOut
  const sideResponse=counter?.35:(.32-.195*slide)*grip
- k.side+=(sideTarget-k.side)*sideResponse
+ k.side+=(sideTarget-k.side)*sideResponse*response
  if(k.v<1)k.side*=k.v
  k.x+=k.side*.05
  k.travel=Math.atan2(k.side,Math.max(15,k.v))
@@ -223,6 +227,7 @@ export function integrate(s,k,o,input,ai){
  }else if(!keeping&&!initiate){
   if(k.slideFor>=8&&Math.abs(k.x)<6.02&&!k.lock&&!input.brake){
    k.exit=7+Math.round(9*k.charge)
+   if(s.duel&&k.i===0)k.driftExit34=s.tick+k.exit
    if(sport&&input.nitro&&k.n>=1.45)k.exit+=3
    k.n=Math.min(100,k.n+8*k.charge)
   }
@@ -237,6 +242,7 @@ export function integrate(s,k,o,input,ai){
  const boost=input.nitro&&k.n>=1.45&&!input.brake&&k.lock===0
  k.gas=boost?1:k.thrust>0?.9:k.exit>0?.62:0
  if(boost)k.boost++
+ if(s.duel&&k.i===0&&boost&&k.exit>0&&s.tick<k.driftExit34)s.duel.exit=1
  k.n=clamp(k.n+(boost?-1.43:loaded?.64:.14+.21*k.drafting),0,100)
  // A tuned car should feel tuned: rating above the field adds pull and pace, and shrugs off a brush with the wall.
  const edge=o.edge||0
@@ -257,7 +263,8 @@ export function integrate(s,k,o,input,ai){
  const releasePush=sport&&k.exit>0&&boost?4.5:0
  const launchPush=k.perfect32&&s.tick<=22?8:0
  const push=throttle*(k.shift>0?.46:1)*(1-(k.scrub||0)*.28)+k.gas*14+2.8*k.drafting+releasePush+launchPush
- const dv=input.brake?-Math.min(k.v,1.38+.0025*st[3]):(autoBrake>0?-Math.min(k.v,autoBrake*(1.25+.002*st[3])):clamp(top-k.v,-1.36,push*.05)-scrubLoss)
+ const pull=Math.sqrt(response)
+ const dv=input.brake?-Math.min(k.v,(1.38+.0025*st[3])*pull):(autoBrake>0?-Math.min(k.v,autoBrake*(1.25+.002*st[3])*pull):clamp(top-k.v,-1.36,push*.05*pull)-scrubLoss)
  const limit=speedLimit(q,k.d)
  const traction=k.recovery33>0?Math.min(dv,.35):dv
  if(k.recovery33>0)k.recovery33--

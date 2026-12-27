@@ -19,6 +19,7 @@ var quality=true
 var uv=[]
 var sky:MeshInstance3D
 var street
+var local_sights=preload("res://landmarks35.gd").new()
 const Y=Vector3.UP
 const STEEL=Color("5e7085")
 const WHITE=Color.WHITE
@@ -66,6 +67,7 @@ func setup(root,track,settings,compact):
 		var town=district()
 		street=load("res://street24/street24.gd").new().setup("quarters29",town)
 		mist=Color(town.haze)
+	local_sights.setup(kind,mist)
 	materials=load("res://art/terrain/surfaces.png")
 	ground_mat.shader=TERRAIN
 	ground_mat.set_shader_parameter("atlas",materials)
@@ -105,6 +107,7 @@ func setup(root,track,settings,compact):
 
 func begin():
 	panels=0;branches=0
+	local_sights.begin()
 	surface=SurfaceTool.new()
 	surface.begin(Mesh.PRIMITIVE_TRIANGLES)
 	forest=SurfaceTool.new()
@@ -134,6 +137,7 @@ func branch_node(mesh,mat,parent):
 	parent.add_child(item)
 
 func finish(parent):
+	local_sights.finish(parent)
 	if panels:branch_node(surface,ground_mat,parent)
 	if branches:branch_node(forest,leaf_mat,parent)
 
@@ -195,6 +199,8 @@ func mountain(d,s,a,b,r,t,forward,random):
 	slab(start-Y*.22,end-Y*.22,tip,foot,d,0,4,1.1,1 if snow else 0)
 	slab(foot,tip,far,top,d,1.1,4,5,1 if snow else 0)
 	slab(top,far,far+s*t*17.-Y*12.,top+s*r*17.-Y*12.,d,6.,4,12.,1 if snow else 0)
+	# 地面連續，水車、觀測站和冰川前方不可再長滿杉樹。
+	if local_sights.opening(d,s):return
 	# 先放低矮的坡面植物，留出遠山缺口。使用固定里程，避免改變原有樹列的亂數順序。
 	if posmod(d+4*s,12)==0:
 		var cluster=2 if snow else (3 if kind in [4,13,16] else 0)
@@ -288,12 +294,19 @@ func stretch(hwy,d,s,a,b,r,t,f,tunnel,random):
 	var tab=p+Y*1.015-r*s*.076
 	hwy.plane(tab-f*.15,tab+f*.15,tab+f*.15+Y*.094,tab-f*.15+Y*.094,Color("ffe5b7") if s>0 else Color("ff7042"))
 	if tunnel:return
+	local_sights.stretch(hwy,d,s,a,r)
+	var clear=local_sights.opening(d,s)
+	if clear&&street:
+		street.upto[s]=maxf(street.upto[s],d+6.)
+		if street.info.get("viaduct",false):
+			street.v_at=maxf(street.v_at,d+6.)
+			street.cross_at=maxf(street.cross_at,d+42.)
 	if kind==15:
 		starport(hwy,d,s,a,b,r,t,f)
 	elif kind==16:
 		if s>0:
 			mountain(d,s,a,b,r,t,f,random)
-			cedars(hwy,d,s,a,r,f)
+			if !clear:cedars(hwy,d,s,a,r,f)
 		else:cliff(d,s,a,b,r,t,f,random)
 		if d%16==0:
 			var tip=a+r*s*7.94
@@ -303,10 +316,12 @@ func stretch(hwy,d,s,a,b,r,t,f,tunnel,random):
 		if (s>0)==(kind==17):
 			street.stretch(self,hwy,d,s,a,b,r,t)
 			if kind==17:midnight(hwy,d,s,a,b,r,t,f)
+		elif clear:ocean(s,a,b,r,t)
 		else:port(hwy,d,s,a,b,r,t,f,random)
 	elif kind==12:viaduct(hwy,d,s,a,b,r,t,f)
 	elif kind==13:
 		mountain(d,s,a,b,r,t,f,random)
+		if clear:return
 		if posmod(d,300)<100:cliff(d,s,a,b,r,t,f,random)
 		else:cedars(hwy,d,s,a,r,f)
 	elif street:street.stretch(self,hwy,d,s,a,b,r,t)

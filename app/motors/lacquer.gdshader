@@ -26,6 +26,7 @@ uniform sampler2D brdf : filter_linear, repeat_disable;
 uniform vec3 caliper_color:source_color=vec3(.7,.02,.01);
 uniform float patch_length=.087;
 uniform float disc_heat=0.;
+uniform vec3 signature : source_color=vec3(.7,.7,.82);
 // 引擎蓋頭燈：這個範圍裡的燈具往下貼回車殼
 uniform float sink=0.;
 uniform vec3 lamp_low;
@@ -233,6 +234,9 @@ void fragment(){
   vec3 light=vec3(.46,.52,.64)+vec3(.30,.35,.42)*top+vec3(.40,.31,.21)*warm+vec3(.95,.80,.58)*reach*.45;
   vec3 detail=tail.rgb*light*.80*mix(.42,1.,canopy)+(env*.62+stripe*.30+cool*.18*contour)*(.05+.95*fresnel+.10*relief.a)*mix(.22,1.,relief.a)*canopy*smoothstep(-.35,.25,r.y);
   detail=mix(detail,tail.rgb*vec3(1.15,.42,.42)*(.42+lamp*.92)+vec3(.30,.10,.05)*max(lamp-1.,0.),relief.b);
+  float lip_polish=relief.a*(1.-relief.b)*canopy;
+  detail+=lip_polish*(.16*signature*contour+cool*.28*box+gold*.19*rail);
+  detail+=relief.b*(vec3(.39,.083,.029)*(box+.27*contour));
   finish=mix(detail,finish,smoothstep(.35,.65,tail.a));
  }
  int wheel=part==16?int(round(UV.x*32.)):part;
@@ -281,15 +285,29 @@ void fragment(){
    finish=(keypaint+(sheen+polish_env)*rimshine+cool*contour*.15*matte)*ao*roll;
    float burnish=line_gloss(rad-.256,185.)+.62*line_gloss(rad-.249,270.);
    finish+=ao*matte*(cool*.33*burnish+gold*.21*line_gloss(r.y-.19-.15*r.x,51.))*roll;
+   // The lock, bolt heads and backs of the spokes are separate surfaces.
+   // Their polished bevels pick up the livery while the tyre stays matte.
+   float hub=1.-smoothstep(.026,.074,rad);
+   float side_cut=pow(max(0.,1.-abs(dot(n,car_x))),2.);
+   if(wheel==4){
+    vec3 edge_metal=mix(cool,mix(signature,gold,.22),hub);
+    finish+=ao*edge_metal*(.18+.36*keyline+.44*side_cut)*(.26+.74*hub);
+   }else if(wheel==3){
+    finish+=ao*(.21*signature*side_cut+.14*cool*contour)*(.5+.5*roll);
+   }else if(wheel==6){
+    finish+=ao*(.32*cool*box+.28*gold*keyline)*(.18+.82*side_cut);
+   }
    if(wheel==5||wheel==6)finish+=vec3(.34,.043,.008)*disc_heat*disc_heat*ao;
   }
  }else if(part>=8&&part<=14){
   // Smoked bezel, cold optical glass, warm die, and a separate deep red stop-light housing.
   float sparkle=pow(max(0.,dot(r,normalize(vec3(.19,.64,-.74)))),24.);
   float glint=box*.35+sparkle*.73+rail*.24;
-  if(part==8)finish=vec3(.016,.049,.092)+cool*(glint+.15*contour)+env*.38;
-  if(part==9)finish=vec3(.004,.009,.017)+cool*(.147*glint+.069*contour)+env*.16;
-  if(part==10)finish=pigment*(.051+.16*top)+cool*(glint*.78)+env*.33;
+  vec3 antireflex=mix(vec3(.11,.42,.74),vec3(.57,.26,.78),contour);
+  float core=pow(max(0.,dot(eye,reflect(-normalize(vec3(.42,.43,-1.)),n))),31.);
+  if(part==8)finish=vec3(.009,.021,.051)+antireflex*(.17+.39*contour)+cool*(.64*glint+.91*core)+env*.32;
+  if(part==9)finish=vec3(.004,.009,.017)+cool*(.147*glint+.069*contour)+env*.16+signature*(.07*top+.13*core);
+  if(part==10)finish=pigment*(.076+.19*top)+cool*(glint*.78+core*.92)+env*.33;
   if(part==11)finish=vec3(.111,.002,.005)*(.6+top)+gold*glint*.15+env*.031;
   if(part>=12){
    float face=abs(dot(n,eye));
@@ -301,11 +319,16 @@ void fragment(){
     finish*=diode;
     finish+=vec3(.17,.121,.062)*max(power-1.,0.)+vec3(.13,.019,.007)*glint;
    }else{
-    finish=pigment*(power*3.4)+cool*(glint*.31+.17*contour);
+    float gain=part==13?2.93:1.87;
+    finish=pigment*(power*gain)+cool*(glint*.31+.17*contour);
+    if(part==14)finish+=signature*(.17+.31*contour)*power;
    }
   }
  }else if(part==15){
   finish=pigment*(.44+.14*top)*smoothstep(-.355,-.18,spindle_y)*canopy;
+ }else if(part==18&&p.z<-.85){
+  // Recessed intake vanes catch grazing light beneath the bumper.
+  finish=vec3(.004,.006,.009)+(.022*env+cool*.033*contour+signature*.026*box)*canopy;
  }else if(lamp>0.&&part!=17)finish+=pigment*lamp;
  // Preserve colour below mid-grey, then taper specular peaks instead of clipping to white.
  vec3 peak=max(finish-vec3(.49),vec3(0.));

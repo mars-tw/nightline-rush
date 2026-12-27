@@ -7613,6 +7613,69 @@
       "sourceSha256": "6747003ea79ae0db051cb4d3b758a159e8d00b4e8d924be1d3f54a10e5e724ee",
       "generator": "image_gen.imagegen",
       "requestedModel": "gpt-image-2"
+    },
+    {
+      "path": "app/art/terrain/landmark351.png",
+      "source": "skins/source/landmark35.json",
+      "author": "Nightline Rush / mars-tw",
+      "license": "CC-BY-SA-4.0",
+      "rebuild": "OpenAI image generation. Edit the transparent PNG using the original prompt and tile map.",
+      "sha256": "cba112cdd71982ffe964947f6deb7c9fc700a1698580c0916fbd8da268da2383",
+      "sourceSha256": "20c6779f45f345803550654a6326ba3acd4b19b364d15f4179aa023105f6489c"
+    },
+    {
+      "path": "app/art/terrain/landmark352.png",
+      "source": "skins/source/landmark35.json",
+      "author": "Nightline Rush / mars-tw",
+      "license": "CC-BY-SA-4.0",
+      "rebuild": "OpenAI image generation. Edit the transparent PNG using the original prompt and tile map.",
+      "sha256": "cbdf0a68dfd19905b22b57f9311b2ccabc30712d37f16b60236d6c0e0a81251b",
+      "sourceSha256": "20c6779f45f345803550654a6326ba3acd4b19b364d15f4179aa023105f6489c"
+    },
+    {
+      "path": "app/art/terrain/landmark353.png",
+      "source": "skins/source/landmark35.json",
+      "author": "Nightline Rush / mars-tw",
+      "license": "CC-BY-SA-4.0",
+      "rebuild": "OpenAI image generation. Edit the transparent PNG using the original prompt and tile map.",
+      "sha256": "c0771c9cea56f4fe42fc554f1295a762a739e558466113b93547271df615b532",
+      "sourceSha256": "20c6779f45f345803550654a6326ba3acd4b19b364d15f4179aa023105f6489c"
+    },
+    {
+      "path": "app/art/terrain/landmark354.png",
+      "source": "skins/source/landmark35.json",
+      "author": "Nightline Rush / mars-tw",
+      "license": "CC-BY-SA-4.0",
+      "rebuild": "OpenAI image generation. Edit the transparent PNG using the original prompt and tile map.",
+      "sha256": "42f57973d37c0a11f0e2fb6d963cca28827f8b43d183960549cb8ad2c3885723",
+      "sourceSha256": "20c6779f45f345803550654a6326ba3acd4b19b364d15f4179aa023105f6489c"
+    },
+    {
+      "path": "app/art/terrain/landmark355.png",
+      "source": "skins/source/landmark35.json",
+      "author": "Nightline Rush / mars-tw",
+      "license": "CC-BY-SA-4.0",
+      "rebuild": "OpenAI image generation. Edit the transparent PNG using the original prompt and tile map.",
+      "sha256": "bb2fe307896f2829058a7e594b0cb5e29268315c012f0ee70d87ccd3d518d655",
+      "sourceSha256": "20c6779f45f345803550654a6326ba3acd4b19b364d15f4179aa023105f6489c"
+    },
+    {
+      "path": "app/data/cabin35.json",
+      "source": "skins/source/cabin35.py",
+      "author": "Nightline Rush / mars-tw",
+      "license": "CC-BY-SA-4.0",
+      "rebuild": "Run cabin35.py in Blender with the original c12 components to rebuild cabin and anchors.",
+      "sha256": "de163a164c715fcf21195b63bcc5549e8489ca627b60bedaccc23ad13a723342",
+      "sourceSha256": "4c94511f39bd08afc5a9a8c13bb1c7c7ab9cacc1d25fce40f5f68de93823c347"
+    },
+    {
+      "path": "app/motors/cabin35.glb",
+      "source": "skins/source/cabin35.py",
+      "author": "Nightline Rush / mars-tw",
+      "license": "CC-BY-SA-4.0",
+      "rebuild": "Run cabin35.py in Blender with the original c12 components to rebuild cabin and anchors.",
+      "sha256": "6f4cf0e93863b90d1ba66ed25c1fe10a222eec8ee4bc4379d113d79f8e812be8",
+      "sourceSha256": "4c94511f39bd08afc5a9a8c13bb1c7c7ab9cacc1d25fce40f5f68de93823c347"
     }
   ],
   "styles": {
@@ -7620,7 +7683,7 @@
     "author": "Nightline Rush / mars-tw",
     "source": "tools/catalog.mjs",
     "rebuild": "node tools/catalog.mjs",
-    "sourceSha256": "1d2d372e249e9a13cf087fd895540f24ef839543e933c557a4f04cfd15d97aad",
+    "sourceSha256": "88fef75767d6793107bfe8b480a6fdb6d72f7cab7039a1d2c8e18125d2be1678",
     "cars": {
       "c01": "0f3299926d6977e90232337bdfe899e31118faaebb42d617585ea4ee72b59822",
       "c02": "45898be9b989d42d988560d63c9579322c014bdf86fc0e84726e7ba6ef61570f",

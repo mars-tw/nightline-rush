@@ -115,6 +115,20 @@ private final class Nightline: NSObject, FullScreenContentDelegate {
             deviceCareer(action)
         case "prepareAd": DispatchQueue.main.async { self.prepareAd() }
         case "ad": DispatchQueue.main.async { self.showAd() }
+        case "shareShot":
+            guard let name = a["name"] as? String,
+                  name.range(of: "^NL_[0-9]+_[0-9]+[.]png$", options: .regularExpression) != nil else { return }
+            let url = folder.appendingPathComponent("shots35").appendingPathComponent(name)
+            DispatchQueue.main.async {
+                guard let vc = self.presenter, vc.presentedViewController == nil,
+                      FileManager.default.fileExists(atPath: url.path) else { self.message("share_failed"); return }
+                let chooser = UIActivityViewController(activityItems: [url], applicationActivities: nil)
+                if let pop = chooser.popoverPresentationController {
+                    pop.sourceView = vc.view
+                    pop.sourceRect = CGRect(x: vc.view.bounds.midX, y: vc.view.bounds.maxY - 40, width: 1, height: 1)
+                }
+                vc.present(chooser, animated: true)
+            }
         case "privacy": DispatchQueue.main.async { self.privacyOptions() }
         case "race":
             guard let r = a["run"] as? Packet else {return}

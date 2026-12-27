@@ -31,3 +31,9 @@ Original additional body profiles, geometry, sockets, six mechanical assemblies,
 ### Night market items
 
 Original AI-generated item, pickup and road-effect atlas, Nightline Rush / mars-tw, CC BY-SA 4.0. The PNG master is in app/art/items32/night_market.png.
+
+## 1.1.0（35）
+
+- 十八處賽道主景與兩套路旁景物由 OpenAI 內建影像工具產生。原始提示詞與圖集分區在 skins/source/landmark35.json。分層投影與配置由 Nightline Rush / mars-tw 製作，可授權部分採 CC BY-SA 4.0，純生成素材不主張排他權。
+- Nightline Rush / mars-tw 以 Blender 5.2 重製本作 c12 的座椅、方向盤與燈具。座艙模型與車型定位資料的來源為 skins/source/cabin35.py，模型採 CC BY-SA 4.0。
+- 換檔、排氣、煙霧與火花沿用本作原有音效及材質。播放時機、音高、攝影機彈簧與粒子運動由本作控制。

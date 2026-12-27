@@ -16,6 +16,9 @@ var last_shot=-1
 var readout:Label
 var speed=1.
 var still=0.
+var frozen=false
+var freeze_key
+var capture_key
 
 func reset():
 	frames.clear()
@@ -23,7 +26,7 @@ func reset():
 	readout=null
 
 func begin(g):
-	recording=g.world.ride!=null&&!g.training&&!g.packet.cfg.has("black21")&&g.m.get("kind","") not in ["chronicle","contract","tour"]
+	recording=!g.m.has("trial35")&&g.world.ride!=null&&!g.training&&!g.packet.cfg.has("black21")&&g.m.get("kind","") not in ["chronicle","contract","tour"]
 	if recording:g.world.course.keep_finish=true
 
 func capture(packet,player,input):
@@ -101,6 +104,7 @@ func play(g):
 	head=float(frames.front()[0])
 	last_shot=-1
 	manual=-1
+	frozen=false
 	g.world.ride.last_speed=frames.front()[1][g.player][2]
 	var k=g.kit
 	var y=k.safe.y+4.
@@ -110,7 +114,38 @@ func play(g):
 	readout=g.txt(k.left()+110.,y,width,k.HIT,"",16,k.WHITE,false,1)
 	readout.add_theme_color_override("font_outline_color",Color("080f20"))
 	readout.add_theme_constant_override("outline_size",6)
+	var row=k.line(k.column(Rect2(k.size.x*.5-205.,k.bottom()-k.HIT-3.,410.,k.HIT),0),8)
+	freeze_key=k.key(row,g.tr2("暫停","Pause"),freeze.bind(g),"on",15)
+	k.key(row,g.tr2("倒退半秒","Back 0.5 s"),rewind.bind(g),"plain",14)
+	capture_key=k.key(row,g.tr2("拍照","Capture"),take_photo.bind(g),"main",15)
+	k.key(row,g.tr2("相簿","Album"),show_album.bind(g),"plain",15)
 	tick(g,0.)
+
+func freeze(g):
+	frozen=!frozen
+	freeze_key.text=g.tr2("播放","Play") if frozen else g.tr2("暫停","Pause")
+	if frozen:g.sound.quiet()
+	elif head>=float(frames.back()[0]):rewind_to(g,float(frames.front()[0]))
+
+func take_photo(g):
+	if !frozen:freeze(g)
+	g.photos.take()
+
+func show_album(g):
+	if !frozen:freeze(g)
+	g.photos.album()
+
+func rewind(g):
+	if !frozen:freeze(g)
+	rewind_to(g,maxf(float(frames.front()[0]),head-10.))
+
+func rewind_to(g,at):
+	head=at
+	cursor=0
+	still=0.
+	last_shot=-1
+	_prepare(g)
+	draw_frame(g,0.)
 
 func cycle():
 	manual=(shot+1)%SHOTS.size()
@@ -122,8 +157,14 @@ func finish(g):
 
 func tick(g,dt):
 	if !ready(g):finish(g);return
+	if frozen:
+		if manual>=0&&manual!=shot:draw_frame(g,0.)
+		return
+	draw_frame(g,dt)
+
+func draw_frame(g,dt):
 	var end=float(frames.back()[0])
-	if head>=end:
+	if head>=end&&dt>0.:
 		still+=dt
 		if still>=.45:finish(g)
 		return
@@ -147,7 +188,7 @@ func tick(g,dt):
 		side=1. if me[1]<0. else -1.
 		last_shot=shot
 	g.world.drive(cars,g.player,advance,a[2])
-	if g.audio_ready:g.sound.rev(float(me[18])*(.7+speed*.3),-7.)
+	if !frozen&&g.audio_ready:g.sound.rev(float(me[18])*(.7+speed*.3),-7.)
 	readout.text=g.tr2("重播","REPLAY")+"   ·   "+g.l(SHOTS[shot])+"   ·   %d km/h"%roundi(me[2]*3.6)
 
 # 套在同一台 3D 攝影機，車輪、懸吊、路面和粒子延用比賽本身。

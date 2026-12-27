@@ -97,6 +97,15 @@ static func coat(key:String,c:Dictionary,studio:bool):
 			"longnose","muscle","box":anodized="ebcdb1"
 			"mid","targa","arc":anodized="a9aafa"
 		trim.set_shader_parameter("alloy",Color(anodized))
+		# Plate and jet vary per wheelbase. Keep the vent hardware off the
+		# number panel, even on the two short-nose prototypes.
+		var style=0
+		match c.shell.shape:
+			"box","muscle","saloon","longnose":style=1
+			"wedge","arc","prototype","crown","bridge","mid":style=2
+			"targa","barchetta","coupe","fast":style=3
+		trim.set_shader_parameter("frame_style",style)
+		trim.set_shader_parameter("finish_tint",Color(c.spray if c.fit[0] else c.get("accent",c.color)))
 		return trim
 	var batch=key=="rolling"
 	var model=int(c.model)
@@ -187,6 +196,10 @@ static func coat(key:String,c:Dictionary,studio:bool):
 		return out
 	out.shader=PAINT
 	out.set_shader_parameter("part",16 if batch else int(PART.get(key,0)))
+	if batch||key in ["caliper","milled","rim","lens","reflector","day","optic","carbon","led","drl","black"]||tail:
+		var accent=Color(c.spray if int(mods[0]) else c.get("accent",c.color))
+		out.set_shader_parameter("signature",accent)
+		if key=="black":out.set_shader_parameter("part",18)
 	out.set_shader_parameter("clay",bool(c.get("clay",false)))
 	if key=="paint":out.set_shader_parameter("brdf",response())
 	if tail:
@@ -222,9 +235,17 @@ static func mark(root,caption,xyz,angles,sz,col):
 	n.render_priority=4
 	root.add_child(n)
 
-# Assemble only the selected upgrades. The finished car uses one additional
-# surface even when it has all four body components and six tailpipes.
-static func fit_hardware(root,parts,c,kit,labels):
+# The showroom needs a separate movable mount per slot. On the road, merge
+# all four parts (incl. wheel arches and paired tips) into a single draw call.
+static func mount_batch(batches,slot,studio):
+	var group=slot if studio else -1
+	if !batches.has(group):
+		var batch=SurfaceTool.new()
+		batch.begin(Mesh.PRIMITIVE_TRIANGLES)
+		batches[group]=batch
+	return batches[group]
+
+static func fit_hardware(root,parts,c,kit,labels,studio):
 	var wing=int(kit[2])
 	var aero=int(kit[3])
 	var exhaust=int(kit[5]) if kit.size()>5 else 0
@@ -232,14 +253,15 @@ static func fit_hardware(root,parts,c,kit,labels):
 	if wing<=3&&aero<=2&&exhaust==0&&hood==0:return
 	if !track_hardware:track_hardware=load("res://motors/platform/kit30.glb")
 	var models=track_hardware.instantiate()
-	var batch=SurfaceTool.new()
-	batch.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var batches={}
 	if wing>3:
+		var batch=mount_batch(batches,2,studio)
 		var mount=parts.get_node("Wing3")
 		var extent=mount.get_aabb().size
 		var fit=Basis.from_scale(Vector3(extent.x/1.98,extent.y/.684,1.))
 		batch.append_from(models.get_node("Blade"+str(wing)).mesh,0,Transform3D(fit,mount.position))
 	if aero>2:
+		var batch=mount_batch(batches,3,studio)
 		var mount=parts.get_node("Aero2")
 		var extent=mount.get_aabb().size
 		var fit=Basis.from_scale(Vector3(extent.x/2.038,1.,extent.z/4.795))
@@ -252,20 +274,24 @@ static func fit_hardware(root,parts,c,kit,labels):
 				var flare=Basis.from_scale(Vector3(width,1.,1.))
 				batch.append_from(models.get_node("Flare"+str(aero)).mesh,0,Transform3D(flare,Vector3(0.,0.,hub.z)))
 	if exhaust:
+		var batch=mount_batch(batches,5,studio)
 		for end in ["JetL","JetR"]:
 			var lip=labels[end]
 			batch.append_from(models.get_node("Tail"+str(exhaust)).mesh,0,Transform3D(Basis.IDENTITY,lip))
 			labels[end]=lip+Vector3.BACK*.104
 	if hood:
+		var batch=mount_batch(batches,6,studio)
 		var mark=models.get_node("Mount_"+c.id)
 		var fit=Basis(Vector3.RIGHT,Vector3.UP,Vector3(0.,mark.position.y,mark.scale.z))
 		var at=Vector3(0.,mark.position.x,mark.position.z)
 		batch.append_from(models.get_node("Bonnet"+str(hood)).mesh,0,Transform3D(fit,at))
-	var panel=MeshInstance3D.new()
-	panel.name="TrackHardware"
-	panel.mesh=batch.commit()
-	panel.mesh.surface_set_material(0,models.get_node("Blade4").mesh.surface_get_material(0))
-	root.add_child(panel)
+	for slot in batches:
+		var panel=MeshInstance3D.new()
+		panel.name="TrackHardware" if slot<0 else "Mount35_"+str(slot)
+		if slot>=0:panel.set_meta("mount_slot",slot)
+		panel.mesh=batches[slot].commit()
+		panel.mesh.surface_set_material(0,models.get_node("Blade4").mesh.surface_get_material(0))
+		root.add_child(panel)
 	models.free()
 
 static func assemble(c:Dictionary,high:bool,studio:bool,tires:Array):
@@ -297,12 +323,14 @@ static func assemble(c:Dictionary,high:bool,studio:bool,tires:Array):
 		if !c.get("clay",false)&&ResourceLoader.exists(trim_path):
 			root.add_child(load(trim_path).instantiate())
 		var parts=load("res://motors/platform/Parts/"+c.id+".glb").instantiate()
-		fit_hardware(root,parts,c,kit,labels)
+		fit_hardware(root,parts,c,kit,labels,studio)
 		for prefix in ["Wing","Aero","Stripe"]:
-			var slot=int(kit[{"Wing":2,"Aero":3,"Stripe":4}[prefix]])
+			var group={"Wing":2,"Aero":3,"Stripe":4}[prefix]
+			var slot=int(kit[group])
 			if slot==0&&prefix!="Wing":continue
 			if (prefix=="Wing"&&slot>3)||(prefix=="Aero"&&slot>2):continue
 			var part=parts.get_node(prefix+str(slot))
+			if studio:part.set_meta("mount_slot",group)
 			part.owner=null
 			parts.remove_child(part)
 			root.add_child(part)
@@ -326,7 +354,10 @@ static func assemble(c:Dictionary,high:bool,studio:bool,tires:Array):
 		var disk=spoke.duplicate(0) if nm!="RearR" else spoke
 		disk.rotation.y=PI if nm.ends_with("L") else 0.
 		hub.add_child(disk)
-		if reduced:disk.set_meta("spokes",true)
+		if studio:disk.set_meta("mount_slot",1)
+		# Keep the player's actual casting spinning under its exposure blur.
+		# Only remote wheels switch to the cheaper baked spokes at speed.
+		if reduced&&!high:disk.set_meta("spokes",true)
 		var knuckle=Node3D.new()
 		knuckle.name="Upright"
 		hub.add_child(knuckle)
@@ -342,6 +373,7 @@ static func assemble(c:Dictionary,high:bool,studio:bool,tires:Array):
 			spin.shader=load("res://rim24.gdshader")
 			spin.set_shader_parameter("sheet",load("res://street24/rims.png"))
 			spin.set_shader_parameter("cell",Vector2(style%4,style/4))
+			spin.set_shader_parameter("show_casting",high)
 			spin.set_shader_parameter("pigment",Color(ALLOY.get("rim",["8d95a3"])[0]))
 			whirl.material_override=spin
 			whirl.position.x=-.151 if nm.ends_with("L") else .151
@@ -383,10 +415,16 @@ static func assemble(c:Dictionary,high:bool,studio:bool,tires:Array):
 	elif dict.has("trim29"):root.set_meta("tail_coat",dict.trim29)
 	root.set_meta("stop_lamp",dict.get("tail24",dict.get("led")))
 	if neutral||c.get("clay",false):return root
+	if studio&&root.has_node("Coachwork")&&ResourceLoader.exists("res://motors/cabin35.glb"):
+		preload("res://motors/cabin35.gd").install(root,c)
+	if dict.has("trim29"):
+		dict.trim29.set_shader_parameter("number_plate",labels.Plate)
+		dict.trim29.set_shader_parameter("tailpipe",labels.JetR)
 	var code="000" if special else str(int(c.get("number",int(c.model)+1))).pad_zeros(2)
 	if c.source=="tour":code={"r01":"31","r02":"42","r03":"07"}[c.id]
 	if high||gt||c.has("number"):
-		mark(root,("NR   "+code if !special else "0 0 0"),labels.Plate,Vector3.ZERO,.00139,Color("f1c16b") if special else Color("e5f1ff"))
+		var series={"legend":"GT","weekly":"WK","black21":"BP","tour":"TR","rival":"RS","story":"SC","season":"SE","signature":"SP","apex":"AP","rookie":"RK"}.get(c.source,"NR")
+		mark(root,(series+"   "+code if c.id!="zero" else "0 0 0"),labels.Plate,Vector3.ZERO,.00127 if code.length()>2 else .00139,Color("f1c16b") if special else Color("e5f1ff"))
 		if c.shell.feature!="rack"&&c.shell.tail not in ["crown","orbit"]:
 			var title=c.get("mark","EMPEROR" if special else c.name.split(" ")[0].to_upper())
 			if !title.is_valid_identifier():title="NIGHTLINE"

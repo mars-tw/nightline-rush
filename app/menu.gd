@@ -65,8 +65,13 @@ func home():
 			word.add_theme_color_override("font_outline_color",Color("050a16d8"));word.add_theme_constant_override("outline_size",5)
 	var intro=int(g.p.get("intro31",4))
 	if intro>=4:
-		var rows_world=[t("六車競速　・　同級追逐　・　每週賽事","Six-car racing   /   Equal cars   /   Weekly"),t("飆車世界","Race World"),t("18 條賽道　多數約 1 分鐘","18 tracks   ·   Most take 1 min"),t("單機比賽，對手是電腦車手","Offline · Computer opponents")]
-		k.poster(Rect2(x,low-card_h,k.right()-x,card_h),photo(g.track),rows_world,t("進入","Enter"),world_lobby,rows_world[1]+" "+rows_world[3])
+		# 保留自選賽道入口。快速開賽沿用本次選的路線，恢復該路線預設天氣。
+		var quick_width=clampf((k.right()-x)*.235,122.,202.)
+		var rows_world=[t("六車競速　·　自由選賽道","Six cars · Pick a route"),t("飆車世界","Race World"),t("警匪追逐　·　甩尾評分","Pursuit · Drift score"),t("18 條賽道　·　單機","18 tracks · Offline")]
+		k.poster(Rect2(x,low-card_h,k.right()-x-quick_width-k.GAP,card_h),photo(g.track),rows_world,t("進入","Enter"),world_lobby,rows_world[1])
+		var quick=k.column(Rect2(k.right()-quick_width,low-card_h,quick_width,card_h),k.GAP)
+		k.key(quick,t("直接開跑","Quick race"),quick_race,"main",17,(card_h-k.GAP)*.5)
+		k.key(quick,t("挑戰宿敵","Rivals"),g.events.enter,"gold",16,(card_h-k.GAP)*.5)
 		return
 	var next=g.next_up()
 	var v={}
@@ -104,6 +109,14 @@ func intro_tune():
 	k.key(box,t("裝好就出發","Fit and race"),func():
 		if g.busy:return
 		g.act({"op":"introTune"},func():g.sound.play("wrench");g.go_race(g.missions.m04)),"main",20,56)
+func quick_race():
+	if g.busy:return
+	forecast=0
+	free_id="play0"
+	g.training=0
+	g.coach=-1
+	g.go_race(g.missions[free_id])
+
 func world_lobby():
 	g.clear("world_lobby")
 	k.frame(t("飆車世界　｜　電腦對手","Race World   /   Computer opponents"),g.home)
@@ -113,7 +126,10 @@ func world_lobby():
 	k.scene_card(cards,photo(g.track),t("六車競速","Six-car race"),t("你和 5 位電腦車手\n自選賽道、天氣和車款","You and 5 computer drivers\nChoose a track, weather and car"),world_mode.bind("play0"),k.LIME,h)
 	k.scene_card(cards,photo(14),t("同級追逐","Equal cars"),t("六台車性能相同\n靠走線和氮氣搶第一","Six equal cars\nTime your nitro to take the lead"),world_mode.bind("play5"),k.AQUA,h)
 	k.scene_card(cards,photo(10),t("每週賽事","Weekly"),t("本週對手已就位\n首勝累積賽季積分","New opponents every week\nScore with each first win"),listing.bind("event"),k.GOLD,h)
-	k.key(page,t("其他賽事與主線","Other races and story"),races,"plain",16)
+	var links=k.grid(page,3)
+	k.key(links,t("追逐與甩尾","Pursuit & drift"),g.events.enter,"main",16)
+	k.key(links,t("夜線戰帖","Night letters")+"   %d / %d"%[g.duels.total(),g.C.duels34.size()*3],g.duels.enter,"gold",16)
+	k.key(links,t("其他賽事與主線","Other races and story"),races,"plain",16)
 func world_mode(id):
 	free_id=id
 	free_run()
@@ -505,6 +521,9 @@ func after_defeat_ad():
 	defeat_note=t("已啟用下一場加強：開局滿氮氣＋金幣兩倍！","Next-race boost ready: full launch nitro + 2x credits!")
 	results(last_result,true)
 func results(z,keep_upgrade_fx=false):
+	if z is Dictionary&&z.has("event35"):
+		g.events.results(z)
+		return
 	last_result=z.duplicate(true) if z is Dictionary else {}
 	if !keep_upgrade_fx:
 		defeat_acted=false
@@ -554,7 +573,7 @@ func results(z,keep_upgrade_fx=false):
 		if got.get("cars",[]).size()>0:
 			beat.tween_callback(g.sound.play.bind("unlock",-7.)).set_delay(.74)
 	var won=rewards(got)
-	if won:k.say(left,t("拿到 ","You got ")+t("、",", ").join(won),14,k.AQUA)
+	if won:k.say(left,t("拿到 ","You got ")+t("、",", ").join(won),16,k.AQUA)
 	for id in got.get("cars",[]):k.say(left,t("%s 開回車庫了！","The %s is yours!")%g.namecar(id),17,k.LIME)
 	if bool(z.get("freeBoost",false)):
 		var gift=k.panel(left,4,Color("1a2e22f0"),k.LIME,10)
@@ -677,11 +696,11 @@ func podium_finish(z,returning):
 	var money="+"+g.credits(z.gold)
 	if z.get("boosted",false):money+=t("（已加倍）"," (boost included)")
 	if got.get("metal",0)>0:money+=t("    材料 +%d","    Materials +%d")%int(got.metal)
-	var payout=k.say(info,money,15,k.WHITE)
+	var payout=k.say(info,money,17,k.WHITE)
 	if z.get("autoClaims",[]):k.say(info,t("任務獎勵已入帳","Task rewards collected"),14,k.LIME)
 	var extras=rewards(got)
 	for id in got.get("cars",[]):extras.append(t("新車 ","New car ")+g.namecar(id))
-	if extras:k.say(info,t("、",", ").join(extras),13,k.AQUA)
+	if extras:k.say(info,t("、",", ").join(extras),16,k.AQUA)
 	if g.m.has("guest"):Guests.encounter(g,info,g.m,z)
 	if beat:
 		k.illuminate(beat,rank,0.,.12)
@@ -819,7 +838,7 @@ func redeem_page():
 	g.clear("redeem")
 	k.frame(t("兌換碼","Redeem code"),settings)
 	var box=k.scroll(null,10,k.body)
-	k.say(box,t("輸入 16 碼免費贈送兌換碼（不分大小寫、空白或連字號，輸入欄會自動遮蔽保護）。本遊戲完全離線驗證，不連網也不收集資料。","Enter a 16-character gift code (case-insensitive, spaces/hyphens allowed; masked for privacy). Verified completely offline with no data collected."),14,k.HINT)
+	k.say(box,t("輸入 16 碼兌換碼，不分大小寫，可省略空格和連字號。輸入內容會遮住，驗碼在這台裝置完成，不用連網。","Enter a 16-character gift code. Case, spaces and hyphens do not matter. The code is masked and checked offline on this device."),14,k.HINT)
 	var edit_box=k.panel(box,6,k.DEEP,k.AQUA,10)
 	redeem_edit=LineEdit.new()
 	redeem_edit.secret=true

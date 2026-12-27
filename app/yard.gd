@@ -352,6 +352,7 @@ func tuning():
 	var use=func(action):
 		g.sound.play("wrench")
 		g.act({"op":"tune","id":z.id,"mode":action,"lock":lock},tuning)
+	k.key(box,t("試裝跑 10 秒","Test for 10 s"),start_trial.bind({"id":p.car,"part":int(z.id)}),"on",15,48)
 	var on_car=int(p.equip.get(str(slot),-1))==int(z.id)
 	var locked_part=bool(z.get("locked",false))
 	var prot=is_part_protected(z)
@@ -479,6 +480,25 @@ func begin_kit(id):
 	kit_angle=-.89
 	kit_page()
 
+var previous_track=0
+func start_trial(draft):
+	if g.busy:return
+	previous_track=g.track
+	g.m=g.missions.play0.duplicate(true)
+	g.m.trial35=draft.duplicate(true)
+	g.m.title=["改裝試跑　10 秒","10 s test run"]
+	g.mode="open"
+	g.training=0;g.coach=-1
+	g.track=1
+	g.start_race(false)
+
+func return_trial():
+	var parts=g.m.trial35.has("part")
+	g.track=previous_track
+	g.m={}
+	if parts:tuning()
+	else:kit_page()
+
 func inspect_slot(i):
 	kit_tab=i
 	# 鏡頭從車尾開始，換零件時直接對準安裝位置。拖曳仍可自由轉車。
@@ -495,9 +515,13 @@ func edit_slot(i,d):
 		var idx=unlocked_wraps.find(film_id)
 		if idx<0:idx=0
 		film_id=unlocked_wraps[posmod(idx+d,unlocked_wraps.size())]
-		kit_page();return
+		kit_page()
+		g.atlas.fit_preview(g.world,i)
+		return
 	kit_values[i]=posmod(int(kit_values[i])+d,int(g.C.league.slots[i]))
 	kit_page()
+	g.atlas.fit_preview(g.world,i)
+	g.sound.play("wrench",-5.)
 func exit_kit():
 	car_index=maxi(0,g.p.cars.find(kit_car))
 	car_page()
@@ -553,8 +577,8 @@ func kit_page():
 			bar.fill=amount
 			bar.queue_redraw()
 		,float(before.stats[i])/125.,float(after.stats[i])/125.,.24).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
-	var box=k.panel(r,5,k.DEEP,k.AQUA.darkened(.68),8)
-	var v=k.scroll(box,5)
+	var box=k.panel(r,8,k.DEEP,k.AQUA.darkened(.68),8)
+	var v=k.scroll(box,8)
 	var B=g.C.bonuses
 	var names=t("車漆|輪框|尾翼|大包圍|拉線|排氣|引擎蓋|塗裝","Paint|Rims|Wing|Aero|Stripes|Tips|Hood|Wrap").split("|")
 	var choices=["|".join(g.paint_names()),
@@ -567,7 +591,7 @@ func kit_page():
 		l(g.C.cars[kit_car].livery.name)+t("|墨潮基本|閃電基本|花枝彩繪|銀鱗彩繪|輕量純色","|Breaker|Voltage|Plum bloom|Silver scale|Solid")]
 	var tables=[B.paint,B.wheel,B.wing,B.aero,B.stripe,B.exhaust,B.hood,B.film]
 	for group in [[3,2,1,5],[6,0,4,7]]:
-		var tabs=k.line(v,4)
+		var tabs=k.line(v,8)
 		for i in group:k.key(tabs,names[i],inspect_slot.bind(i),"on" if kit_tab==i else "plain",14)
 	var n=int(kit_values[kit_tab]) if kit_tab<7 else film_id
 	var label=choices[kit_tab].split("|")[n]
@@ -578,9 +602,14 @@ func kit_page():
 	var tip=t("輪框、尾翼、大包圍湊齊就有套裝加成","Fit rims, wing and aero for a set bonus")
 	if after.kit_set_pct>0.05:tip=t("套裝加成　全能力 +%.1f%%","Set bonus   All stats +%.1f%%")%after.kit_set_pct
 	k.say(v,tip,13,k.GOLD,1)
-	var low=k.line(box)
-	k.key(low,t("飾品與喇叭","Trims & Horn"),cosmetics_page,"plain",13,48)
-	k.key(low,t("還原原廠","Factory"),func():kit_values=g.factory_kit(kit_car);film_id=5 if !has_wrap(0) else 0;kit_page(),"plain",14,48)
+	var more=k.line(v)
+	k.key(more,t("飾品與喇叭","Trims & Horn"),cosmetics_page,"plain",13,48)
+	k.key(more,t("還原原廠","Factory"),func():kit_values=g.factory_kit(kit_car);film_id=5 if !has_wrap(0) else 0;kit_page(),"plain",14,48)
+	var low=k.line(box,8)
+	k.key(low,t("試跑 10 秒","Test 10 s"),func():
+		kit_angle=g.world.garage_angle
+		start_trial({"id":kit_car,"kit":kit_values.duplicate(),"film":film_id}),"on",14,48)
+	k.key(low,t("拍照","Photo"),g.photos.studio,"plain",14,48)
 	k.key(low,t("儲存","Save"),save_kit,"main",16,48)
 
 func cosmetics_page():

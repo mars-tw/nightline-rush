@@ -172,6 +172,7 @@ func rail(tab):
 		var on=i==tab
 		var w=RAIL-15.
 		var b=metal(Rect2(left()-4,top+i*step,w,h),to[i],"tab_on" if on else "tab","plate_on" if on else "plate",names[i])
+		if on&&tab==0:b.disabled=true
 		var pic=minf(w-14.,h-23.)
 		var v=picture(b,art("icon_"+icons[i]+("_on" if on else "")),pic)
 		v.position=Vector2((w-pic)*.5,(h-23.-pic)*.5+2.);v.size=Vector2(pic,pic)

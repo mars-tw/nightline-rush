@@ -63,8 +63,61 @@ func angle(i):
 
 func magnify():
 	mode_inspect=true
-	close_view=(close_view+1)%4
+	close_view=1 if close_view==4 else (close_view+1)%4
 	draw()
+
+func cabin_view():
+	close_view=0 if close_view==4 else 4
+	draw()
+
+# The assembler tags the real kit meshes. Bind each tween to that part so
+# leaving the garage or trying another setup mid-animation cannot move a new car.
+func fit_preview(world,slot):
+	var hero=world.hero
+	if !is_instance_valid(hero)||!world.is_garage:return
+	if slot in [0,7]:
+		var paint=hero.get_meta("moving_paint")
+		if !paint:return
+		if slot==7:
+			var ink=paint.get_shader_parameter("ink_settings")
+			if ink!=null&&ink.x>0.:
+				var clear=ink
+				clear.x=0.
+				paint.set_shader_parameter("ink_settings",clear)
+				hero.create_tween().tween_property(paint,"shader_parameter/ink_settings",ink,.36)
+		else:
+			var coat=paint.get_shader_parameter("pigment")
+			if coat is Color:
+				paint.set_shader_parameter("pigment",coat.lerp(Color("acb3bd"),.6))
+				hero.create_tween().tween_property(paint,"shader_parameter/pigment",coat,.32)
+		return
+	for part in hero.find_children("*","MeshInstance3D",true,false):
+		if part.get_meta("mount_slot",-1)!=slot:continue
+		var mount=part.position
+		var travel=Vector3.ZERO
+		var hold=0.
+		match slot:
+			1:
+				var hub=part.get_parent()
+				travel.x=signf(hub.position.x)*.44
+				hold=.095 if hub.position.z>0. else 0.
+			2:travel=Vector3(0.,.55,.12)
+			3:travel=Vector3(0.,-.23,.12)
+			4:travel=Vector3.UP*.095
+			5:travel=Vector3.BACK*.52
+			6:travel=Vector3(0.,.49,-.15)
+		part.position=mount+travel
+		var fitting=part.create_tween().set_parallel()
+		fitting.set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+		fitting.tween_property(part,"position",mount,.46).set_delay(hold)
+		if slot==1:
+			var seat=part.quaternion
+			part.quaternion=Quaternion(Vector3.RIGHT,.62)*seat
+			fitting.tween_property(part,"quaternion",seat,.46).set_delay(hold)
+		elif slot==2||slot==6:
+			var seat=part.quaternion
+			part.quaternion=Quaternion(Vector3.RIGHT,.105 if slot==2 else -.105)*seat
+			fitting.tween_property(part,"quaternion",seat,.46)
 
 # 換顏色只是試看，跟外觀改裝用同一組車漆，不會存檔。
 func repaint():
@@ -252,12 +305,21 @@ func draw_inspect(g,id,car,plan):
 		elif close_view==3:
 			target=g.world.hero.get_meta("mounts").LampR+Vector3(-.202,-.039,-.18)
 			offset=Vector3(1.69,.55,3.91)
+		elif close_view==4:
+			target=g.world.hero.get_meta("cabin_center",g.world.hero.get_meta("mounts").Canopy-Vector3.UP*.21)
+			offset=Vector3(-.78,.52,-2.76)
+			if plan.shape in ["barchetta","targa"]:offset=Vector3(-.92,1.24,-2.47)
+			var cabin=g.world.hero.get_node_or_null("Cabin35")
+			if cabin:cam.fov=clampf(18.+6.5*(cabin.get_aabb().size.x-1.),14.,21.)
+			var window=g.world.hero.get_meta("windshield",null)
+			if window:window.set_shader_parameter("show_cabin",1.)
 		g.world.garage_angle=0.
 		g.world.hero.rotation.y=0.
 		cam.position=target+offset
 		cam.look_at(target,Vector3.UP)
 	var k=g.kit
-	k.frame(t("車身鑑賞   ","Inspect   ")+g.namecar(id),leave,-1,false)
+	var detail=t("車身鑑賞|輪組|車頭|車尾|座艙","Inspect|Wheels|Front|Rear|Cabin").split("|")[close_view]
+	k.frame(detail+"   "+g.namecar(id),leave,-1,false)
 	var y=k.body.position.y
 	var owner=g.l(g.C.npc[car.owner].name)+"   " if car.source=="legend"||car.source=="signature" else ""
 	var words=k.column(Rect2(k.body.position.x,y,k.body.size.x*.70,76.),2)
@@ -267,11 +329,12 @@ func draw_inspect(g,id,car,plan):
 	if !held:k.say(words,g.roster.obtain_text(id),13,k.GOLD)
 	var foot=k.body.end.y-50
 	var mid=(y+foot)*.5
-	k.place("‹",cycle.bind(-1),Rect2(k.body.position.x,mid-10,56,56),"plain",26)
-	k.place("›",cycle.bind(1),Rect2(k.body.end.x-56,mid-10,56,56),"plain",26)
+	k.place(t("上一台","Prev"),cycle.bind(-1),Rect2(k.body.position.x,mid-10,64,52),"plain",14)
+	k.place(t("下一台","Next"),cycle.bind(1),Rect2(k.body.end.x-64,mid-10,64,52),"plain",14)
 	var row=k.line(k.column(Rect2(k.body.position.x,foot,k.body.size.x,50)))
 	k.key(row,t("換角度","Angle"),func():angle((view+1)%ANGLES.size()),"plain",14,50)
-	k.key(row,t("輪組|頭燈|尾燈|整車","Wheels|Front|Rear|Full car").split("|")[close_view],magnify,"plain",14,50)
+	k.key(row,t("輪組|車頭|車尾|整車|輪組","Wheels|Front|Rear|Full car|Wheels").split("|")[close_view],magnify,"plain",14,50)
+	k.key(row,t("整車","Full car") if close_view==4 else t("座艙","Cabin"),cabin_view,"on" if close_view==4 else "plain",14,50)
 	k.key(row,t("換顏色","Colour"),repaint,"plain",14,50)
 	k.key(row,t("關燈","Lights off") if lights else t("開燈","Lights on"),switch_lights,"on" if lights else "plain",14,50)
 	if held:k.key(row,t("開這台","Drive") if id!=g.p.car else t("去車庫","In garage"),choose,"main",15,50)

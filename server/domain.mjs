@@ -1,5 +1,7 @@
 import C from '../app/data/catalog.json' with {type:'json'}
 import {matchCode} from './codes.mjs'
+import {awardDuel} from './duels34.mjs'
+import {saveEvent} from './events35.mjs'
 export {C}
 export const byId=Object.fromEntries(C.missions.map(m=>[m.id,m]))
 export const guard=(ok,error='invalid')=>{if(!ok)throw Error(error)}
@@ -112,6 +114,7 @@ export function refresh(p,c){
   if(p.campaign21?.bests){a.black=p.campaign21.bests;p.campaign21.bests={}}
  }
  p.passages32??={}
+ p.duels34??={}
  p.trackBests??={}
  // Preserve everything existing players already owned or used (wraps, decals, cars).
  if(!Array.isArray(p.wraps)){
@@ -159,6 +162,24 @@ export function restore(text){
  if(p.legacy31!==undefined)ok(plain(p.legacy31)&&plain(p.legacy31.bests)&&plain(p.legacy31.tour))
  if(p.trackBests!==undefined)ok(plain(p.trackBests)&&Object.values(p.trackBests).every(plain))
  if(p.intro31!==undefined)ok(whole(p.intro31,4))
+ if(p.rivals35!==undefined){
+  const {lead,people}=p.rivals35||{}
+  ok(plain(p.rivals35)&&whole(lead,15)&&plain(people)&&Object.hasOwn(people,lead))
+  for(const [id,r] of Object.entries(people)){
+   ok(whole(Number(id),15)&&String(Number(id))===id&&plain(r)&&
+    [r.wins,r.losses,r.ties,r.best].every(v=>whole(v))&&[-1,0,1].includes(r.last)&&
+    r[r.last===1?'wins':r.last===-1?'losses':'ties']>0&&['chase','drift'].includes(r.mode)&&
+    Number.isFinite(r.fastest)&&r.fastest>=0&&r.fastest<=240)
+  }
+ }
+ if(p.duels34!==undefined){
+  ok(plain(p.duels34))
+  for(const [id,z] of Object.entries(p.duels34)){
+   const d=C.duels34[Number(id)-1]
+   ok(d&&String(d.id)===id&&plain(z)&&whole(z.stars,7)&&(z.stars&1)&&
+    Number.isFinite(z.best)&&z.best>0&&z.best<=240&&(d.id===1||p.duels34[d.id-1]))
+  }
+ }
  if(p.races31!==undefined)ok(whole(p.races31))
  ok([p.decals,p.endings,p.badges,p.grants].every(Array.isArray)&&p.decals.every(id=>Object.hasOwn(C.decals,id)))
  if(p.bodykits!==undefined)ok(plain(p.bodykits)&&Object.entries(p.bodykits).every(([id,kit])=>Object.hasOwn(C.cars,id)&&validKit(kit)))
@@ -416,6 +437,7 @@ export function draw(p,a,c,r=rand){
 }
 export function passed(m,res){
  if(res.dnf||res.time>m.timeLimit)return false
+ if(res.event35)return res.event35.ok
  if(m.challenge)return Number.isFinite(res.score)&&res.score>=m.challenge.target&&(!m.challenge.place||res.place<=m.challenge.place)
  const driftNeed=m.driftGoal??100,cleanMax=m.cleanMax??2
  return {finish:true,podium:res.place<=3,win:res.place===1,drift:res.drift>=driftNeed,clean:res.hits<=cleanMax,boost:res.boost>=1}[m.goal]===true
@@ -435,6 +457,13 @@ export function finish(p,m,res,c,players=1,ranked=false,r=rand,boosted=false){
  if(res.dnf||res.time>m.timeLimit){
   p.winStreak=0
   return {...res,dnf:true,ok:false,gold:0,first:false,boosted:false,freeBoost:false,unlock:'',bonus:0,earned:0,starGain:0,record:false,fastest:0}
+ }
+ const event=res.event35?saveEvent(p,res):null
+ // Interception can end before the first corner. It is a loss in the
+ // rivalry, not a completed run or a way to earn free-run rewards.
+ if(event&&!ok){
+  p.winStreak=0
+  return {...res,event35:event,gold:0,metal:0,ok:false,first:false,boosted:false,freeBoost:false}
  }
  const pay=amount=>racePay(amount,res.time,m.oldLength)
  let bonus=0,unlock='',earned=0,starGain=0,record=false,freeBoost=false,introDone=false
@@ -482,13 +511,14 @@ export function finish(p,m,res,c,players=1,ranked=false,r=rand,boosted=false){
  const factor=k!=='open'?1:players===1?.4:m.id==='play1'?1:.4+.1*players
  bonus=pay(bonus)
  let gold=bonus+pay(Math.round((800+(6-res.place)*120)*factor))
+ if(event)gold=1500+(event.outcome===1?600:0)
  const cup=k==='special'&&ok?'cup-'+j+'-'+(j<2?c.cycle:j===2?c.month:c.season):null
  if(cup&&!p.badges.includes(cup)){gold+=pay(5000);p.metal+=pay(10)}
  if(boosted&&p.nextBoost>0){
   gold*=2
   p.nextBoost=Math.max(0,p.nextBoost-1)
  }
- p.gold+=gold;p.xp+=pay(Math.round(100*factor));p.metal+=pay(Math.ceil(4*factor))
+ p.gold+=gold;p.xp+=pay(Math.round(100*factor));p.metal+=event?5:pay(Math.ceil(4*factor))
  p.totalDrift=(p.totalDrift||0)+Math.floor(res.drift||0)
  const d=p.daily,w=p.weekly
  p.races31=(p.races31||0)+1
@@ -501,14 +531,16 @@ export function finish(p,m,res,c,players=1,ranked=false,r=rand,boosted=false){
  if(res.passages)for(const n of res.passages){
   if(C.roads.routes[res.track]?.cuts?.[n-1]) (p.passages32??={})[res.track+'-'+n]=1
  }
- p.bests[id]=Math.min(p.bests[id]||1e6,res.time)
- if(k==='open'&&Number.isInteger(res.track)){
+ const duel=res.duel34?awardDuel(p,res,C.duels34[res.duel34.id-1]):null
+ if(duel)gold+=duel.gold
+ else if(!event)p.bests[id]=Math.min(p.bests[id]||1e6,res.time)
+ if(!duel&&!event&&k==='open'&&Number.isInteger(res.track)){
   const best=p.trackBests[id]??={}
   best[res.track]=Math.min(best[res.track]||1e6,res.time)
  }
  p.lossStreak??={id:'',n:0}
  if(ok){
-  p.wins[id]=(p.wins[id]||0)+1
+  if(!duel&&!event)p.wins[id]=(p.wins[id]||0)+1
   p.winStreak=(p.winStreak||0)+1
   p.bestStreak=Math.max(p.bestStreak||0,p.winStreak)
   p.lossStreak={id:'',n:0}
@@ -568,7 +600,8 @@ export function finish(p,m,res,c,players=1,ranked=false,r=rand,boosted=false){
  }
  if(k==='chronicle'&&ok&&first&&storyProgress(p).every(v=>v===4))badge(p,'full-grid')
  const autoClaims=collectTasks(p,c),taskGold=autoClaims.includes(0)?3000:0
- return {gold:gold+taskGold,autoClaims,taskGold,introDone,ok,first:ok&&first,boosted:!!boosted,freeBoost,...res,...(k==='contract'||k==='chronicle'?{unlock,bonus}:{}),...(k==='tour'?{bonus,unlock,earned,starGain,record,fastest:p.tour[id].fastest}:{})}
+ if(event)return {...res,event35:event,gold:gold+taskGold,metal:5,autoClaims,taskGold,ok,first:false,boosted:!!boosted,freeBoost:false}
+ return {gold:gold+taskGold,autoClaims,taskGold,introDone,ok,first:duel?!!(duel.gain&1):ok&&first,boosted:!!boosted,freeBoost,...res,...(duel?{duel34:duel}:{}),...(k==='contract'||k==='chronicle'?{unlock,bonus}:{}),...(k==='tour'?{bonus,unlock,earned,starGain,record,fastest:p.tour[id].fastest}:{})}
 }
 export function apply(p,a,c,now,r=rand){
  const item=p.parts.find(x=>x.id===a.id)

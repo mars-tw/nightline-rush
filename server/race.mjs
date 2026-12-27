@@ -4,6 +4,8 @@ import {stockRoad,itemControl,collectItems,itemFrame} from './items32.mjs'
 import {setupArena,initArena,behavior,bpStep} from './black21-drive.mjs'
 import {design,dynamics,integrate,pilot,extraFrame,curvature,wetness} from './arcade.mjs'
 import {formGrid,launch,traffic,sameRoad} from './grid32.mjs'
+import {invite,setupDuel,chase,duelFrame,duelResult} from './duels34.mjs'
+import {mass35,roster35,initEvent,eventPilot,eventTick,eventFrame,eventResult} from './events35.mjs'
 import fleet from '../app/data/catalog.json' with {type:'json'}
 // Fixed 20 Hz. Coordinates are distance down a ribbon and signed lane offset in metres.
 const clamp=(n,l,h)=>Math.min(h,Math.max(l,n))
@@ -20,6 +22,16 @@ export function bend(q,d){
 }
 export function makeRace(m,humans,npcs,track){
  m=setupArena(m,humans,track)
+ const h=humans[0]
+ if(h?.event35||h?.trial35){
+  if(humans.length!==1||h.bp||h.duel34||m.id!=='play0'||h.motion!==3||!h.series||!h.hull||h.event35&&h.trial35)throw Error('invalid')
+  if(h.event35)m=roster35(m,h,track)
+ }
+ const duel=fleet.duels34[humans[0]?.duel34-1]
+ if(duel){
+  if(humans.length!==1||humans[0].bp||track!==duel.track||m.id!==duel.mode)throw Error('invalid')
+  m=invite(m,duel)
+ }
  const motion=humans[0]?.motion||1,arcade=motion===2||motion===3
  if(!humans.every(x=>(x.motion||1)===motion))throw Error('mixed motion')
  const cfg=arcade?design(rules(m,track)):rules(m,track),grid=humans.map((o,i)=>({...o,h:true,slot:i}))
@@ -118,11 +130,16 @@ export function makeRace(m,humans,npcs,track){
  }
  // Rating over the course, 0 to 1. A borrowed car matches its rivals and gets none; fixed-car events have none either.
  if(!episode&&!cfg.contract&&!cfg.specRace)for(const o of grid)if(o.h){const over=clamp((o.pi-(humans[0].bp?.pi??m.pi))/120,0,1);if(over>0)o.edge=+over.toFixed(3)}
+ const race={cfg,grid,tick:0}
+ if(duel)setupDuel(race,duel,npcs)
+ if(h?.event35)initEvent(race,npcs)
+ if(h?.trial35)cfg.trial35=200
  if(hull){
   cfg.hull=1
   for(const o of grid){
    const p=fleet.cars[o.id]?.shell
    if(!p)throw Error('missing vehicle')
+   if(humans.length===1&&h.inertia35)o.mass35=mass35(p)
    // Use measured bumper stations and track width, independent of optional wings.
    o.dimensions={nose:(p.base*.5+p.fore+8)/100,tail:(p.base*.5+p.aft+9)/100,half:p.width/200}
   }
@@ -132,8 +149,8 @@ export function makeRace(m,humans,npcs,track){
  if(cfg.sectors&&humans.length===1&&humans[0].bp?.mode!=='survive'){
   const h=grid[0]
   const first=humans[0].bp?.mode==='crew'?3:1
-  for(const o of grid.slice(first,first+2)){
-   const weight=o.slot===first?1:.968
+  for(const o of grid.slice(first,first+(h.event35==='chase'?3:2))){
+   const weight=o.police?1.022:o.slot===first?1:.968
    o.pacePI=h.pi
    o.paceBase=(40+h.pi*.040+h.stats[0]*.115)*(1+.045*(h.edge||0))*weight
   }
@@ -142,13 +159,15 @@ export function makeRace(m,humans,npcs,track){
  const cars=grid.map((o,i)=>({...(arcade?dynamics():{}),i,d:-((Math.floor((grid.length-1-i)/2))*6),x:i%2?2:-2,v:0,side:0,slip:0,n:o.nextBoost?100:70,boost:0,drift:0,hits:0,lock:0,t:0,thrust:0,shield:0,slow:0,item:0,pick:0}))
  if(hull)for(const k of cars){
   Object.assign(k,grid[k.i].dimensions)
+  if(grid[k.i].mass35)k.mass35=grid[k.i].mass35
   k.edge=Math.min(6.42,7.43-1.035*k.half)
  }
  if(cfg.items)stockRoad(cfg)
  if(cfg.challenge)for(const k of cars)Object.assign(k,{score:0,checkpoint:0,lastCheck:0,feedback:0})
- const race={cfg,grid,cars,tick:0}
+ race.cars=cars
  if(humans[0].bp)initArena(race,humans[0].bp)
  if(motion===3&&humans.length===1){formGrid(race);cfg.forks32=buildForks(cfg)}
+ if(cfg.event35==='chase')for(const k of cars)k.d=-6.8*[3,2,4,0,1,5][k.i]
  return race
 }
 function bot(s,k,o){
@@ -185,6 +204,7 @@ export function step(s,inputs=[]){
  const {cfg:q,cars,grid}=s;s.tick++
  if(s.m?.switch){bpStep(s);return}
  if(q.series||s.solo32)for(const k of cars){k.oldD=k.d;k.oldX=k.x;k.bump=(k.bump||0)*.75}
+ if(q.event35==='drift')for(const k of [cars[0],cars[1]])k.startDrift35=k.drift
  for(const k of cars){
   if(k.t)continue
   const o=grid[k.i],ai=!o.h||inputs[k.i]?.auto
@@ -194,7 +214,9 @@ export function step(s,inputs=[]){
    if(!ai)launch(s,k,u)
    else {
     const grip=(.84+.002*o.stats[3])*(1-.09*wetness(q,k.d))
-    u=traffic(s,k,u,curvature(q,k.d+.13*k.v),grip)
+    const bend=curvature(q,k.d+.13*k.v)
+    if(s.event35)u=eventPilot(s,k,o,u,bend,grip)
+    u=traffic(s,k,u,bend,grip)
     if(s.tick>100&&q.forks32.length)u=forkPilot(s,k,u)
    }
   }
@@ -254,7 +276,14 @@ export function step(s,inputs=[]){
  if(q.items)collectItems(s)
  // A timeout is not a finish. Never award a win/record for standing still.
  if(s.tick>=q.timeLimit*20)for(const k of cars)if(!k.t){k.t=q.timeLimit;k.dnf=true}
- if(q.series||s.solo32){s.touching??=new Set();resolveContacts(cars,s.touching,s.solo32&&s.tick<=80);if(s.m)bpStep(s);return}
+ if(q.series||s.solo32){
+  s.touching??=new Set();resolveContacts(cars,s.touching,s.solo32&&s.tick<=80)
+  if(s.duel)chase(s)
+  if(s.event35)eventTick(s)
+  if(q.trial35&&s.tick===q.trial35)cars[0].t=s.tick*.05
+  if(s.m)bpStep(s)
+  return
+ }
  for(let i=0;i<cars.length;i++)for(const b of cars.slice(i+1)){
   const a=cars[i]
   if(a.t||b.t||!sameRoad(a,b)||Math.abs(a.d-b.d)>=4.35||Math.abs(a.x-b.x)>=1.95)continue
@@ -279,10 +308,15 @@ export function result(s,i){
  const leadTime=leader?.t?+leader.t.toFixed(3):myTime
  const gap=leader===k?0:+Math.max(0,myTime-leadTime).toFixed(3)
  const guest=list.findIndex(car=>s.grid[car.i].guest!==undefined)
- return {...(k.passages?{passages:[...k.passages]}:{}),...(k.dnf?{dnf:true}:{}),...(s.m?{bp:{...s.m}}:{}),place:list.indexOf(k)+1,humanPlace:list.filter(c=>s.grid[c.i].h).indexOf(k)+1,time:myTime,winnerTime:leadTime,gap,drift:Math.floor(k.drift),hits:k.hits,boost:k.boost,track:s.cfg.track,car:s.grid[i].id,...(guest>=0?{guestPlace:guest+1}:{}),...(s.cfg.challenge?{score:Math.floor(k.score)}:{})}
+ return {...(s.duel&&i===0?{duel34:duelResult(s,list)}:{}),
+  ...(s.event35&&i===0?{event35:eventResult(s,list)}:{}),
+  ...(k.passages?{passages:[...k.passages]}:{}),...(k.dnf?{dnf:true}:{}),...(s.m?{bp:{...s.m}}:{}),place:list.indexOf(k)+1,humanPlace:list.filter(c=>s.grid[c.i].h).indexOf(k)+1,time:myTime,winnerTime:leadTime,gap,drift:Math.floor(k.drift),hits:k.hits,boost:k.boost,track:s.cfg.track,car:s.grid[i].id,...(guest>=0?{guestPlace:guest+1}:{}),...(s.cfg.challenge?{score:Math.floor(k.score)}:{})}
 }
 export function frame(s){
  return {type:'state',tick:s.tick,...(s.m?{black21:{...s.m,out:s.m.out.slice()}}:{}),order:order(s).map(k=>k.i),
+  ...(s.duel?{duel34:duelFrame(s)}:{}),
+  ...(s.event35?{event35:eventFrame(s)}:{}),
+  ...(s.cfg.trial35?{trial35:Math.max(0,s.cfg.trial35-s.tick)}:{}),
   ...(s.cfg.items?{items32:itemFrame(s)}:{}),
   ...(s.cfg.forks32?.length?{fork32:forkFrame(s)}:{}),
   ...(s.tick<=30&&s.cars[0].perfect32?{perfect32:true}:{}),
@@ -345,9 +379,10 @@ function resolveContacts(cars,touching,soft){
     continue
    }
    if(closing>.05){
-    const reduction=Math.min(back.v,ready?.68*closing+.3:closing)
+    const fraction=back.mass35?2*front.mass35/(front.mass35+back.mass35):1
+    const reduction=Math.min(back.v,ready?(.68*closing+.3)*fraction:closing)
     if(!back.shield)back.v-=reduction
-    if(ready&&!front.shield)front.v=Math.min(125,front.v+Math.min(2.2,.21*closing))
+    if(ready&&!front.shield)front.v=Math.min(125,front.v+Math.min(2.2,.21*closing*(2-fraction)))
    }
    if(ready&&closing>1.2){
     const force=clamp(.20+closing*.03,.22,.73)
@@ -366,8 +401,9 @@ function resolveContacts(cars,touching,soft){
     continue
    }
    const impulse=.57*closing
-   if(!a.shield)a.side+=side*impulse
-   if(!b.shield)b.side-=side*impulse
+   const fraction=a.mass35?2*b.mass35/(a.mass35+b.mass35):1
+   if(!a.shield)a.side+=side*impulse*fraction
+   if(!b.shield)b.side-=side*impulse*(2-fraction)
    if(ready&&closing>.35){
     const force=clamp(.16+closing*.048,.19,.68)
     for(const [k,sign]of [[a,-side],[b,side]])if(!k.shield){

@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-only
+import {deployed} from './duels34.mjs'
 // 一份 20 Hz 規則供伺服器與 App 內的離線引擎共用。距離、名次與道具都只從模擬取得。
 const normal=[[1,4,7,7,8,10],[1,2,4,6,7,8,10],[1,2,3,4,5,6,8,10],[2,3,3,5,6,6,8,10],[3,3,5,5,6,6,10],[3,3,5,6,6,10]]
 const lanes=[[-4.8,0,4.8],[-5.25,-1.75,1.75,5.25],[-5,-.9,3.7],[-3.8,1.2,5.2]]
@@ -79,6 +80,7 @@ export function itemControl(s,k,u,bot){
  if(!k.item||s.tick<k.ready32||!(bot?s.tick>=k.auto32:s.tick<=k.tap32))return
  k.tap32=-1;k.auto32=s.tick+29
  if(deploy(s,k,k.item)){
+  if(s.duel&&k.i===0)deployed(s.duel,k.item)
   k.item=k.spare32||0;k.spare32=0
   k.ready32=s.tick+5
  }

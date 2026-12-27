@@ -12,7 +12,7 @@ import {stockSpec,driveMask} from './driver31.mjs'
 
 const files=['app/data/catalog.json','server/arcade.mjs','server/routes31.mjs','server/race.mjs',
  'server/domain.mjs','server/black21-drive.mjs','server/grid32.mjs','server/items32.mjs',
- 'server/branches32.mjs','tests/driver31.mjs','tests/duration31.mjs']
+ 'server/branches32.mjs','server/duels34.mjs','server/events35.mjs','tests/driver31.mjs','tests/duration31.mjs']
 const hash=createHash('sha256')
 for(const path of files){
  const url=new URL('../'+path,import.meta.url)
@@ -94,7 +94,7 @@ export function durationReport(runs){
   storyCatalogChecked:storyCount,runs:[...runs].sort((a,b)=>a.track-b.track)}
 }
 function measure(track){
- const s=makeRace(byId.play0,[stockSpec()],C.npc,track)
+ const s=makeRace(byId.play0,[{...stockSpec(),inertia35:1}],C.npc,track)
  while(!s.cars[0].t&&s.tick<s.cfg.timeLimit*20)step(s,[decode(driveMask(s,true))])
  return checkDuration(s)
 }

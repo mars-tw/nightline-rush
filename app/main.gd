@@ -16,7 +16,7 @@ const POLICY="https://example.invalid/privacy"
 # 看 3D 車子的頁面。其他頁面用車庫照片當背景。
 # 每種車身的引擎高低：大車低沉，原型車尖
 const VOICES={"muscle":.88,"box":.92,"saloon":.93,"longnose":.94,"estate":.95,"hatch":1.05,"wedge":1.04,"mid":1.08,"barchetta":1.1,"bridge":1.1,"prototype":1.15,"crown":1.15}
-const STAGE=["home","garage","paint","wrap_preview","tour_car","prize","bodykit","contracts","trophy","chapter","chapter_end","atlas","bp_studio","bp_film","ss_select"]
+const STAGE=["home","garage","paint","wrap_preview","tour_car","prize","bodykit","contracts","trophy","chapter","chapter_end","atlas","bp_studio","bp_film","ss_select","duel34","events35","studio35"]
 var UI:Font
 var PORT:Texture2D
 var SKY:Texture2D
@@ -32,6 +32,9 @@ var roster=preload("res://car_roster.gd").new()
 var tour=preload("res://tour.gd").new()
 var black=preload("res://black21.gd").new()
 var book=preload("res://driver_book.gd").new()
+var events=preload("res://events35.gd").new()
+var photos=preload("res://photos35.gd").new()
+var duels=preload("res://duels34.gd").new()
 var atlas=preload("res://body_atlas.gd").new()
 var loop=preload("res://soundtrack.gd").new()
 var meter=preload("res://frame_probe.gd").new()
@@ -197,7 +200,11 @@ func _notification(what):
 		get_tree().quit()
 # Android 的返回鍵：一次退一層。比賽中是暫停。
 func go_back():
+	if photos.saving:return
+	if is_instance_valid(photos.panel):photos.close();return
 	match current:
+		"studio35":yard.kit_page()
+		"events35":menu.world_lobby()
 		"highlight":highlight.finish(self)
 		"race":
 			if paused:resume_race()
@@ -221,7 +228,7 @@ func _ready():
 		# 相容繪圖把小圖放大時不會柔化，會變成一格一格，所以介面直接用螢幕的解析度畫
 		if is_compatibility:get_window().content_scale_mode=Window.CONTENT_SCALE_MODE_CANVAS_ITEMS
 		get_window().msaa_3d=Viewport.MSAA_DISABLED
-	for part in [kit,menu,yard,roster,tour,book]:part.init(self)
+	for part in [kit,menu,yard,roster,tour,book,duels,events,photos]:part.init(self)
 	black.g=self
 	var cl=CanvasLayer.new()
 	cl.layer=-15
@@ -750,8 +757,8 @@ func boot():
 # 新玩家直接進第一場，只編比賽用的，首頁用的留到看成績時在背後編。老玩家先看到首頁，先編首頁的。
 # 清單要和畫面上實際用到的一致，tests/mailbox.gd 的 inventory 會核對。
 const LOOK_BOTH=["motors/lacquer.gdshader","sign"]
-const LOOK_RACE=["horizon.gdshader","asphalt.gdshader","track_trim.gdshader","verge.gdshader","street24.gdshader","rim24.gdshader","jet24.gdshader","street24/spray29.gdshader","smoke","glow","tag","velocity.gdshader"]
-const LOOK_HOME=["motors/polished_floor.gdshader","flare","motors/showroom.gdshader","art/ui/card.gdshader","art/ui/wet.gdshader"]
+const LOOK_RACE=["horizon.gdshader","landmarks35.gdshader","asphalt.gdshader","track_trim.gdshader","verge.gdshader","street24.gdshader","rim24.gdshader","jet24.gdshader","street24/spray29.gdshader","smoke","glow","tag","velocity.gdshader"]
+const LOOK_HOME=["motors/polished_floor.gdshader","motors/stitched35.gdshader","motors/windshield35.gdshader","flare","motors/showroom.gdshader","art/ui/card.gdshader","art/ui/wet.gdshader"]
 const LOOK_LATER=["canopy.gdshader"]   # 山路和海邊的樹，第一場沒有
 const LOOK_FLAT=["velocity.gdshader","motors/showroom.gdshader","art/ui/card.gdshader","art/ui/wet.gdshader"]
 const LOOK_PATIENCE=9000
@@ -951,7 +958,18 @@ func start_race(loan):
 		menu.intro_tune()
 		return
 	use_loan=loan
-	act({"op":"start","id":m.id,"loan":loan,"track":track,"motion":3,"tour":1,"cornerAssist":bool(preferences.get("corner_assist",true)),"forecast":menu.forecast if m.kind=="open"&&!training else 0},connect_race)
+	var action={"op":"start","id":m.id,"loan":loan,"track":track,"motion":3,"tour":1,"cornerAssist":bool(preferences.get("corner_assist",true)),"forecast":menu.forecast if m.kind=="open"&&!training else 0}
+	if m.has("duel34"):
+		action.duel34=int(m.duel34)
+		action.forecast=int(duels.card(m.duel34).get("weather",0))
+	if m.has("event35"):
+		action.event35=m.event35
+		action.opponent35=int(m.opponent35)
+		action.forecast=0
+	if m.has("trial35"):
+		action.trial35=m.trial35
+		action.forecast=0
+	act(action,connect_race)
 func connect_race():
 	clear("wait",m.kind in ["apex","special"]||m.id=="m80")
 	packet={}
@@ -980,6 +998,9 @@ func leave_race():
 		black.running=false
 		black.brief()
 	elif m.is_empty():home()
+	elif m.has("trial35"):yard.return_trial()
+	elif m.has("event35"):events.enter()
+	elif m.has("duel34"):duels.brief(m.duel34)
 	elif training:menu.school()
 	elif m.kind=="chronicle":book.open_stage(int(m.stage))
 	elif m.kind=="contract":tour.contracts()
@@ -1057,7 +1078,10 @@ func pause_sheet():
 		s.add_child(v)
 		host=v
 	kit.say(host,tr2("暫停","Paused"),24,WHITE,1)
-	kit.say(host,(objective(m) if m.has("challenge") else (goal_done() if goal_met(pos[player]) else goal(m.goal,m))) if !black.running else black.objective(),14,HINT,1)
+	if m.has("event35"):kit.say(host,events.hint(),14,HINT,1)
+	elif m.has("trial35"):kit.say(host,tr2("十秒試跑，不扣資源。離開就回到改裝畫面。","Free 10 s test. Exit to return to your build."),14,HINT,1)
+	elif m.has("duel34"):kit.say(host,l(duels.card(m.duel34).hint),14,HINT,1)
+	else:kit.say(host,(objective(m) if m.has("challenge") else (goal_done() if goal_met(pos[player]) else goal(m.goal,m))) if !black.running else black.objective(),14,HINT,1)
 	kit.key(host,tr2("繼續","Resume"),resume_race,"main",19,52)
 	kit.key(host,tr2("重跑這場","Restart race"),again,"plain",16,48)
 	kit.key(host,tr2("離開","Leave"),leave_sheet,"danger",16,48)
@@ -1102,6 +1126,9 @@ func handle_packet(data):
 			mask=0
 			var ride_car=C.cars[packet.grid[player].id]
 			sound.grade="top" if int(ride_car.tier)>=4 else "street"
+			var weight=clampf((float(packet.grid[player].get("mass35",1420))-1020.)/930.,0.,1.)
+			if world.ride:world.ride.weight35=weight
+			sound.weight35=weight
 			sound.tune=VOICES.get(str(ride_car.shell.shape),1.)
 			sound.wet=world.course.rainfall if packet.cfg.has("front") else (1. if packet.cfg.wet else 0.)
 			sound.race_start()
@@ -1149,6 +1176,11 @@ func build_hud():
 	var w=minf(250.,kit.size.x*.34)
 	kit.glass(Rect2(mid-w*.5,y,w,39))
 	meta.time=txt(mid-w*.5+4,y+2,w-8,26,"",15,WHITE,true,1)
+	if packet.cfg.has("duel34")||m.has("event35")||m.has("trial35"):
+		duels.hud_tick=-1
+		duels.hud_tone=WHITE
+		meta.time.add_theme_font_override("font",UI)
+		meta.time.add_theme_font_size_override("font_size",14)
 	meta.bar_w=w-16.
 	meta.bar=kit.led_bar(Rect2(mid-meta.bar_w*.5,y+27,meta.bar_w,8),LIME)
 	var under=y+44
@@ -1206,6 +1238,7 @@ func controls(dt):
 func _input(e):
 	note_tap(e)
 	if current in STAGE:
+		if is_instance_valid(photos.panel):return
 		if current=="atlas"&&atlas.close_view:return
 		if e is InputEventMouseMotion&&e.button_mask==MOUSE_BUTTON_MASK_LEFT:world.garage_angle+=e.relative.x*.006
 		if e is InputEventScreenDrag:world.garage_angle+=e.relative.x*.006
@@ -1402,7 +1435,10 @@ func render_race(dt):
 		meta.lesson.modulate=Color("ffaf70") if drill.inside&&drill.dirty else (LIME if drill.inside&&(drill.boost if training==1 else drill.apex) else WHITE)
 	meta.place.text="%d / %d"%[snap.order.find(float(player))+1,pos.size()]
 	meta.time.text=tr2("%05.2f 秒   還有 %d 公尺","%05.2f s   %d m to go")%[snap.tick*.05,maxi(0,int(packet.cfg.length-car[0]))]
-	meta.bar.size.x=clampf(car[0]/packet.cfg.length*meta.bar_w,1,meta.bar_w)
+	if snap.has("duel34"):duels.hud()
+	elif snap.has("event35"):events.hud()
+	elif m.has("trial35"):meta.time.text=tr2("試跑剩 %.1f 秒","Test run   %.1f s")%(float(snap.get("trial35",200))*.05)
+	meta.bar.size.x=clampf((snap.tick/200. if m.has("trial35") else car[0]/packet.cfg.length)*meta.bar_w,1,meta.bar_w)
 	if snap.has("black21"):
 		var progress21=snap.black21
 		if packet.cfg.black21.mode=="survive":
@@ -1483,6 +1519,9 @@ func update_navigation(k):
 	meta.next_gate.text=text
 	meta.next_gate.add_theme_color_override("font_color",c)
 func results():
+	if m.has("trial35"):
+		leave_race()
+		return
 	if ctx.out is Dictionary&&ctx.out.has("bp"):
 		black.running=false
 		black.results()
@@ -1492,6 +1531,12 @@ func results():
 	stock()
 	if fetching.is_empty():warm_home.call_deferred()
 	print("NL_RESULT ",ctx.out.time," place ",ctx.out.place," ok ",ctx.out.ok)
+	if m.has("event35"):
+		events.results(ctx.out)
+		return
+	if m.has("duel34"):
+		duels.results(ctx.out)
+		return
 	match str(m.get("kind","")):
 		"chronicle":book.results()
 		"contract":tour.contract_result()
@@ -1610,6 +1655,7 @@ func take_mail(msg):
 			var notes={
 				"privacy":["隱私選項現在打不開，晚點再試。","Privacy options won’t open right now. Try again later."],
 				"privacy_network":["先連上網路，再打開隱私選項。","Connect to the internet, then open the privacy options."],
+				"share_failed":["打不開分享選單，照片還在遊戲相簿裡。","Could not share. Your shot is still in the album."],
 				"privacy_unneeded":["你所在的地區不用另外設定廣告隱私。","Your region doesn’t need extra ad privacy settings."]}
 			toast(l(notes.get(msg.get("message",""),["出了點狀況，再試一次看看。","Something went wrong. Please try again."])))
 		"start":

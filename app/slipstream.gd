@@ -10,6 +10,9 @@ var pan=0.
 var lean=0.
 var kick=0.
 var impact=0.
+var weight35=.43
+var thump35=0.
+var flare35=0.
 var last_gear=1
 var time=0.
 var ribbon:ImmediateMesh
@@ -145,7 +148,15 @@ func follow(cars,idx,dt,input,vehicles,tires):
 	var acc=clampf((v-last_speed)/dt,-36.,30.)
 	last_speed=v
 	acceleration=lerpf(acceleration,acc,1.-exp(-dt*11.))
-	if int(me[19])>last_gear:kick=.38
+	var gear=int(me[19])
+	thump35*=exp(-dt*13.)
+	flare35=maxf(0.,flare35-dt)
+	if gear!=last_gear&&init_done&&v>11.:
+		var rising=gear>last_gear
+		kick=(.4 if rising else -.28)*lerpf(.73,1.46,weight35)
+		flare35=(.13 if rising else .19)*lerpf(.88,1.18,weight35)
+	if absf(me[17])>.28&&absf(impact)<.25:
+		thump35=signf(me[17])*minf(1.,absf(me[17]))*lerpf(1.16,.80,weight35)
 	last_gear=int(me[19])
 	kick*=exp(-dt*10.)
 	impact=lerpf(impact,float(me[17]),1.-exp(-dt*29.))
@@ -157,7 +168,7 @@ func follow(cars,idx,dt,input,vehicles,tires):
 	release=lerpf(release,1. if me[21]>0 else 0.,1.-exp(-dt*(16. if me[21]>0 else 6.)))
 	var bank=route.route_right(dist)
 	dash=lerpf(dash,boost,1.-exp(-dt*(13. if boost>dash else 5.2)))
-	pan=lerpf(pan,desired_pan,1.-exp(-dt*6.))
+	pan=lerpf(pan,desired_pan,1.-exp(-dt*lerpf(8.6,4.5,weight35)))
 	lean=lerpf(lean,clampf(curve*v*.038+.028*slip+.0025*me[3],-.073,.073),1.-exp(-dt*7.4))
 	boom=lerpf(boom,float(me[1]),1.-exp(-dt*6.4)) if init_done else float(me[1])
 	var yaw=route.route_heading(dist-1.)
@@ -167,19 +178,22 @@ func follow(cars,idx,dt,input,vehicles,tires):
 	var lateral=clampf(boom-me[1],-1.7,1.7)
 	var back=5.64-ratio*.34+dash*.22+drift_pull*.37+release*.13
 	var lift=1.79-ratio*.27-dash*.09+drift_pull*.32+acceleration*.002-release*.042
-	var flutter=ratio*ratio*(.003+dash*.005)
-	var bump=sin(time*51.)*flutter+sin(time*79.)*impact*.085
+	var surge=smoothstep(32.,83.,v)
+	lift-=surge*(.09+.045*dash)
+	back+=surge*.25+kick*.26
+	var flutter=ratio*ratio*(.004+dash*.006)*lerpf(1.15,.8,weight35)
+	var bump=sin(time*51.)*flutter+sin(time*79.)*impact*.085+thump35*.126+kick*.063
 	var side=clampf(me[1]+lateral*.23-pan*.69-swing*1.64,-6.62,6.62)
 	if route.forks.current:
 		var lane=route.forks.paths[route.forks.current-1].f.side*4.55
 		side=clampf(side,lane-2.5,lane+2.5)
 	var rig=route.route_loc(dist-back,side,lift+bump)
-	rig+=bank*(impact*.21*sin(64.*time)+kick*.045)
+	rig+=bank*(impact*.17*sin(64.*time)+thump35*.26+kick*.045)
 	camera.position=rig
 	var look=route.route_loc(dist+6.7,me[1]*.91+me[3]*.044+swing*(2.38+drift_pull*.64),.51+ratio*.036-dash*.03)
 	camera.look_at(look)
 	camera.rotate_object_local(Vector3.FORWARD,lean+impact*.028*sin(time*62.))
-	var f=minf(76.,52.8+ratio*12.4+dash*8.4+kick*.95+drift_pull*2.9+release*1.3+exit_lens*1.8)
+	var f=minf(76.,52.8+ratio*12.4+surge*2.6+dash*8.4+kick*2.65+drift_pull*2.9+release*1.3+exit_lens*1.8)
 	camera.fov=lerpf(camera.fov,f,1.-exp(-dt*9.2)) if init_done else f
 	if director:director.frame_camera(camera,route,me)
 	occlusion.clear_surfaces()
@@ -218,7 +232,7 @@ func follow(cars,idx,dt,input,vehicles,tires):
 		if !c.visible:continue
 		var stop_lamp=c.get_meta("stop_lamp")
 		if stop_lamp:
-			var pulse=route.cfg.has("black21")&&route.cfg.black21.mode=="hunt"&&i!=idx
+			var pulse=(route.cfg.has("black21")&&route.cfg.black21.mode=="hunt"&&i!=idx)||(route.cfg.get("event35","")=="chase"&&i in [2,3])
 			stop_lamp.set_shader_parameter("lamp",(3. if sin(time*19+i)>0. else .28) if pulse else (2.5 if braking else .72))
 		var covered=route.underground(d)
 		if covered!=c.get_meta("covered",false):
@@ -324,6 +338,7 @@ func sprite(mesh,p,r,u,tint):
 func effects(k,car,inputs,dt,pack,player,vehicles):
 	var d:float=k[0]
 	var skid=clampf(float(k[23]),0.,1.)
+	var step35=int(k[24]>=.34)+int(k[24]>=.67)+int(k[24]>=.98)
 	var right=camera.basis.x
 	var up=camera.basis.y
 	var origin=car.global_position
@@ -339,14 +354,14 @@ func effects(k,car,inputs,dt,pack,player,vehicles):
 			stripes.append([time,wheel_marks,tyres])
 		wheel_marks=tyres
 		# 車子停著（暫停後倒數）就不冒煙，不然會在原地堆成一團
-		if time-last_puff>(.049 if low_fx else .022)&&(puffs.is_empty()||tyres[0].distance_to(puff_spot)>.25):
+		if time-last_puff>(.06 if low_fx else .044-.008*step35)&&(puffs.is_empty()||tyres[0].distance_to(puff_spot)>.25):
 			puff_spot=tyres[0]
 			for side in [-1,1]:
 				var patch=tyres[0 if side<0 else 1]
 				var water=route.moisture if !route.underground(d) else 0.
 				var sideways=side*(1.34+water*.87)+float(k[4])*1.53+rng.randf_range(-.5,.5)
-				var gust=Vector3.UP*(1.12-water*.57)+rear*(.76+skid*1.24)+axle*sideways
-				puffs.append([time,patch, gust,rng.randf_range(.42,.72),.17+.53*skid,water,side])
+				var gust=Vector3.UP*(.85-water*.44+.17*step35)+rear*(.76+skid*1.24+.54*step35)+axle*sideways*(1.+.16*step35)
+				puffs.append([time,patch, gust,rng.randf_range(.36+.05*step35,.57+.05*step35),(.17+.48*skid)*(.83+.16*step35),water,side])
 			last_puff=time
 	else:wheel_marks=[]  # Older stripes still own the previous tyre pair.
 	if absf(impact)>.29&&time-last_spark>.115:
@@ -355,9 +370,10 @@ func effects(k,car,inputs,dt,pack,player,vehicles):
 		var point=origin+rear*.83+axle*signf(impact)+Vector3.UP*.42
 		if absf(contact)>.66&&absf(contact)<1.25&&absf(impact)<.78:
 			point=origin+rear*signf(contact)*2.25+axle*signf(impact)*.45+Vector3.UP*.32
-		for i in 12:
+		var count=clampi(roundi(absf(impact)*17.+k[2]*.13),6,12 if low_fx else 24)
+		for i in count:
 			sparks.append([time,point,
-				rear*rng.randf_range(3,17)+Vector3.UP*rng.randf_range(1,4)+axle*rng.randf_range(-2.,2.)])
+				rear*rng.randf_range(3.,maxf(13.,k[2]*.43))+Vector3.UP*rng.randf_range(.55,5.)+axle*(rng.randf_range(-2.,2.)-impact*1.8)])
 	while stripes.size()&&time-stripes[0][0]>2.6:stripes.pop_front()
 	while puffs.size()&&(time-puffs[0][0]>.72||puffs.size()>(18 if low_fx else 32)):puffs.pop_front()
 	while sparks.size()&&time-sparks[0][0]>.41:sparks.pop_front()
@@ -407,9 +423,9 @@ func effects(k,car,inputs,dt,pack,player,vehicles):
 			sprite(glow,emitter+brake_tail*.42,brake_tail*1.4,up*.14,Color(1.,.12,.036,.52))
 		sprite(glow,emitter,right*(1.08+flare_power),up*(.40+.58*flare_power),Color(1.,.13,.052,strength))
 		sprite(glow,emitter,right*(1.48+flare_power),up*.096,Color(1.,.33,.14,strength*.95))
-		if strength>0.&&(throttle>.01||kick>.15):
+		if strength>0.&&(throttle>.01||flare35>0.):
 			var tip=shell.to_global(car.get_meta("mounts")["JetL" if side<0 else "JetR"])
-			var fire=maxf(throttle,kick*1.15)
+			var fire=maxf(throttle,smoothstep(0.,.12,flare35)*(.74+.23*absf(sin(time*89.+side))))
 			var amber=throttle<.75
 			var tint=Color("ff9223") if amber else Color("28ceff")
 			sprite(glow,tip,right*.79*fire,up*.62*fire,Color(tint,.73))
@@ -429,8 +445,8 @@ func effects(k,car,inputs,dt,pack,player,vehicles):
 	for spark in sparks:
 		var t=time-spark[0]
 		var point=spark[1]+spark[2]*t-Vector3.UP*6*t*t
-		var q=point-spark[2]*.062
-		quad(glow,point+up*.017,point-up*.017,q,q,Color(1,.73,.09,max(0.,1.-t*2.4)),Color(1,.26,.04,.04))
+		var q=point-spark[2]*(.058-.09*t)
+		quad(glow,point+up*.017,point-up*.017,q,q,Color(1.,.91-t*1.5,.54*exp(-t*14.),maxf(0.,1.-t*2.4)),Color(1,.26,.04,.04))
 	glow.surface_end()
 	jets.finish()
 

@@ -44,9 +44,9 @@ func display(k,input,dt,ride,eta):
 	var slide=absf(car[4])>.18
 	if slide&&!was_sliding:drift_start=car[10]
 	was_sliding=slide
-	var a=ride.route.heading(k[0]+16.)
-	var b=ride.route.heading(k[0]+50.+k[2]*.5)
-	turn=lerpf(turn,b-a,1.-exp(-dt*12.))
+	var a=ride.route.route_heading(k[0]+16.)
+	var b=ride.route.route_heading(k[0]+50.+k[2]*.5)
+	turn=lerpf(turn,wrapf(b-a,-PI,PI),1.-exp(-dt*12.))
 	queue_redraw()
 
 # 儀表框。圖是三倍大，畫的時候縮回來。

@@ -1175,6 +1175,9 @@ func build_hud():
 	var bars=kit.picture(b,kit.art("icon_pause"),30)
 	bars.position=Vector2(10,9);bars.size=Vector2(30,30)
 	meta.count=txt(mid-120,kit.size.y*.30,240,86,"",70,LIME,true,1)
+	meta.launch32=txt(mid-180,kit.size.y*.30+80,360,26,"",16,GOLD,false,1)
+	meta.launch32.add_theme_constant_override("outline_size",5)
+	meta.launch32.add_theme_color_override("font_outline_color",INK)
 	if coach>=0:
 		meta.coach_box=kit.glass(Rect2(mid-196,under+2,392,40))
 		meta.coach=txt(mid-186,under+4,372,34,"",17,GOLD,false,1)
@@ -1304,21 +1307,59 @@ func road_radio(car):
 	elif car[0]>=q.straight[0]-90.&&car[0]<q.straight[0]+135.:
 		words=tr2("直線，開氮氣！","Straight · hit nitro!")
 	else:
-		for turn in [q.cut,q.signature]:
+		for turn in [q.signature]:
 			var dist=turn[0]-car[0]
 			if dist>210.||dist< -turn[1]*.62:continue
 			var inside=tr2("靠右","Right") if turn[2]>0 else tr2("靠左","Left")
-			words=inside+("  "+tr2("切內線","Inside cut") if turn==q.cut else "  "+tr2("貼彎心補氮氣","Apex nitro"))
+			words=inside+"  "+tr2("貼彎心補氮氣","Apex nitro")
 			tint=GOLD
 		if words==""&&car[0]-q.sectors[z].at<180.:
 			words=tr2("第 %d 段","Sector %d")%(z+1)
+	if snap.has("fork32"):
+		var fs=snap.fork32
+		var id=int(fs.lanes[player])
+		var found=int(fs.found)
+		if fs.denied:
+			words=tr2("入口沒開，再試一次","Missed the entrance")
+			tint=CORAL
+		elif id:
+			var f=q.forks32[id-1]
+			name=l(preload("res://forks32.gd").names[int(f.type)])
+			words=tr2("碰到障礙，減速了","Obstacle hit") if fs.foul else (tr2("靠左閃","Dodge left") if f.obstacle>0 else tr2("靠右閃","Dodge right"))
+			if !fs.foul&&car[0]>f.z+f.span*.54:words=tr2("前方匯入主線","Merging ahead")
+			tint=CORAL if fs.foul else GOLD
+		elif found&&snap.tick-fs.at<52&&!p.get("passages32",{}).has("%d-%d"%[q.track,found]):
+			var f=q.forks32[found-1]
+			name=tr2("發現密道！","Secret route!")
+			words=l(preload("res://forks32.gd").names[int(f.type)])
+			tint=LIME
+			if meta.get("found32",0)!=found:
+				meta.found32=found
+				sound.play("lap",-1.)
+				if pad:pad.pulse(36)
+				var glow=meta.radio.create_tween()
+				meta.radio.pivot_offset=meta.radio.size*.5
+				glow.tween_property(meta.radio,"scale",Vector2.ONE*1.18,.14)
+				glow.tween_property(meta.radio,"scale",Vector2.ONE,.28)
+		else:
+			for f in q.forks32:
+				if f.z<car[0]||f.z-car[0]>150.:continue
+				if f.hidden&&!p.get("passages32",{}).has("%d-%d"%[q.track,f.id]):continue
+				name=tr2("右側密道","Right fork") if f.side>0 else tr2("左側密道","Left fork")
+				words=(tr2("甩尾進入","Drift in") if f.drift else tr2("加速衝進去","Power through"))+"  %d m"%ceili(f.z-car[0])
+				tint=GOLD
 	meta.radio.text=name+"   "+words if words!="" else ""
 	meta.radio.modulate=tint
 	meta.radio.visible=countdown< -1.&&meta.get("hit_left",0.)<=0.
 func render_race(dt):
 	if packet.cfg.has("black21"):black.update_race()
 	if world.ride:world.ride.names=countdown<=-.8
+	if world.ride:
+		var forks=world.course.forks
+		forks.lanes=snap.get("fork32",{}).get("lanes",[])
+		forks.current=forks.active(player)
 	world.drive(pos,player,dt,mask)
+	if packet.cfg.items&&is_instance_valid(pad):pad.items_tick(self,dt)
 	var car=pos[player]
 	watch_goal(car,dt)
 	if meta.has("radar"):update_navigation(car)
@@ -1342,6 +1383,9 @@ func render_race(dt):
 		meta.hit_left=maxf(0.,meta.hit_left-dt)
 		meta.hit.modulate.a=minf(1.,meta.hit_left*6.)
 	if meta.has("radio"):road_radio(car)
+	if packet.cfg.items&&pad&&pad.items_banner():
+		if meta.has("radio")&&!(snap.has("fork32")&&snap.fork32.found&&snap.tick-snap.fork32.at<52):meta.radio.visible=false
+		if meta.has("hit"):meta.hit.modulate.a=0.
 	if meta.has("lesson"):
 		drill.update(snap.tick,snap.cars[player])
 		meta.lesson.text="%d / %d     %s"%[drill.score,drill.bends.size(),drill.prompt(car,lang==1)]
@@ -1368,6 +1412,7 @@ func render_race(dt):
 		if world.ride.route.night||world.ride.route.forecast:sound.wet=world.ride.route.rainfall
 		sound.drive(car,mask,power,dt,countdown)
 		pass_by()
+	meta.launch32.text=tr2("看到「衝！」再按氮氣","Tap nitro just after GO") if countdown>0.&&snap.tick==0 else (tr2("完美起步！","Perfect start!") if snap.get("perfect32",false) else "")
 	meta.count.text=str(int(ceil(countdown))) if countdown>0 else (tr2("衝！","GO!") if countdown>-.8 else "")
 # 近身超車和被超過各有聲音。用前後距離變號判斷，離太遠的不算。
 var side_by=[]
@@ -1376,6 +1421,7 @@ func pass_by():
 	if side_by.size()!=pos.size():side_by=[];side_by.resize(pos.size())
 	for i in pos.size():
 		if i==player:continue
+		if world.ride&&world.course.forks.active(i)!=world.course.forks.current:continue
 		var gap=pos[i][0]-pos[player][0]
 		var before=side_by[i]
 		side_by[i]=gap

@@ -2,7 +2,9 @@
 // Renderers integrate this same heading on a fixed two-metre arc-length grid.
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v))
 const sign=Math.sign
+import {advanceFork,localBend} from './branches32.mjs'
 import {speedLimit,longDesign} from './routes31.mjs'
+import {sameRoad} from './grid32.mjs'
 export {roads} from './routes31.mjs'
 export const design=longDesign
 // Road water follows the same distance profile for every driver, including replays.
@@ -52,9 +54,9 @@ function aim(s,k,o){
   const move=plan.burst
   line=plan.line*.72+plan.apex*bend+Math.sin(phase)*.34
   if(move==='switch')line+=Math.abs(forecast)>.005&&Math.abs(next)<Math.abs(forecast)?-bend*2.7:Math.sin(phase)*1.2
-  if(move==='guard'&&s.cars.some(v=>v!==k&&k.d-v.d>0&&k.d-v.d<12))line=clamp(4.6*bend,-4.6,4.6)
+  if(move==='guard'&&s.cars.some(v=>v!==k&&sameRoad(k,v)&&k.d-v.d>0&&k.d-v.d<12))line=clamp(4.6*bend,-4.6,4.6)
   if(move==='draft'){
-   const lead=s.cars.filter(v=>v!==k&&v.d>k.d+4.2&&v.d<k.d+26&&!v.t).sort((a,b)=>a.d-b.d)[0]
+   const lead=s.cars.filter(v=>v!==k&&sameRoad(k,v)&&v.d>k.d+4.2&&v.d<k.d+26&&!v.t).sort((a,b)=>a.d-b.d)[0]
    if(lead)line=lead.x+(k.drafting>.68?(lead.x>0?-2.85:2.85):0.)
   }
   if(move==='emperor')line+=Math.sin(k.d/120)*1.1
@@ -63,10 +65,10 @@ function aim(s,k,o){
  if(miss)line+=k.i%2===0?.77:-.77
  for(const other of s.cars){
   const gap=other.d-k.d
-  if(other.i===k.i||gap<0||gap>13||Math.abs(other.x-line)>2.08)continue
+  if(other.i===k.i||!sameRoad(k,other)||gap<0||gap>13||Math.abs(other.x-line)>2.08)continue
   const options=[other.x-2.48,other.x+2.48].sort((a,b)=>Math.abs(k.x-a)-Math.abs(k.x-b))
   for(const alt of options){
-   if(Math.abs(alt)>5.45||s.cars.some(v=>v.i!==k.i&&Math.abs(k.d-v.d)<7&&Math.abs(alt-v.x)<2.15))continue
+   if(Math.abs(alt)>5.45||s.cars.some(v=>v.i!==k.i&&sameRoad(k,v)&&Math.abs(k.d-v.d)<7&&Math.abs(alt-v.x)<2.15))continue
    line=alt;break
   }
  }
@@ -84,7 +86,7 @@ function aim(s,k,o){
  const long=straight&&Math.abs(curvature(q,k.d+62))<.0036
  const exit=k.exit>0||Math.abs(curvature(q,k.d-25))>.006&&wide<.004
  const left=q.length-k.d,finish=left<225
- const pass=s.cars.some(x=>x!==k&&x.d>=k.d-3&&x.d<=k.d+14&&!x.t)
+ const pass=s.cars.some(x=>x!==k&&sameRoad(k,x)&&x.d>=k.d-3&&x.d<=k.d+14&&!x.t)
  let fire=false
  switch(plan.burst){
   case 'launch':fire=k.d<64||long;break
@@ -115,7 +117,7 @@ export function pilot(s,k,o){
  const grip=(.84+.002*o.stats[3])*(1-.09*wetness(s.cfg,k.d))
  const pull=clamp(r*k.v*k.v*.23/grip,-9.6,9.6)
  let lane=(k.i%2?2.2:-2.2)+clamp(175*r,-1.65,1.65)
- const ahead=s.cars.find(v=>v!==k&&!v.t&&v.d>=k.d&&v.d-k.d<17&&Math.abs(v.x-lane)<2.35)
+ const ahead=s.cars.find(v=>v!==k&&sameRoad(k,v)&&!v.t&&v.d>=k.d&&v.d-k.d<17&&Math.abs(v.x-lane)<2.35)
  if(ahead)lane=clamp(ahead.x+(ahead.x>0?-2.75:2.75),-4.4,4.4)
  u.steer=clamp((lane-k.x)*.32-.056*k.side+pull/(14*(1-.23*Math.abs(k.slip))),-1,1)
  u.drift=Math.abs(r)>.0023&&k.v>24&&(!u.err||k.v>74)
@@ -134,7 +136,9 @@ function transmission(k){
  k.rpm=clamp(k.rpm+(rpm-k.rpm)*.56,.19,1)
 }
 export function integrate(s,k,o,input,ai){
- const q=s.cfg,st=o.stats,curve=curvature(q,k.d),turn=clamp(input.steer||0,-1,1)
+ const q=s.cfg,st=o.stats,fork=k.branch32?q.forks32[k.branch32-1]:null
+ const bendAt=d=>fork?localBend(fork,d):curvature(q,d)
+ const curve=bendAt(k.d),turn=clamp(input.steer||0,-1,1)
  // The rain specialty only applies to legacy rain missions. All drivers face
  // the same grip loss at the same metre in a selected weather front.
  const loss=q.front?q.front.loss*exposure(q,k.d):o.style==='rain'?0:.09*wetness(q,k.d)
@@ -161,12 +165,12 @@ export function integrate(s,k,o,input,ai){
  const slide=Math.abs(k.slip)
  // Auto corner-brake assist (default on for humans unless disabled in settings): gently feathers brake right before sharp bends
  // to prevent heavy tyre scrub and understeer, without granting the full manual pre-brake exit surge.
- const aheadBend=Math.max(Math.abs(curvature(q,k.d+20)),Math.abs(curvature(q,k.d+34)))
+ const aheadBend=Math.max(Math.abs(bendAt(k.d+20)),Math.abs(bendAt(k.d+34)),Math.abs(bendAt(k.d+clamp(k.v*.92,40,88))))
  let autoBrake=0
  if(!ai&&o.cornerAssist!==false&&!input.brake&&!keeping&&!initiate&&k.lock===0&&k.v>36){
   const aheadLoad=aheadBend*k.v*k.v
   if(aheadBend>.0046&&aheadLoad>15.0*grip&&Math.abs(curve)<aheadBend*.92){
-   autoBrake=clamp((aheadLoad-15.0*grip)*.025,.14,.40)
+   autoBrake=clamp((aheadLoad-15.0*grip)*.025,.14,aheadBend>.013?.86:.40)
    k.assistPrep=Math.min(.78,(k.assistPrep||0)+.20)
    k.scrub=Math.max(0,(k.scrub||0)-.16)
   }
@@ -188,12 +192,12 @@ export function integrate(s,k,o,input,ai){
   }else if((k.scrub||0)>0)k.scrub=Math.max(0,k.scrub-.06)
  }else if((k.scrub||0)>0)k.scrub=Math.max(0,k.scrub-.12)
  // Pre-corner braking keeps tyres cool and sets up a stronger corner exit when getting back on power.
- const cornerNear=Math.max(Math.abs(curve),Math.abs(curvature(q,k.d+28)))
+ const cornerNear=Math.max(Math.abs(curve),Math.abs(bendAt(k.d+28)))
  if(input.brake&&!keeping&&k.v>18&&cornerNear>.0018){
   k.preBrake=Math.min(1,(k.preBrake||0)+.28)
   k.scrub=0
   steerGrip*=1.12
- }else if(!input.brake&&!autoBrake&&!keeping&&(k.preBrake||0)>.18&&k.lock===0&&Math.abs(k.x)<6.1&&(Math.abs(curve)<.0055||Math.abs(curve)<=Math.abs(curvature(q,k.d-12))+.0004)){
+ }else if(!input.brake&&!autoBrake&&!keeping&&(k.preBrake||0)>.18&&k.lock===0&&Math.abs(k.x)<6.1&&(Math.abs(curve)<.0055||Math.abs(curve)<=Math.abs(bendAt(k.d-12))+.0004)){
   k.exit=Math.max(k.exit,14+Math.round(12*k.preBrake))
   k.preBrake=0
  }else if(!input.brake&&!autoBrake&&(k.preBrake||0)>0){
@@ -227,7 +231,7 @@ export function integrate(s,k,o,input,ai){
  let draft=0
  for(const r of s.cars){
   const gap=r.d-k.d
-  if(r.i!==k.i&&gap>4.35&&gap<23&&Math.abs(k.x-r.x)<1.45&&!r.t&&k.v>23)draft=1
+  if(r.i!==k.i&&sameRoad(k,r)&&gap>4.35&&gap<23&&Math.abs(k.x-r.x)<1.45&&!r.t&&k.v>23)draft=1
  }
  k.drafting=clamp(k.drafting+(draft?.12:-.15),0,1)
  const boost=input.nitro&&k.n>=1.45&&!input.brake&&k.lock===0
@@ -251,12 +255,13 @@ export function integrate(s,k,o,input,ai){
  const tuned=o.paceBase?clamp((o.pacePI-750)/330,0,1):edge
  const throttle=(6.3+(o.pacePI??o.pi)*.005+st[1]*.052)*(1+.3*tuned)*(1+.44*(1-fast))*(ai&&!q.specRace&&!o.paceBase?.89:1)
  const releasePush=sport&&k.exit>0&&boost?4.5:0
- const push=throttle*(k.shift>0?.46:1)*(1-(k.scrub||0)*.28)+k.gas*14+2.8*k.drafting+releasePush
+ const launchPush=k.perfect32&&s.tick<=22?8:0
+ const push=throttle*(k.shift>0?.46:1)*(1-(k.scrub||0)*.28)+k.gas*14+2.8*k.drafting+releasePush+launchPush
  const dv=input.brake?-Math.min(k.v,1.38+.0025*st[3]):(autoBrake>0?-Math.min(k.v,autoBrake*(1.25+.002*st[3])):clamp(top-k.v,-1.36,push*.05)-scrubLoss)
  const limit=speedLimit(q,k.d)
  k.v=clamp(k.v+dv,0,Math.min(125,limit))
  k.impact*=.67
- if(Math.abs(k.x)>(k.edge??6.42)){
+ if(!fork&&Math.abs(k.x)>(k.edge??6.42)){
   const signWall=sign(k.x)
   k.x=signWall*6.14;k.side=-signWall*Math.max(1.25,Math.abs(k.side)*.32)
   if(!k.shield&&!k.lock){
@@ -265,19 +270,15 @@ export function integrate(s,k,o,input,ai){
   k.exit=0;k.slideFor=0;k.charge=0;k.slip*=.28
  }
  transmission(k)
- // The tight line saves road distance through the inside of the linked
- // bend. The late apex trades guardrail clearance for a clean exit boost.
- let line=1
- if(q.cut){
-  const [z,n,side]=q.cut
-  if(k.d>=z&&k.d<z+n&&k.x*side>2.85&&!k.lock)line+=.038
+ // The late apex rewards a precise line, but never skips distance.
+ if(q.signature&&!fork){
   const [entry,span,inside]=q.signature
   if(k.d<entry+span*.55&&k.d+k.v*.05>=entry+span*.55&&k.x*inside>3.1&&!k.lock){
    k.thrust=Math.max(k.thrust,32);k.n=Math.min(100,k.n+28)
   }
  }
- const advance=Math.min(limit*.05,line*k.v*.05*Math.max(.87,Math.cos(k.travel))*(1-(sport?.032:.047)*slide*slide)*(1+clamp(curve*k.x,-.04,.04)))
- k.d+=advance
+ const advance=Math.min(limit*.05,k.v*.05*Math.max(.87,Math.cos(k.travel))*(1-(sport?.032:.047)*slide*slide)*(1+clamp(curve*(k.x-(fork?fork.side*4.55:0)),-.04,.04)))
+ k.d=q.forks32?.length?advanceFork(s,k,advance,input):k.d+advance
  if(k.d>=q.length)k.t=(s.tick-(k.d-q.length)/Math.max(.01,advance))*.05
 }
 export function extraFrame(k){

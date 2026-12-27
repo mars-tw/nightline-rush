@@ -99,6 +99,19 @@ export function refresh(p,c){
    delete p.season.cup
   }
  }
+ // Each layout revision owns a separate leaderboard. Keep the pre-31
+ // snapshot intact, including when an old backup skips the last release.
+ if(!p.legacy32){
+  const a=p.legacy32={bests:p.bests||{},trackBests:p.trackBests||{},tour:{}}
+  p.bests={};p.trackBests={}
+  for(const [id,r] of Object.entries(p.tour)){
+   a.tour[id]={fastest:r.fastest||0,score:r.score||0,tries:r.tries||0}
+   r.fastest=r.score=r.tries=0
+  }
+  if(p.season.cup){a.cup=p.season.cup;a.season=p.season.id;delete p.season.cup}
+  if(p.campaign21?.bests){a.black=p.campaign21.bests;p.campaign21.bests={}}
+ }
+ p.passages32??={}
  p.trackBests??={}
  // Preserve everything existing players already owned or used (wraps, decals, cars).
  if(!Array.isArray(p.wraps)){
@@ -141,6 +154,8 @@ export function restore(text){
  ok(Array.isArray(p.wallet)&&p.wallet.length===4&&p.wallet.every(v=>whole(v,1e6))&&Array.isArray(p.pity)&&p.pity.length===6&&p.pity.every(v=>whole(v,100)))
  ok(Array.isArray(p.parts)&&p.parts.length<20000&&p.parts.every(z=>plain(z)&&whole(z.id)&&whole(z.t,5)&&whole(z.slot,8)&&whole(z.level,10)&&z.level>0&&(z.locked===undefined||typeof z.locked==='boolean')&&Array.isArray(z.mods)&&z.mods.length<=3&&z.mods.every(m=>Array.isArray(m)&&whole(m[0],6)&&whole(m[1],10)))&&new Set(p.parts.map(z=>z.id)).size===p.parts.length&&p.parts.every(z=>z.id<=p.serial))
  ok([p.wins,p.bests,p.equip,p.paint,p.ads,p.daily,p.weekly,p.season].every(plain)&&Object.entries(p.wins).every(([id,n])=>Object.hasOwn(byId,id)&&whole(n)))
+ if(p.legacy32!==undefined)ok(plain(p.legacy32)&&plain(p.legacy32.bests)&&plain(p.legacy32.tour)&&plain(p.legacy32.trackBests))
+ if(p.passages32!==undefined)ok(plain(p.passages32)&&Object.entries(p.passages32).every(([id,n])=>/^(?:[0-9]|1[0-7])-[12]$/.test(id)&&n===1))
  if(p.legacy31!==undefined)ok(plain(p.legacy31)&&plain(p.legacy31.bests)&&plain(p.legacy31.tour))
  if(p.trackBests!==undefined)ok(plain(p.trackBests)&&Object.values(p.trackBests).every(plain))
  if(p.intro31!==undefined)ok(whole(p.intro31,4))
@@ -482,6 +497,10 @@ export function finish(p,m,res,c,players=1,ranked=false,r=rand,boosted=false){
  if(res.place<=3)w.top++
  if(p.offline&&res.hits<=2)d.clean=(d.clean||0)+1
  if(players>=2){d.online++;if(ranked)p.rating=Math.max(0,p.rating+Math.round(24*((players+1)/2-res.humanPlace)/(players-1)))}
+ // Only server-replayed, complete legs can be entered in the logbook.
+ if(res.passages)for(const n of res.passages){
+  if(C.roads.routes[res.track]?.cuts?.[n-1]) (p.passages32??={})[res.track+'-'+n]=1
+ }
  p.bests[id]=Math.min(p.bests[id]||1e6,res.time)
  if(k==='open'&&Number.isInteger(res.track)){
   const best=p.trackBests[id]??={}

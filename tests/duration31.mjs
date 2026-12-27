@@ -1,108 +1,121 @@
-// Distribution gate, run from repo root. No user saves, sockets or wall clock.
+// SPDX-License-Identifier: AGPL-3.0-only
+// Build gate. One legal stock S run per unique road, including any streamed
+// captures. NL_DURATION_RECEIPT reuses the same evidence, never a stale build.
 import assert from 'node:assert/strict'
 import {createHash} from 'node:crypto'
-import {readFileSync,writeFileSync} from 'node:fs'
+import {readFileSync,writeFileSync,existsSync} from 'node:fs'
+import {pathToFileURL} from 'node:url'
 import {makeRace,step,decode,result} from '../server/race.mjs'
-import {C,byId,setup} from '../server/domain.mjs'
-import {course,pace,speedLimit} from '../server/routes31.mjs'
-import {topProfile,topSpec,starterSpec,driveMask} from './driver31.mjs'
-import {act21,init21} from '../server/black21.mjs'
-const files=['app/data/catalog.json','server/arcade.mjs','server/routes31.mjs','server/race.mjs','server/domain.mjs','server/service.mjs','server/black21-drive.mjs','server/black21.mjs','ios/engine.mjs','tests/driver31.mjs','tests/duration31.mjs']
+import {C,byId} from '../server/domain.mjs'
+import {course,speedLimit} from '../server/routes31.mjs'
+import {stockSpec,driveMask} from './driver31.mjs'
+
+const files=['app/data/catalog.json','server/arcade.mjs','server/routes31.mjs','server/race.mjs',
+ 'server/domain.mjs','server/black21-drive.mjs','server/grid32.mjs','server/items32.mjs',
+ 'server/branches32.mjs','tests/driver31.mjs','tests/duration31.mjs']
 const hash=createHash('sha256')
-for(const path of files)hash.update(path).update(readFileSync(path,'utf8').replaceAll('\r',''))
-const source=hash.digest('hex'),driver=topSpec(),trace=[]
-assert.equal(C.cars[driver.id].tier,4)
-assert.equal(driver.pi,1080)
-const old=C.missions.filter(m=>m.id!=='play6')
-assert.equal(old.length,517)
-assert.equal(new Set(old.map(m=>m.id)).size,517)
-assert.deepEqual(old.filter(m=>m.goal==='choice').map(m=>m.id),['ex10'])
-assert.equal(C.places.length,18)
-assert.equal(byId.play6.length,3250)
-const short=old.filter(m=>m.story31)
-const long=old.filter(m=>!m.story31&&m.goal!=='choice')
-assert.equal(short.length,171)
-assert.ok(short.every(m=>['main','apex'].includes(m.kind)))
-assert.equal(long.length,345)
-const lower=pace.reduce((a,v)=>a+122/(v*5),0)-.25 // lose a full tick per boundary, conservatively
-assert.ok(lower>=120)
-for(let i=0;i<C.places.length;i++){
- const r=course(i)
- assert.equal(r.length,C.roads.lengths[i])
- assert.ok(r.length>=8000&&r.length<=13000&&r.sectors.length>=4&&r.straight[1]>450)
- assert.equal(r.bends.length, C.roads.layouts[i].length)
- assert.equal(r.bends.at(-1)[0]+r.bends.at(-1)[1],r.length)
- assert.ok(r.signature[0]<r.length&&r.cut[0]>0)
+for(const path of files){
+ const url=new URL('../'+path,import.meta.url)
+ if(existsSync(url))hash.update(path).update(readFileSync(url,'utf8').replaceAll('\r',''))
 }
-function run(m,track,spec=driver,id=m.id){
- const s=makeRace(m,[{...spec,nextBoost:true}],C.npc,track)
- const k=s.cars[0],q=s.cfg
- if(m.story31)assert.ok(q.story31&&q.length===m.length)
- else{
-  assert.equal(q.length,course(track).length,id+' length')
-  assert.ok(q.sectors&&q.straight&&q.signature&&q.cut)
- }
- if(q.challenge){
-  const test=q.challenge,marks=test.marks
-  assert.ok(marks.every(([z,b],i)=>z>0&&(!i||z>marks[i-1][0])&&z<q.length&&(test.goal!=='zone'||b>z&&b<q.length)))
-  assert.ok(test.target>0&&test.target<=(test.goal==='zone'?marks.reduce((n,[a,b])=>n+b-a,0):marks.length))
- }
- const gaps=[]
- while(!k.t&&s.tick<4800){
-  // Deliberately stronger than a legal run: infinite charge, real steering,
-  // drift, slipstream, launch, item effects, fixed cars and contact code.
-  if(!m.story31)k.n=100
-  const u=decode(driveMask(s,!m.story31))
-  if(!m.story31)u.nitro=true
-  const d=k.d
-  step(s,[u])
-  if(k.d-d>speedLimit(q,d)/20+1e-7)throw Error(id+' progress bound')
-  if(s.tick%20===0)gaps.push(Math.min(...s.cars.slice(1).map(v=>Math.abs(v.d-k.d))))
- }
- const r=result(s,0)
- const survival=q.black21?.mode==='survive'
- assert.ok(!r.dnf&&k.t&&(survival?r.time===150:k.d>=q.length)&&r.time>=(m.story31?40:120)&&r.time<=(m.story31?60:240),id+' '+JSON.stringify(r))
- trace.push({id,track,length:q.length,seconds:r.time,drift:r.drift,boost:r.boost,short:!!m.story31,
-  gap30:Math.round(gaps.at(-30)??0),bestGapLast30:Math.round(Math.min(...gaps.slice(-30)))})
-}
-const reuse=process.env.NL_DURATION_RECEIPT
-if(reuse){
- const report=JSON.parse(readFileSync(reuse,'utf8'))
- assert.equal(report.source,source,'rebuild duration proof after source changes')
- assert.equal(report.passed,true)
- trace.push(...report.runs)
-}else{
- // The optional story including its four introductory stages is a
- // separate 40–60s S-car check. ex10 is a choice with no launch action.
- for(const m of short)run(m,m.ch,starterSpec())
- for(const m of long)run(m,m.ch)
- for(const m of old.filter(v=>v.kind==='open'))for(let t=0;t<18;t++)if(t!==m.ch)run(m,t,driver,m.id+'@'+t)
- const p=topProfile(),now=1798243200000,d=init21(p,now)
- for(let i=0;i<80;i++){d.stars[i]=3;d.choice[Math.floor(i/10)]=1}
- for(let i=0;i<80;i++)for(const elite of [false,true]){
-  if(elite&&![3,7,9].includes(i%10))continue
-  for(let stage=0;stage<([19,79].includes(i)?3:1);stage++){
-   d.series[(elite?'e':'n')+i]=stage
-   const b=act21(p,{type:'start',index:i,elite,loan:false,first:driver.id,second:'c04'}, {},now,'check',setup)
-   run(byId.play0,b.track,b.spec,'bp'+i+(elite?'e':'n')+'-'+stage)
+const source=hash.digest('hex'),stock=stockSpec()
+const limits={60:[55,75],120:[105,135],180:[160,200]}
+const stockMatches=spec=>spec.id===stock.id&&spec.pi===stock.pi&&spec.stats.every((v,i)=>v===stock.stats[i])
+
+function validateCatalog(){
+ assert.equal(C.places.length,18)
+ assert.equal(C.tiers[C.cars[stock.id].tier],'S')
+ assert.equal(C.missions.length,518)
+ assert.equal(new Set(C.missions.map(m=>m.id)).size,C.missions.length)
+ assert.equal(byId.play6.length,3250)
+ const stories=C.missions.filter(m=>m.story31)
+ assert.equal(stories.length,171)
+ for(const m of C.missions){
+  if(m.goal==='choice'||m.id==='play6')continue
+  const r=course(m.ch)
+  if(m.story31){
+   assert.ok(['main','apex'].includes(m.kind)&&m.length>=3000&&m.length<=3450,m.id)
+   assert.ok(m.seconds>=40&&m.seconds<=60&&m.length/speedLimit(m,0)>=40,m.id)
+   assert.ok(m.length<r.length,m.id)
+  }else{
+   assert.equal(m.length,r.length,m.id)
+   assert.equal(m.seconds,r.seconds,m.id)
+  }
+  if(m.challenge){
+   const {marks,target,goal}=m.challenge
+   assert.ok(marks.every(([a,b],i)=>a>0&&(!i||a>marks[i-1][0])&&a<m.length&&(goal!=='zone'||b>a&&b<m.length)),m.id)
+   assert.ok(target>0&&target<=(goal==='zone'?marks.reduce((n,[a,b])=>n+b-a,0):marks.length),m.id)
   }
  }
+ const routes=C.roads.routes
+ assert.deepEqual([60,120,180].map(t=>routes.filter(r=>r.seconds===t).length),[12,4,2])
+ assert.equal(routes.filter(r=>r.kind==='speed').length,3)
+ assert.ok(routes.filter(r=>r.kind==='extreme').length>=2)
+ for(const [i,r] of routes.entries()){
+  const data=course(i)
+  assert.equal(r.length,C.roads.lengths[i]);assert.equal(r.length,data.length)
+  assert.deepEqual(r.cuts,data.cuts);assert.deepEqual(r.grade,data.grade)
+  assert.deepEqual(C.roads.layouts[i],data.rows)
+  assert.ok(r.sectors.length===5&&r.cuts.length>=1&&r.signature[0]<r.length)
+  assert.ok(r.kind==='speed'||r.straight[1]<=r.length*.25)
+ }
+ return stories.length
 }
-assert.equal(trace.length,516+6*17+112)
-assert.equal(new Set(trace.map(v=>v.id)).size,trace.length)
-for(const m of [...long,...short]){
- const row=trace.find(v=>v.id===m.id)
- assert.ok(row&&row.track===m.ch&&row.length===m.length&&row.short===!!m.story31)
+function verifyRun(run){
+ const {track,length,target,seconds}=run,road=course(track)
+ assert.equal(run.source,source,'rebuild duration proof after source changes')
+ assert.ok(Number.isInteger(track)&&road)
+ assert.equal(run.car,stock.id);assert.equal(run.pi,stock.pi)
+ assert.equal(length,road.length);assert.equal(target,road.seconds)
+ assert.ok(run.id==='play0'||run.id==='play3')
+ const [min,max]=limits[target]
+ assert.ok(Number.isFinite(seconds)&&seconds>=min&&seconds<=max,'track '+track+' ran '+seconds+' s, expected '+min+'–'+max+' s')
 }
-const story=trace.filter(v=>v.short).map(v=>v.seconds)
-assert.ok(story.length===171&&story.every(t=>t>=40&&t<=60))
-const timed=trace.filter(v=>!v.short)
-assert.equal(timed.length,559)
-const times=timed.map(r=>r.seconds)
-assert.ok(times.every(t=>Number.isFinite(t)&&t>=120&&t<=240))
-const summary={source,passed:true,car:driver.id,pi:driver.pi,ceilingSeconds:240,minByDistance:+lower.toFixed(3),
- calendar:old.length,storyCount:short.length,storyMin:Math.min(...story),storyMax:Math.max(...story),choiceExcluded:'ex10',fullCalendar:long.length,freeVariants:102,black:112,
- completed:timed.length,min:Math.min(...times),max:Math.max(...times),
- within100mLast30:timed.filter(r=>r.bestGapLast30<=100).length,within160mLast30:timed.filter(r=>r.bestGapLast30<=160).length}
-if(process.argv[2])writeFileSync(process.argv[2],JSON.stringify({...summary,runs:trace},null,1)+'\n')
-console.log(JSON.stringify(summary))
+// Call at the finish, on the very state that supplied the screenshots.
+export function checkDuration(s){
+ const q=s.cfg,r=result(s,0)
+ assert.ok(!r.dnf&&s.cars[0].t&&s.cars[0].d>=q.length)
+ assert.ok(stockMatches(s.grid[0]),'stock S only')
+ const run={source,id:q.items?'play3':'play0',track:q.track,length:q.length,target:q.seconds,
+  seconds:r.time,car:r.car,pi:s.grid[0].pi,hits:r.hits,drift:r.drift,boost:r.boost}
+ verifyRun(run)
+ return run
+}
+export function durationReport(runs){
+ const storyCount=validateCatalog()
+ assert.equal(runs.length,18)
+ assert.equal(new Set(runs.map(r=>r.track)).size,18)
+ for(const run of runs)verifyRun(run)
+ const classes=[60,120,180].map(target=>{
+  const times=runs.filter(r=>r.target===target).map(r=>r.seconds)
+  return {target,count:times.length,min:Math.min(...times),max:Math.max(...times)}
+ })
+ return {source,passed:true,car:stock.id,pi:stock.pi,completed:runs.length,classes,
+  storyCatalogChecked:storyCount,runs:[...runs].sort((a,b)=>a.track-b.track)}
+}
+function measure(track){
+ const s=makeRace(byId.play0,[stockSpec()],C.npc,track)
+ while(!s.cars[0].t&&s.tick<s.cfg.timeLimit*20)step(s,[decode(driveMask(s,true))])
+ return checkDuration(s)
+}
+if(process.argv[1]&&pathToFileURL(process.argv[1]).href===import.meta.url){
+ if(process.argv[2]==='--check'){
+  const storyCatalogChecked=validateCatalog()
+  console.log(JSON.stringify({source,storyCatalogChecked,courses:C.roads.routes.length,mode:'catalog only, no timed runs'}))
+  process.exit(0)
+ }
+ const reuse=process.env.NL_DURATION_RECEIPT
+ let report
+ if(reuse){
+  const saved=JSON.parse(readFileSync(reuse,'utf8'))
+  assert.equal(saved.source,source,'rebuild duration proof after source changes')
+  assert.equal(saved.passed,true)
+  report=durationReport(saved.runs)
+ }else{
+  validateCatalog()
+  report=durationReport(C.places.map((_,i)=>measure(i)))
+ }
+ if(process.argv[2])writeFileSync(process.argv[2],JSON.stringify(report,null,2)+'\n')
+ const {runs,...summary}=report
+ console.log(JSON.stringify(summary))
+}

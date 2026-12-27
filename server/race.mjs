@@ -1,6 +1,9 @@
+import {buildForks,forkPilot,forkFrame} from './branches32.mjs'
 import {course,speedLimit} from './routes31.mjs'
+import {stockRoad,itemControl,collectItems,itemFrame} from './items32.mjs'
 import {setupArena,initArena,behavior,bpStep} from './black21-drive.mjs'
-import {design,dynamics,integrate,pilot,extraFrame} from './arcade.mjs'
+import {design,dynamics,integrate,pilot,extraFrame,curvature,wetness} from './arcade.mjs'
+import {formGrid,launch,traffic,sameRoad} from './grid32.mjs'
 import fleet from '../app/data/catalog.json' with {type:'json'}
 // Fixed 20 Hz. Coordinates are distance down a ribbon and signed lane offset in metres.
 const clamp=(n,l,h)=>Math.min(h,Math.max(l,n))
@@ -10,7 +13,7 @@ export function rules(m,track=m.ch){
  const road=course(track)
  const length=m.id==='play6'?m.length:m.kind==='open'&&m.oldLength?road.length:m.length
  const storm=[[76,169,264,258],[0,117,426,206],[354,212,400,312]][track-15]
- return {length,track,...(m.story31?{story31:true}:{}),timeLimit:m.timeLimit??240,...(length>=8000?{sectors:road.sectors}:{}),...(storm?{storm,handling:20}:{}),...(m.id==='play5'?{specRace:true}:{}),seed:track>=9&&!m.challenge?[3702,7408,9690,12402,13807,14422,15043,16024,17093][track-9]:seed,wet:!!m.rain||track===10||track===13||!!storm,...(m.challenge?{challenge:m.challenge}:{}),items:m.id==='play3',a:30+track*2,b:8+(seed%6),f:89+(seed%23),g:39+(track%4)*4,phase:seed%12}
+ return {length,track,...(m.story31?{story31:true}:{}),timeLimit:m.timeLimit??240,...(length===road.length&&!m.story31?{sectors:road.sectors,seconds:road.seconds}:{}),...(storm?{storm,handling:20}:{}),...(m.id==='play5'?{specRace:true}:{}),seed:track>=9&&!m.challenge?[3702,7408,9690,12402,13807,14422,15043,16024,17093][track-9]:seed,wet:!!m.rain||track===10||track===13||!!storm,...(m.challenge?{challenge:m.challenge}:{}),items:m.id==='play3',a:30+track*2,b:8+(seed%6),f:89+(seed%23),g:39+(track%4)*4,phase:seed%12}
 }
 export function bend(q,d){
  return -q.a/Math.pow(q.f,2)*Math.sin(d/q.f+q.phase)-q.b/Math.pow(q.g,2)*Math.sin(d/q.g)
@@ -141,9 +144,11 @@ export function makeRace(m,humans,npcs,track){
   Object.assign(k,grid[k.i].dimensions)
   k.edge=Math.min(6.42,7.43-1.035*k.half)
  }
+ if(cfg.items)stockRoad(cfg)
  if(cfg.challenge)for(const k of cars)Object.assign(k,{score:0,checkpoint:0,lastCheck:0,feedback:0})
  const race={cfg,grid,cars,tick:0}
  if(humans[0].bp)initArena(race,humans[0].bp)
+ if(motion===3&&humans.length===1){formGrid(race);cfg.forks32=buildForks(cfg)}
  return race
 }
 function bot(s,k,o){
@@ -179,12 +184,20 @@ export function scoreStep(test,k,oldD,oldX,oldV,oldDrift){
 export function step(s,inputs=[]){
  const {cfg:q,cars,grid}=s;s.tick++
  if(s.m?.switch){bpStep(s);return}
- if(q.series)for(const k of cars){k.oldD=k.d;k.oldX=k.x;k.bump=(k.bump||0)*.75}
+ if(q.series||s.solo32)for(const k of cars){k.oldD=k.d;k.oldX=k.x;k.bump=(k.bump||0)*.75}
  for(const k of cars){
   if(k.t)continue
   const o=grid[k.i],ai=!o.h||inputs[k.i]?.auto
   let u=ai?(q.arcade?pilot(s,k,o):bot(s,k,o)):inputs[k.i]||{}
-  if(s.m)u=behavior(s,k,u)
+  if(s.m&&sameRoad(k,cars[0]))u=behavior(s,k,u)
+  if(s.solo32){
+   if(!ai)launch(s,k,u)
+   else {
+    const grip=(.84+.002*o.stats[3])*(1-.09*wetness(q,k.d))
+    u=traffic(s,k,u,curvature(q,k.d+.13*k.v),grip)
+    if(s.tick>100&&q.forks32.length)u=forkPilot(s,k,u)
+   }
+  }
   const turn=clamp(Number(u.steer)||0,-1,1),st=o.stats
   const curve=bend(q,k.d), slide=u.drift&&k.v>12
   if(!q.arcade)k.slip=slide?turn:0
@@ -197,19 +210,7 @@ export function step(s,inputs=[]){
    if(leg===3){k.n=Math.min(100,k.n+18);k.thrust=Math.max(k.thrust,21)}
    if(!leg)k.n=Math.min(100,k.n+50)
   }
-  if(q.items&&Math.floor((k.d+30)/320)>k.pick){
-   k.pick++;if(!k.item)k.item=1+(q.seed+k.pick*7+k.i*3)%5
-  }
-  if(u.use&&k.item){
-   switch(k.item){
-    case 1:k.thrust=36;break
-    case 2:k.shield=70;break
-    case 3:{const rival=cars.filter(v=>v.d>k.d&&!v.t).sort((a,b)=>a.d-b.d)[0];if(rival&&!rival.shield)rival.slow=23;break}
-    case 4:k.n=100;break
-    case 5:k.shield=45;k.thrust=16
-   }
-   k.item=0
-  }
+  if(q.items)itemControl(s,k,u,ai)
   if(k.slow>0)k.slow--
   if(k.shield>0)k.shield--
   if(k.thrust>0)k.thrust--
@@ -249,12 +250,14 @@ export function step(s,inputs=[]){
   k.d+=k.v/20
   if(k.d>=q.length)k.t=(s.tick-(k.d-q.length)/Math.max(.01,k.v/20))/20
  }
+ // Do not let a position correction push a driver around a fork wall.
+ if(q.items)collectItems(s)
  // A timeout is not a finish. Never award a win/record for standing still.
  if(s.tick>=q.timeLimit*20)for(const k of cars)if(!k.t){k.t=q.timeLimit;k.dnf=true}
- if(q.series){s.touching??=new Set();resolveContacts(cars,s.touching);if(s.m)bpStep(s);return}
+ if(q.series||s.solo32){s.touching??=new Set();resolveContacts(cars,s.touching,s.solo32&&s.tick<=80);if(s.m)bpStep(s);return}
  for(let i=0;i<cars.length;i++)for(const b of cars.slice(i+1)){
   const a=cars[i]
-  if(a.t||b.t||Math.abs(a.d-b.d)>=4.35||Math.abs(a.x-b.x)>=1.95)continue
+  if(a.t||b.t||!sameRoad(a,b)||Math.abs(a.d-b.d)>=4.35||Math.abs(a.x-b.x)>=1.95)continue
   const sign=a.x>b.x?1:-1
   if(q.arcade){
    const separation=Math.min(.65,(1.96-Math.abs(a.x-b.x))*.52)
@@ -276,10 +279,14 @@ export function result(s,i){
  const leadTime=leader?.t?+leader.t.toFixed(3):myTime
  const gap=leader===k?0:+Math.max(0,myTime-leadTime).toFixed(3)
  const guest=list.findIndex(car=>s.grid[car.i].guest!==undefined)
- return {...(k.dnf?{dnf:true}:{}),...(s.m?{bp:{...s.m}}:{}),place:list.indexOf(k)+1,humanPlace:list.filter(c=>s.grid[c.i].h).indexOf(k)+1,time:myTime,winnerTime:leadTime,gap,drift:Math.floor(k.drift),hits:k.hits,boost:k.boost,track:s.cfg.track,car:s.grid[i].id,...(guest>=0?{guestPlace:guest+1}:{}),...(s.cfg.challenge?{score:Math.floor(k.score)}:{})}
+ return {...(k.passages?{passages:[...k.passages]}:{}),...(k.dnf?{dnf:true}:{}),...(s.m?{bp:{...s.m}}:{}),place:list.indexOf(k)+1,humanPlace:list.filter(c=>s.grid[c.i].h).indexOf(k)+1,time:myTime,winnerTime:leadTime,gap,drift:Math.floor(k.drift),hits:k.hits,boost:k.boost,track:s.cfg.track,car:s.grid[i].id,...(guest>=0?{guestPlace:guest+1}:{}),...(s.cfg.challenge?{score:Math.floor(k.score)}:{})}
 }
 export function frame(s){
- return {type:'state',tick:s.tick,...(s.m?{black21:{...s.m,out:s.m.out.slice()}}:{}),order:order(s).map(k=>k.i),cars:s.cars.map(k=>[k.d,k.x,k.v,k.side,k.slip,k.n,k.item,k.shield,k.thrust,k.slow,k.drift,k.hits,k.boost,k.t,...(s.cfg.arcade?extraFrame(k):[]),...(s.cfg.challenge?[Math.floor(k.score),k.checkpoint,k.lastCheck,k.feedback]:[]),...(s.cfg.series?[k.bump||0]:[])].map(x=>Math.round(x*100)/100))}
+ return {type:'state',tick:s.tick,...(s.m?{black21:{...s.m,out:s.m.out.slice()}}:{}),order:order(s).map(k=>k.i),
+  ...(s.cfg.items?{items32:itemFrame(s)}:{}),
+  ...(s.cfg.forks32?.length?{fork32:forkFrame(s)}:{}),
+  ...(s.tick<=30&&s.cars[0].perfect32?{perfect32:true}:{}),
+  cars:s.cars.map(k=>[k.d,k.x,k.v,k.side,k.slip,k.n,k.item,k.shield,k.thrust,k.slow,k.drift,k.hits,k.boost,k.t,...(s.cfg.arcade?extraFrame(k):[]),...(s.cfg.challenge?[Math.floor(k.score),k.checkpoint,k.lastCheck,k.feedback]:[]),...(s.cfg.series?[k.bump||0]:[])].map(x=>Math.round(x*100)/100))}
 }
 export function decode(input){const mask=Number.isInteger(input)?input:0
  return {steer:((mask&1?-1:0)+(mask&2?1:0))*(1-((mask>>6)&3)*.25),brake:!!(mask&4),drift:!!(mask&8),nitro:!!(mask&16),use:!!(mask&32)}}
@@ -298,10 +305,10 @@ export function replay(state,run,idx=0){
 
 // Swept lane-space hulls over one fixed tick. Only versioned grids use this response.
 // Impact codes: +1 pushed in the rear, -1 hit the car ahead, +/-2 side contact.
-function resolveContacts(cars,touching){
+function resolveContacts(cars,touching,soft){
  for(let i=0;i<cars.length;i++)for(let j=i+1;j<cars.length;j++){
   const a=cars[i],b=cars[j]
-  if(a.t||b.t)continue
+  if(a.t||b.t||!sameRoad(a,b)){touching.delete(i*8+j);continue}
   const z0=a.oldD-b.oldD,x0=a.oldX-b.oldX,z=a.d-b.d,x=a.x-b.x
   const length=a.half?(z0>=0?a.tail+b.nose:b.tail+a.nose):4.36
   const width=(a.half?1.014*(a.half+b.half):1.96)+Math.min(.33,.33*Math.abs(a.angle-b.angle))
@@ -319,8 +326,8 @@ function resolveContacts(cars,touching){
   const side=x0<0?-1:x0>0?1:x<0?-1:1
   // Wall clearance is finite. Give blocked displacement to the other car.
   const separate=(left,right,overlap)=>{
-   const room=(right.edge??6.42)-right.x
-   const move=Math.min(left.x+(left.edge??6.42),Math.max(overlap*.5,overlap-room))
+   const room=(right.forkMax32??right.edge??6.42)-right.x
+   const move=Math.min(left.x-(left.forkMin32??-(left.edge??6.42)),Math.max(overlap*.5,overlap-room))
    left.x-=move;right.x+=Math.min(room,overlap-move)
   }
   const ready=!touching.has(pair)&&!a.contact&&!b.contact
@@ -332,6 +339,10 @@ function resolveContacts(cars,touching){
    if(gap>0){
     // Never award forward distance from a bump.
     back.d=Math.max(back.oldD,Math.min(back.d,front.d-length))
+   }
+   if(soft){
+    a.side+=side*.28;b.side-=side*.28
+    continue
    }
    if(closing>.05){
     const reduction=Math.min(back.v,ready?.68*closing+.3:closing)
@@ -349,6 +360,11 @@ function resolveContacts(cars,touching){
    if(side<0)separate(a,b,overlap)
    else separate(b,a,overlap)
    const closing=Math.max(0,(b.side-a.side)*side)
+   if(soft){
+    const push=Math.min(1.1,.32*closing)
+    a.side+=side*push;b.side-=side*push
+    continue
+   }
    const impulse=.57*closing
    if(!a.shield)a.side+=side*impulse
    if(!b.shield)b.side-=side*impulse

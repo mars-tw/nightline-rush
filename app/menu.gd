@@ -65,7 +65,7 @@ func home():
 			word.add_theme_color_override("font_outline_color",Color("050a16d8"));word.add_theme_constant_override("outline_size",5)
 	var intro=int(g.p.get("intro31",4))
 	if intro>=4:
-		var rows_world=[t("六車競速　・　同級追逐　・　每週賽事","Six-car racing   /   Equal cars   /   Weekly"),t("飆車世界","Race World"),t("18 條賽道　每場約 2 到 3 分鐘","18 tracks   ·   2–3 minutes"),t("單機比賽，對手是電腦車手","Offline · Computer opponents")]
+		var rows_world=[t("六車競速　・　同級追逐　・　每週賽事","Six-car racing   /   Equal cars   /   Weekly"),t("飆車世界","Race World"),t("18 條賽道　多數約 1 分鐘","18 tracks   ·   Most take 1 min"),t("單機比賽，對手是電腦車手","Offline · Computer opponents")]
 		k.poster(Rect2(x,low-card_h,k.right()-x,card_h),photo(g.track),rows_world,t("進入","Enter"),world_lobby,rows_world[1]+" "+rows_world[3])
 		return
 	var next=g.next_up()
@@ -136,7 +136,13 @@ func photo(ch):
 	photos.append([ch,v])
 	if photos.size()>3:photos.pop_front()
 	return v
-# 依完整比賽最短的兩分鐘報保底。結算用引擎計時，不含暫停。
+# 依一般 S 級車的預估時間顯示獎勵。結算只算比賽時間。
+func minutes32(track):
+	return t("約 %d 分鐘","About %d min")%int(g.C.roads.routes[track].seconds/60.)
+func duration32(v):
+	if v.id=="play6":return t("約 45 秒","About 45 s")
+	if v.get("story31",false):return t("約 40 到 60 秒","About 40–60 s")
+	return minutes32(g.track if v.kind=="open" else int(v.ch))
 func prize(v):
 	var got=[]
 	var first=!g.p.wins.has(v.id)
@@ -149,8 +155,8 @@ func prize(v):
 	elif first&&v.kind=="tour":got.append(l(g.C.slots[v.slot])+" "+g.C.tiers[mini(4,int(v.district)+2)]+t(" 級"," class"))
 	var gold=560 if v.kind=="open" else 1400
 	if first:gold+=[1400,3600][mini(1,int(v.stage))] if v.kind=="contract" else int(v.get("bonus",0))
-	if v.get("oldLength",0)>0:gold=maxi(gold,ceili(gold*(40. if v.get("story31",false) else (0. if v.id=="play6" else 120.))*130./v.oldLength))
-	got.append(t("第一名至少 %s 金幣","1st earns at least %s credits")%g.comma(gold))
+	if v.get("oldLength",0)>0:gold=maxi(gold,ceili(gold*(45. if v.get("story31",false)||v.id=="play6" else g.C.roads.routes[g.track if v.kind=="open" else int(v.ch)].seconds)*130./v.oldLength))
+	got.append(t("第一名約 %s 金幣","Est. %s credits for 1st")%g.comma(gold))
 	return t("獎勵   ","Prize   ")+t("、",", ").join(got)
 
 # ---- 賽事 ----
@@ -212,8 +218,8 @@ func listing(kind):
 			var guest=g.C.guests[int(entry.guest)]
 			var line=k.line(rows,4)
 			k.picture(line,Guests.tile(int(guest.sheet),0),52)
-			k.card(line,"%02d   "%(int(entry.stage)+1)+l(guest.name),l(SKY_NAMES[int(entry.weather)])+" · "+g.goal(entry.goal,entry),details.bind(entry),k.LIME if ok else Color(guest.color),t("過了","Done") if ok else "")
-		else:k.card(rows,l(entry.title),g.goal(entry.goal,entry),details.bind(entry),k.LIME if ok else k.AQUA,t("過了","Done") if ok else "")
+			k.card(line,"%02d   "%(int(entry.stage)+1)+l(guest.name),l(SKY_NAMES[int(entry.weather)])+" · "+g.goal(entry.goal,entry)+" · "+duration32(entry),details.bind(entry),k.LIME if ok else Color(guest.color),t("過了","Done") if ok else "")
+		else:k.card(rows,l(entry.title),g.goal(entry.goal,entry)+" · "+duration32(entry),details.bind(entry),k.LIME if ok else k.AQUA,t("過了","Done") if ok else "")
 func week_end():
 	var last=Time.get_datetime_dict_from_unix_time(int(g.ctx.clock.expiry/1000)+int(Time.get_time_zone_from_system().bias)*60)
 	return t("%d 月 %d 日 %02d:%02d ","Changes on %s %d at %02d:%02d")%[last.month if !g.lang else "Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec".split("|")[last.month-1],last.day,last.hour,last.minute]
@@ -252,7 +258,7 @@ func details(v):
 	if names:k.say(left,t("對手：","Rivals: ")+(t("、",", ")).join(names),14,k.HINT)
 	if v.kind=="car"&&v.stage==0:k.say(left,t("完賽 %d / 3 次","Finishes %d / 3")%mini(3,int(g.p.wins.get(v.id,0))),14,k.AQUA)
 	var box=k.panel(r,8)
-	k.say(box,t("約 40 到 60 秒","About 40–60 s") if v.get("story31",false) else t("限時 %d 秒","%d s limit")%int(v.timeLimit),15,k.HINT)
+	k.say(box,duration32(v),15,k.HINT)
 	if v.kind=="car"&&g.p.car!=v.car:
 		k.space(box)
 		k.card(box,t("換上 ","Switch to ")+g.namecar(v.car),t("這場要用指定的車","This race needs the featured car"),func():g.act({"op":"drive","id":v.car},details.bind(v)),null,"","main",18,64)
@@ -282,10 +288,15 @@ func free_run(sprint=false):
 	if !sprint:
 		var modes=k.grid(left,2)
 		for f in FREE:k.key(modes,l(f[1]),func():free_id=f[0];free_run(),"on" if f[0]==free_id else "plain",16)
-	k.say(left,t("%s 公尺","%s m")%g.comma(v.length),16,k.LIME)
-	k.say(left,t("單機賽事，對手是電腦車手。","Offline race with computer opponents."),15)
+	var info32=g.C.roads.routes[g.track]
+	k.say(left,duration32(v)+"   ·   "+l(info32.difficulty)+"   ·   "+t("%s 公尺","%s m")%g.comma(v.length),16,k.LIME)
+	if v.id=="play3":k.say(left,t("切線撞亮箱，最多存兩件。按道具就能用。","Hit glowing boxes. Hold two. Tap to use."),15)
+	else:k.say(left,t("看到「衝！」再按氮氣，就能完美起步。","Tap nitro just after GO for a perfect start."),15)
 	k.say(left,t("目標：","Goal: ")+g.goal(v.goal,v)+"   "+(t("限時 90 秒","90 s limit") if sprint else t("限時 4 分鐘","4 min limit")),15,k.GOLD)
-	if !sprint:k.key(left,t("彎道特訓","Corner school"),school,"plain",15)
+	if !sprint:
+		var pair=k.grid(left,2)
+		k.key(pair,t("彎道特訓","Corner school"),school,"plain",15)
+		k.key(pair,t("密道圖鑑","Secret routes")+" %d/36"%g.p.get("passages32",{}).size(),passages32,"plain",15)
 	best_line(left,v,g.track)
 	var box=k.panel(r,8)
 	k.picker(box,t("賽道 %d / %d","Track %d / %d")%[g.track+1,g.C.places.size()],l(g.C.places[g.track]),func(d):g.track=posmod(g.track+d,g.C.places.size());free_run(sprint),16)
@@ -294,6 +305,25 @@ func free_run(sprint=false):
 	k.space(box)
 	if r.size.y>=236.:k.say(box,g.ride_note(v),13,k.HINT,1)
 	k.key(box,t("出賽","Race"),go.bind(false),"main",20,58)
+func passages32():
+	g.clear("passages32")
+	k.frame(t("密道圖鑑","Secret routes"),free_run)
+	var found=g.p.get("passages32",{})
+	var body=k.scroll(null,k.GAP,k.body)
+	k.say(body,t("留意路邊的燈光。從岔路開回主線，就能記下密道。","Watch the roadside lights. Rejoin the course to log a route."),15,k.HINT)
+	var list=k.grid(body,2 if k.body.size.x>640. else 1)
+	for i in g.C.places.size():
+		var clues=[]
+		for j in g.C.roads.routes[i].cuts.size():
+			var cut=g.C.roads.routes[i].cuts[j]
+			var key="%d-%d"%[i,j+1]
+			var direction=t("右","R") if cut[2]>0 else t("左","L")
+			var title=l(preload("res://forks32.gd").names[(i*2+j)%6])
+			clues.append(("%s  %d m  %s"%[title,cut[0],direction]) if found.has(key) else t("未發現","Undiscovered"))
+		k.card(list,l(g.C.places[i])+"   "+minutes32(i),"  /  ".join(clues),select32.bind(i),k.AQUA,"","plain",15,72)
+func select32(i):
+	g.track=i
+	free_run()
 func school():
 	g.clear("school")
 	g.m=g.missions.play5
@@ -306,8 +336,8 @@ func school():
 		k.say(v,t("甩尾接氮氣","Drift boost") if !i else t("彎心走線","Apex line"),18)
 		k.say(v,t("轉向時按住煞車，甩尾至少 24 公尺。過了彎心，照提示滑到氮氣，別碰牆。","Hold brake while turning, drift for 24 m, then slide to nitro when prompted. Stay off the walls.") if !i else t("在彎道中段靠內線，以時速 137 以上通過，保持路線到出彎，別碰牆。","Keep to the inside through the apex at 137 km/h or more and hold the line out."),14,k.HINT)
 		var key="%d_%d"%[g.track,i+1]
-		var old=g.drive_config.get_value("best",key,0)
-		k.say(v,t("本機最佳 %d 彎","Best: %d corners")%g.drive_config.get_value("best31",key,0)+(t("　舊賽道 %d 彎"," · Old track: %d corners")%old if old else ""),14,k.WHITE)
+		var old=g.drive_config.get_value("best31",key,g.drive_config.get_value("best",key,0))
+		k.say(v,t("本機最佳 %d 彎","Best: %d corners")%g.drive_config.get_value("best32",key,0)+(t("　舊賽道 %d 彎"," · Old track: %d corners")%old if old else ""),14,k.WHITE)
 		k.key(v,t("開始","Start"),drill.bind(i+1),"main" if !i else "gold",17)
 func drill(which):
 	g.training=which
@@ -533,10 +563,10 @@ func results(z,keep_upgrade_fx=false):
 	var box=k.panel(r,k.GAP,k.DEEP,Color.TRANSPARENT,10 if is_defeat else 12)
 	if g.training&&g.drill:
 		var key="%d_%d"%[g.track,g.training]
-		var best=g.drive_config.get_value("best31",key,0)
+		var best=g.drive_config.get_value("best32",key,0)
 		if !z.get("dnf",false):
 			best=maxi(g.drill.score,best)
-			g.drive_config.set_value("best31",key,best)
+			g.drive_config.set_value("best32",key,best)
 		if !g.replaying:g.drive_config.save(g.DRIVE_PREFS)
 		k.say(left,t("特訓成功 %d / %d 彎，本機最佳 %d","Drill: %d of %d corners. Best %d")%[g.drill.score,g.drill.bends.size(),best],15,k.AQUA)
 		k.space(box)
@@ -860,15 +890,18 @@ func privacy():
 	k.key(two,t("回報不當廣告","Report an ad"),func():if DisplayServer.get_name()!="headless":OS.shell_open(g.site+"/support"))
 func best_line(parent,v,track=-1):
 	var archive=g.p.get("legacy31",{})
-	var before=archive.get("bests",{}).get(v.id,0)
+	var prev=g.p.get("legacy32",{})
+	var older=archive.get("bests",{}).get(v.id,0)
+	var before=prev.get("bests",{}).get(v.id,0)
+	if track>=0:before=prev.get("trackBests",{}).get(v.id,{}).get(str(int(track)),0)
 	var current=g.p.get("bests",{}).get(v.id,0)
 	if track>=0:current=g.p.get("trackBests",{}).get(v.id,{}).get(str(int(track)),0)
 	var times=[]
 	if current:times.append(t("最佳 %.3f 秒","Best %.3f s")%current)
 	if before:
 		var tag=t("舊賽道 %.3f 秒","Old track %.3f s")
-		if track>=0:tag=t("舊賽道（不限站別）%.3f 秒","Old track (all tracks) %.3f s")
 		times.append(tag%before)
+	if older:times.append(t("舊賽道（30 版以前）%.3f 秒","Old track (pre-31) %.3f s")%older)
 	if times:k.say(parent,"   ".join(times),14,k.AQUA)
 func records(page=0):
 	g.clear("records")
@@ -876,13 +909,14 @@ func records(page=0):
 	var archive=g.p.get("legacy31",{})
 	var items=[]
 	for v in g.C.missions:
-		if g.p.bests.has(v.id)||archive.get("bests",{}).has(v.id)||archive.get("tour",{}).has(v.id):items.append(v)
+		if g.p.bests.has(v.id)||g.p.get("legacy32",{}).get("bests",{}).has(v.id)||archive.get("bests",{}).has(v.id)||archive.get("tour",{}).has(v.id):items.append(v)
 	var pages=maxi(1,ceili(items.size()/10.))
 	var body=k.column(k.body)
 	if pages>1:k.picker(body,"",t("第 %d / %d 頁","Page %d / %d")%[page+1,pages],func(d):records(posmod(page+d,pages)))
 	var box=k.scroll(body,k.GAP)
 	if page==0:
 		if g.p.season.get("cup",0):k.say(box,t("本賽季盃賽 %.3f 秒","Season cup %.3f s")%g.p.season.cup,15,k.LIME)
+		if g.p.get("legacy32",{}).get("cup",0):k.say(box,t("舊賽道盃賽 %.3f 秒","Old track cup %.3f s")%g.p.legacy32.cup,15,k.HINT)
 		if archive.get("cup",0):k.say(box,t("舊賽道盃賽 %.3f 秒","Old track cup %.3f s")%archive.cup,15,k.HINT)
 		if items.is_empty():k.say(box,t("跑完第一場就會記下時間。","Finish a race to set a time."),16,k.HINT)
 	for v in items.slice(page*10,page*10+10):

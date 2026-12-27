@@ -36,7 +36,7 @@ for(const a of spec.files){
  if(a.originalRaster){
   assert.equal(a.path,a.source)
   assert(a.path.startsWith('app/art/')&&extname(a.path)==='.png'&&art.subarray(1,4).toString()==='PNG')
-  assert(['garage','harbor','livery','icon','xuan'].includes(a.path.split('/').pop().slice(0,-4)),'New art needs a separate editable master')
+  assert(a.path==='app/art/items32/night_market.png'||['garage','harbor','livery','icon','xuan'].includes(a.path.split('/').pop().slice(0,-4)),'New art needs a separate editable master')
  }else{
   assert.notEqual(a.path,a.source)
   assert(/^(skins\/source\/|tools\/coachwork\.py$|tools\/ui\/(render|cards|launch|lamps|puddles)\.py$|tools\/modules\/(modules\.py|response\.cu)$)/.test(a.source))

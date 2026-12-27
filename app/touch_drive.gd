@@ -20,7 +20,7 @@ var held=0.
 var slide=false
 var english=false
 var pickup=false
-var label=""
+var market
 var mask=0
 var fuel=0.
 var hint=true
@@ -106,7 +106,7 @@ func contact(index:int,point:Vector2,pressed:bool,drag:bool=false,cancelled:bool
 			anchor=origin.clamp(Vector2(margin,field.y*.4),Vector2(field.x-margin,field.y-margin)) if style==0 else stick
 		elif point.distance_to(brake)<=108*button_scale:owner="brake"
 		elif point.distance_to(nitro)<=96*button_scale:owner="nitro"
-		elif pickup&&point.distance_to(item)<=74*button_scale:owner="item"
+		elif pickup&&point.distance_to(item)<=72*button_scale:owner="item"
 		if owner==""||owner in fingers.values():return
 		fingers[index]=owner
 		pressed_bits|={"stick":0,"brake":4,"nitro":16,"item":32}[owner]
@@ -132,7 +132,7 @@ func contact(index:int,point:Vector2,pressed:bool,drag:bool=false,cancelled:bool
 func pulse(ms:int):
 	if haptics&&OS.get_name() in ["iOS","Android"]:Input.vibrate_handheld(ms)
 
-func sample(dt:float,speed:float,gas:float,gear_item:int,timer:float,exit_ticks:float=0.):
+func sample(dt:float,speed:float,gas:float,_gear_item:int,timer:float,exit_ticks:float=0.):
 	var v=fingers.values()
 	var steer=deflection.x if arrow_pulse<=0. else float(arrow_sign)
 	arrow_pulse=maxf(0.,arrow_pulse-dt)
@@ -178,7 +178,6 @@ func sample(dt:float,speed:float,gas:float,gear_item:int,timer:float,exit_ticks:
 	if pickup&&(v.has("item")||item_pulse>0.):mask|=32
 	fuel=gas
 	hint=timer>0.
-	label=("Item|Dash|Shield|Slow|Refill|Grip" if english else "道具|衝刺|護盾|干擾|充能|抓地").split("|")[clampi(gear_item,0,5)]
 	shine(dt)
 	queue_redraw()
 	return mask
@@ -223,7 +222,18 @@ func tick(p,direction,sz,tint):
 	draw_texture_rect(pic("tick"),Rect2(-sz*.5,-sz*.5,sz,sz),false,tint)
 	draw_set_transform(Vector2.ZERO,0.,Vector2.ONE)
 
+func items_tick(game,_dt):
+	if !market:
+		market=load("res://item_hud32.gd").new()
+		market.setup(game)
+	market.tick(game,self)
+	queue_redraw()
+
+func items_banner():
+	return market!=null&&market.banner()
+
 func _draw():
+	if market:market.mist(self)
 	var s=button_scale
 	if style!=2:
 		# 上緣八格燈：方向打得越多亮越多。
@@ -258,7 +268,5 @@ func _draw():
 		var e=Vector2.ONE*(190.+(.44-exit_flash)*190.)*s
 		draw_texture_rect(pic("flare"),Rect2(nitro-e,e*2.),false,Color(LIME,exit_flash*1.8))
 	caption(nitro+Vector2(0,15),("Now" if english else "出彎") if exit_ready else ("Nitro" if english else "氮氣"),14,WHITE)
-	if pickup:
-		dial("item",item,62.*s,lit.item)
-		caption(item,label,13,LIME)
+	if pickup&&market:market.draw(self)
 	if hint:caption(stick-Vector2(0,148.*s),"Steer" if english else ("按左右轉向" if style==2 else "左右滑動轉向"),14,WHITE)

@@ -116,6 +116,19 @@ func drive(car: Array, mask: int, power: float, dt: float, countdown: float) -> 
 ## 車碰車：main.gd 的 h = car[-1]。side 是被擦到。
 func contact(side: bool) -> void: play("crash_light" if side else "crash_heavy", 0.0 if side else -2.0)
 
+func item_cue(kind:String,id:int) -> void:
+	match kind:
+		"box":
+			play("cone",-2.)
+			play("coin")
+		"special":play("lap",-3.)
+		"roll":play("ui_tap",-9.)
+		"got":play("ui_confirm")
+		"use":play("boost" if id in [6,8,9,11,12] else "wrench",-2.)
+		"guard":play("unlock",-3.)
+		"hit":play("splash" if id==1 else ("backfire" if id==5 else "crash_light"),-2.)
+		"wait","full":play("ui_no",-5.)
+
 func play(n: String, db := 0.0) -> void:
 	if not _s.has(n): return
 	var scale := engine_vol if n in ENGINE_SFX else sfx_vol

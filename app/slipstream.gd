@@ -21,6 +21,7 @@ var puffs:Array=[]
 var sparks:Array=[]
 var rng=RandomNumberGenerator.new()
 var last_speed=0.
+var camera_distance32=0.
 var acceleration=0.
 var swing=0.
 var init_done=false
@@ -135,10 +136,11 @@ func follow(cars,idx,dt,input,vehicles,tires):
 	time+=dt
 	var me=cars[idx]
 	var dist:float=me[0]
+	camera_distance32=dist
 	var v:float=me[2]
 	var ratio=clampf((v-9.)/64.,0.,1.22)
 	var boost:float=me[16]
-	var curve:float=route.curve(dist+5.)
+	var curve:float=route.route_curve(dist+5.)
 	var slip:float=me[4]
 	var acc=clampf((v-last_speed)/dt,-36.,30.)
 	last_speed=v
@@ -153,25 +155,28 @@ func follow(cars,idx,dt,input,vehicles,tires):
 	exit_lens=lerpf(exit_lens,1. if me[21]>0&&boost>.8 else 0.,1.-exp(-dt*12.))
 	var desired_pan=clampf(me[3]*.083+slip*.94,-1.48,1.48)
 	release=lerpf(release,1. if me[21]>0 else 0.,1.-exp(-dt*(16. if me[21]>0 else 6.)))
-	var bank=route.right(dist)
+	var bank=route.route_right(dist)
 	dash=lerpf(dash,boost,1.-exp(-dt*(13. if boost>dash else 5.2)))
 	pan=lerpf(pan,desired_pan,1.-exp(-dt*6.))
 	lean=lerpf(lean,clampf(curve*v*.038+.028*slip+.0025*me[3],-.073,.073),1.-exp(-dt*7.4))
 	boom=lerpf(boom,float(me[1]),1.-exp(-dt*6.4)) if init_done else float(me[1])
-	var yaw=route.heading(dist-1.)
+	var yaw=route.route_heading(dist-1.)
 	# Aim the camera forward through the corner. Use unwrapped tangent angles.
-	var ahead=route.heading(dist+15.+ratio*16.+drift_pull*7.)
-	swing=lerpf(swing,clampf(ahead-yaw,-.48,.48),1.-exp(-dt*6.2))
+	var ahead=route.route_heading(dist+15.+ratio*16.+drift_pull*7.)
+	swing=lerpf(swing,clampf(wrapf(ahead-yaw,-PI,PI),-.48,.48),1.-exp(-dt*6.2))
 	var lateral=clampf(boom-me[1],-1.7,1.7)
 	var back=5.64-ratio*.34+dash*.22+drift_pull*.37+release*.13
 	var lift=1.79-ratio*.27-dash*.09+drift_pull*.32+acceleration*.002-release*.042
 	var flutter=ratio*ratio*(.003+dash*.005)
 	var bump=sin(time*51.)*flutter+sin(time*79.)*impact*.085
 	var side=clampf(me[1]+lateral*.23-pan*.69-swing*1.64,-6.62,6.62)
-	var rig=route.loc(dist-back,side,lift+bump)
+	if route.forks.current:
+		var lane=route.forks.paths[route.forks.current-1].f.side*4.55
+		side=clampf(side,lane-2.5,lane+2.5)
+	var rig=route.route_loc(dist-back,side,lift+bump)
 	rig+=bank*(impact*.21*sin(64.*time)+kick*.045)
 	camera.position=rig
-	var look=route.loc(dist+6.7,me[1]*.91+me[3]*.044+swing*(2.38+drift_pull*.64),.51+ratio*.036-dash*.03)
+	var look=route.route_loc(dist+6.7,me[1]*.91+me[3]*.044+swing*(2.38+drift_pull*.64),.51+ratio*.036-dash*.03)
 	camera.look_at(look)
 	camera.rotate_object_local(Vector3.FORWARD,lean+impact*.028*sin(time*62.))
 	var f=minf(76.,52.8+ratio*12.4+dash*8.4+kick*.95+drift_pull*2.9+release*1.3+exit_lens*1.8)
@@ -235,7 +240,7 @@ func follow(cars,idx,dt,input,vehicles,tires):
 		if i!=idx:
 			var tag=c.get_node("RacerTag")
 			# 名字只給近的車，字固定 13 點，不會縮到看不清楚。
-			tag.visible=names&&gap>2.45&&gap<TAG_REACH
+			tag.visible=names&&gap>2.45&&gap<TAG_REACH&&route.forks.active(i)==route.forks.current
 			if tag.visible:
 				# 甩尾時鏡頭會轉，前面的車也可能暫時在鏡頭後面，那就不寫名字
 				var reach=-camera.to_local(tag.global_position).z
@@ -433,9 +438,10 @@ func effects(k,car,inputs,dt,pack,player,vehicles):
 func seat(c,k,i,tires,dt,hero):
 	var d:float=k[0]
 	var scale3:Vector3=c.get_meta("dimensions")
-	var origin:Vector3=route.loc(d,k[1])
-	var tangent:Vector3=(route.center(d+1.)-route.center(d-1.)).normalized()
-	var up:Vector3=route.right(d).cross(tangent).normalized()
+	var branch=route.forks.active(i)
+	var origin:Vector3=route.route_loc(d,k[1],0.,branch)
+	var tangent:Vector3=(route.route_loc(d+1.,k[1],0.,branch)-route.route_loc(d-1.,k[1],0.,branch)).normalized()
+	var up:Vector3=route.route_right(d,branch).cross(tangent).normalized()
 	var forward=tangent.rotated(up,-yaw_angles[i])
 	var axis=forward.cross(up).normalized()
 	var patches=[]
@@ -443,7 +449,8 @@ func seat(c,k,i,tires,dt,hero):
 	for j in 4:
 		var rest:Vector3=tires[4*i+j].get_meta("rest")*scale3
 		var p=origin+axis*rest.x-forward*rest.z
-		p.y=route.asphalt_y(p,d+(p-origin).dot(tangent))
+		if branch:p.y=route.route_loc(d+(p-origin).dot(tangent),k[1],0.,branch).y
+		else:p.y=route.asphalt_y(p,d+(p-origin).dot(tangent))
 		patches.append(p)
 		avg+=p.y*.25
 	var across:Vector3=patches[1]-patches[0]+patches[3]-patches[2]
@@ -456,7 +463,7 @@ func seat(c,k,i,tires,dt,hero):
 	c.transform=Transform3D(Basis(axis*scale3.x,up*scale3.y,-forward*scale3.z),origin)
 	footprints[i]=patches
 	var st=springs[i]
-	var load=clampf(k[15]*.017+route.curve(d)*k[2]*.028,-.031,.031)
+	var load=clampf(k[15]*.017+route.route_curve(d,branch)*k[2]*.028,-.031,.031)
 	var pitch=clampf(acceleration*.00112,-.023,.021)-kick*.026 if hero else 0.
 	var target=Vector3(pitch,-.004-absf(load)*.21,-load)
 	# Critically damped sprung mass with bounded substeps, independent of wheel contact.
@@ -483,6 +490,11 @@ func seat(c,k,i,tires,dt,hero):
 		var steering=clampf(-k[15]*.26+k[4]*.50,-.54,.54) if j<2 else 0.
 		tire.position=c.to_local(patch+up*radius)
 		Coach.roll(tire,steering,-st[2]/radius)
+		# A rival's wheel hides the caliper at a distance. Cull just the
+		# small interior hardware; the tyre, spokes and body remain intact.
+		if !hero:
+			var caliper=tire.get_node_or_null("Upright/Caliper")
+			if caliper:caliper.visible=d-camera_distance32<10.
 		var whirl=tire.get_node_or_null("Upright/Whirl")
 		if whirl&&k[2]>13.&&(hero||route.compact):whirl.material_override.set_shader_parameter("disc_heat",ember)
 		if whirl&&whirl.visible!=(k[2]>13.):

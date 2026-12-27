@@ -638,6 +638,7 @@ func road(parent,v,track,h=110.):
 	var seed_value=int(v.seed) if track<9||v.has("challenge") else NIGHT_SEEDS[track-9]
 	var length_m=g.C.roads.lengths[track] if v.get("kind","")=="open"&&v.id!="play6" else v.length
 	var cfg={"track":track,"seed":seed_value,"phase":seed_value%12,"length":length_m,"bends":bends(track,seed_value,length_m)}
+	cfg.grade=g.C.roads.routes[track].grade
 	if v.has("challenge"):cfg.challenge=v.challenge
 	d.bind(load("res://highway.gd").new().init(cfg),cfg,true)
 	return d

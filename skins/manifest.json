@@ -7601,6 +7601,18 @@
       "rebuild": "See the driver sheet entry or snow prompt in paddock30.json. Preserve tile order and inset registration.",
       "sha256": "c72f1eac6fb033e2e98ede73f54407e37bc426f27e86a51f4ecbf544cfc9b337",
       "sourceSha256": "b82203f3f56bfea5f4948e2d6d993ae563a91cad95477ca1ce3ec1f25e669a8d"
+    },
+    {
+      "path": "app/art/items32/night_market.png",
+      "source": "app/art/items32/night_market.png",
+      "author": "Nightline Rush / mars-tw",
+      "license": "CC-BY-SA-4.0",
+      "rebuild": "Original transparent raster atlas. 4 by 4 tiles. Use the PNG master directly, import lossless with mipmaps.",
+      "originalRaster": true,
+      "sha256": "6747003ea79ae0db051cb4d3b758a159e8d00b4e8d924be1d3f54a10e5e724ee",
+      "sourceSha256": "6747003ea79ae0db051cb4d3b758a159e8d00b4e8d924be1d3f54a10e5e724ee",
+      "generator": "image_gen.imagegen",
+      "requestedModel": "gpt-image-2"
     }
   ],
   "styles": {

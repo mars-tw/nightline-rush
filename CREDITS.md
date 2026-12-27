@@ -27,3 +27,7 @@
 ## Black Apex / Second Ten (21)
 
 Original additional body profiles, geometry, sockets, six mechanical assemblies, eight wrap paintings and sixteen character expression sets by Nightline Rush / mars-tw. CC BY-SA 4.0. The six original texture sheets were generated using OpenAI image generation. Source PNGs, prompts and layout metadata are supplied with the artwork. See docs/BLACK21.md for the rebuild sequence and skins/manifest.json for individual source paths. No third-party vehicle body or character assets are required by this chapter.
+
+### Night market items
+
+Original AI-generated item, pickup and road-effect atlas, Nightline Rush / mars-tw, CC BY-SA 4.0. The PNG master is in app/art/items32/night_market.png.

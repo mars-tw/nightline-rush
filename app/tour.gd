@@ -41,9 +41,10 @@ func tour_map():
 	if can:k.key(box,t("看這一場","Open this race"),tour_brief.bind(v),"main",18,54)
 func best_scores(parent,id):
 	var old=g.p.get("legacy31",{}).get("tour",{}).get(id,{})
-	for rec in [g.score_info(id),old]:
+	var previous31=g.p.get("legacy32",{}).get("tour",{}).get(id,{})
+	for rec in [g.score_info(id),previous31,old]:
 		if rec.is_empty():continue
-		var previous=is_same(rec,old)
+		var previous=is_same(rec,old)||is_same(rec,previous31)
 		var label=t("舊賽道　","Old track · ") if previous else t("新賽道　","New track · ")
 		label+=t("跑過 %d 次，最佳 %d","%d runs, best %d")%[rec.tries,rec.score] if rec.tries else t("還沒跑過","No attempts yet")
 		if rec.fastest:label+=t("　最快過關 %.3f 秒"," · Best clear %.3f s")%rec.fastest

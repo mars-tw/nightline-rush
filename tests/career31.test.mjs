@@ -75,7 +75,11 @@ test('time-scaled payouts protect the v30 rate, DNF pays nothing and saves no re
  for(const m of races){
   assert.ok(m.oldLength>0,m.id)
   if(m.story31)assert.ok(m.length>=3000&&m.length<=4500,m.id)
-  else assert.ok(m.oldLength<m.length&&m.length>=8000,m.id)
+  else {
+   assert.equal(m.length,C.roads.lengths[m.ch],m.id)
+   assert.equal(m.seconds,C.roads.routes[m.ch].seconds,m.id)
+   assert.ok([60,120,180].includes(m.seconds),m.id)
+  }
   for(const amount of [4,100,1400])assert.ok(racePay(amount,seconds,m.oldLength)*m.oldLength>=amount*seconds*130-1e-6,m.id)
  }
  console.log('m01',JSON.stringify({seconds,oldMeters:byId.m01.oldLength,priorMaxGoldPerMin:1400*60/floor,newGoldPerMin:(done.gold-done.taskGold)*30/seconds,boosted:done.gold-done.taskGold,taskGold:done.taskGold,metal:p.metal-before.metal,xp:p.xp-before.xp,checked:races.length}))
@@ -90,9 +94,9 @@ test('Black Apex time limits and three-heat settlement use the actual routes and
  for(let stage=0;stage<3;stage++){
   const run=start(19),b=run.spec.bp
   assert.equal(b.length,C.roads.lengths[b.track])
-  assert.ok(b.limit>150&&b.limit<=240)
+  assert.ok(b.limit>=C.roads.routes[b.track].seconds&&b.limit<=240)
   assert.equal(b.stage,stage)
-  const time=145+stage*5
+  const time=C.roads.routes[b.track].seconds+stage*5
   totalSeconds+=time;priorLength+=b.oldLength
   const out=settle21(p,run,{track:b.track,time,hits:1,bp:{ok:true,i:b.i,stage}},now)
   if(stage<2){assert.equal(out.next,stage+1);assert.equal(p.gold,before)}

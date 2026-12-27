@@ -43,7 +43,7 @@ export function behavior(s,k,u){
  }
  if(b.mode==='crew'&&k.i<=2){
   const line=k.i===1? -3.6:3.6
-  const threat=s.cars.slice(3).find(t=>Math.abs(t.d-k.d)<10)
+  const threat=s.cars.slice(3).find(t=>(t.branch32||0)===(k.branch32||0)&&Math.abs(t.d-k.d)<10)
   const x=k.i===1&&threat?clamp(threat.x+Math.sign(line)*2.25,-5,5):line
   return {...u,steer:clamp(.68*u.steer+(x-k.x)*.12,-1,1),nitro:k.i===2?delta<0&&k.n>18:u.nitro}
  }
@@ -81,7 +81,7 @@ export function bpStep(s){
  if(b.proof&&cross(b.proof)&&Math.abs(k.x-(b.story===2?2.3:-2.3))<=3.3)m.proof=true
  const fail=why=>{if(!m.reason){m.reason=why;k.t=s.tick*.05}}
  if(b.mode==='hunt'){
-  const nearby=s.cars.slice(1).filter(x=>Math.abs(x.d-k.d)<10&&Math.abs(x.x-k.x)<4.8).length
+  const nearby=s.cars.slice(1).filter(x=>(x.branch32||0)===(k.branch32||0)&&Math.abs(x.d-k.d)<10&&Math.abs(x.x-k.x)<4.8).length
   m.heat=clamp(m.heat+.008*nearby+(damage?.5:0)-(k.v>42?.011:0),1,5)
   m.pinned=k.v<9&&nearby>=2?m.pinned+1:0
   if(m.pinned>=100)fail('boxed')

@@ -67,15 +67,15 @@ func refresh(rows,index):
 	cars=rows
 	own=index
 	var player=rows[own]
-	here=route.center(player[0])
-	var dir=route.heading(player[0])
+	here=route.route_loc(player[0],player[1]) if route.forks.current else route.center(player[0])
+	var dir=route.route_heading(player[0])
 	course_x=Vector3(cos(dir),0,sin(dir))
 	course_z=Vector3(-sin(dir),0,cos(dir))
 	upcoming=int(player[26]) if player.size()>26 else -1
 	queue_redraw()
 
-func project(d,x=0.):
-	var point=route.loc(clampf(d,-15.,float(config.length)),x)
+func project(d,x=0.,branch=0):
+	var point=route.route_loc(clampf(d,-40.,float(config.length)),x,0.,branch)
 	if full:return Vector2(point.x,point.z).rotated(heading)*scale_map+offset
 	var delta=point-here
 	return size*Vector2(.5,.64)+Vector2(delta.dot(course_x),delta.dot(course_z))*size.x*.00295
@@ -125,6 +125,14 @@ func _draw():
 				line.append(project(config.length));break
 			line.append(project(d+u))
 	ribbon(line,7. if preview else (5. if full else 9.),tint.lerp(Color.WHITE,.25))
+	for path in route.forks.paths:
+		var branch=path.f
+		if branch.hidden&&route.forks.current!=branch.id:continue
+		if !full&&(branch.z>d+285.||branch.z+branch.span<d-65.):continue
+		var cut_line=PackedVector2Array()
+		for j in range(0,65,2):
+			cut_line.append(project(branch.z+branch.span*j/64.,branch.side*4.55,int(branch.id)))
+		ribbon(cut_line,3. if full else 5.,GOLD)
 	if config.has("challenge"):
 		var test=config.challenge
 		for i in test.marks.size():
@@ -157,8 +165,9 @@ func _draw():
 			if i==own||i in out21:continue
 			var car=cars[i]
 			if !full&&(car[0]<d-62||car[0]>d+260):continue
-			stamp(PIN,project(car[0],car[1]*2.4 if !full else 0.),13. if !full else 11.,Color("ff8a6c"),route.heading(car[0])-(0. if full else route.heading(d)))
-		stamp(PIN,project(d,cars[own][1]*2.4 if !full else 0.),17. if !full else 14.,LIME,route.heading(d) if full else 0.)
+			var fork_id=route.forks.active(i)
+			stamp(PIN,project(car[0],car[1] if fork_id else (car[1]*2.4 if !full else 0.),fork_id),13. if !full else 11.,Color("ff8a6c"),route.route_heading(car[0],fork_id)-(0. if full else route.route_heading(d)))
+		stamp(PIN,project(d,cars[own][1] if route.forks.current else (cars[own][1]*2.4 if !full else 0.),route.forks.current),17. if !full else 14.,LIME,route.route_heading(d) if full else 0.)
 	text_at(Vector2(8,size.y-6),("Course   %d m" if english else "全長   %d 公尺")%int(config.length) if preview else (("Whole course   %d%%" if english else "全程   %d%%")%clampi(int(d*100/config.length),0,100) if full else ("Next 200 m" if english else "前方 200 公尺")),12,WHITE)
 	if !preview:
 		text_at(Vector2(size.x-13,size.y-4),"-" if full else "+",15,tint)

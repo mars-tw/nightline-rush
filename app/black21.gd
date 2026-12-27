@@ -195,9 +195,11 @@ func brief():
 	k.say(words,l(g.C.places[route()])+"   "+l(db.acts[mode()].mode)+(t("   第 %d 場，共 3 場","   Race %d of 3")%(step_index()+1) if index in [19,79] else ""),14,CYAN)
 	var length=int(g.C.roads.lengths[route()])
 	var limit=150 if mode()==2 else mini(240,ceili(length/(55. if elite else 50.))+(7 if mode()==3 else 12))
-	k.say(left,t("%s 公尺　限時 %d 秒","%s m · %d s limit")%[g.comma(length),limit],15,CYAN)
+	k.say(left,(t("生存 150 秒","Survive 150 s") if mode()==2 else g.menu.minutes32(route()))+"  ·  "+t("%s 公尺　限時 %d 秒","%s m · %d s limit")%[g.comma(length),limit],15,CYAN)
 	if job<0:
 		var best=save.get("bests",{}).get(("e" if elite else "n")+"%d-%d"%[index,step_index()],0)
+		var old=g.p.get("legacy32",{}).get("black",{}).get(("e" if elite else "n")+"%d-%d"%[index,step_index()],0)
+		if old:k.say(left,t("舊賽道 %.2f 秒","Old track %.2f s")%old,14,CYAN)
 		if best:k.say(left,t("最佳 %.2f 秒","Best %.2f s")%best,14,CYAN)
 	k.say(left,objective(),16)
 	var note=t("第一次過關送","First clear gives")+" "+l(db.pieces[index%10])

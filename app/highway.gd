@@ -1,6 +1,21 @@
 extends RefCounted
 const ROAD=preload("res://asphalt.gdshader")
 var cfg:Dictionary
+var forks=preload("res://forks32.gd").new()
+
+func route_loc(d,x,h=0.,id=-1):
+	if id<0:id=forks.current
+	return forks.point(id,d,x,h) if id else loc(d,x,h)
+func route_heading(d,id=-1):
+	if id<0:id=forks.current
+	return forks.angle(id,d) if id else heading(d)
+func route_right(d,id=-1):
+	if id<0:id=forks.current
+	return forks.across(id,d) if id else right(d)
+func route_curve(d,id=-1):
+	if id<0:id=forks.current
+	return forks.bend(id,d) if id else curve(d)
+
 var positions=PackedVector3Array()
 var rights=PackedVector3Array()
 var lanes=PackedFloat32Array()
@@ -47,6 +62,8 @@ func init(data):
 	metro=555.0 if int(cfg.track) in [0,2,3,6] else 180.0
 	if int(cfg.track)==17:metro=730.
 	var p=Vector3(0,0,offset)
+	var grade=cfg.get("grade",[])
+	var grade_index=0
 	for k in range(0,int(ceil((cfg.length+offset+530)/step))+1):
 		var d=k*step-offset
 		var yaw=0.0
@@ -67,7 +84,12 @@ func init(data):
 		if int(cfg.track)==15:y=6.8*sin((d-64.)/144.)+.72*sin(d/42.)
 		if int(cfg.track)==16:y=7.3*sin(d/138.)+2.9*sin(d/48.)+.91*sin(d/19.)
 		if int(cfg.track)==17:y=2.8*cos((d+17.)/87.)+1.1*sin(d/35.)
-		if cfg.has("sectors"):
+		if grade.size()>=2:
+			while grade_index+2<grade.size()&&d>grade[grade_index+1][0]:grade_index+=1
+			var g0=grade[grade_index]
+			var g1=grade[grade_index+1]
+			y=y*.27+lerpf(g0[1],g1[1],smoothstep(g0[0],g1[0],d))
+		elif cfg.has("sectors"):
 			# One crest and two different grades across the entire course.
 			var progress=clampf(d/cfg.length,0.,1.)
 			y+=(4.+int(cfg.track)%5)*sin(PI*progress)*sin(progress*PI*3.5+int(cfg.track)*.6)
@@ -77,6 +99,7 @@ func init(data):
 		headings.append(yaw)
 		lanes.append(curvature)
 		p+=Vector3(sin(yaw),0,-cos(yaw))*step
+	forks.setup(self)
 	return self
 
 func at(d:float)->int:
@@ -306,7 +329,14 @@ func build_at(d):
 	if cfg.has("challenge"):challenge_marks(d,cfg.challenge)
 	if cfg.has("black21"):campaign_gates(d,cfg.black21)
 	for s in [-1,1]:
-		vista.stretch(self,d,s,a,b,r,t,f,tunnel,rng)
+		var fork=forks.visible_fork(d,s)
+		if fork:
+			forks.bake(self,d,fork)
+			if forks.open_edge(fork,d):continue
+			# Keep the main guardrail, leaving the chord free of buildings.
+			vista.stretch(self,d,s,a,b,r,t,f,true,rng)
+			if !tunnel:continue
+		else:vista.stretch(self,d,s,a,b,r,t,f,tunnel,rng)
 		if tunnel:
 			var low=a+r*8.34*s;var low2=b+t*8.34*s;var bend=a+r*6.43*s+y*6.84;var bend2=b+t*6.43*s+y*6.84
 			vista.slab(low-y*.8,low2-y*.8,low2+y*4.7,low+y*4.7,d,-.8,4.,5.5,7)
@@ -343,13 +373,6 @@ func build_at(d):
 			plane(near-r*6.56,near+r*6.56,near+r*6.56-y*.25,near-r*6.56-y*.25,Color("1b2b48"))
 	elif d>42&&d<cfg.length-35:
 		if d%356==0:girder(d,2 if d%712==0 else 3)
-	if cfg.items&&d%320==288:
-		for lane in [-4,0,4]:
-			var pad=a+r*lane+y*.06
-			for j in 3:
-				var st=pad+f*j*.79
-				for sign2 in [-1,1]:
-					plane(st+r*1.22*sign2,st+f*.62,st+f*.88,st+r*1.22*sign2+f*.26,color)
 
 func challenge_marks(d,test):
 	for gate in test.marks:

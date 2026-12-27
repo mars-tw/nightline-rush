@@ -180,6 +180,9 @@ func build_car(c:Dictionary,high=false,paint={},fit=[],number=-1):
 			finish.set_shader_parameter("horizon",course.vista.params)
 			finish.set_shader_parameter("air",course.vista.mist)
 			finish.set_shader_parameter("street",1. if course.vista.street else 0.)
+			if course.vista.street:
+				finish.set_shader_parameter("facades36",course.vista.street.solid.get_shader_parameter("atlas"))
+				finish.set_shader_parameter("block36",{3:0.,6:1.,11:1.,17:2.}.get(course.vista.kind,-1.))
 	if !is_garage&&!ride:
 		shadow(root,c.shell.width*.0148,c.shell.length*.0125,.015,.65)
 		if high:shadow(root,c.shell.width*.0113,c.shell.length*.0103,.023,.81)

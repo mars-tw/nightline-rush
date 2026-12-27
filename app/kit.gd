@@ -92,6 +92,48 @@ func frame(title,back=null,tab=-1,money=true,bar_color=Color("080e1bf2")):
 	body=Rect2(left()+(RAIL if tab>=0 else 0),safe.y+BAR+6,0,0)
 	body.end=Vector2(right(),bottom())
 	return body
+# 展示車的文字只放在上面的儀表列。車名、級距和說明各自在自己的那一行量字寬。
+# 遇到特別長的英文就多留一行底板，不把字擠到車身上。
+func spec_row(frame_box:Rect2,first,second,sz,small,ink,accent):
+	var main_w=g.UI.get_string_size(g.latin(first),0,-1,sz).x+2.
+	var detail_w=g.UI.get_string_size(g.latin(second),0,-1,small).x+2.
+	while main_w+detail_w+12.>frame_box.size.x&&sz>13:
+		sz-=1
+		main_w=g.UI.get_string_size(g.latin(first),0,-1,sz).x+2.
+	var wrap=main_w+detail_w+12.>frame_box.size.x
+	var after=frame_box.size.y if wrap else 0.
+	if wrap:
+		g.block(body.position.x-6,body.position.y-6,body.size.x+14,after,INK)
+		body.position.y+=after
+		body.size.y-=after
+	var a=g.txt(frame_box.position.x,frame_box.position.y,main_w,frame_box.size.y,first,sz,ink)
+	var b=g.txt(frame_box.end.x-detail_w,frame_box.position.y+after,detail_w,frame_box.size.y,second,small,accent,false,2)
+	a.set_meta("spec",true);b.set_meta("spec",true)
+	return [a,b,after]
+
+func showroom(title,finish,score,note,back,accent=GOLD,tab=-1):
+	frame("",back,tab,false,INK)
+	var x=body.position.x+(92. if back is Callable else 0.)
+	var tail=(98. if g.lang else 76.) if tab>=0 else 0.
+	var top=Rect2(x,safe.y+2.,right()-x-tail,25.)
+	var first=spec_row(top,title,score,18,14,WHITE,LIME)
+	top.position.y+=25.+first[2]
+	top.size.y=23.
+	var second=spec_row(top,finish,note,14,13,AQUA,accent)
+	return [first[0],first[1],second[0],second[1]]
+
+# 用輪距與車長決定取景，攝影機對準操作列和說明板之間的空位。
+func park(zone,plan):
+	aim(zone,.5)
+	var eye=g.world.camera
+	var height=minf(size.y,size.x*9./16.)
+	var across=Vector2(plan.width,plan.length).length()*.01+.42
+	var span=maxf(across*height/zone.size.x,(plan.height*.01+.96)*height/maxf(90.,zone.size.y))
+	var center=Vector3(0.,plan.height*.005+(zone.get_center().y-size.y*.5)*span/height,0.)
+	eye.fov=28.
+	eye.position=center+Vector3(.92,.20,1.).normalized()*span/(2.*tan(deg_to_rad(14.)))
+	eye.look_at(center)
+
 # 左邊的導覽是一塊碳纖儀表板，五顆按鍵各有自己的圖示，選中的那顆會亮燈。
 # 圖都是 Blender 算的（tools/ui/render.py），做成三倍大，畫的時候縮三分之一。
 const ART="res://art/ui/"
@@ -310,24 +352,44 @@ func space(parent):
 
 # ---- 按鈕 ----
 # 樣子只有這幾種：main 一頁最多一顆，plain 一般，gold 次要重點，on 已選取，danger 會丟東西，quiet 返回。
+# 沿用首頁的碳纖維、金屬斜角、面板螺絲和導光條。共用同一套九宮格材質，
+# 選車清單的 95 個按鍵不各自複製貼圖，也不新增會攔截觸控的節點。
 const LOOKS={
-	"main":[LIME,INK],"gold":[GOLD,INK],"plain":[PANEL,WHITE],"on":[Color("2b4a5e"),AQUA],"danger":[Color("3a1f26"),CORAL],
-	"quiet":[Color("16233af0"),WHITE],"tab":[Color("0d1626"),HINT],"tab_on":[Color("21324a"),LIME]}
+	"main":["plate_on",LIME,Color(1.18,1.18,1.10)],"gold":["key",GOLD,Color(1.44,1.13,.85)],
+	"plain":["key",WHITE,Color.WHITE],"on":["plate_on",AQUA,Color(.70,1.24,1.52)],
+	"danger":["key",CORAL,Color(1.70,.76,.80)],"quiet":["key",WHITE,Color(.88,.96,1.08)],
+	"tab":["plate",HINT,Color.WHITE],"tab_on":["plate_on",LIME,Color.WHITE]}
+var key_skins={}
+func key_skin(look,state):
+	var token=look+"/"+state
+	if key_skins.has(token):return key_skins[token]
+	var skin=StyleBoxTexture.new()
+	var face=LOOKS[look]
+	skin.texture=art("key" if state=="disabled" else face[0])
+	for side in [SIDE_LEFT,SIDE_RIGHT,SIDE_TOP,SIDE_BOTTOM]:
+		skin.set_texture_margin(side,20.)
+		skin.set_content_margin(side,8. if side in [SIDE_LEFT,SIDE_RIGHT] else 0.)
+	skin.axis_stretch_horizontal=StyleBoxTexture.AXIS_STRETCH_MODE_STRETCH
+	skin.axis_stretch_vertical=StyleBoxTexture.AXIS_STRETCH_MODE_STRETCH
+	var tint=face[2]
+	if state=="pressed":tint=tint.darkened(.46)
+	elif state=="hover":tint=tint*Color(1.17,1.17,1.17)
+	elif state=="disabled":tint=Color(.66,.73,.80,.88)
+	skin.modulate_color=tint
+	key_skins[token]=skin
+	return skin
+
 func dress(b,look,sz):
-	var fill=LOOKS[look][0]
 	var fg=LOOKS[look][1]
 	b.add_theme_font_override("font",g.UI)
 	b.add_theme_font_size_override("font_size",sz)
-	for state in ["normal","pressed","hover","focus","disabled","hover_pressed"]:
-		var c=fill
-		if state in ["pressed","hover_pressed"]:c=fill.darkened(.25)
-		if state=="hover":c=fill.lightened(.06)
-		if state=="disabled":c=Color("141c2bd8")
-		var skin=StyleBoxEmpty.new() if state=="focus" else g.style(c,AQUA if look=="on" else Color("677c9850"))
-		skin.content_margin_left=8;skin.content_margin_right=8
-		b.add_theme_stylebox_override(state,skin)
+	for state in ["normal","pressed","hover","disabled","hover_pressed"]:
+		b.add_theme_stylebox_override(state,key_skin(look,"pressed" if state=="hover_pressed" else state))
+	b.add_theme_stylebox_override("focus",StyleBoxEmpty.new())
 	for state in ["font_color","font_pressed_color","font_hover_color","font_focus_color","font_hover_pressed_color"]:b.add_theme_color_override(state,fg)
-	b.add_theme_color_override("font_disabled_color",Color("8090a8"))
+	b.add_theme_color_override("font_disabled_color",Color("93a2b9"))
+	b.add_theme_color_override("font_outline_color",Color("030613"))
+	b.add_theme_constant_override("outline_size",3)
 	b.focus_mode=Control.FOCUS_NONE
 	b.mouse_filter=Control.MOUSE_FILTER_PASS
 	b.set_meta("look",look)
@@ -360,10 +422,10 @@ func card(parent,title,sub,cb,mark=AQUA,note="",look="plain",sz=16,h=60):
 	b.size_flags_horizontal=Control.SIZE_EXPAND_FILL
 	wire(b,cb)
 	parent.add_child(b)
-	var dark=look in ["main","gold"]
+	var accent=look in ["main","gold"]
 	var m=MarginContainer.new()
 	m.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	for side_name in ["left","right"]:m.add_theme_constant_override("margin_"+side_name,12)
+	for side_name in ["left","right"]:m.add_theme_constant_override("margin_"+side_name,25 if look in ["main","on"] else 12)
 	for side_name in ["top","bottom"]:m.add_theme_constant_override("margin_"+side_name,7)
 	m.mouse_filter=Control.MOUSE_FILTER_IGNORE
 	b.add_child(m)
@@ -371,7 +433,7 @@ func card(parent,title,sub,cb,mark=AQUA,note="",look="plain",sz=16,h=60):
 	h1.add_theme_constant_override("separation",10)
 	h1.mouse_filter=Control.MOUSE_FILTER_IGNORE
 	m.add_child(h1)
-	if mark is Color&&!dark:
+	if mark is Color&&!accent:
 		var strip=ColorRect.new()
 		strip.color=mark
 		strip.custom_minimum_size=Vector2(4,0)
@@ -384,9 +446,9 @@ func card(parent,title,sub,cb,mark=AQUA,note="",look="plain",sz=16,h=60):
 	v.mouse_filter=Control.MOUSE_FILTER_IGNORE
 	h1.add_child(v)
 	var off=!(cb is Callable)
-	say(v,title,sz,INK if dark else (Color("93a2b9") if off else WHITE))
-	if str(sub)!="":say(v,sub,NOTE,Color("26331a") if dark else HINT)
-	if str(note)!="":tag(h1,note,NOTE,INK if dark else (mark if mark is Color&&mark.get_luminance()>.35 else (HINT if mark is Color else AQUA)),2)
+	say(v,title,sz,Color("93a2b9") if off else LOOKS[look][1])
+	if str(sub)!="":say(v,sub,NOTE,HINT)
+	if str(note)!="":tag(h1,note,NOTE,mark if mark is Color&&mark.get_luminance()>.35 else (HINT if mark is Color else AQUA),2)
 	b.set_meta("say",str(title)+" "+str(sub))
 	# 說明換行之後整張卡跟著長高，字不會被切掉。
 	var grow=func():
@@ -419,7 +481,7 @@ func scene_card(parent,photo,title,sub,cb,mark,h):
 	v.set_anchors_and_offsets_preset(Control.PRESET_TOP_WIDE)
 	v.offset_left=1;v.offset_right=-1;v.offset_top=1;v.offset_bottom=band
 	var fade=Gradient.new()
-	fade.colors=PackedColorArray([Color(LOOKS.plain[0],0.),Color(LOOKS.plain[0],1.)])
+	fade.colors=PackedColorArray([Color(PANEL,0.),Color(PANEL,1.)])
 	var veil=TextureRect.new()
 	var ramp=GradientTexture2D.new()
 	ramp.gradient=fade;ramp.fill_to=Vector2(0.,1.);ramp.height=64;ramp.width=4

@@ -639,6 +639,9 @@ func toast(s):
 	if is_instance_valid(shell)&&v<=msg_serial:shell.queue_free()
 
 func clear(page,black_apex=false):
+	if current=="race"&&world&&world.ride&&world.ride.cockpit:
+		world.ride.cockpit=false
+		if player<world.vehicles.size():world.vehicles[player].visible=true
 	if page not in ["race","results","highlight"]:highlight.reset()
 	if page!="race":meter.clear()
 	if page not in ["wait","race","results"]:training=0;drill=null
@@ -1159,7 +1162,20 @@ func wait_for_track(epoch):
 	first_race_frame=false
 	last_mask=-1
 	elapsed=0.
-# 左上名次和小地圖，中間時間，右上時速和暫停。手指的位置在 touch_drive.gd。
+const DriverView=preload("res://motors/cabin36.gd")
+
+func toggle_cockpit():
+	if current!="race"||paused||!world.ride||!meta.has("view36"):return
+	var ride=world.ride
+	var inside=!ride.cockpit
+	if inside&&!DriverView.seat(self):return
+	ride.cockpit=inside
+	meta.cabin36.visible=inside
+	meta.view_text36.text=tr2("追車","Chase") if inside else tr2("座艙","Cabin")
+	meta.view36.set_meta("say",meta.view_text36.text)
+	meta.view_text36.add_theme_color_override("font_color",LIME if inside else WHITE)
+
+# 左上名次、鏡頭和小地圖，中間時間，右上時速和暫停。手指的位置在 touch_drive.gd。
 func build_hud():
 	meta={}
 	var x=kit.left()
@@ -1170,10 +1186,13 @@ func build_hud():
 		meta.gauge.english=lang==1
 		meta.gauge.fit(kit)
 		ui.add_child(meta.gauge)
+		var caption=tr2("座艙","Cabin")
+		meta.view36=kit.metal(Rect2(x+106,y,58,48),toggle_cockpit,"quiet","key",caption)
+		meta.view_text36=txt(0,0,58,48,caption,14,WHITE,false,1,meta.view36)
 	kit.glass(Rect2(x-2,y,100,46))
 	block(x+4,y+9,2.5,28,LIME)
 	meta.place=txt(x+13,y+1,82,43,"1 / 6",27,WHITE,true)
-	var w=minf(250.,kit.size.x*.34)
+	var w=minf(250.,minf(kit.size.x*.34,2.*minf(mid-x-172.,kit.right()-mid-192.)))
 	kit.glass(Rect2(mid-w*.5,y,w,39))
 	meta.time=txt(mid-w*.5+4,y+2,w-8,26,"",15,WHITE,true,1)
 	if packet.cfg.has("duel34")||m.has("event35")||m.has("trial35"):
@@ -1393,7 +1412,10 @@ func road_radio(car):
 	meta.radio.modulate=tint
 	meta.radio.visible=countdown< -1.&&meta.get("hit_left",0.)<=0.
 func render_race(dt):
-	if packet.cfg.has("black21"):black.update_race()
+	if packet.cfg.has("black21"):
+		black.update_race()
+		if world.ride&&world.ride.cockpit&&meta.cabin_id36!=packet.grid[player].id:
+			if !DriverView.seat(self):toggle_cockpit()
 	if world.ride:world.ride.names=countdown<=-.8
 	if world.ride:
 		var forks=world.course.forks
@@ -1404,6 +1426,8 @@ func render_race(dt):
 	world.drive(pos,player,dt,mask)
 	if packet.cfg.items&&is_instance_valid(pad):pad.items_tick(self,dt)
 	var car=pos[player]
+	if world.ride&&world.ride.cockpit:
+		meta.cabin36.update_light(world.ride,car,mask)
 	watch_goal(car,dt)
 	if meta.has("radar"):update_navigation(car)
 	if meta.has("rival_gap")&&pos.size()>1:

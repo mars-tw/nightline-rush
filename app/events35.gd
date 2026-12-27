@@ -54,17 +54,14 @@ func choose(which):
 	var form=n.career.forms[3 if last==1 else 2]
 	g.clear("events35",person==15)
 	g.book.show_build(n.career,form)
-	k.frame(t("挑戰宿敵","Rivals")+"   %02d / 16"%(person+1),g.menu.world_lobby)
-	var r=k.side(.52,320.)
-	var left=k.rest(r)
-	k.aim(left,.31)
-	var caption=k.column(Rect2(left.position,Vector2(left.size.x,80)),3)
-	k.say(caption,heading(),18,k.AQUA)
 	var record=t("第一次交手","First meeting")
 	if stats:
 		record=t("%d 勝  %d 敗  %d 平","%d W  %d L  %d D")%[int(stats.wins),int(stats.losses),int(stats.ties)]
 		record+="    "+t("上次","Last  ")+g.l(TITLES[stats.mode])
-	k.say(caption,record,15,k.WHITE)
+	k.showroom(heading(),t("挑戰宿敵","Rivals")+"   %02d / 16"%(person+1),record,g.namecar(n.career.key),g.menu.world_lobby)
+	var r=k.side(.52,320.)
+	var left=k.rest(r)
+	k.aim(left,.31)
 	var switcher=k.grid(k.column(Rect2(left.position.x,left.end.y-k.HIT,left.size.x,k.HIT)),2)
 	k.key(switcher,t("上一位","Previous"),choose.bind(person-1),"plain",16)
 	k.key(switcher,t("下一位","Next"),choose.bind(person+1),"plain",16)

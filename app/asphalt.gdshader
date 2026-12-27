@@ -25,6 +25,8 @@ varying vec3 place;
 varying float fog;
 void vertex(){place=(MODEL_MATRIX*vec4(VERTEX,1.)).xyz;fog=smoothstep(84.,380.,- (MODELVIEW_MATRIX*vec4(VERTEX,1.)).z);}
 float lineAt(float x,float pos,float radius,float blur){return 1.-smoothstep(radius,radius+blur,abs(x-pos));}
+#include "res://wear36.gdshaderinc"
+#include "res://brake36.gdshaderinc"
 void fragment(){
  float x=UV.x,d=UV.y,w=abs(x);
  vec2 st=vec2(x,d);
@@ -66,6 +68,8 @@ void fragment(){
  tar*=.67+.33*smoothstep(.02,2.1,7.55-w);
  tar+=sheen*accent*(.038+.12*tunnel)*pow(w/7.4,3.);
  tar+=tunnel*sheen*vec3(.093,.11,.17)*exp(-abs(mod(d+3.,8.)-4.)*.61);
+ vec4 worn=wear36(tar,st,damp,inside);
+ tar=worn.rgb;
  // Broken painted lanes and solid lines are in track coordinates, never screen space.
  float stripe=max(lineAt(w,6.4,.08,aa),lineAt(w,2.26,.069,aa)*(1.-smoothstep(3.75,3.96,mod(d,10.))));
  tar=mix(tar,vec3(.67,.77,.83)*(.28+.62*grain+.20*lamp),stripe);
@@ -97,6 +101,7 @@ void fragment(){
   // 一張蓋寬 11、長 19 公尺，順著路拉長。雨小的時候只剩中間一塊。
   float pond=texture(puddles,vec2(x/11.+.17,d/19.)).r;
   float puddle=smoothstep(mix(.92,.42,damp),mix(.99,.60,damp),pond)*step(.1,damp);
+  puddle=max(puddle,worn.a);
   float rough=mix(1.,.16,puddle);
   vec2 bump=(vec2(grain,scratches)-.5)*rough;
   vec2 base=vec2(SCREEN_UV.x,1.-SCREEN_UV.y)+vec2(bump.x*.007,bump.y*.014);
@@ -120,10 +125,6 @@ void fragment(){
   tar=mix(tar,vec3(grey)*vec3(1.02,1.,.97),.55*damp*(1.-stripe));
   tar*=1.-darken*damp*mix(.80,1.,puddle)*(1.-.75*stripe);
   tar+=seen*amount;
-  // 自己的尾燈貼著地面，倒影被保桿擋掉大半，這裡補一道往後拖的紅光，踩煞車更亮
-  float back=-dl.y-2.35;
-  float pair=exp(-abs(abs(dl.x)-.50)*5.2);
-  tar+=vec3(1.,.035,.02)*pair*smoothstep(-.25,.15,back)*exp(-max(0.,back)*.62)*damp*(.16+.34*brake)*mix(speck,1.,.35);
  }
  if(powder>0.){
   // Wind-packed snow builds on the verge. The asphalt and painted lane stay visible in the wheel paths.
@@ -134,5 +135,6 @@ void fragment(){
   float settled=mix(.17*ridges,.83,crest)*powder*(1.-inside)*(1.-stripe*.85);
   tar=mix(tar,frost*(.72+grain*.31),settled);
  }
+ tar+=brake_spill36(dl,brake,damp,grain,scratches,stripe);
  ALBEDO=mix(tar,haze,fog*.86);
 }

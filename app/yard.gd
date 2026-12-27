@@ -199,20 +199,8 @@ func car_page():
 	g.world.garage(car,g.active_paint(id) if owned else {},true,g.saved_kit(id) if owned else g.factory_kit(id),g.saved_film(id) if owned else 0)
 	g.shade(Color("0a0e1800"),Color("090e1bd0"))
 	k.frame(t("車庫   已有 %d / %d 台","Garage   %d / %d owned")%[p.cars.size(),g.C.cars.size()],null,2)
-	var right_w=clampf(k.body.size.x*.49,256.,440.)
-	if k.body.size.x-right_w-k.GAP<268.:right_w=k.body.size.x-268.-k.GAP
-	var r=Rect2(k.body.end.x-right_w,k.body.position.y,right_w,k.body.size.y)
-	var free=k.rest(r)
-	k.aim(free,.31)
-	var head_box=k.column(Rect2(free.position.x,free.position.y,free.size.x,126.),2)
 	var changed=entering||id!=presented_car
 	presented_car=id
-	var beat=head_box.create_tween().set_parallel() if changed else null
-	var title=k.line(head_box,6)
-	var key_tex=k.art("icon_draws_on" if owned else "icon_draws")
-	if changed:k.lit_icon(title,key_tex,26,k.LIME if mine else k.AQUA,beat)
-	else:k.picture(title,key_tex,26)
-	var name_lbl=k.say(title,g.namecar(id),19,k.WHITE)
 	var pi_now=g.roster.effective_pi(id)
 	var bd=g.ctx.setup.get("breakdown",{}) if mine&&g.ctx.has("setup") else {}
 	var bonus_tag=""
@@ -221,17 +209,32 @@ func car_page():
 		var ad_pct=float(bd.get("adPct",0.))
 		if pct_tot>0.05:bonus_tag+="  "+t("造型改裝 +%.1f%%","Style +%.1f%%")%pct_tot
 		if ad_pct>0.05:bonus_tag+="  "+t("限定 +%.1f%%","Special +%.1f%%")%ad_pct
-	var info_lbl=k.say(head_box,g.grade(car.tier)+"  "+g.rating(pi_now)+"  "+g.roster.rank_text(id)+bonus_tag,13,k.LIME)
-	var power=clampf(float(pi_now)/1080.,0.,1.)
-	var meter=k.progress(head_box,0. if changed else power,k.LIME if mine else k.AQUA)
+	var ss_cnt=int(p.get("ssTickets",0))
+	var boost=int(p.get("nextBoost",0))>0&&mine
+	var score=g.grade(car.tier)+"  "+g.rating(pi_now)+"  "+g.roster.rank_text(id)+bonus_tag
 	var stats=g.roster.effective_stats(id)
-	var sub_lbl=k.say(head_box,t("極速 %.0f  加速 %.0f  操控 %.0f  抓地 %.0f  甩尾 %.0f","Speed %.0f  Power %.0f  Handling %.0f  Grip %.0f  Drift %.0f")%[float(stats[0]),float(stats[1]),float(stats[2]),float(stats[3]),float(stats[4])] if owned else g.roster.obtain_text(id),12,k.HINT if owned else k.GOLD)
-	var labels=[name_lbl,info_lbl,sub_lbl]
-	if int(p.get("nextBoost",0))>0&&mine:
-		labels.append(k.say(head_box,t("下一場加強就緒：開局滿氮氣＋金幣兩倍（剩 %d 次）","Next-race boost ready: full nitro + 2x credits (%d left)")%int(p.nextBoost),12,k.GOLD))
-	for word in labels:
-		word.add_theme_color_override("font_outline_color",Color("050a16d8"))
-		word.add_theme_constant_override("outline_size",4)
+	var note=t("極速 %.0f  加速 %.0f  操控 %.0f  抓地 %.0f  甩尾 %.0f","Speed %.0f  Power %.0f  Handling %.0f  Grip %.0f  Drift %.0f")%[float(stats[0]),float(stats[1]),float(stats[2]),float(stats[3]),float(stats[4])] if owned else g.roster.obtain_text(id)
+	# 上排放車名與性能，下排放燈條與數值，完整車身另留淨空。
+	var bar=Rect2(k.body.position,Vector2(k.body.size.x,56. if !boost else 78.))
+	k.glass(bar)
+	var row=Rect2(bar.position.x+12.,bar.position.y+3.,bar.size.x-24.,25.)
+	var info_lbl=k.spec_row(row,g.namecar(id),score,18,14,k.WHITE,k.LIME)[1]
+	var beat=info_lbl.create_tween().set_parallel() if changed else null
+	var room=row.size.x-g.UI.get_string_size(g.latin(note),0,-1,13).x-12.
+	var power=clampf(float(pi_now)/1080.,0.,1.)
+	var meter=k.progress(k.column(Rect2(row.position.x,row.end.y+8.,minf(158.,room),8.),0),0. if changed else power,k.LIME if mine else k.AQUA) if room>=40. else null
+	var sub_lbl=g.txt(row.position.x,row.end.y,row.size.x,22.,note,13,k.HINT if owned else k.GOLD,false,2)
+	sub_lbl.set_meta("spec",true)
+	if boost:
+		g.txt(row.position.x,row.end.y+22.,row.size.x,22.,t("下一場加強就緒：開局滿氮氣＋金幣兩倍（剩 %d 次）","Next-race boost ready: full nitro + 2x credits (%d left)")%int(p.nextBoost),13,k.GOLD,false,2)
+	k.body.position.y+=bar.size.y+k.GAP
+	k.body.size.y-=bar.size.y+k.GAP
+	var right_w=clampf(k.body.size.x*.49,256.,440.)
+	if k.body.size.x-right_w-k.GAP<268.:right_w=k.body.size.x-268.-k.GAP
+	var r=Rect2(k.body.end.x-right_w,k.body.position.y,right_w,k.body.size.y)
+	var free=k.rest(r)
+	var act_y=free.end.y-(106. if ss_cnt>0 else 50.)
+	k.park(Rect2(free.position,Vector2(free.size.x,act_y-free.position.y-4.)),car.shell)
 	if changed:
 		# 傳說車的入場與一般選車分開，避免兩段鏡頭與燈光互搶。
 		if !g.roster.arrive(id):
@@ -244,15 +247,13 @@ func car_page():
 				beat.tween_property(coat,"shader_parameter/lamp",light,.32).from(light*1.8).set_delay(.16)
 		k.illuminate(beat,info_lbl,.045)
 		k.illuminate(beat,sub_lbl,.105)
-		beat.tween_method(func(amount):
+		if meter:beat.tween_method(func(amount):
 			meter.fill=amount
 			meter.queue_redraw()
 		,0.,power,.42).set_delay(.045).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 		if mine&&!entering:g.sound.play("car_door")
 		else:g.sound.play("near_miss",-13.)
 		if mine:beat.tween_callback(g.sound.play.bind("ui_confirm",-8.)).set_delay(.28)
-	var ss_cnt=int(p.get("ssTickets",0))
-	var act_y=free.end.y-(104. if ss_cnt>0 else 50.)
 	if ss_cnt>0:
 		k.place(t("使用 SS 級自選券（%d 張）","Use SS car voucher (%d)")%ss_cnt,ss_selector,Rect2(free.position.x,act_y,free.size.x,48.),"gold",14)
 	var act_row=k.line(k.column(Rect2(free.position.x,free.end.y-50.,free.size.x,50.),0),8)
@@ -1034,16 +1035,12 @@ func ss_selector():
 	var right_w=clampf(k.body.size.x*.46,260.,420.)
 	var r=Rect2(k.body.end.x-right_w,k.body.position.y,right_w,k.body.size.y)
 	var free=k.rest(r)
-	k.aim(free,.31)
-	var head=k.column(Rect2(free.position.x,free.position.y,free.size.x,148.),2)
-	var l1=k.say(head,g.namecar(ss_pick),19,k.WHITE)
-	var l2=k.say(head,g.grade(4)+"  "+g.rating(car.pi)+"  "+g.roster.rank_text(ss_pick),14,k.LIME)
 	var st=car.stats
-	var l3=k.say(head,t("極速 %.0f  加速 %.0f  操控 %.0f\n抓地 %.0f  甩尾 %.0f  氮氣 %.0f","Speed %.0f  Power %.0f  Handling %.0f\nGrip %.0f  Drift %.0f  Nitro %.0f")%[float(st[0]),float(st[1]),float(st[2]),float(st[3]),float(st[4]),float(st[5])],13,k.GOLD)
-	var l4=k.say(head,t("車庫已有這台（重複領會換 50 份材料）","Already owned (gives 50 materials instead)") if owned else t("尚未擁有，確認後直接開回車庫","Not owned yet — added directly to your garage"),12,k.CORAL if owned else k.AQUA)
-	for w in [l1,l2,l3,l4]:
-		w.add_theme_color_override("font_outline_color",Color("050a16d8"))
-		w.add_theme_constant_override("outline_size",4)
+	var head=k.panel(Rect2(free.position,Vector2(free.size.x,104.)),1,k.DEEP,Color.TRANSPARENT,6)
+	k.say(head,g.namecar(ss_pick),17,k.WHITE)
+	k.say(head,g.grade(4)+"  "+g.rating(car.pi)+"  "+g.roster.rank_text(ss_pick),13,k.LIME)
+	k.say(head,t("極速 %.0f  加速 %.0f  操控 %.0f\n抓地 %.0f  甩尾 %.0f  氮氣 %.0f","Speed %.0f  Power %.0f  Handling %.0f\nGrip %.0f  Drift %.0f  Nitro %.0f")%[float(st[0]),float(st[1]),float(st[2]),float(st[3]),float(st[4]),float(st[5])],13,k.GOLD)
+	k.park(Rect2(free.position.x,free.position.y+108.,free.size.x,free.size.y-164.),car.shell)
 	k.place(t("選擇這台車","Choose this car"),func():
 		var msg=t("確定要使用 1 張 SS 級自選券領取「%s」（性能 %d）嗎？\n極速 %.0f · 加速 %.0f · 操控 %.0f · 抓地 %.0f · 甩尾 %.0f · 氮氣 %.0f","Use 1 SS Car Voucher to claim %s (Rating %d)?\nSpeed %.0f · Power %.0f · Handling %.0f · Grip %.0f · Drift %.0f · Nitro %.0f")%[g.namecar(ss_pick),int(car.pi),float(st[0]),float(st[1]),float(st[2]),float(st[3]),float(st[4]),float(st[5])]
 		if owned:msg+="\n"+t("注意：車庫裡已經有這台車，會改發 50 份材料。","Note: you already own this car, so you will receive 50 materials instead.")
@@ -1057,6 +1054,7 @@ func ss_selector():
 				g.toast(t("已領取 SS 級賽車：","Claimed SS car: ")+g.namecar(chosen)))
 		,ss_selector,t("確認領取","Confirm claim"),t("再看看","Back")),Rect2(free.position.x,free.end.y-52.,free.size.x,52.),"main",17)
 	var box=k.panel(r,6,k.DEEP,Color("677c9845"),8)
+	k.say(box,t("車庫已有這台（重複領會換 50 份材料）","Already owned (gives 50 materials instead)") if owned else t("尚未擁有，確認後直接開回車庫","Not owned yet — added directly to your garage"),13,k.CORAL if owned else k.AQUA)
 	var sc_v=k.scroll(box,k.GAP)
 	var sc:ScrollContainer=sc_v.get_parent()
 	for id in list:

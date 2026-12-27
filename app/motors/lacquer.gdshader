@@ -1,6 +1,7 @@
 shader_type spatial;
 render_mode unshaded,cull_disabled;
 #include "res://motors/film.gdshaderinc"
+#include "res://motors/rain36.gdshaderinc"
 uniform vec3 pigment:source_color=vec3(.7,.3,.02);
 uniform sampler2D studio:source_color,filter_linear_mipmap,repeat_disable;
 uniform vec3 horizon=vec3(.55,.5,3.8);
@@ -229,6 +230,8 @@ void fragment(){
   vec3 satin=color*(.48+.28*top+.13*warm+.16*key)*mix(.63,1.,canopy);
   finish=mix(finish,satin,.64-.22*fresnel);
  }
+ if(glazing>.5 && race>.5)finish=clear_film36(finish,p,r,n,env,ndv,.72,light_bank.w,street,travel,covered,depth);
+ if(enamel>.5 && race>.5)finish=clear_film36(finish,p,r,n,env,ndv,gloss,light_bank.w,street,travel,covered,depth);
  if(part==17){
   // 車尾細節（碳纖、柵網、燈筒）都在貼圖裡，光和反射跟著賽道走
   vec3 light=vec3(.46,.52,.64)+vec3(.30,.35,.42)*top+vec3(.40,.31,.21)*warm+vec3(.95,.80,.58)*reach*.45;

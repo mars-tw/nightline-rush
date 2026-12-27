@@ -7676,6 +7676,105 @@
       "rebuild": "Run cabin35.py in Blender with the original c12 components to rebuild cabin and anchors.",
       "sha256": "6f4cf0e93863b90d1ba66ed25c1fe10a222eec8ee4bc4379d113d79f8e812be8",
       "sourceSha256": "4c94511f39bd08afc5a9a8c13bb1c7c7ab9cacc1d25fce40f5f68de93823c347"
+    },
+    {
+      "path": "app/art/cockpit36/amber.png",
+      "source": "skins/source/cabin36.json",
+      "author": "Nightline Rush / mars-tw",
+      "license": "CC-BY-SA-4.0",
+      "rebuild": "Transparent windshield surround, dial registration in motors/cabin36.gd. Preserve the aperture and instrument locations.",
+      "sha256": "d22a7901aa3260ed3b11fc498683be4b5f7e84a774746db3a5c9f17ed06f773c",
+      "sourceSha256": "ac29848147547b859dce818c0a0c022122a3339110044da4b823af671820a8ec"
+    },
+    {
+      "path": "app/art/cockpit36/circuit.png",
+      "source": "skins/source/cabin36.json",
+      "author": "Nightline Rush / mars-tw",
+      "license": "CC-BY-SA-4.0",
+      "rebuild": "Transparent windshield surround, dial registration in motors/cabin36.gd. Preserve the aperture and instrument locations.",
+      "sha256": "a93fb66740f0b5ad3f3c858ee05bea729852b1291ecbdec0d3fd6ae24dea8744",
+      "sourceSha256": "ac29848147547b859dce818c0a0c022122a3339110044da4b823af671820a8ec"
+    },
+    {
+      "path": "app/art/cockpit36/cobalt.png",
+      "source": "skins/source/cabin36.json",
+      "author": "Nightline Rush / mars-tw",
+      "license": "CC-BY-SA-4.0",
+      "rebuild": "Transparent windshield surround, dial registration in motors/cabin36.gd. Preserve the aperture and instrument locations.",
+      "sha256": "fb0407862db7c67327e7cd930b9b6042f097b21ca4d8c186401980bd869774b6",
+      "sourceSha256": "ac29848147547b859dce818c0a0c022122a3339110044da4b823af671820a8ec"
+    },
+    {
+      "path": "app/art/cockpit36/emerald.png",
+      "source": "skins/source/cabin36.json",
+      "author": "Nightline Rush / mars-tw",
+      "license": "CC-BY-SA-4.0",
+      "rebuild": "Transparent windshield surround, dial registration in motors/cabin36.gd. Preserve the aperture and instrument locations.",
+      "sha256": "dd5e304c2e5f1cb8eb5d491e64f4be2930ff85f8d5896d544cfab7c9865e4c34",
+      "sourceSha256": "ac29848147547b859dce818c0a0c022122a3339110044da4b823af671820a8ec"
+    },
+    {
+      "path": "app/art/cockpit36/scarlet.png",
+      "source": "skins/source/cabin36.json",
+      "author": "Nightline Rush / mars-tw",
+      "license": "CC-BY-SA-4.0",
+      "rebuild": "Transparent windshield surround, dial registration in motors/cabin36.gd. Preserve the aperture and instrument locations.",
+      "sha256": "a50cc6787ab3f9f2fd661061f095557c4483778df5705447b64c42beff222b5d",
+      "sourceSha256": "ac29848147547b859dce818c0a0c022122a3339110044da4b823af671820a8ec"
+    },
+    {
+      "path": "app/art/cockpit36/violet.png",
+      "source": "skins/source/cabin36.json",
+      "author": "Nightline Rush / mars-tw",
+      "license": "CC-BY-SA-4.0",
+      "rebuild": "Transparent windshield surround, dial registration in motors/cabin36.gd. Preserve the aperture and instrument locations.",
+      "sha256": "91ace265ff7295a42d565ff292ad2a507ec9b1ba0824ab0ada659c1ff08e87db",
+      "sourceSha256": "ac29848147547b859dce818c0a0c022122a3339110044da4b823af671820a8ec"
+    },
+    {
+      "path": "app/art/terrain/beads36.png",
+      "source": "skins/source/beads36.json",
+      "author": "Nightline Rush / mars-tw",
+      "license": "CC-BY-SA-4.0",
+      "rebuild": "Linear normal texture. Sample the original XY channels with rain36.gdshaderinc.",
+      "sha256": "bed99a861086f091f5f4b7ca3377e3999371572ace11fb32de700f14325da457",
+      "sourceSha256": "d7adf25fde7b482d08201f1709d97ce16cccb8f143d21cfd5528192c6874c61b"
+    },
+    {
+      "path": "app/art/terrain/lights360.png",
+      "source": "skins/source/road36.json",
+      "author": "Nightline Rush / mars-tw",
+      "license": "CC-BY-SA-4.0",
+      "rebuild": "Retain the post boundaries in lamps36.gd and surface channels sampled by wear36.gdshaderinc.",
+      "sha256": "f18e593ec19ef1e726bc85ee8665fbbbbfe3f6f6194c126aa4d9ac7806640aea",
+      "sourceSha256": "13f0e657178f6d6d57f43eba14781596834a72a15feee7beb6f5bf67c28b3638"
+    },
+    {
+      "path": "app/art/terrain/lights361.png",
+      "source": "skins/source/road36.json",
+      "author": "Nightline Rush / mars-tw",
+      "license": "CC-BY-SA-4.0",
+      "rebuild": "Retain the post boundaries in lamps36.gd and surface channels sampled by wear36.gdshaderinc.",
+      "sha256": "e8a1e127e7761ec9e05259f22a88224d82c3405c4d813762eca15988139173b5",
+      "sourceSha256": "13f0e657178f6d6d57f43eba14781596834a72a15feee7beb6f5bf67c28b3638"
+    },
+    {
+      "path": "app/art/terrain/lights362.png",
+      "source": "skins/source/road36.json",
+      "author": "Nightline Rush / mars-tw",
+      "license": "CC-BY-SA-4.0",
+      "rebuild": "Retain the post boundaries in lamps36.gd and surface channels sampled by wear36.gdshaderinc.",
+      "sha256": "82d146618816efe96ee77baac4ca550c6f38f2174fceba6b969543fd2a4b2b3a",
+      "sourceSha256": "13f0e657178f6d6d57f43eba14781596834a72a15feee7beb6f5bf67c28b3638"
+    },
+    {
+      "path": "app/art/terrain/road36.png",
+      "source": "skins/source/road36.json",
+      "author": "Nightline Rush / mars-tw",
+      "license": "CC-BY-SA-4.0",
+      "rebuild": "Retain the post boundaries in lamps36.gd and surface channels sampled by wear36.gdshaderinc.",
+      "sha256": "6a41d63f05385fb2551aee197e407128198f7cb8cba663a381377a922ccb3379",
+      "sourceSha256": "13f0e657178f6d6d57f43eba14781596834a72a15feee7beb6f5bf67c28b3638"
     }
   ],
   "styles": {

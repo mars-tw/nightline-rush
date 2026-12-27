@@ -5,6 +5,8 @@ const Coach=preload("res://motors/coach.gd")
 var root:Node3D
 var route
 var camera:Camera3D
+var cockpit=false
+var seat_height=1.18
 var boom=0.
 var pan=0.
 var lean=0.
@@ -194,6 +196,16 @@ func follow(cars,idx,dt,input,vehicles,tires):
 	camera.look_at(look)
 	camera.rotate_object_local(Vector3.FORWARD,lean+impact*.028*sin(time*62.))
 	var f=minf(76.,52.8+ratio*12.4+surge*2.6+dash*8.4+kick*2.65+drift_pull*2.9+release*1.3+exit_lens*1.8)
+	if cockpit&&!director:
+		# Eye level follows this car and its branch of the road. Preserve the
+		# chase springs above so switching back never starts a new simulation.
+		var driver_x=me[1]-.31+impact*.046+thump35*.049
+		var eye_height=seat_height+bump*.38+clampf(acceleration*.001,-.03,.03)
+		camera.position=route.route_loc(dist+.12,driver_x,eye_height)
+		var glance=clampf(me[3]*.085+slip*.68+swing*1.51,-1.75,1.75)
+		camera.look_at(route.route_loc(dist+12.4,driver_x+glance,-.26-kick*.16))
+		camera.rotate_object_local(Vector3.FORWARD,lean*.68+impact*.016*sin(time*62.))
+		f=51.+ratio*6.+dash*4.+kick*.99
 	camera.fov=lerpf(camera.fov,f,1.-exp(-dt*9.2)) if init_done else f
 	if director:director.frame_camera(camera,route,me)
 	occlusion.clear_surfaces()
@@ -244,6 +256,14 @@ func follow(cars,idx,dt,input,vehicles,tires):
 			var water=route.wetness(d) if !covered else 0.
 			var hue=route.color.srgb_to_linear()
 			var bank_light=Vector4(hue.r,hue.g,hue.b,water)
+			if i==idx:
+				clearcoat.set_shader_parameter("hero36",1.)
+				if c.has_meta("window36"):
+					var pane=c.get_meta("window36")
+					pane.set_shader_parameter("hero36",1.)
+					pane.set_shader_parameter("travel",d)
+					pane.set_shader_parameter("light_bank",bank_light)
+				if c.has_meta("tail_coat"):c.get_meta("tail_coat").set_shader_parameter("hero36",1.)
 			clearcoat.set_shader_parameter("light_bank",bank_light)
 			if c.has_meta("tail_coat"):
 				var trim=c.get_meta("tail_coat")
@@ -251,6 +271,7 @@ func follow(cars,idx,dt,input,vehicles,tires):
 				trim.set_shader_parameter("light_bank",bank_light)
 		# 先把車擺好再算名字，大小和位置才是這一格的
 		seat(c,k,i,tires,dt,i==idx)
+		if i==idx&&cockpit&&!director:c.visible=false
 		if i!=idx:
 			var tag=c.get_node("RacerTag")
 			# 名字只給近的車，字固定 13 點，不會縮到看不清楚。

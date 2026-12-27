@@ -37,3 +37,8 @@ Original AI-generated item, pickup and road-effect atlas, Nightline Rush / mars-
 - 十八處賽道主景與兩套路旁景物由 OpenAI 內建影像工具產生。原始提示詞與圖集分區在 skins/source/landmark35.json。分層投影與配置由 Nightline Rush / mars-tw 製作，可授權部分採 CC BY-SA 4.0，純生成素材不主張排他權。
 - Nightline Rush / mars-tw 以 Blender 5.2 重製本作 c12 的座椅、方向盤與燈具。座艙模型與車型定位資料的來源為 skins/source/cabin35.py，模型採 CC BY-SA 4.0。
 - 換檔、排氣、煙霧與火花沿用本作原有音效及材質。播放時機、音高、攝影機彈簧與粒子運動由本作控制。
+
+## 1.1.0（36）
+
+- 六款駕駛座艙、十八款地區路燈、柏油路面與雨珠法線貼圖由 OpenAI 內建影像工具產生。原圖說明與提示詞見 skins/source/cabin36.json、skins/source/road36.json、skins/source/beads36.json。
+- Nightline Rush / mars-tw 製作車款分配、動態儀表、座艙視角、分區燈具與濕地光影。車漆反射使用本作既有的沿街建築與各地天際線。可授權的美術內容採 CC BY-SA 4.0，純生成素材不主張排他權。

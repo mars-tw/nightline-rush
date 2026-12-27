@@ -1,5 +1,6 @@
 extends RefCounted
 const ROAD=preload("res://asphalt.gdshader")
+const Lamps36=preload("res://lamps36.gd")
 var cfg:Dictionary
 var forks=preload("res://forks32.gd").new()
 
@@ -169,7 +170,12 @@ func tarmac():
 		uniform sampler2D atlas:source_color,filter_linear_mipmap;
 		uniform vec2 driver;
 		uniform float wet;
+		uniform float brake;
+		uniform float subway;
+		uniform float open_air;
 		uniform float powder;
+		#include "res://wear36.gdshaderinc"
+		#include "res://brake36.gdshaderinc"
 		void fragment(){
 			float w=abs(UV.x);
 			float d=UV.y;
@@ -183,17 +189,25 @@ func tarmac():
 			vec2 coord=UV*vec2(.36,.29);
 			vec3 tex=texture(atlas,(1.-abs(mod(coord,2.)-1.))*.485+.008).rgb;
 			vec3 road=base*(.64+tex*4.)+vec3(.09,.13,.17)*spot;
+			float loop_m=mod(d+subway,820.);
+			float inside=(1.-open_air)*smoothstep(56.,92.,loop_m)*(1.-smoothstep(196.,235.,loop_m));
+			float damp=wet*(1.-.80*inside);
+			vec4 aged=wear36(road,UV,damp,inside);
+			road=mix(aged.rgb,road,max(stripe,step(6.5,w)));
 			if(powder>0.){
 				vec3 drift=texture(atlas,(1.-abs(mod(UV*vec2(.26,.146),2.)-1.))*.48+vec2(.01,.51)).rgb;
 				float crust=smoothstep(2.85,6.62,w+drift.g*2.1);
 				road=mix(road,drift*vec3(.43,.56,.66),powder*crust*(1.-stripe)*.9);
 			}
-			ALBEDO=road;
+			ALBEDO=road+brake_spill36(local,brake,damp,tex.r,tex.g,stripe);
 		}"""
 		mat.shader=simple
 	else:mat.shader=ROAD
 	mat.set_shader_parameter("grit",tex)
 	mat.set_shader_parameter("atlas",vista.materials)
+	mat.set_shader_parameter("road_age",load("res://art/terrain/road36.png"))
+	mat.set_shader_parameter("fixture",Lamps36.glow(int(cfg.track)))
+	mat.set_shader_parameter("district36",float(cfg.track))
 	if !compact:mat.set_shader_parameter("puddles",load("res://art/terrain/puddles.png"))
 	mat.set_shader_parameter("haze",vista.mist)
 	mat.set_shader_parameter("open_air",float(cfg.track>=9&&int(cfg.track) not in [13,17]))
@@ -350,17 +364,8 @@ func build_at(d):
 		else:
 			long_panel(a,b,r,t,7.56*s,-.31,10.1*s,-.31,Color("131f2e"))
 			long_panel(a,b,r,t,7.64*s,-.33,7.64*s,-3.4,Color("080e20"))
-			if d%20==0&&((d%40==0)==(s>0)||int(cfg.track)==11):
-				var base=a+s*8.94*r
-				var high=base+y*8.0
-				var lamp=high-r*s*4.68
-				plane(base-r*.12,base+r*.12,high+r*.11,high-r*.11,Color("414b61"))
-				plane(high,high+y*.21,lamp+y*.21,lamp,Color("617288"))
-				plane(high-y*2,high-2.0*s*r,high-1.81*s*r,high-y*1.67,Color("243040"))
-				plane(lamp,lamp+r*s*2.62,lamp+r*s*2.62-y*.18,lamp-y*.18,LIGHT if d%60 else WHITE)
-				plane(lamp-y*.18,lamp+r*s*2.62-y*.18,lamp+r*s*2.62-y*.18+f*.55,lamp-y*.18+f*.55,LIGHT)
-				vista.beam(base,high,.071,Color("778996"))
-				vista.beam(high,lamp,.081,Color("a7a9b3"))
+			if s*curve_here<.018&&absf(d-cfg.length)>6.:
+				Lamps36.place(vista.local_sights,d,s,a,r)
 		if s*curve_here<-.0034&&d%16==0:arrow(d,s,7.25,2.11)
 	if tunnel:
 		vista.slab(a-r*6.6+y*6.83,b-t*6.6+y*6.83,b+t*6.6+y*6.83,a+r*6.6+y*6.83,d,8.,4.,13.2,7)

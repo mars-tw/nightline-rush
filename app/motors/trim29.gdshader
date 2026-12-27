@@ -17,9 +17,12 @@ uniform vec3 finish_tint : source_color;
 uniform int frame_style=0;
 uniform vec3 number_plate;
 uniform vec3 tailpipe;
+#include "res://motors/rain36.gdshaderinc"
+varying vec3 rear36;
 varying vec2 recess;
 
 void vertex(){
+	rear36=VERTEX;
 	// Alter the shape of the existing metal lip, never the text or lamp sockets.
 	int die=int(round(UV2.x*8.));
 	vec3 local=VERTEX-number_plate;
@@ -86,6 +89,7 @@ void fragment(){
 	}else if(role==4){
 		color=baked*vec3(1.28,.56,.47)*lamp+vec3(.18,.003,.002);
 	}
+	if(role==5)color=clear_film36(color,rear36,r,n,env,abs(dot(e,n)),.64,light_bank.w,street,travel,covered,length(VERTEX));
 	float fog=1.-exp(-max(0.,length(VERTEX)-12.)*.0048);
 	ALBEDO=mix(min(color,vec3(.99)),air,fog*.91);
 }

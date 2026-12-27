@@ -52,6 +52,7 @@ var site:Array
 var material=ShaderMaterial.new()
 var layer:SurfaceTool
 var panels=0
+const Lamps=preload("res://lamps36.gd")
 
 func setup(id,mist):
 	track=id
@@ -61,6 +62,7 @@ func setup(id,mist):
 	material.set_shader_parameter("scene",load("res://art/terrain/landmark35%d.png"%site[0]))
 	material.set_shader_parameter("shore",load("res://art/terrain/landmark354.png"))
 	material.set_shader_parameter("upland",load("res://art/terrain/landmark355.png"))
+	material.set_shader_parameter("posts",load("res://art/terrain/lights36%d.png"%Lamps.sheet(track)))
 
 func begin():
 	layer=SurfaceTool.new()

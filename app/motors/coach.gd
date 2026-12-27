@@ -88,6 +88,7 @@ static func coat(key:String,c:Dictionary,studio:bool):
 	if key=="trim29":
 		var trim=ShaderMaterial.new()
 		trim.shader=load("res://motors/trim29.gdshader")
+		if !studio:trim.set_shader_parameter("beads36",load("res://art/terrain/beads36.png"))
 		trim.set_shader_parameter("sheet",load("res://motors/tail24/c04_map.png"))
 		trim.set_shader_parameter("studio",load("res://art/garage.png" if studio else "res://art/harbor.png"))
 		var anodized="b7d9fa"
@@ -142,6 +143,11 @@ static func coat(key:String,c:Dictionary,studio:bool):
 			compat_shader.code="""shader_type spatial;
 			render_mode unshaded,cull_disabled;
 			#include "res://motors/film.gdshaderinc"
+			#include "res://motors/rain36.gdshaderinc"
+			uniform float travel=0.;
+			uniform float street=0.;
+			uniform vec4 light_bank=vec4(0.);
+			uniform float covered=0.;
 			varying vec3 fitpos;
 			uniform int wire_count=0;
 			uniform vec3 wires[12];
@@ -175,6 +181,7 @@ static func coat(key:String,c:Dictionary,studio:bool):
 					// gloss on panel edges, so the face stays legible in the garage.
 					paint_col=ink*(vec3(.59)+light*.41)+reflection*(.12+.38*rim*rim);
 				}
+				paint_col=clear_film36(paint_col,fitpos,r,n,env,1.-rim,gloss,light_bank.w,street,travel,covered,length(VERTEX));
 				if(is_tail){
 					vec4 td=texture(tail_map,UV);
 					vec4 tr=texture(tail_nrm,UV);
@@ -184,6 +191,7 @@ static func coat(key:String,c:Dictionary,studio:bool):
 				}else ALBEDO=paint_col;
 			}"""
 		out.shader=compat_shader
+		if !studio&&key in ["paint","glass"]:out.set_shader_parameter("beads36",load("res://art/terrain/beads36.png"))
 		if key=="paint":film_on(out,c)
 		if tail:
 			out.set_shader_parameter("is_tail",true)
@@ -195,6 +203,7 @@ static func coat(key:String,c:Dictionary,studio:bool):
 		out.set_shader_parameter("lamp",vals[3] if vals.size()>3 else 0.)
 		return out
 	out.shader=PAINT
+	if !studio&&key in ["paint","glass"]:out.set_shader_parameter("beads36",load("res://art/terrain/beads36.png"))
 	out.set_shader_parameter("part",16 if batch else int(PART.get(key,0)))
 	if batch||key in ["caliper","milled","rim","lens","reflector","day","optic","carbon","led","drl","black"]||tail:
 		var accent=Color(c.spray if int(mods[0]) else c.get("accent",c.color))
@@ -410,6 +419,7 @@ static func assemble(c:Dictionary,high:bool,studio:bool,tires:Array):
 		if finish:whirl.material_override.set_shader_parameter("pigment",finish.get_shader_parameter("pigment"))
 	root.set_meta("coats",dict.values())
 	root.set_meta("moving_paint",dict.get("paint"))
+	if !studio&&dict.has("glass"):root.set_meta("window36",dict.glass)
 	root.set_meta("tire_finish",dict.get("rolling"))
 	if dict.has("tail24"):root.set_meta("tail_coat",dict.tail24)
 	elif dict.has("trim29"):root.set_meta("tail_coat",dict.trim29)

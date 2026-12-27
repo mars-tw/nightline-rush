@@ -204,21 +204,16 @@ func draw(restart=false):
 	g.shade(Color("0a0e1800"),Color("090e1bd0"))
 	var k=g.kit
 	var owned_count=g.p.cars.size()
-	k.frame(t("車身圖鑑   %d / %d","Car index   %d / %d")%[owned_count,g.C.cars.size()],leave,-1,false)
+	var held=g.p.cars.has(id)
+	var owner=g.l(g.C.npc[car.owner].name)+"  " if car.source=="legend"||car.source=="signature" else ""
+	var score=owner+g.grade(car.tier)+"  "+g.rating(g.roster.effective_pi(id))+"  "+g.roster.rank_text(id)
+	k.showroom(g.namecar(id),t("車身圖鑑   %d / %d","Car index   %d / %d")%[owned_count,g.C.cars.size()],
+		score,t("已收藏在車庫","Owned in your garage") if held else g.roster.obtain_text(id),leave,k.AQUA if held else k.GOLD)
 	var right_w=clampf(k.body.size.x*.50,270.,460.)
 	if k.body.size.x-right_w-k.GAP<260.:right_w=k.body.size.x-260.-k.GAP
 	var r=Rect2(k.body.end.x-right_w,k.body.position.y,right_w,k.body.size.y)
 	var free=k.rest(r)
 	k.aim(free,.31)
-	var held=g.p.cars.has(id)
-	var owner=g.l(g.C.npc[car.owner].name)+"  " if car.source=="legend"||car.source=="signature" else ""
-	var head=k.column(Rect2(free.position.x,free.position.y,free.size.x,120.),2)
-	var l1=k.say(head,g.namecar(id),18,k.WHITE)
-	var l2=k.say(head,owner+g.grade(car.tier)+"  "+g.rating(g.roster.effective_pi(id))+"  "+g.roster.rank_text(id),13,k.LIME)
-	var l3=k.say(head,t("已收藏在車庫","Owned in your garage") if held else g.roster.obtain_text(id),13,k.AQUA if held else k.GOLD)
-	for word in [l1,l2,l3]:
-		word.add_theme_color_override("font_outline_color",Color("050a16d8"))
-		word.add_theme_constant_override("outline_size",4)
 	var row=k.line(k.column(Rect2(free.position.x,free.end.y-50.,free.size.x,50.),0),8)
 	var btn_sz=13 if free.size.x<300. else 14
 	k.key(row,t("車款清單","Cars") if mode_story else t("故事與特性","Profile"),toggle_story,"on",btn_sz,48)
@@ -280,7 +275,7 @@ func draw_story(rect,car):
 	var grid=k.grid(v,3,4)
 	for i in car.stats.size():
 		k.say(grid,g.yard.stat_name(i)+" %d"%int(car.stats[i]),13,k.LIME if i in strongest else k.HINT)
-	var row=k.line(box,6)
+	var row=k.line(box,8)
 	k.key(row,t("上一台","Prev"),cycle.bind(-1),"plain",14)
 	if legend:k.key(row,t("重播登場","Replay"),draw.bind(true),"gold",14)
 	k.key(row,t("下一台","Next"),cycle.bind(1),"plain",14)
@@ -295,7 +290,11 @@ func draw_inspect(g,id,car,plan):
 	cam.look_at(Vector3(0.,.652,0.))
 	g.world.garage_angle=ANGLES[view]
 	g.world.hero.rotation.y=ANGLES[view]
-	if close_view:
+	if close_view==4:
+		# Look out from the driver's seat. The outside LOD of the cabin and
+		# its floor reflection belong to the external camera only.
+		g.world.hero.visible=false
+	elif close_view:
 		# Anchor to the actual axle / front overhang / tail socket for each individual model.
 		var target:Vector3=g.world.tires[1].position+Vector3(.118,.033,.04)
 		var offset=Vector3(3.78,.47,-1.37)
@@ -305,28 +304,24 @@ func draw_inspect(g,id,car,plan):
 		elif close_view==3:
 			target=g.world.hero.get_meta("mounts").LampR+Vector3(-.202,-.039,-.18)
 			offset=Vector3(1.69,.55,3.91)
-		elif close_view==4:
-			target=g.world.hero.get_meta("cabin_center",g.world.hero.get_meta("mounts").Canopy-Vector3.UP*.21)
-			offset=Vector3(-.78,.52,-2.76)
-			if plan.shape in ["barchetta","targa"]:offset=Vector3(-.92,1.24,-2.47)
-			var cabin=g.world.hero.get_node_or_null("Cabin35")
-			if cabin:cam.fov=clampf(18.+6.5*(cabin.get_aabb().size.x-1.),14.,21.)
-			var window=g.world.hero.get_meta("windshield",null)
-			if window:window.set_shader_parameter("show_cabin",1.)
+			# 留出下排控制鍵與雙尾管間的距離，車尾的下緣也能拍進畫面。
+			cam.fov=30.
 		g.world.garage_angle=0.
 		g.world.hero.rotation.y=0.
 		cam.position=target+offset
 		cam.look_at(target,Vector3.UP)
 	var k=g.kit
 	var detail=t("車身鑑賞|輪組|車頭|車尾|座艙","Inspect|Wheels|Front|Rear|Cabin").split("|")[close_view]
-	k.frame(detail+"   "+g.namecar(id),leave,-1,false)
-	var y=k.body.position.y
 	var owner=g.l(g.C.npc[car.owner].name)+"   " if car.source=="legend"||car.source=="signature" else ""
-	var words=k.column(Rect2(k.body.position.x,y,k.body.size.x*.70,76.),2)
-	k.say(words,owner+g.grade(car.tier)+"  "+g.rating(g.roster.effective_pi(id))+"  "+g.roster.rank_text(id),14,k.LIME)
-	k.say(words,g.l(plan.name)+"   "+(g.paint_names()[colour] if colour else g.l(car.livery.name)),13,g.AQUA)
 	var held=g.p.cars.has(id)
-	if !held:k.say(words,g.roster.obtain_text(id),13,k.GOLD)
+	var score=owner+g.grade(car.tier)+"  "+g.rating(g.roster.effective_pi(id))+"  "+g.roster.rank_text(id)
+	var finish=g.l(plan.name)+"   "+(g.paint_names()[colour] if colour else g.l(car.livery.name))
+	if close_view==4:
+		var interior=g.DriverView
+		finish=g.l(interior.FINISH[interior.style(car)])+"   "+(g.paint_names()[colour] if colour else g.l(car.livery.name))
+	k.showroom(detail+"   "+g.namecar(id),finish,score,"" if held else g.roster.obtain_text(id),leave)
+	if close_view==4:g.DriverView.panel(g,car,true,lights,colour)
+	var y=k.body.position.y
 	var foot=k.body.end.y-50
 	var mid=(y+foot)*.5
 	k.place(t("上一台","Prev"),cycle.bind(-1),Rect2(k.body.position.x,mid-10,64,52),"plain",14)

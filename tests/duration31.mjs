@@ -12,7 +12,7 @@ import {stockSpec,driveMask} from './driver31.mjs'
 
 const files=['app/data/catalog.json','server/arcade.mjs','server/routes31.mjs','server/race.mjs',
  'server/domain.mjs','server/black21-drive.mjs','server/grid32.mjs','server/items32.mjs',
- 'server/branches32.mjs','server/duels34.mjs','server/events35.mjs','tests/driver31.mjs','tests/duration31.mjs']
+ 'server/branches32.mjs','server/duels34.mjs','server/events35.mjs','server/grid37.mjs','server/cup37.mjs','tests/driver31.mjs','tests/duration31.mjs']
 const hash=createHash('sha256')
 for(const path of files){
  const url=new URL('../'+path,import.meta.url)

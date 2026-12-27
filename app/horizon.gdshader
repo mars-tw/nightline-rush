@@ -14,11 +14,19 @@ void vertex(){
 }
 void fragment(){
  vec3 ray=normalize(direction);
- float u=projection.y+atan(ray.x,-ray.z)/projection.z;
+ float yaw=atan(ray.x,-ray.z);
+ float u=projection.y+yaw/projection.z;
  float v=projection.x-asin(clamp(ray.y,-.99,.99))*.94;
- vec3 col=texture(skyline,vec2(1.-abs(mod(u,2.)-1.),clamp(v,.003,.997))).rgb;
+ // atan changes sign behind the panorama. Do not let the discontinuity
+ // choose the coarsest mip, or draw a vertical line across a night sky.
+ vec2 sky_uv=vec2(1.-abs(mod(u,2.)-1.),clamp(v,.003,.997));
+ vec3 col=textureLod(skyline,sky_uv,1.).rgb;
+ if(abs(yaw)>PI-.10){
+  float opposite=u-sign(yaw)*TAU/projection.z;
+  float other=1.-abs(mod(opposite,2.)-1.);
+  col=mix(col,textureLod(skyline,vec2(other,sky_uv.y),1.).rgb,.5*smoothstep(PI-.10,PI,abs(yaw)));
+ }
  if(band29>=0.){
-  float yaw=atan(ray.x,-ray.z);
   float x=1.-abs(mod(.56+.09*sin(district*1.9)+yaw/3.141593,2.)-1.);
   float y=(band29==2.?.71:.78)-1.42*asin(clamp(ray.y,-.99,.99));
   if(band29>=2.){
@@ -37,7 +45,7 @@ void fragment(){
    col=mix(col,vec3(.019,.039,.095),smoothstep(.43,.79,altitude));
    col=mix(col,haze*.35,smoothstep(.91,1.12,t));
   }else{
-   vec3 bank=texture(clouds,vec2(x,(band29+clamp(y,.032,.968))*.25)).rgb;
+   vec3 bank=textureLod(clouds,vec2(x,(band29+clamp(y,.032,.968))*.25),1.).rgb;
    col=mix(col,bank,band29==0.?1.:smoothstep(-.18,-.025,ray.y));
    col=mix(col,vec3(.019,.039,.095),1.-smoothstep(-.19,.046,y));
   }

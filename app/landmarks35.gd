@@ -52,6 +52,7 @@ var site:Array
 var material=ShaderMaterial.new()
 var layer:SurfaceTool
 var panels=0
+var midway=preload("res://scenery37.gd").new()
 const Lamps=preload("res://lamps36.gd")
 
 func setup(id,mist):
@@ -63,6 +64,9 @@ func setup(id,mist):
 	material.set_shader_parameter("shore",load("res://art/terrain/landmark354.png"))
 	material.set_shader_parameter("upland",load("res://art/terrain/landmark355.png"))
 	material.set_shader_parameter("posts",load("res://art/terrain/lights36%d.png"%Lamps.sheet(track)))
+	material.set_shader_parameter("midway",load("res://art/terrain/midway37%d.png"%(1+floori(track/3.))))
+	material.set_shader_parameter("stands",load("res://art/terrain/grandstand37.png"))
+	midway.prepare()
 
 func begin():
 	layer=SurfaceTool.new()
@@ -70,6 +74,7 @@ func begin():
 	panels=0
 
 func finish(parent):
+	midway.finish(parent)
 	if !panels:return
 	var node=MeshInstance3D.new()
 	node.name="Landmarks35"
@@ -82,8 +87,9 @@ func finish(parent):
 # 固定在路肩或山坡的投影面。寬景分成八段，中央向前，兩端往後接入街屋或山壁。
 # 以路的切線作基準，不隨攝影機移動或翻面。每段和路邊小景一起送一次。
 func project(base,across,away,w,h,uv,atlas,depth):
-	var n=8 if atlas==0. else 2
-	var pixels=Vector2(1536.,1024.) if atlas==0. else Vector2(1448.,1086.)
+	var wide=atlas==0.||atlas==4.
+	var n=8 if wide else 2
+	var pixels=Vector2(1536.,1024.) if wide else Vector2(1448.,1086.)
 	for i in n:
 		var a=float(i)/n
 		var b=float(i+1)/n
@@ -98,12 +104,14 @@ func project(base,across,away,w,h,uv,atlas,depth):
 	panels+=1
 
 func opening(d,s):
+	if midway.opening(d,s):return true
 	if absf(site[3])<1.:
 		return absf(d-site[2])<=19.
 	return s*site[3]>0.&&d>site[2]-68&&d<site[2]+18
 
 func stretch(hwy,d,s,a,r):
 	if d<=0||d>=hwy.cfg.length:return
+	midway.stretch(self,hwy,d,s,a,r)
 	var offset=d-site[2]
 	if offset==0&&s==1:
 		var axis=Vector3(r.x,0.,r.z).normalized()

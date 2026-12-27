@@ -51,6 +51,9 @@ var exit_flash=0.
 var lock_direction=0
 var button_scale=1.
 var pad_margin=Vector2.ZERO
+var cockpit=false
+var chase_points=[]
+var safe=Vector4.ZERO
 
 func arrange(prefs:Dictionary,k):
 	reset()
@@ -61,6 +64,7 @@ func arrange(prefs:Dictionary,k):
 	mirrored=prefs.get("mirrored",false)
 	field=k.size
 	size=k.size
+	safe=k.safe
 	button_scale=.5*[.92,1.,1.1][layout]
 	var s=button_scale
 	var low=k.size.y-maxf(k.safe.w,8.)
@@ -81,8 +85,39 @@ func arrange(prefs:Dictionary,k):
 		for p in ["stick","brake","nitro","item"]:set(p,Vector2(field.x-get(p).x,get(p).y))
 	# 轉向：左半邊下方，手指落在哪，控制球就出現在哪。
 	zone=Rect2(0,field.y*.42,field.x*.47,field.y)
+	chase_points=[stick,brake,nitro,item]
+	set_cockpit(cockpit)
 	anchor=stick
 	origin=stick
+
+# Keep the steering response, hit radii and live finger ownership when the
+# player switches cameras. Only the centres and their painted rims move.
+func set_cockpit(inside):
+	cockpit=inside
+	if chase_points.is_empty():return
+	var s=button_scale
+	if inside:
+		var floor_y=field.y-maxf(8.,safe.w)
+		var left=safe.z if mirrored else safe.x
+		var right=field.x-(safe.x if mirrored else safe.z)
+		var turn_radius=(127. if style==2 else 112.)*s
+		stick=Vector2(left+turn_radius+3.,floor_y-112.*s-3.)
+		# A diagonal pair conserves space in front of the centre console.
+		# At the minimum scale the hit areas still have an 8 point gutter.
+		brake=Vector2(right-239.*s-3.,floor_y-108.*s-3.)
+		nitro=brake+Vector2(143.,-174.)*s
+		item=nitro-Vector2(0,189.*s)
+		if mirrored:
+			for p in ["stick","brake","nitro","item"]:set(p,Vector2(field.x-get(p).x,get(p).y))
+	else:
+		stick=chase_points[0]
+		brake=chase_points[1]
+		nitro=chase_points[2]
+		item=chase_points[3]
+	if "stick" not in fingers.values():
+		anchor=stick
+		origin=stick
+	queue_redraw()
 
 func reset():
 	fingers.clear();deflection=Vector2.ZERO;slide=false;held=0.;mask=0
@@ -207,10 +242,11 @@ func shine(dt):
 	var want={"stick":mask&3!=0,"brake":mask&12!=0,"nitro":mask&16!=0,"item":mask&32!=0,"go":exit_ready,"slide":slide}
 	for key in want:lit[key]=move_toward(lit[key],1. if want[key] else 0.,dt*(16. if want[key] else 7.))
 # half 是整張圖的一半相當於幾倍半徑。
-func dial(name,p,r,amount,on="",half=1.15):
+func dial(name,p,r,amount,on="",half=1.15,steering_key=false):
 	var e=Vector2.ONE*r*half*(1.-.045*amount)
-	draw_texture_rect(pic(name),Rect2(p-e,e*2.),false)
-	if amount>.01:draw_texture_rect(pic(on if on else name+"_on"),Rect2(p-e,e*2.),false,Color(1.,1.,1.,amount))
+	var alpha=lerpf(.38,.67,amount) if cockpit&&(name!="item"||steering_key) else 1.
+	draw_texture_rect(pic(name),Rect2(p-e,e*2.),false,Color(1.,1.,1.,alpha))
+	if amount>.01:draw_texture_rect(pic(on if on else name+"_on"),Rect2(p-e,e*2.),false,Color(1.,1.,1.,amount*alpha))
 # 燈環只亮其中一段。角度從正上方順時針算，一圈三十格。
 func leds(name,p,r,from,count,tint):
 	var a=-PI*.5+from*TAU/30.
@@ -241,18 +277,22 @@ func items_banner():
 
 func _draw():
 	if market:market.mist(self)
-	var s=button_scale
+	# The floating stick can start anywhere in the left input zone. In the
+	# cabin keep its visual at the door so it never floats over the gauges.
+	var hub=stick if cockpit else anchor
+	var s=button_scale*(.73 if cockpit else 1.)
+	var ring=Color(1.,1.,1.,.46) if cockpit else FLAT
 	if style!=2:
 		# 上緣八格燈：方向打得越多亮越多。
-		leds("fuel",anchor,106.*s,26,8,FLAT)
-		if band:leds("fuel_on",anchor,106.*s,26,band*2,AQUA)
-		dial("stick",anchor,106.*s,lit.stick)
-		dial("knob",anchor+deflection*66.*s,44.*s,lit.stick)
+		leds("fuel",hub,106.*s,26,8,ring)
+		if band:leds("fuel_on",hub,106.*s,26,band*2,AQUA)
+		dial("stick",hub,106.*s,lit.stick)
+		dial("knob",hub+deflection*66.*s,44.*s,lit.stick)
 	else:
 		for sx in [-1,1]:
-			var p=anchor+Vector2(sx*78.*s,0)
+			var p=hub+Vector2(sx*78.*s,0)
 			var down=lit.stick if sx*lock_direction>0 else 0.
-			dial("item",p,70.*s,down)
+			dial("item",p,70.*s,down,"",1.15,cockpit)
 			tick(p,0. if sx>0 else PI,54.*s,AQUA.lerp(WHITE,down))
 	if exit_ready:
 		var axis=(nitro-brake).normalized()
@@ -263,9 +303,9 @@ func _draw():
 	# 甩尾：外圈燈先跑滿，跑滿就是甩起來了。
 	if held>0.:leds("fuel_on",brake,91.*s,0,30 if slide else ceili(30.*minf(1.,held/.10)),GOLD)
 	dial("brake",brake,91.*s,lit.brake)
-	caption(brake,("Drift" if slide else "Brake") if english else ("甩尾" if slide else "煞車"),19,GOLD.lerp(WHITE,.35) if mask&12 else WHITE)
+	caption(brake,("Drift" if slide else "Brake") if english else ("甩尾" if slide else "煞車"),14 if cockpit else 19,GOLD.lerp(WHITE,.35) if mask&12 else WHITE)
 	# 氮氣：外圈三十格燈就是存量。
-	leds("fuel",nitro,78.*s,0,30,FLAT)
+	leds("fuel",nitro,78.*s,0,30,ring)
 	leds("fuel_on",nitro,78.*s,0,roundi(clampf(fuel,0.,100.)*.3),LIME if exit_ready else AQUA)
 	dial("nitro",nitro,78.*s,lit.nitro)
 	if lit.go>.01:
@@ -274,6 +314,6 @@ func _draw():
 	if exit_flash>0.:
 		var e=Vector2.ONE*(190.+(.44-exit_flash)*190.)*s
 		draw_texture_rect(pic("flare"),Rect2(nitro-e,e*2.),false,Color(LIME,exit_flash*1.8))
-	caption(nitro+Vector2(0,15),("Now" if english else "出彎") if exit_ready else ("Nitro" if english else "氮氣"),16,WHITE)
+	caption(nitro+Vector2(0,11 if cockpit else 15),("Now" if english else "出彎") if exit_ready else ("Nitro" if english else "氮氣"),14 if cockpit else 16,WHITE)
 	if pickup&&market:market.draw(self)
-	if hint:caption(stick-Vector2(0,148.*s),"Steer" if english else ("按左右轉向" if style==2 else "左右滑動轉向"),14,WHITE)
+	if hint&&!cockpit:caption(stick-Vector2(0,148.*s),"Steer" if english else ("按左右轉向" if style==2 else "左右滑動轉向"),14,WHITE)

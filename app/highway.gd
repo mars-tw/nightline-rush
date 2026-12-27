@@ -282,6 +282,7 @@ func build(parent):
 	vista=preload("res://landscape.gd").new()
 	if scene_settings.is_empty():scene_settings=JSON.parse_string(FileAccess.get_file_as_string("res://data/catalog.json")).scenery
 	vista.setup(root,cfg.track,scene_settings,compact)
+	vista.local_sights.midway.plan(self)
 	if forecast==3:
 		vista.ground_mat.set_shader_parameter("snow_level",1.)
 		if vista.leaf_mat.shader:vista.leaf_mat.set_shader_parameter("tundra",1.)
@@ -426,7 +427,8 @@ func wetness(d:float):
 	var t=clampf(minf((d-a[0])/a[1],(a[0]+a[1]+a[2]+a[3]-d)/a[3]),0.,1.)
 	return .09+.91*t*t*(3.-2.*t)
 
-func update(car: Array,inputs:int):
+func update(car: Array,inputs:int,clock:float=0.):
+	vista.local_sights.midway.update(car[0],clock)
 	moisture=wetness(car[0])
 	rainfall=moisture if night&&!underground(car[0]) else 0.
 	if forecast:

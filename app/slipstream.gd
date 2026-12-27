@@ -49,6 +49,7 @@ var director
 var low_fx=false
 var beads=0.
 var rain_clock=0.
+var wipe37=0.
 var overspray=0.
 var spray_distance=0.
 var front_fade=0.
@@ -124,6 +125,13 @@ func weather(dt,speed,distance):
 	var wind=clampf(speed/64.,0.,1.3)
 	beads=lerpf(beads,rain,1.-exp(-dt*(8. if rain>beads else 1.7+wind)))
 	rain_clock+=dt*(.53+wind*.85)
+	# Complete the return stroke before parking under the cowl on a dry
+	# stretch. The motor follows race time so pausing freezes the sweep.
+	if cockpit&&beads>.065&&rain>.01:
+		wipe37=fposmod(wipe37+dt*(.46+.63*beads+.17*wind),1.)
+	elif wipe37>0.:
+		wipe37+=dt*.86
+		if wipe37>=1.:wipe37=0.
 	overspray=lerpf(overspray,wind,1.-exp(-dt*5.))
 	flare_power=(.26 if route.night else .12)+beads*.51+(.24 if route.underground(distance) else 0.)
 	if route.forecast:
@@ -134,7 +142,7 @@ func weather(dt,speed,distance):
 		spray_distance+=dt*(.32+wind*1.26)
 		if lens:lens.set_shader_parameter("squall",Vector4(float(route.forecast),front_fade,spray_distance,time))
 	if lens&&(route.night||route.forecast):
-		lens.set_shader_parameter("glass",Vector4(beads,rain_clock,overspray,0. if low_fx else 1.))
+		lens.set_shader_parameter("glass",Vector4(0. if cockpit else beads,rain_clock,overspray,0. if low_fx else 1.))
 
 func follow(cars,idx,dt,input,vehicles,tires):
 	dt=clampf(dt,.001,.10)
@@ -221,11 +229,16 @@ func follow(cars,idx,dt,input,vehicles,tires):
 			footprints.append([])
 			heat.append(0.)
 		var gap=d-dist
-		c.visible=gap>-8.0&&gap<187.&&i not in withdrawn21
-		# A chasing rival behind our bumper must never pass through the chase lens.
-		if i!=idx&&gap< -2.5&&absf(k[1]-side)<1.92:c.visible=false
-		# 已經落到後面、只剩車尾貼在鏡頭邊的，不畫出來擋住搖桿和按鍵。
-		if i!=idx&&gap< -1.8&&absf(k[1]-side)<4.6:c.visible=false
+		c.visible=gap<187.&&i not in withdrawn21
+		if cockpit&&!director:
+			# The road streamer retains the last 90 m. Keep trailing rivals
+			# posed on that road for the rear camera, including the same lane.
+			if gap< -82.:c.visible=false
+			if i!=idx&&absf(gap)<2.2&&absf(k[1]-me[1])<1.65:c.visible=false
+		else:
+			if gap<=-8.:c.visible=false
+			# Do not let a pursuing car block the chase camera or touch pad.
+			if i!=idx&&gap< -1.8&&absf(k[1]-side)<4.6:c.visible=false
 		if director&&i!=idx:
 			# 迎面拍攝時，讓鏡頭看到後方追上來的車。正好穿過鏡位的車暫時剔除。
 			c.visible=director.shot!=3&&gap> -76.&&gap<120.
@@ -296,7 +309,7 @@ func follow(cars,idx,dt,input,vehicles,tires):
 				tails.append(Vector4(car[1],car[0],car[16],0))
 		while tails.size()<5:tails.append(Vector4(0,-800,0,0))
 		route.mat.set_shader_parameter("traffic",tails)
-	route.update(me,input)
+	route.update(me,input,time)
 	weather(dt,v,dist)
 	if is_instance_valid(eye):under(dist)
 	effects(me,vehicles[idx],input,dt,cars,idx,vehicles)

@@ -23,7 +23,7 @@ export function initArena(s,b){
   const d=s.grid[i]
   if(hunt){
    d.alias='PATROL '+i;d.style=i===1?'block':'speed'
-   d.paint={};d.kit=[0,2,1,0,1];d.police=true
+   d.paint={};d.kit??=[0,2,1,0,1];d.police=true
    if(i<3)s.cars[i].d=-24-i*5
   }
   if(b.mode==='crew'){d.ally=i<=2;if(d.ally){d.skill+=i===1?19:15;d.pi+=i===1?42:22}d.alias=(d.ally?'TEAM ':'VS ')+d.alias}

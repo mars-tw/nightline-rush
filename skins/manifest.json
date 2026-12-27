@@ -7775,6 +7775,96 @@
       "rebuild": "Retain the post boundaries in lamps36.gd and surface channels sampled by wear36.gdshaderinc.",
       "sha256": "6a41d63f05385fb2551aee197e407128198f7cb8cba663a381377a922ccb3379",
       "sourceSha256": "13f0e657178f6d6d57f43eba14781596834a72a15feee7beb6f5bf67c28b3638"
+    },
+    {
+      "path": "app/art/cockpit36/cabin37.png",
+      "source": "skins/source/cabin37.json",
+      "author": "Nightline Rush / mars-tw",
+      "license": "CC-BY-SA-4.0",
+      "rebuild": "Edit the original transparent atlas with the source notes and preserve tile registration. Generated with OpenAI image generation.",
+      "sha256": "67f295220b173d99c06f58438f47c0b824bb5e55449677a301a5d8ef20b1c779",
+      "sourceSha256": "d7f73c36bf966ce848204d1a96797aecd982f059a31ef1c6fcf4efd1bec6a3a6"
+    },
+    {
+      "path": "app/art/terrain/midway371.png",
+      "source": "skins/source/scenery37.json",
+      "author": "Nightline Rush / mars-tw",
+      "license": "CC-BY-SA-4.0",
+      "rebuild": "Edit the original transparent atlas with the source notes and preserve tile registration. Generated with OpenAI image generation.",
+      "sha256": "b81ddc532e501cc3943a1c75cdf85127791e5351fdb8450e6a3c927a31077bbe",
+      "sourceSha256": "bed5bc9f1b810eb06208fb01df95e9cddabfdaf453213bfb2907d2683f4997d1"
+    },
+    {
+      "path": "app/art/terrain/midway372.png",
+      "source": "skins/source/scenery37.json",
+      "author": "Nightline Rush / mars-tw",
+      "license": "CC-BY-SA-4.0",
+      "rebuild": "Edit the original transparent atlas with the source notes and preserve tile registration. Generated with OpenAI image generation.",
+      "sha256": "75946e803953815a633d2ad9c232ff1c2f472a4580748dd8daf6eb9e1ed45ae2",
+      "sourceSha256": "bed5bc9f1b810eb06208fb01df95e9cddabfdaf453213bfb2907d2683f4997d1"
+    },
+    {
+      "path": "app/art/terrain/midway373.png",
+      "source": "skins/source/scenery37.json",
+      "author": "Nightline Rush / mars-tw",
+      "license": "CC-BY-SA-4.0",
+      "rebuild": "Edit the original transparent atlas with the source notes and preserve tile registration. Generated with OpenAI image generation.",
+      "sha256": "1fb6efb0ea013c21cfa8eb9a7f381e9594b3b342ad38192435172ef0d660125c",
+      "sourceSha256": "bed5bc9f1b810eb06208fb01df95e9cddabfdaf453213bfb2907d2683f4997d1"
+    },
+    {
+      "path": "app/art/terrain/midway374.png",
+      "source": "skins/source/scenery37.json",
+      "author": "Nightline Rush / mars-tw",
+      "license": "CC-BY-SA-4.0",
+      "rebuild": "Edit the original transparent atlas with the source notes and preserve tile registration. Generated with OpenAI image generation.",
+      "sha256": "b4b287cbd38089647995ce619a786398b41a28d779c801671f2c86cb7d81fd50",
+      "sourceSha256": "bed5bc9f1b810eb06208fb01df95e9cddabfdaf453213bfb2907d2683f4997d1"
+    },
+    {
+      "path": "app/art/terrain/midway375.png",
+      "source": "skins/source/scenery37.json",
+      "author": "Nightline Rush / mars-tw",
+      "license": "CC-BY-SA-4.0",
+      "rebuild": "Edit the original transparent atlas with the source notes and preserve tile registration. Generated with OpenAI image generation.",
+      "sha256": "516cf0b62942c55cbe9c511b870e03f8b2010ab339bebb4441d0190330c27497",
+      "sourceSha256": "bed5bc9f1b810eb06208fb01df95e9cddabfdaf453213bfb2907d2683f4997d1"
+    },
+    {
+      "path": "app/art/terrain/midway376.png",
+      "source": "skins/source/scenery37.json",
+      "author": "Nightline Rush / mars-tw",
+      "license": "CC-BY-SA-4.0",
+      "rebuild": "Edit the original transparent atlas with the source notes and preserve tile registration. Generated with OpenAI image generation.",
+      "sha256": "f83d15826dfa0c1547c37516970603f5883e8592cf047606c87d02a9382bbd7b",
+      "sourceSha256": "bed5bc9f1b810eb06208fb01df95e9cddabfdaf453213bfb2907d2683f4997d1"
+    },
+    {
+      "path": "app/art/terrain/grandstand37.png",
+      "source": "skins/source/scenery37.json",
+      "author": "Nightline Rush / mars-tw",
+      "license": "CC-BY-SA-4.0",
+      "rebuild": "Edit the original transparent atlas with the source notes and preserve tile registration. Generated with OpenAI image generation.",
+      "sha256": "39fb0ea6c08548514769bb004434bf3c6d373ee6542f52c3a62604091d3ab384",
+      "sourceSha256": "bed5bc9f1b810eb06208fb01df95e9cddabfdaf453213bfb2907d2683f4997d1"
+    },
+    {
+      "path": "app/art/terrain/helicopter37.png",
+      "source": "skins/source/scenery37.json",
+      "author": "Nightline Rush / mars-tw",
+      "license": "CC-BY-SA-4.0",
+      "rebuild": "Edit the original transparent atlas with the source notes and preserve tile registration. Generated with OpenAI image generation.",
+      "sha256": "7eb3419ee6d81f048b6bb1bdf0e23970db74abdb70024b848249b0e375e3b1b0",
+      "sourceSha256": "bed5bc9f1b810eb06208fb01df95e9cddabfdaf453213bfb2907d2683f4997d1"
+    },
+    {
+      "path": "app/art/terrain/fireworks37.png",
+      "source": "skins/source/scenery37.json",
+      "author": "Nightline Rush / mars-tw",
+      "license": "CC-BY-SA-4.0",
+      "rebuild": "Edit the original transparent atlas with the source notes and preserve tile registration. Generated with OpenAI image generation.",
+      "sha256": "6785ef266cb8a7dfd32186925e92c4a635086af475ecf9cbe9c4550caa806109",
+      "sourceSha256": "bed5bc9f1b810eb06208fb01df95e9cddabfdaf453213bfb2907d2683f4997d1"
     }
   ],
   "styles": {

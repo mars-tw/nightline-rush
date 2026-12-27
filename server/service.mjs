@@ -1,14 +1,15 @@
 import {act21,settle21,init21} from './black21.mjs'
 import {C,byId,storyProgress,guard,apply,unlocked,profile,refresh,clock,setup,adCredit,finish,rotation} from './domain.mjs'
-import {makeRace,replay} from './race.mjs'
+import {makeRace,order,replay} from './race.mjs'
 import {validEvent} from './events35.mjs'
+import {recordCup,scheduled,standings} from './cup37.mjs'
 export const version=1
 export function current(now,epoch=Date.UTC(2026,11,14)){
  return clock(now,epoch)
 }
 export function response(p,c,now,out=[]){
  const {grants,run,...save}=p
- return {p:save,week:rotation(c),clock:c,now,out,allowed:C.missions.filter(m=>unlocked(p,m,c)).map(m=>m.id),
+ return {p:save,...(p.cup37?{cupTable37:standings(p.cup37)}:{}),week:rotation(c),clock:c,now,out,allowed:C.missions.filter(m=>unlocked(p,m,c)).map(m=>m.id),
  setup:setup(p),rankSetup:setup(p,true),nightRoutes:1,tourVersion:1,specCup:1,series:1,chronicle:1}
 }
 export function start(p,a,c,now,ranked=false,newKey=()=>crypto.randomUUID()){
@@ -38,6 +39,13 @@ export function start(p,a,c,now,ranked=false,newKey=()=>crypto.randomUUID()){
   }
  }
  const spec=setup(garage,ranked,loan)
+ if(a.cup37!==undefined){
+  guard(p.offline&&!ranked&&a.motion===3&&a.tour===1&&a.series===1&&a.chronicle===1&&a.hull===1&&
+   !a.loan&&m.id==='play0'&&a.track===track&&a.forecast===0&&a.duel34===undefined&&
+   a.event35===undefined&&a.trial35===undefined&&scheduled(p.cup37,a.cup37,track))
+  guard(p.intro31===4,'locked')
+  spec.cup37=a.cup37
+ }
  if(a.event35!==undefined){
   spec.event35=a.event35;spec.opponent35=a.opponent35
   spec.last35=p.rivals35?.people[a.opponent35]?.last??0
@@ -95,13 +103,16 @@ export function perform(p,a,c,now,local=false,device=null){
   guard(p.run&&p.run.key===a.key&&(device||now-p.run.ts<600000),'expired')
   const {spec,mid,track,ts}=p.run,m=byId[mid]
   guard(m.kind!=='event'||p.run.cycle===c.cycle,'rotation')
-  const res=replay(makeRace(m,[spec],C.npc,track),a.inputs)
+  const state=makeRace(m,[spec],C.npc,track)
+  const res=replay(state,a.inputs)
   guard(device||now-ts>=(res.time-.5)*1000,'time')
   const snapshot=p.run
   p.run=null
   if(spec.trial35)return {...res,trial35:true,ok:true,gold:0,metal:0,boosted:false,first:false}
   if(spec.bp)return settle21(p,snapshot,res,now,device?.rand)
-  return finish(p,m,res,c,1,false,device?.rand,!!snapshot.spec.nextBoost)
+  const result=finish(p,m,res,c,1,false,device?.rand,!!snapshot.spec.nextBoost)
+  if(spec.cup37)result.cup37=recordCup(p,spec.cup37,state,order(state),result)
+  return result
  }
  if(a.op==='previewAd'&&local){adCredit(p,c,now,crypto.randomUUID());return []}
  if(a.op==='profile')return []

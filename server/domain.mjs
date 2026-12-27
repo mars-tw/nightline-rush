@@ -2,6 +2,7 @@ import C from '../app/data/catalog.json' with {type:'json'}
 import {matchCode} from './codes.mjs'
 import {awardDuel} from './duels34.mjs'
 import {saveEvent} from './events35.mjs'
+import {validCup} from './cup37.mjs'
 export {C}
 export const byId=Object.fromEntries(C.missions.map(m=>[m.id,m]))
 export const guard=(ok,error='invalid')=>{if(!ok)throw Error(error)}
@@ -162,6 +163,7 @@ export function restore(text){
  if(p.legacy31!==undefined)ok(plain(p.legacy31)&&plain(p.legacy31.bests)&&plain(p.legacy31.tour))
  if(p.trackBests!==undefined)ok(plain(p.trackBests)&&Object.values(p.trackBests).every(plain))
  if(p.intro31!==undefined)ok(whole(p.intro31,4))
+ if(p.cup37!==undefined)ok(validCup(p.cup37,C.cars))
  if(p.rivals35!==undefined){
   const {lead,people}=p.rivals35||{}
   ok(plain(p.rivals35)&&whole(lead,15)&&plain(people)&&Object.hasOwn(people,lead))

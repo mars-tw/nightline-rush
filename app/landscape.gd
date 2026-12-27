@@ -298,6 +298,9 @@ func stretch(hwy,d,s,a,b,r,t,f,tunnel,random):
 	var clear=local_sights.opening(d,s)
 	if clear&&street:
 		street.upto[s]=maxf(street.upto[s],d+6.)
+		if local_sights.midway.opening(d,s):
+			street.back[s]=maxf(street.back[s],d+6.)
+			street.crane_at[s]=maxf(street.crane_at[s],d+6.)
 		if street.info.get("viaduct",false):
 			street.v_at=maxf(street.v_at,d+6.)
 			street.cross_at=maxf(street.cross_at,d+42.)
@@ -307,7 +310,8 @@ func stretch(hwy,d,s,a,b,r,t,f,tunnel,random):
 		if s>0:
 			mountain(d,s,a,b,r,t,f,random)
 			if !clear:cedars(hwy,d,s,a,r,f)
-		else:cliff(d,s,a,b,r,t,f,random)
+		elif !clear:cliff(d,s,a,b,r,t,f,random)
+		else:mountain(d,s,a,b,r,t,f,random)
 		if d%16==0:
 			var tip=a+r*s*7.94
 			beam(tip,tip+Y*1.49,.072,STEEL)
@@ -315,7 +319,7 @@ func stretch(hwy,d,s,a,b,r,t,f,tunnel,random):
 	elif kind in [11,17]:
 		if (s>0)==(kind==17):
 			street.stretch(self,hwy,d,s,a,b,r,t)
-			if kind==17:midnight(hwy,d,s,a,b,r,t,f)
+			if kind==17&&!clear:midnight(hwy,d,s,a,b,r,t,f)
 		elif clear:ocean(s,a,b,r,t)
 		else:port(hwy,d,s,a,b,r,t,f,random)
 	elif kind==12:viaduct(hwy,d,s,a,b,r,t,f)
@@ -327,7 +331,8 @@ func stretch(hwy,d,s,a,b,r,t,f,tunnel,random):
 	elif street:street.stretch(self,hwy,d,s,a,b,r,t)
 	elif forested:mountain(d,s,a,b,r,t,f,random)
 	elif kind in [2,5,9,12,15]:
-		if s<0:cliff(d,s,a,b,r,t,f,random)
+		if s<0&&!clear:cliff(d,s,a,b,r,t,f,random)
+		elif s<0:mountain(d,s,a,b,r,t,f,random)
 		else:ocean(s,a,b,r,t)
 
 # Cable-stayed bridge. Use the actual road anchors so the cables end at the parapet.

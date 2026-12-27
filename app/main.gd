@@ -760,7 +760,7 @@ func boot():
 # 新玩家直接進第一場，只編比賽用的，首頁用的留到看成績時在背後編。老玩家先看到首頁，先編首頁的。
 # 清單要和畫面上實際用到的一致，tests/mailbox.gd 的 inventory 會核對。
 const LOOK_BOTH=["motors/lacquer.gdshader","sign"]
-const LOOK_RACE=["horizon.gdshader","landmarks35.gdshader","asphalt.gdshader","track_trim.gdshader","verge.gdshader","street24.gdshader","rim24.gdshader","jet24.gdshader","street24/spray29.gdshader","smoke","glow","tag","velocity.gdshader"]
+const LOOK_RACE=["horizon.gdshader","landmarks35.gdshader","festival37.gdshader","asphalt.gdshader","track_trim.gdshader","verge.gdshader","street24.gdshader","rim24.gdshader","jet24.gdshader","street24/spray29.gdshader","smoke","glow","tag","velocity.gdshader"]
 const LOOK_HOME=["motors/polished_floor.gdshader","motors/stitched35.gdshader","motors/windshield35.gdshader","flare","motors/showroom.gdshader","art/ui/card.gdshader","art/ui/wet.gdshader"]
 const LOOK_LATER=["canopy.gdshader"]   # 山路和海邊的樹，第一場沒有
 const LOOK_FLAT=["velocity.gdshader","motors/showroom.gdshader","art/ui/card.gdshader","art/ui/wet.gdshader"]
@@ -972,6 +972,9 @@ func start_race(loan):
 	if m.has("trial35"):
 		action.trial35=m.trial35
 		action.forecast=0
+	if m.has("cup37"):
+		action.cup37=int(m.cup37)
+		action.forecast=0
 	act(action,connect_race)
 func connect_race():
 	clear("wait",m.kind in ["apex","special"]||m.id=="m80")
@@ -1002,6 +1005,7 @@ func leave_race():
 		black.brief()
 	elif m.is_empty():home()
 	elif m.has("trial35"):yard.return_trial()
+	elif m.has("cup37"):menu.cup.enter()
 	elif m.has("event35"):events.enter()
 	elif m.has("duel34"):duels.brief(m.duel34)
 	elif training:menu.school()
@@ -1081,7 +1085,8 @@ func pause_sheet():
 		s.add_child(v)
 		host=v
 	kit.say(host,tr2("暫停","Paused"),24,WHITE,1)
-	if m.has("event35"):kit.say(host,events.hint(),14,HINT,1)
+	if m.has("cup37"):kit.say(host,menu.cup.hint(),14,HINT,1)
+	elif m.has("event35"):kit.say(host,events.hint(),14,HINT,1)
 	elif m.has("trial35"):kit.say(host,tr2("十秒試跑，不扣資源。離開就回到改裝畫面。","Free 10 s test. Exit to return to your build."),14,HINT,1)
 	elif m.has("duel34"):kit.say(host,l(duels.card(m.duel34).hint),14,HINT,1)
 	else:kit.say(host,(objective(m) if m.has("challenge") else (goal_done() if goal_met(pos[player]) else goal(m.goal,m))) if !black.running else black.objective(),14,HINT,1)
@@ -1171,6 +1176,7 @@ func toggle_cockpit():
 	if inside&&!DriverView.seat(self):return
 	ride.cockpit=inside
 	meta.cabin36.visible=inside
+	if is_instance_valid(pad):pad.set_cockpit(inside)
 	meta.view_text36.text=tr2("追車","Chase") if inside else tr2("座艙","Cabin")
 	meta.view36.set_meta("say",meta.view_text36.text)
 	meta.view_text36.add_theme_color_override("font_color",LIME if inside else WHITE)
@@ -1195,7 +1201,7 @@ func build_hud():
 	var w=minf(250.,minf(kit.size.x*.34,2.*minf(mid-x-172.,kit.right()-mid-192.)))
 	kit.glass(Rect2(mid-w*.5,y,w,39))
 	meta.time=txt(mid-w*.5+4,y+2,w-8,26,"",15,WHITE,true,1)
-	if packet.cfg.has("duel34")||m.has("event35")||m.has("trial35"):
+	if packet.cfg.has("duel34")||m.has("event35")||m.has("trial35")||m.has("cup37"):
 		duels.hud_tick=-1
 		duels.hud_tone=WHITE
 		meta.time.add_theme_font_override("font",UI)
@@ -1459,7 +1465,8 @@ func render_race(dt):
 		meta.lesson.modulate=Color("ffaf70") if drill.inside&&drill.dirty else (LIME if drill.inside&&(drill.boost if training==1 else drill.apex) else WHITE)
 	meta.place.text="%d / %d"%[snap.order.find(float(player))+1,pos.size()]
 	meta.time.text=tr2("%05.2f 秒   還有 %d 公尺","%05.2f s   %d m to go")%[snap.tick*.05,maxi(0,int(packet.cfg.length-car[0]))]
-	if snap.has("duel34"):duels.hud()
+	if m.has("cup37"):menu.cup.hud()
+	elif snap.has("duel34"):duels.hud()
 	elif snap.has("event35"):events.hud()
 	elif m.has("trial35"):meta.time.text=tr2("試跑剩 %.1f 秒","Test run   %.1f s")%(float(snap.get("trial35",200))*.05)
 	meta.bar.size.x=clampf((snap.tick/200. if m.has("trial35") else car[0]/packet.cfg.length)*meta.bar_w,1,meta.bar_w)

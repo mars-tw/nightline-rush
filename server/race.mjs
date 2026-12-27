@@ -1,3 +1,4 @@
+import {assignGrid37} from './grid37.mjs'
 import {buildForks,forkPilot,forkFrame} from './branches32.mjs'
 import {course,speedLimit} from './routes31.mjs'
 import {stockRoad,itemControl,collectItems,itemFrame} from './items32.mjs'
@@ -134,6 +135,9 @@ export function makeRace(m,humans,npcs,track){
  if(duel)setupDuel(race,duel,npcs)
  if(h?.event35)initEvent(race,npcs)
  if(h?.trial35)cfg.trial35=200
+ if(hull&&humans.length===1&&grid.length===6){
+  assignGrid37(grid,fleet,!!(duel||h.event35||episode||cfg.contract||grid[1].guest!=null))
+ }
  if(hull){
   cfg.hull=1
   for(const o of grid){

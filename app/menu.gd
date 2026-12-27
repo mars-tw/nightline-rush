@@ -7,6 +7,7 @@ const KEPT="user://last_backup.txt"
 const HOLD=3.
 var g
 var k
+var cup=preload("res://cup37.gd").new()
 var free_id="play0"
 var forecast=0
 const SKY_NAMES=[["原賽道天氣","Track weather"],["大雨","Downpour"],["起霧","Fog"],["下雪","Snow"]]
@@ -23,6 +24,7 @@ var redeem_ok=false
 var redeem_edit:LineEdit
 func init(game):
 	g=game;k=g.kit
+	cup.init(g)
 	return self
 func t(zh,en):return g.tr2(zh,en)
 func l(v):return g.l(v)
@@ -67,11 +69,12 @@ func home():
 	if intro>=4:
 		# 保留自選賽道入口。快速開賽沿用本次選的路線，恢復該路線預設天氣。
 		var quick_width=clampf((k.right()-x)*.235,122.,202.)
-		var rows_world=[t("六車競速　·　自由選賽道","Six cars · Pick a route"),t("飆車世界","Race World"),t("警匪追逐　·　甩尾評分","Pursuit · Drift score"),t("18 條賽道　·　單機","18 tracks · Offline")]
+		var rows_world=[t("六車競速　·　自由選賽道","Six cars · Pick a route"),t("飆車世界","Race World"),t("山海錦標賽　·　追逐與甩尾","Coast Cup · Pursuit · Drift"),t("18 條賽道　·　單機","18 tracks · Offline")]
 		k.poster(Rect2(x,low-card_h,k.right()-x-quick_width-k.GAP,card_h),photo(g.track),rows_world,t("進入","Enter"),world_lobby,rows_world[1])
 		var quick=k.column(Rect2(k.right()-quick_width,low-card_h,quick_width,card_h),k.GAP)
 		k.key(quick,t("直接開跑","Quick race"),quick_race,"main",17,(card_h-k.GAP)*.5)
-		k.key(quick,t("挑戰宿敵","Rivals"),g.events.enter,"gold",16,(card_h-k.GAP)*.5)
+		if cup.active():k.key(quick,t("繼續錦標賽","Resume cup"),cup.enter,"gold",16,(card_h-k.GAP)*.5)
+		else:k.key(quick,t("挑戰宿敵","Rivals"),g.events.enter,"gold",16,(card_h-k.GAP)*.5)
 		return
 	var next=g.next_up()
 	var v={}
@@ -125,11 +128,12 @@ func world_lobby():
 	var h=minf(k.body.size.y-k.HIT-k.GAP,480.)
 	k.scene_card(cards,photo(g.track),t("六車競速","Six-car race"),t("你和 5 位電腦車手\n自選賽道、天氣和車款","You and 5 computer drivers\nChoose a track, weather and car"),world_mode.bind("play0"),k.LIME,h)
 	k.scene_card(cards,photo(14),t("同級追逐","Equal cars"),t("六台車性能相同\n靠走線和氮氣搶第一","Six equal cars\nTime your nitro to take the lead"),world_mode.bind("play5"),k.AQUA,h)
-	k.scene_card(cards,photo(10),t("每週賽事","Weekly"),t("本週對手已就位\n首勝累積賽季積分","New opponents every week\nScore with each first win"),listing.bind("event"),k.GOLD,h)
-	var links=k.grid(page,3)
-	k.key(links,t("追逐與甩尾","Pursuit & drift"),g.events.enter,"main",16)
-	k.key(links,t("夜線戰帖","Night letters")+"   %d / %d"%[g.duels.total(),g.C.duels34.size()*3],g.duels.enter,"gold",16)
-	k.key(links,t("其他賽事與主線","Other races and story"),races,"plain",16)
+	k.scene_card(cards,photo(13),t("山海錦標賽","Coast Cup"),cup.teaser(),cup.enter,k.GOLD,h)
+	var links=k.grid(page,4)
+	k.key(links,t("追逐與甩尾","Pursuit & drift"),g.events.enter,"main",15)
+	k.key(links,t("夜線戰帖","Night letters")+"   %d / %d"%[g.duels.total(),g.C.duels34.size()*3],g.duels.enter,"gold",14)
+	k.key(links,t("每週賽事","Weekly"),listing.bind("event"),"plain",15)
+	k.key(links,t("其他賽事與主線","Story & races"),races,"plain",15)
 func world_mode(id):
 	free_id=id
 	free_run()
@@ -521,6 +525,9 @@ func after_defeat_ad():
 	defeat_note=t("已啟用下一場加強：開局滿氮氣＋金幣兩倍！","Next-race boost ready: full launch nitro + 2x credits!")
 	results(last_result,true)
 func results(z,keep_upgrade_fx=false):
+	if z is Dictionary&&z.has("cup37"):
+		cup.results(z)
+		return
 	if z is Dictionary&&z.has("event35"):
 		g.events.results(z)
 		return

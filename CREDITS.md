@@ -42,3 +42,8 @@ Original AI-generated item, pickup and road-effect atlas, Nightline Rush / mars-
 
 - 六款駕駛座艙、十八款地區路燈、柏油路面與雨珠法線貼圖由 OpenAI 內建影像工具產生。原圖說明與提示詞見 skins/source/cabin36.json、skins/source/road36.json、skins/source/beads36.json。
 - Nightline Rush / mars-tw 製作車款分配、動態儀表、座艙視角、分區燈具與濕地光影。車漆反射使用本作既有的沿街建築與各地天際線。可授權的美術內容採 CC BY-SA 4.0，純生成素材不主張排他權。
+
+## 1.1.0（37）
+
+- 後照鏡框、雨刷連桿和膠條，以及 36 處地景、看台、直升機與煙火逐格圖集，共十張透明圖，由 OpenAI 內建影像工具產生。工具未回傳模型識別碼。素材與製作說明見 skins/source/cabin37.json 和 skins/source/scenery37.json。
+- Nightline Rush / mars-tw 製作座艙後視攝影機、掃水效果、沿線配置與演出。錦標賽沿用本作賽道和車輛圖鑑照片。對手車使用既有車隊、專屬彩繪和改裝套件。可授權的美術內容採 CC BY-SA 4.0，純生成素材不主張排他權。

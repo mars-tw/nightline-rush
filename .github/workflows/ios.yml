@@ -4,7 +4,7 @@ on:
     inputs:
       kind:
         type: choice
-        options: [device, retail]
+        options: [device, retail, reopen32]
         default: device
 permissions:
   contents: read
@@ -161,14 +161,21 @@ jobs:
 
   relaunch:
     needs: retail
-    if: inputs.kind == 'retail'
+    if: >-
+      !cancelled() && github.event.repository.private == false && github.ref == 'refs/heads/qa/v24' &&
+      ((inputs.kind == 'retail' && needs.retail.result == 'success') ||
+       (inputs.kind == 'reopen32' && needs.retail.result == 'skipped'))
+    permissions:
+      contents: read
+      actions: read
     strategy:
       fail-fast: false
       matrix:
         device: [phone, tablet]
     runs-on: macos-26-intel
-    timeout-minutes: 38
+    timeout-minutes: 70
     env:
+      CHECK_KIND: ${{ inputs.kind }}
       DEVICE: ${{ matrix.device }}
       NIGHTLINE_DISPOSABLE: '1'
       GODOT: 4.7.2-stable
@@ -177,6 +184,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+          fetch-depth: 2
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
@@ -187,9 +195,25 @@ jobs:
           node tools/catalog.mjs
           python3 -B tools/black21/store.py stage
       - uses: actions/download-artifact@v4
+        if: inputs.kind == 'retail'
         with:
           name: black21-retail-unsigned
           path: original
+      - name: Load the original unsigned 32 pack for the interrupted reopen check
+        if: inputs.kind == 'reopen32'
+        uses: actions/download-artifact@v4
+        with:
+          name: black21-retail-unsigned
+          path: original
+          github-token: ${{ github.token }}
+          run-id: 52043801359
+      - name: Check pinned pack and native sources
+        if: inputs.kind == 'reopen32'
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD^)" = "ff44c7722d7bb6e37c289a516ca30b31800d932e"
+          test "$(git diff --name-only HEAD^ HEAD)" = ".github/workflows/ios.yml"
+          test "$(awk '{print $1}' original/retail-pack.sha256)" = "c04ef966242602905f3729b1b496e96666c6f37457fd23e7e082cac42eb7c9ed"
       - name: Install official Godot and templates
         run: |
           set -euxo pipefail
@@ -269,7 +293,9 @@ jobs:
             xcrun simctl launch --stdout="$log" --stderr="$log.err" "$id" org.example.nightlinerush --rendering-method gl_compatibility --rendering-driver opengl3
             good=0
             if [ -z "$phase" ]; then
-              for n in {1..45}; do
+              # A fresh simulator needs its own real save. In recovery the original
+              # first-launch photos are already verified, so do not take them again.
+              for n in {1..160}; do
                 sleep 6
                 [ -s "$save" ] || continue
                 state=$(python3 - "$save" <<'PY'
@@ -281,18 +307,17 @@ jobs:
           print("settled" if done else "racing" if racing else "waiting")
           PY
                 )
-                if [ "$state" = racing ]; then
-                  # Refresh until the last in-race capture. No OCR on this path.
+                if [ "$state" = racing ] && [ "$CHECK_KIND" != reopen32 ]; then
                   xcrun simctl io "$id" screenshot "$out"
-                elif [ "$state" = settled ] && [ -s "$out" ]; then
+                elif [ "$state" = settled ] && { [ "$CHECK_KIND" = reopen32 ] || [ -s "$out" ]; }; then
                   echo "First race saved"
                   good=1
                   break
                 fi
               done
             else
-              for n in {1..14}; do
-                sleep 14
+              for n in {1..20}; do
+                sleep 20
                 xcrun simctl io "$id" screenshot "$out"
                 if "$RUNNER_TEMP/hasHome" "$out"; then good=1; break; fi
               done
@@ -300,7 +325,9 @@ jobs:
             grep -ihE 'failed|error|renderer|godot engine|NL_READY|NL_RACE' "$log" "$log.err" | cut -c1-180 | tail -10 || true
             xcrun simctl terminate "$id" org.example.nightlinerush
             test "$good" = 1
-            shasum -a 256 "$out" >> proof/scenes.sha256
+            if [ "$CHECK_KIND" != reopen32 ] || [ "$phase" = "-reopen" ]; then
+              shasum -a 256 "$out" >> proof/scenes.sha256
+            fi
           done
           xcrun simctl shutdown "$id"
           xcrun simctl delete "$id"

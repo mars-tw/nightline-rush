@@ -259,7 +259,9 @@ export function integrate(s,k,o,input,ai){
  const push=throttle*(k.shift>0?.46:1)*(1-(k.scrub||0)*.28)+k.gas*14+2.8*k.drafting+releasePush+launchPush
  const dv=input.brake?-Math.min(k.v,1.38+.0025*st[3]):(autoBrake>0?-Math.min(k.v,autoBrake*(1.25+.002*st[3])):clamp(top-k.v,-1.36,push*.05)-scrubLoss)
  const limit=speedLimit(q,k.d)
- k.v=clamp(k.v+dv,0,Math.min(125,limit))
+ const traction=k.recovery33>0?Math.min(dv,.35):dv
+ if(k.recovery33>0)k.recovery33--
+ k.v=clamp(k.v+traction,0,Math.min(125,limit))
  k.impact*=.67
  if(!fork&&Math.abs(k.x)>(k.edge??6.42)){
   const signWall=sign(k.x)

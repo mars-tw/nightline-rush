@@ -14,9 +14,9 @@ var burst=[]
 var at=0.
 var eye:Camera3D
 
-func setup(world):
+func setup(world,label="NightMarket"):
 	var node=MeshInstance3D.new()
-	node.name="NightMarket"
+	node.name=label
 	node.mesh=mesh
 	node.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	node.extra_cull_margin=180.
@@ -27,6 +27,14 @@ func setup(world):
 	node.material_override=m
 	world.car_root.add_child(node)
 	eye=world.camera
+
+func clear_batch():
+	mesh.clear_surfaces()
+	active=false
+
+func end_batch():
+	if active:mesh.surface_end()
+	active=false
 
 func patch(p,across,up,region,tint=Color.WHITE):
 	if !active:
@@ -111,8 +119,7 @@ func draw(g,state,tick):
 	if !r:return
 	at=tick*.05
 	var d=g.pos[g.player][0]
-	mesh.clear_surfaces()
-	active=false
+	clear_batch()
 	ramps(g,state.gear)
 	for row in r.cfg.boxes32:
 		if d>=row[0]||row[0]-d>165.:continue
@@ -124,4 +131,4 @@ func draw(g,state,tick):
 			patch(r.loc(z,trap[1],.067),r.right(z)*1.94,(r.center(z+1.)-r.center(z-1.))*.93,TEA)
 		else:patch(r.loc(z,trap[1],.83),r.right(z)*.78,UP*.85,CONE)
 	spray(r,d)
-	if active:mesh.surface_end()
+	end_batch()

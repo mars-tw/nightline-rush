@@ -82,7 +82,10 @@ export function forkPilot(s,k,u){
  return u
 }
 function strike(k,dir){
- k.hits++;k.impact=dir;k.lock=10;k.v*=.33;k.slow=Math.max(k.slow,44)
+ // A hard impact leaves the tyres scrambling for traction. Keep steering
+ // live, but limit acceleration for three seconds, including under boost.
+ k.hits++;k.impact=dir;k.lock=10;k.v*=.17;k.slow=Math.max(k.slow,44)
+ k.recovery33=60
  k.side=-dir*2;k.slip*=.25;k.exit=0;k.charge=0;k.foul32=true
 }
 // Only a forward swept crossing can enter. Each gate is consumed on
@@ -90,13 +93,39 @@ function strike(k,dir){
 export function advanceFork(s,k,advance,input){
  const end=k.d+Math.max(0,advance)
  if(!k.branch32){
+  if(k.bounce33){
+   // Slide along the barrier into the through lane instead of driving
+   // straight through an unbroken panel. Keep distance monotonic.
+   const side=k.bounce33
+   k.x=side*Math.max(2.45,Math.min(k.x*side,(k.oldX??k.x)*side-.42))
+   k.side=-side*4
+   if(k.x*side>2.45)return k.d
+   k.bounce33=0
+  }
   for(const f of s.cfg.forks32){
    if(f.id<=(k.passed32||0)||k.d>=f.z||end<f.z)continue
    k.passed32=f.id
-   if(k.x*f.side<3.05||k.lock||k.v<16)continue
-   if(f.drift?!(input.drift||Math.abs(k.slip)>.22):k.v<31){
+   if(k.x*f.side<3.05)continue
+   const ready=f.drift?k.v>=16&&(input.drift||Math.abs(k.slip)>.22):k.v>=31
+   if(k.lock||!ready){
+    // A locked or slow car bounces back onto the road. The intact gate
+    // cannot be re-entered by backing up over the approach line.
     k.v*=.64;k.side=-f.side*2.5;k.failedGate32=s.tick
+    if(!f.drift){
+     k.hits++;k.impact=f.side;k.lock=Math.max(k.lock,6)
+     k.slip*=.25;k.exit=0;k.charge=0
+     k.bounce33=f.side;k.v*=.4
+     return f.z
+    }
     continue
+   }
+   if(!f.drift){
+    // Each car can break each barrier once. Keep this separate from
+    // passage credit, which still requires a clean run through the fork.
+    ;(k.broken33??=[]).push(f.id)
+    k.breakAt33=s.tick
+    k.impact=f.side*.42
+    k.v*=.97
    }
    k.branch32=f.id;k.foul32=false;k.enter32=s.tick
    const clearance=3.05-(k.half??1.03)
@@ -132,5 +161,6 @@ export function advanceFork(s,k,advance,input){
 export function forkFrame(s){
  const k=s.cars[0]
  return {lanes:s.cars.map(r=>r.branch32||0),found:k.found32||0,at:k.foundAt32||0,
+  broken:k.broken33?.slice()??[],breakId:k.broken33?.at(-1)??0,breakAt:k.breakAt33??-100,
   foul:!!k.branch32&&!!k.foul32,denied:s.tick-(k.failedGate32??-90)<24}
 }

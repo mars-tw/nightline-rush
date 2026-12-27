@@ -99,8 +99,12 @@ func _draw():
 	if absf(turn)>.174&&countdown<0.:
 		var way=signf(turn)
 		var tint=Color("ff9d50") if absf(turn)>.68 else AMBER
+		# 優先佔用提示列；有避障或碰撞訊息時才退到下一列。
+		var labels=k.g.meta
+		var busy=labels.get("hit_left",0.)>0.||(labels.has("radio")&&labels.radio.visible&&labels.radio.text!="")
+		var arrow_y=k.safe.y+(151. if busy else 121.)
 		for j in range(-1,2):
-			draw_set_transform(Vector2(w*.5+j*19,h*.30),0. if way>0. else PI,Vector2.ONE)
+			draw_set_transform(Vector2(w*.5+j*19,arrow_y),0. if way>0. else PI,Vector2.ONE)
 			draw_texture_rect(TICK,Rect2(-12.,-12.,24.,24.),false,tint)
 		draw_set_transform(Vector2.ZERO,0.,Vector2.ONE)
 	# 下面中間：氮氣和甩尾

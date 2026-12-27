@@ -64,12 +64,19 @@ func arrange(prefs:Dictionary,k):
 	button_scale=.5*[.92,1.,1.1][layout]
 	var s=button_scale
 	var low=k.size.y-maxf(k.safe.w,8.)
+	# 留出儀表列和兩個完整的觸控圓，矮螢幕才縮小。
+	if pickup:
+		s=minf(s,maxf(.39,(low-k.safe.y-146.)/382.))
+		button_scale=s
 	# 離邊緣 60 點以上，不會碰到系統手勢。
 	stick=Vector2(k.safe.x+maxf(66.,118.*s)+18.,low-maxf(66.,118.*s)-6.)
 	var edge=k.size.x-k.safe.z
 	nitro=Vector2(edge-maxf(62.,92.*s)-4.,low-maxf(62.,92.*s)-62.*s*2.-2.)
 	brake=Vector2(nitro.x-190.*s,low-maxf(62.,104.*s)-2.)
-	item=nitro-Vector2(0,164.*s)
+	if pickup:
+		nitro.y=maxf(nitro.y,k.safe.y+82.+258.*s)
+		brake.x=nitro.x-216.*s
+	item=nitro-Vector2(0,186.*s)
 	if mirrored:
 		for p in ["stick","brake","nitro","item"]:set(p,Vector2(field.x-get(p).x,get(p).y))
 	# 轉向：左半邊下方，手指落在哪，控制球就出現在哪。
@@ -267,6 +274,6 @@ func _draw():
 	if exit_flash>0.:
 		var e=Vector2.ONE*(190.+(.44-exit_flash)*190.)*s
 		draw_texture_rect(pic("flare"),Rect2(nitro-e,e*2.),false,Color(LIME,exit_flash*1.8))
-	caption(nitro+Vector2(0,15),("Now" if english else "出彎") if exit_ready else ("Nitro" if english else "氮氣"),14,WHITE)
+	caption(nitro+Vector2(0,15),("Now" if english else "出彎") if exit_ready else ("Nitro" if english else "氮氣"),16,WHITE)
 	if pickup&&market:market.draw(self)
 	if hint:caption(stick-Vector2(0,148.*s),"Steer" if english else ("按左右轉向" if style==2 else "左右滑動轉向"),14,WHITE)

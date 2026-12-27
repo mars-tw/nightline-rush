@@ -7,7 +7,7 @@ const NAMES=[
 	["金輪","Hot tire"],["吸箱磁鐵","Magnet"],["祈福燈","Lantern"],["雷公閃電","Bolt"]]
 const ORIGIN={"drift":["甩尾獎勵","Drift"],"jump":["跳台獎勵","Jump"],"cut":["密道獎勵","Shortcut"]}
 const TIPS=[
-	["撞亮箱拿道具，點圖示使用","Hit a crate, then tap the icon"],
+	["撞開發光箱，點圖示用道具","Hit a crate, then tap the icon"],
 	["灑一地珍奶，後車會打滑","Spill tea to slow a rival"],
 	["油煙擋住後車視線","Smoke out the car behind"],
 	["拖慢前車，吸走氮氣","Drain nitro from the car ahead"],
@@ -162,14 +162,14 @@ func dial(pad):
 	pad.dial("item",center,68.*s,maxf(pad.lit.item,bright if ready else 0.))
 	if ready:
 		icon(pad,primary,center-Vector2(0,10*s),(75.-5.*pad.lit.item)*s)
-		pad.caption(center+Vector2(0,42.*s),NAMES[primary][en],13,pad.WHITE)
+		pad.caption(center+Vector2(0,42.*s),NAMES[primary][en],15,pad.WHITE)
 	else:
-		pad.caption(center,["抽取中","Rolling"][en] if spinning else NAMES[0][en],13,pad.LIME)
-	var extra=center+Vector2(119.*side,-17.)*s
-	pad.dial("item",extra,39.*s,.64 if reserve else 0.)
-	if reserve&&(!spinning||!new_spare):icon(pad,reserve,extra,57.*s)
-	else:pad.caption(extra,["備用","Spare"][en],11,pad.AQUA)
-	if magnet>0.:pad.caption(extra+Vector2(0,53.*s),["吸箱 %d 秒","Magnet %ds"][en]%ceili(magnet*.05),11,pad.LIME)
+		pad.caption(center,["抽取中","Rolling"][en] if spinning else NAMES[0][en],15,pad.LIME)
+	var extra=center+Vector2(133.*side,-13.)*s
+	pad.dial("item",extra,47.*s,.64 if reserve else 0.)
+	if reserve&&(!spinning||!new_spare):icon(pad,reserve,extra,66.*s)
+	else:pad.caption(extra,["備用","Spare"][en],14,pad.AQUA)
+	if magnet>0.:pad.caption(extra+Vector2(0,68.*s),["吸箱 %d 秒","Magnet %ds"][en]%ceili(magnet*.05),14,pad.LIME)
 
 func draw(pad):
 	dial(pad)
@@ -185,17 +185,17 @@ func draw(pad):
 			var dx=j-fposmod(scroll,1.)
 			icon(pad,i,mid+Vector2(dx*36.,0.),36.-minf(15.,absf(dx)*13.))
 	elif action:
-		var width=minf(328.,pad.field.x*.5)
+		var width=minf(354.,pad.field.x*.5)
 		plate(pad,width,39.)
 		icon(pad,call_id,mid+Vector2(25.-width*.5,0),29.)
 		var f=pad.FAST if en else pad.FONT
-		var sz=clampi(floori(15.*(width-54.)/maxf(f.get_string_size(callout,0,-1,15).x,1.)),11,15)
+		var sz=clampi(floori(17.*(width-54.)/maxf(f.get_string_size(callout,0,-1,17).x,1.)),13,17)
 		pad.caption(mid+Vector2(15.,0.),callout,sz,Color("ffa275") if warning else pad.LIME)
 	elif age<37.:
-		plate(pad,250.,48.)
-		icon(pad,gain,mid-Vector2(96.,0.),39.)
-		pad.caption(mid+Vector2(20.,-9.),source+"  "+NAMES[gain][en],16,pad.LIME)
-		pad.caption(mid+Vector2(20.,10.),TIPS[gain][en],12,pad.WHITE)
+		plate(pad,276.,52.)
+		icon(pad,gain,mid-Vector2(109.,0.),43.)
+		pad.caption(mid+Vector2(20.,-10.),source+"  "+NAMES[gain][en],17,pad.LIME)
+		pad.caption(mid+Vector2(20.,11.),TIPS[gain][en],15,pad.WHITE)
 	elif prompt!="":
-		plate(pad,252.,35.)
-		pad.caption(mid,prompt,14,pad.AQUA)
+		plate(pad,268.,38.)
+		pad.caption(mid,prompt,16,pad.AQUA)

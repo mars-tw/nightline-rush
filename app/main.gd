@@ -1167,7 +1167,7 @@ func build_hud():
 		meta.hit=txt(mid-120,under+58,240,24,"",15,CORAL,false,1)
 		meta.hit_left=0.
 	if packet.cfg.has("sectors"):
-		meta.radio=txt(mid-169,under+57,338,25,"",16,AQUA,false,1)
+		meta.radio=txt(mid-169,under+57,338,25,"",17,WHITE,false,1)
 		meta.radio.add_theme_constant_override("outline_size",5)
 		meta.radio.add_theme_color_override("font_outline_color",INK)
 		meta.cue=0
@@ -1290,6 +1290,7 @@ func watch_goal(car,dt):
 # replay cannot trigger the same call twice. Impact warnings take priority.
 func road_radio(car):
 	var q=packet.cfg
+	meta.fork_hint=false
 	var z=clampi(floori(car[0]*5./q.length),0,4)
 	var name=l(q.sectors[z].name)
 	var tick=int(snap.black21.rawTicks if snap.has("black21") else snap.tick)
@@ -1319,8 +1320,13 @@ func road_radio(car):
 		var fs=snap.fork32
 		var id=int(fs.lanes[player])
 		var found=int(fs.found)
+		meta.fork_hint=fs.denied||id!=0
 		if fs.denied:
-			words=tr2("入口沒開，再試一次","Missed the entrance")
+			words=tr2("錯過甩尾入口","Missed the drift entry")
+			for f in q.forks32:
+				if !f.drift&&absf(car[0]-f.z)<90.:
+					words=tr2("柵欄沒撞開","Gate held")
+					break
 			tint=CORAL
 		elif id:
 			var f=q.forks32[id-1]
@@ -1329,6 +1335,7 @@ func road_radio(car):
 			if !fs.foul&&car[0]>f.z+f.span*.54:words=tr2("前方匯入主線","Merging ahead")
 			tint=CORAL if fs.foul else GOLD
 		elif found&&snap.tick-fs.at<52&&!p.get("passages32",{}).has("%d-%d"%[q.track,found]):
+			meta.fork_hint=true
 			var f=q.forks32[found-1]
 			name=tr2("發現密道！","Secret route!")
 			words=l(preload("res://forks32.gd").names[int(f.type)])
@@ -1345,8 +1352,9 @@ func road_radio(car):
 			for f in q.forks32:
 				if f.z<car[0]||f.z-car[0]>150.:continue
 				if f.hidden&&!p.get("passages32",{}).has("%d-%d"%[q.track,f.id]):continue
+				meta.fork_hint=true
 				name=tr2("右側密道","Right fork") if f.side>0 else tr2("左側密道","Left fork")
-				words=(tr2("甩尾進入","Drift in") if f.drift else tr2("加速衝進去","Power through"))+"  %d m"%ceili(f.z-car[0])
+				words=(tr2("甩尾進入","Drift in") if f.drift else tr2("加速撞開柵欄","Smash gate"))+"  %d m"%ceili(f.z-car[0])
 				tint=GOLD
 	meta.radio.text=name+"   "+words if words!="" else ""
 	meta.radio.modulate=tint
@@ -1356,8 +1364,10 @@ func render_race(dt):
 	if world.ride:world.ride.names=countdown<=-.8
 	if world.ride:
 		var forks=world.course.forks
-		forks.lanes=snap.get("fork32",{}).get("lanes",[])
+		var frame=snap.get("fork32",{})
+		forks.lanes=frame.get("lanes",[])
 		forks.current=forks.active(player)
+		forks.draw_gate(self,frame)
 	world.drive(pos,player,dt,mask)
 	if packet.cfg.items&&is_instance_valid(pad):pad.items_tick(self,dt)
 	var car=pos[player]
@@ -1370,7 +1380,8 @@ func render_race(dt):
 	if meta.has("hit"):
 		var h=car[-1]
 		var impact_text=""
-		if absf(car[17])>.78:impact_text=tr2("撞到護欄","Hit the wall")
+		if absf(car[17])>.78:
+			impact_text=tr2("柵欄沒撞開","Gate held") if snap.get("fork32",{}).get("denied",false) else tr2("撞到護欄","Hit the wall")
 		elif absf(h)>=1.96:impact_text=tr2("被擦到","Side swipe")
 		elif absf(absf(h)-1.)<.01:impact_text=tr2("撞到前車","Ran into the car ahead") if h<0 else tr2("被後車撞","Hit from behind")
 		if !impact_text.is_empty():
@@ -1384,8 +1395,7 @@ func render_race(dt):
 		meta.hit.modulate.a=minf(1.,meta.hit_left*6.)
 	if meta.has("radio"):road_radio(car)
 	if packet.cfg.items&&pad&&pad.items_banner():
-		if meta.has("radio")&&!(snap.has("fork32")&&snap.fork32.found&&snap.tick-snap.fork32.at<52):meta.radio.visible=false
-		if meta.has("hit"):meta.hit.modulate.a=0.
+		if meta.has("radio")&&!meta.fork_hint:meta.radio.visible=false
 	if meta.has("lesson"):
 		drill.update(snap.tick,snap.cars[player])
 		meta.lesson.text="%d / %d     %s"%[drill.score,drill.bends.size(),drill.prompt(car,lang==1)]
@@ -1410,7 +1420,7 @@ func render_race(dt):
 		screen_fx.set_shader_parameter("bend",clampf(world.ride.swing+.18*car[4],-.54,.54))
 		screen_fx.set_shader_parameter("damage",absf(car[17]))
 		if world.ride.route.night||world.ride.route.forecast:sound.wet=world.ride.route.rainfall
-		sound.drive(car,mask,power,dt,countdown)
+		sound.drive(car,mask,power,dt,countdown,snap.tick-world.course.forks.broken_at<4)
 		pass_by()
 	meta.launch32.text=tr2("看到「衝！」再按氮氣","Tap nitro just after GO") if countdown>0.&&snap.tick==0 else (tr2("完美起步！","Perfect start!") if snap.get("perfect32",false) else "")
 	meta.count.text=str(int(ceil(countdown))) if countdown>0 else (tr2("衝！","GO!") if countdown>-.8 else "")
@@ -1429,6 +1439,7 @@ func pass_by():
 		if before>0.&&gap<=0.:sound.play("near_miss",-3.)
 		elif before<0.&&gap>=0.:sound.play("rival_pass",-3.)
 func attach_navigation(x,y,under):
+	if preferences.get("mirrored",false):x=kit.right()-106.
 	kit.glass(Rect2(x-4,y-4,114,114))
 	meta.radar=load("res://navigator.gd").new()
 	meta.radar.english=lang==1

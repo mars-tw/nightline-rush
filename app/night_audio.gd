@@ -86,7 +86,7 @@ func hold(on: bool) -> void:
 		for p: AudioStreamPlayer in _busy[n]: p.stream_paused = on
 
 ## car 用 main.gd 的 pos[player]：2 車速、17 撞擊、18 轉速、19 檔位、21 出彎加速、23 滑動、24 蓄力。
-func drive(car: Array, mask: int, power: float, dt: float, countdown: float) -> void:
+func drive(car: Array, mask: int, power: float, dt: float, countdown: float, breaking:=false) -> void:
 	if _held: return
 	var speed := float(car[2])
 	_engine(clampf(car[18], 0.0, 1.0), db_to_linear(engine_db + float(car[18]) * 4.0 - (5.0 if float(car[20]) > 0.0 else 0.0)))
@@ -106,7 +106,7 @@ func drive(car: Array, mask: int, power: float, dt: float, countdown: float) -> 
 	_gear = gear
 	var hit := absf(float(car[17]))                                                  # 撞護欄：剛撞上那一下重擊，之後貼著磨
 	if hit > 0.78 and _impact <= 0.78: play("crash_heavy")
-	elif hit > 0.3 and _impact <= 0.3: play("scrape")
+	elif hit > 0.3 and _impact <= 0.3 and not breaking: play("scrape")
 	_rub = move_toward(_rub, 1.0 if hit > 0.12 and speed > 6.0 else 0.0, dt * 6.0); _impact = hit; _level("scrape_loop", _rub * hit, 0.85 + speed * 0.004)
 	var c := ceili(countdown)
 	if c != _count and c <= 3 and c >= 0: play("count_go" if c == 0 else "count_tick")
@@ -115,6 +115,11 @@ func drive(car: Array, mask: int, power: float, dt: float, countdown: float) -> 
 
 ## 車碰車：main.gd 的 h = car[-1]。side 是被擦到。
 func contact(side: bool) -> void: play("crash_light" if side else "crash_heavy", 0.0 if side else -2.0)
+
+func gate_break() -> void:
+	# 重擊與散落聲各一次，同樣受音效音量和暫停控制。
+	play("crash_heavy",-3.)
+	play("cone",-1.)
 
 func item_cue(kind:String,id:int) -> void:
 	match kind:

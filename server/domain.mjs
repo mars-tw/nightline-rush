@@ -64,6 +64,41 @@ export function turn(was,now,slack=0){return !(was>=0)||now>was?'new':now<was-sl
 function equippedPart(p){
  return p.parts.find(item=>p.equip[item.slot]===item.id)
 }
+// Older saves can contain a partial task record for the current day or week.
+// Keep existing counters and claimed reward IDs. Do not reset the period to
+// recover a missing field: doing that could pay a completed task twice.
+function normalizeTasks(p){
+ const check=v=>guard(v,'backup')
+ const count=n=>Number.isSafeInteger(n)&&n>=0&&n<=1e12
+ const record=(row,stamp,counters,lists)=>{
+  check(row&&typeof row==='object'&&!Array.isArray(row))
+  if(!Object.hasOwn(row,stamp)){
+   check(Object.keys(row).length===0)
+   return
+  }
+  check(count(row[stamp]))
+  for(const key of counters){
+   if(!Object.hasOwn(row,key))row[key]=0
+   check(count(row[key]))
+  }
+  for(const [key,valid] of Object.entries(lists)){
+   if(!Object.hasOwn(row,key))row[key]=[]
+   const values=row[key]
+   check(Array.isArray(values)&&values.every(valid)&&new Set(values).size===values.length)
+  }
+ }
+ const d=p.daily,w=p.weekly
+ const id=v=>typeof v==='string'&&v.length>0&&v.length<=64
+ const track=v=>Number.isInteger(v)&&v>=0&&v<C.places.length
+ const hadDaily=Object.hasOwn(d,'claims'),hadWeekly=Object.hasOwn(w,'claims')
+ record(d,'d',['n','drift','online','nitro'],{cars:id,claims:v=>Number.isInteger(v)&&v>=0&&v<=3})
+ record(w,'id',['n','top','tech'],{tracks:track,done:id,claims:v=>Number.isInteger(v)&&v>=4&&v<=7})
+ if(Object.hasOwn(d,'clean'))check(count(d.clean))
+ // Missing claim history with completed goals is ambiguous. Fail the import
+ // before replacing the on-device save rather than minting duplicate rewards.
+ check(hadDaily||!(d.n>=1||d.drift>=30||d.nitro>=1))
+ check(hadWeekly||!(w.n>=5||w.tracks?.length>=3||w.top>=3))
+}
 // Six goals, with the original eight reward IDs. When two old goals merge,
 // pay only the missing component, even across backup/restore.
 function collectTasks(p,c){
@@ -82,6 +117,7 @@ function collectTasks(p,c){
  return ids
 }
 export function refresh(p,c){
+ normalizeTasks(p)
  p.tour??={};p.bodykits??={};p.version=2
  // New profiles explicitly start at zero. Every older profile, including
  // one that never finished a race, keeps immediate access to Race World.
@@ -158,6 +194,8 @@ export function restore(text){
  ok(Array.isArray(p.wallet)&&p.wallet.length===4&&p.wallet.every(v=>whole(v,1e6))&&Array.isArray(p.pity)&&p.pity.length===6&&p.pity.every(v=>whole(v,100)))
  ok(Array.isArray(p.parts)&&p.parts.length<20000&&p.parts.every(z=>plain(z)&&whole(z.id)&&whole(z.t,5)&&whole(z.slot,8)&&whole(z.level,10)&&z.level>0&&(z.locked===undefined||typeof z.locked==='boolean')&&Array.isArray(z.mods)&&z.mods.length<=3&&z.mods.every(m=>Array.isArray(m)&&whole(m[0],6)&&whole(m[1],10)))&&new Set(p.parts.map(z=>z.id)).size===p.parts.length&&p.parts.every(z=>z.id<=p.serial))
  ok([p.wins,p.bests,p.equip,p.paint,p.ads,p.daily,p.weekly,p.season].every(plain)&&Object.entries(p.wins).every(([id,n])=>Object.hasOwn(byId,id)&&whole(n)))
+ normalizeTasks(p)
+ ok((p.ads.d===-1||whole(p.ads.d))&&whole(p.ads.n,5)&&whole(p.ads.last,Number.MAX_SAFE_INTEGER))
  if(p.legacy32!==undefined)ok(plain(p.legacy32)&&plain(p.legacy32.bests)&&plain(p.legacy32.tour)&&plain(p.legacy32.trackBests))
  if(p.passages32!==undefined)ok(plain(p.passages32)&&Object.entries(p.passages32).every(([id,n])=>/^(?:[0-9]|1[0-7])-[12]$/.test(id)&&n===1))
  if(p.legacy31!==undefined)ok(plain(p.legacy31)&&plain(p.legacy31.bests)&&plain(p.legacy31.tour))

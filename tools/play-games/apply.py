@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-only
 """Install Play Games in a staged Android application module, never in a preview APK."""
 import argparse, json, re
 from pathlib import Path

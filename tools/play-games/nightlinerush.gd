@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-only
 const CAREER := "user://nightline-career-v1.json"
 
 func snapshot(g) -> String:

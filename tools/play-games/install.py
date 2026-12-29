@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-only
 """Apply to a staging copy after the title's Android overlay and before Godot export."""
 import sys
 from pathlib import Path

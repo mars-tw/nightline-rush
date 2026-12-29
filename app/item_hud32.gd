@@ -1,5 +1,6 @@
 # SPDX-License-Identifier: AGPL-3.0-only
 extends RefCounted
+const Words=preload("res://world_locale.gd")
 const SHEET=preload("res://art/items32/night_market.png")
 const NAMES=[
 	["道具","Item"],["珍奶","Milk tea"],["鹹酥雞","Smoke"],["拖吊車","Tow"],["違停錐","Cones"],
@@ -51,7 +52,7 @@ func setup(g):
 	mid=Vector2(g.kit.size.x*.5,g.kit.safe.y+76.)
 
 func who(g,i):
-	if i==g.player:return ["你","You"][en]
+	if i==g.player:return Words.pair(["你","You"],en==1)
 	return g.world.racer(g.packet.grid[i],i)
 
 func event(g,pad,e):
@@ -59,7 +60,7 @@ func event(g,pad,e):
 	var target=int(e[3])
 	var id=int(e[4])
 	if actor!=g.player&&target!=g.player:return
-	var title=NAMES[id][en]
+	var title=Words.pair(NAMES[id],en==1)
 	var from=who(g,actor)
 	var to=who(g,target) if target>=0 else ""
 	if e[1]=="get":
@@ -68,7 +69,7 @@ func event(g,pad,e):
 		roll_at=float(e[0])
 		roller=0
 		var crate=e[5] is Array
-		source=["拿到","Got"][en] if crate else ORIGIN[e[5]][en]
+		source=Words.pair(["拿到","Got"],en==1) if crate else Words.pair(ORIGIN[e[5]],en==1)
 		if crate&&g.world.course:road.smash(g.world.course,e[5][1],e[5][2],g.pos[g.player][0])
 		pad.pulse(28)
 		g.sound.item_cue("box" if crate else "special",id)
@@ -77,17 +78,17 @@ func event(g,pad,e):
 	call_id=id
 	call_at=float(e[0])
 	match str(e[1]):
-		"full":callout=["兩格都滿了，先用一個吧","Both slots full. Tap to use one."][en]
-		"wait":callout=["現在用不到，先留著","No target yet. Item kept."][en]
-		"use":callout=["%s用了%s","%s used %s"][en]%[from,title]
+		"full":callout=Words.pair(["兩格都滿了，先用一個吧","Both slots full. Tap to use one."],en==1)
+		"wait":callout=Words.pair(["現在用不到，先留著","No target yet. Item kept."],en==1)
+		"use":callout=Words.pair(["%s用了%s","%s used %s"],en==1)%[from,title]
 		"hit":
 			if target==g.player:
-				callout=["%s用%s打中你","%s hit you with %s"][en]%[from,title]
+				callout=Words.pair(["%s用%s打中你","%s hit you with %s"],en==1)%[from,title]
 				pad.pulse(41)
 			else:
-				callout=["你的%s打中%s","Your %s hit %s"][en]%[title,to]
+				callout=Words.pair(["你的%s打中%s","Your %s hit %s"],en==1)%[title,to]
 				pad.pulse(19)
-		"guard":callout=["%s擋下%s的%s","%s blocked %s’s %s"][en]%[to,from,title]
+		"guard":callout=Words.pair(["%s擋下%s的%s","%s blocked %s’s %s"],en==1)%[to,from,title]
 	g.sound.item_cue(str(e[1]),id)
 
 func tick(g,pad):
@@ -116,10 +117,10 @@ func tick(g,pad):
 		var d=g.pos[g.player][0]
 		if !g.packet.cfg.boxes32.is_empty():
 			var left=g.packet.cfg.boxes32[0][0]-d
-			if left>0.&&left<170.:prompt=TIPS[0][en]
+			if left>0.&&left<170.:prompt=Words.pair(TIPS[0],en==1)
 		for row in g.packet.cfg.ramps32:
 			if row[0]-d<129&&row[0]-d>7:
-				prompt=["靠左衝跳台","Ramp on the left"][en] if row[1]<0 else ["靠右衝跳台","Ramp on the right"][en]
+				prompt=Words.pair(["靠左衝跳台","Ramp on the left"],en==1) if row[1]<0 else Words.pair(["靠右衝跳台","Ramp on the right"],en==1)
 	road.draw(g,state,time)
 
 func banner():
@@ -162,14 +163,14 @@ func dial(pad):
 	pad.dial("item",center,68.*s,maxf(pad.lit.item,bright if ready else 0.))
 	if ready:
 		icon(pad,primary,center-Vector2(0,10*s),(75.-5.*pad.lit.item)*s)
-		pad.caption(center+Vector2(0,42.*s),NAMES[primary][en],15,pad.WHITE)
+		pad.caption(center+Vector2(0,42.*s),Words.pair(NAMES[primary],en==1),15,pad.WHITE)
 	else:
-		pad.caption(center,["抽取中","Rolling"][en] if spinning else NAMES[0][en],15,pad.LIME)
+		pad.caption(center,Words.pair(["抽取中","Rolling"],en==1) if spinning else Words.pair(NAMES[0],en==1),15,pad.LIME)
 	var extra=center+Vector2(133.*side,-13.)*s
 	pad.dial("item",extra,47.*s,.64 if reserve else 0.)
 	if reserve&&(!spinning||!new_spare):icon(pad,reserve,extra,66.*s)
-	else:pad.caption(extra,["備用","Spare"][en],14,pad.AQUA)
-	if magnet>0.:pad.caption(extra+Vector2(0,68.*s),["吸箱 %d 秒","Magnet %ds"][en]%ceili(magnet*.05),14,pad.LIME)
+	else:pad.caption(extra,Words.pair(["備用","Spare"],en==1),14,pad.AQUA)
+	if magnet>0.:pad.caption(extra+Vector2(0,68.*s),Words.pair(["吸箱 %d 秒","Magnet %ds"],en==1)%ceili(magnet*.05),14,pad.LIME)
 
 func draw(pad):
 	dial(pad)
@@ -194,8 +195,8 @@ func draw(pad):
 	elif age<37.:
 		plate(pad,276.,52.)
 		icon(pad,gain,mid-Vector2(109.,0.),43.)
-		pad.caption(mid+Vector2(20.,-10.),source+"  "+NAMES[gain][en],17,pad.LIME)
-		pad.caption(mid+Vector2(20.,11.),TIPS[gain][en],15,pad.WHITE)
+		pad.caption(mid+Vector2(20.,-10.),source+"  "+Words.pair(NAMES[gain],en==1),17,pad.LIME)
+		pad.caption(mid+Vector2(20.,11.),Words.pair(TIPS[gain],en==1),15,pad.WHITE)
 	elif prompt!="":
 		plate(pad,268.,38.)
 		pad.caption(mid,prompt,16,pad.AQUA)

@@ -100,7 +100,7 @@ func obtain_text(id:String)->String:
 			var places=["蘇花海崖","合歡雪嶺","高雄南港區"]
 			var places_en=["Suhua Cliffs","Hehuan Pass","Kaohsiung Docks"]
 			var idx=clampi(int(id.trim_prefix("r"))-1,0,2)
-			return t("取得：巡迴「%s」第 4 場過關贈送","How to get: Clear stage 4 of Tour (%s)")%(places[idx] if !g.lang else places_en[idx])
+			return t("取得：巡迴「%s」第 4 場過關贈送","How to get: Clear stage 4 of Tour (%s)")%(t(places[idx],places_en[idx]))
 		"signature":
 			var who=l(g.C.npc[int(c.owner)].name)
 			return t("取得：車手挑戰賽跑贏 %s 決賽贈送","How to get: Beat %s in Rival keys final")%who
@@ -119,11 +119,11 @@ func set_sort(mode:int):
 
 func sort_label(mode:int=sort_mode)->String:
 	var row=SORTS[clampi(mode,0,SORTS.size()-1)]
-	return row[1] if !g.lang else row[2]
+	return t(row[1],row[2])
 
 func filter_label(flt:int)->String:
 	var row=FILTERS[clampi(flt,0,FILTERS.size()-1)]
-	return row[1] if !g.lang else row[2]
+	return t(row[1],row[2])
 
 func query(flt:int)->Array:
 	build_ranks()
@@ -253,7 +253,7 @@ func build_panel(rect:Rect2,state:Dictionary,on_select:Callable,on_refresh:Calla
 		var grid=k.grid(sv,2,8)
 		for i in SORTS.size():
 			var row=SORTS[i]
-			k.key(grid,row[1] if !g.lang else row[2],func():
+			k.key(grid,t(row[1],row[2]),func():
 				set_sort(i)
 				state.drawer=""
 				state.scroll=0
@@ -265,7 +265,7 @@ func build_panel(rect:Rect2,state:Dictionary,on_select:Callable,on_refresh:Calla
 		var grid=k.grid(sv,2,8)
 		for i in FILTERS.size():
 			var row=FILTERS[i]
-			k.key(grid,row[1] if !g.lang else row[2],func():
+			k.key(grid,t(row[1],row[2]),func():
 				state.filter=i
 				state.drawer=""
 				state.scroll=0

@@ -1,4 +1,5 @@
 extends RefCounted
+const Words=preload("res://world_locale.gd")
 # Personal challenges only. The race server still awards the regular spec result.
 var mode=0
 var bends=[]
@@ -46,15 +47,15 @@ func update(tick,k):
 
 func prompt(k,en):
 	var b=bends[index] if index<bends.size() else []
-	if b.is_empty():return "Finish the race" if en else "衝向終點"
-	var side=("right" if en else "右") if b[3]>0 else ("left" if en else "左")
+	if b.is_empty():return Words.text("衝向終點","Finish the race",en)
+	var side=(Words.text("右","right",en)) if b[3]>0 else (Words.text("左","left",en))
 	if !inside:
-		var lead=("Next bend" if en else "下個彎") if !result else (("Clean" if en else "成功") if result>0 else ("Try the next one" if en else "下一彎再來"))
-		return ("%s: %s in %d m" if en else "%s   往%s %d 公尺")%[lead,side,maxi(0,int(b[0]-k[0]))]
-	if dirty:return "Hit the wall. Next bend" if en else "碰牆了，準備下一彎"
+		var lead=(Words.text("下個彎","Next bend",en)) if !result else ((Words.text("成功","Clean",en)) if result>0 else (Words.text("下一彎再來","Try the next one",en)))
+		return (Words.text("%s   往%s %d 公尺","%s: %s in %d m",en))%[lead,side,maxi(0,int(b[0]-k[0]))]
+	if dirty:return Words.text("碰牆了，準備下一彎","Hit the wall. Next bend",en)
 	if mode==1:
-		if boost:return "Hold your line" if en else "穩住路線"
-		if k[10]-mark>=24.&&k[0]>b[0]+.48*b[1]:return "Off the brake, nitro now" if en else "鬆煞車，接氮氣"
-		return ("Drift %s   %d / 24 m" if en else "往%s甩   %d / 24 公尺")%[side,mini(24,int(k[10]-mark))]
-	if apex:return "Keep off the wall" if en else "保持路線，別碰牆"
-	return ("Stay %s, 137 km/h or more" if en else "靠%s走內線   時速 137 以上")%side
+		if boost:return Words.text("穩住路線","Hold your line",en)
+		if k[10]-mark>=24.&&k[0]>b[0]+.48*b[1]:return Words.text("鬆煞車，接氮氣","Off the brake, nitro now",en)
+		return (Words.text("往%s甩   %d / 24 公尺","Drift %s   %d / 24 m",en))%[side,mini(24,int(k[10]-mark))]
+	if apex:return Words.text("保持路線，別碰牆","Keep off the wall",en)
+	return (Words.text("靠%s走內線   時速 137 以上","Stay %s, 137 km/h or more",en))%side

@@ -55,6 +55,11 @@ async function reserve(env,now,uid,run,code,region){
  return 'ranked'
 }
 function testUser(env,uid,now){return /^trial-[0-9a-f]{16}$/.test(uid)&&now<Date.parse(env.TRIAL_UNTIL||'')}
+export function validRaceRoom(room){
+ if(typeof room!=='string')return false
+ const match=/^(?:apac|enam|weur|oc)-play[123]-(0|[1-9][0-9]*)-[0-9]+$/.exec(room)
+ return !!match&&Number(match[1])<C.places.length
+}
 async function handle(request,env){
  const url=new URL(request.url),now=Date.now()
  if(request.method==='GET'||request.method==='HEAD'){
@@ -66,7 +71,7 @@ async function handle(request,env){
  if(url.pathname==='/ssv'&&request.method==='GET')return grant(env,url,now)
  if(url.pathname==='/race'&&request.headers.get('Upgrade')==='websocket'){
   const room=url.searchParams.get('room')
-  guard(/^(apac|enam|weur|oc)-play[123]-(?:[0-9]|1[0-4])-[0-9]+$/.test(room||''))
+  guard(validRaceRoom(room))
   const ticket=open(env.SIGNING_KEY,url.searchParams.get('access'),'grid',now)
   guard(ticket.room===room&&(Number(env.RANKED_BUDGET)>0||testUser(env,ticket.uid,now)))
   return env.GRID.get(env.GRID.idFromName(room),{locationHint:room.split('-')[0]}).fetch(request)

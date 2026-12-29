@@ -104,6 +104,7 @@ jobs:
           # One targeted contract check on retail. The device job reuses
           # the verified timing receipt and does not simulate these races.
           python3 -c "import subprocess; subprocess.run(['node','--test','--test-name-pattern=^(v30 wins|time-scaled|Black Apex|an existing build|the game runs without|every request the game sends)','tests/bridge-parity.test.mjs','tests/career31.test.mjs','tests/world31.test.mjs'],check=True,timeout=40)"
+          node --test --test-concurrency=1 tests/tasks-room41.test.mjs
           python3 -B tools/black21/store.py stage
           node --check ios/engine.mjs
       - name: Install official Godot and templates
@@ -143,10 +144,22 @@ jobs:
         run: |
           set -euo pipefail
           cd release/ios
-          xcodebuild -project NightlineRush.xcodeproj -scheme NightlineRush -configuration Release -destination 'generic/platform=iOS' -derivedDataPath "$RUNNER_TEMP/derived" CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO COMPILER_INDEX_STORE_ENABLE=NO build > "$RUNNER_TEMP/build.log" 2>&1 || { grep -E 'error:|failed|fatal' "$RUNNER_TEMP/build.log" | cut -c1-240 | tail -36; tail -6 "$RUNNER_TEMP/build.log"; exit 1; }
+          # The hosted image occasionally points at a missing shared SwiftPM mirror.
+          # Resolve the existing pinned SDK versions in this job's private directory.
+          packages="$RUNNER_TEMP/nightline-packages"
+          mkdir -p "$packages/checkouts" "$packages/cache"
+          spm=(-clonedSourcePackagesDirPath "$packages/checkouts" -scmProvider system)
+          xcodebuild -help > "$packages/help.txt" 2>&1 || true
+          if grep -q -- '-disablePackageRepositoryCache' "$packages/help.txt"; then spm+=(-disablePackageRepositoryCache); fi
+          if grep -q -- '-packageCachePath' "$packages/help.txt"; then spm+=(-packageCachePath "$packages/cache"); fi
+          xcodebuild -resolvePackageDependencies -project NightlineRush.xcodeproj -scheme NightlineRush "${spm[@]}" > "$packages/resolution.log" 2>&1 || {
+            grep -iE 'error:|failed|fatal|cannot|not found|no such|resolve package|timed out' "$packages/resolution.log" | cut -c1-350 | tail -20 || true
+            exit 1
+          }
+          xcodebuild -project NightlineRush.xcodeproj -scheme NightlineRush -configuration Release "${spm[@]}" -destination 'generic/platform=iOS' -derivedDataPath "$RUNNER_TEMP/derived" CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO COMPILER_INDEX_STORE_ENABLE=NO build > "$RUNNER_TEMP/build.log" 2>&1 || { grep -E 'error:|failed|fatal' "$RUNNER_TEMP/build.log" | cut -c1-240 | tail -36; tail -6 "$RUNNER_TEMP/build.log"; exit 1; }
           app="$RUNNER_TEMP/derived/Build/Products/Release-iphoneos/NightlineRush.app"
           test ! -f "$app/embedded.mobileprovision"
-          test "$(plutil -extract CFBundleVersion raw "$app/Info.plist")" = "40"
+          test "$(plutil -extract CFBundleVersion raw "$app/Info.plist")" = "41"
           test "$(plutil -extract CFBundleShortVersionString raw "$app/Info.plist")" = "1.1.3"
           for key in NightlineFrameProbe NightlineDeviceLab NightlineTestFlight MarsLabOnly GADApplicationIdentifier NightlineAdUnit; do
             if plutil -extract "$key" raw "$app/Info.plist" >/dev/null 2>&1; then exit 1; fi
@@ -157,7 +170,7 @@ jobs:
           pl=plistlib.load(open(sys.argv[1],'rb'))
           assert pl['CFBundleIdentifier']=='org.example.nightlinerush'
           assert pl['CFBundleLocalizations']==['zh-Hant','en','ja','ko','zh-Hans']
-          assert pl['CFBundleVersion']=='40' and pl['CFBundleShortVersionString']=='1.1.3'
+          assert pl['CFBundleVersion']=='41' and pl['CFBundleShortVersionString']=='1.1.3'
           assert pl.get('NightlineSite')=='' and not pl.get('GADApplicationIdentifier') and not pl.get('NightlineCareerAdUnit')
           PY
           cmp NightlineRush.pck "$app/NightlineRush.pck"
@@ -202,6 +215,7 @@ jobs:
           set -euo pipefail
           npm ci --no-audit --no-fund
           node tools/catalog.mjs
+          node --test --test-concurrency=1 tests/tasks-room41.test.mjs
           python3 -B tools/black21/store.py stage
       - uses: actions/download-artifact@v4
         with:
@@ -258,7 +272,19 @@ jobs:
           cd release/ios
           mkdir -p proof
           cp retail-pack.sha256 proof/
-          xcodebuild -project NightlineRush.xcodeproj -scheme NightlineRush -configuration Release -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath "$RUNNER_TEMP/derived" CODE_SIGNING_ALLOWED=NO ONLY_ACTIVE_ARCH=NO ARCHS=x86_64 EXCLUDED_ARCHS=arm64 build > "$RUNNER_TEMP/sim.log" 2>&1 || {
+          # The hosted image occasionally points at a missing shared SwiftPM mirror.
+          # Resolve the existing pinned SDK versions in this job's private directory.
+          packages="$RUNNER_TEMP/nightline-packages"
+          mkdir -p "$packages/checkouts" "$packages/cache"
+          spm=(-clonedSourcePackagesDirPath "$packages/checkouts" -scmProvider system)
+          xcodebuild -help > "$packages/help.txt" 2>&1 || true
+          if grep -q -- '-disablePackageRepositoryCache' "$packages/help.txt"; then spm+=(-disablePackageRepositoryCache); fi
+          if grep -q -- '-packageCachePath' "$packages/help.txt"; then spm+=(-packageCachePath "$packages/cache"); fi
+          xcodebuild -resolvePackageDependencies -project NightlineRush.xcodeproj -scheme NightlineRush "${spm[@]}" > "$packages/resolution.log" 2>&1 || {
+            grep -iE 'error:|failed|fatal|cannot|not found|no such|resolve package|timed out' "$packages/resolution.log" | cut -c1-350 | tail -20 || true
+            exit 1
+          }
+          xcodebuild -project NightlineRush.xcodeproj -scheme NightlineRush -configuration Release "${spm[@]}" -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath "$RUNNER_TEMP/derived" CODE_SIGNING_ALLOWED=NO ONLY_ACTIVE_ARCH=NO ARCHS=x86_64 EXCLUDED_ARCHS=arm64 build > "$RUNNER_TEMP/sim.log" 2>&1 || {
             grep -iE 'error:|failed|fatal' "$RUNNER_TEMP/sim.log" | cut -c1-180 | tail -15
             exit 1
           }
@@ -268,7 +294,7 @@ jobs:
           pl=plistlib.load(open(sys.argv[1],'rb'))
           assert pl['CFBundleIdentifier']=='org.example.nightlinerush'
           assert pl['CFBundleLocalizations']==['zh-Hant','en','ja','ko','zh-Hans']
-          assert pl['CFBundleVersion']=='40' and pl['CFBundleShortVersionString']=='1.1.3'
+          assert pl['CFBundleVersion']=='41' and pl['CFBundleShortVersionString']=='1.1.3'
           assert pl.get('NightlineSite')=='' and not pl.get('GADApplicationIdentifier') and not pl.get('NightlineCareerAdUnit')
           PY
           cmp NightlineRush.pck "$app/NightlineRush.pck"

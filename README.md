@@ -1,5 +1,8 @@
 # Nightline Rush 21 · 第十秒
 
+[Android 隱私權政策](https://mars-tw.github.io/nightline-rush/android-privacy.html) · [Google Play Games integration](tools/play-games/)
+
+
 [八章單機戰役與建置說明](docs/BLACK21.md)
 
 # 夜線競速 · Nightline Rush

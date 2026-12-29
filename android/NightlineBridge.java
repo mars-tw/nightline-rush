@@ -35,10 +35,14 @@ import org.json.JSONObject;
 import java.io.ByteArrayOutputStream;
 import java.io.File;
 import java.io.FileInputStream;
+import java.io.FileNotFoundException;
 import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
+import java.nio.ByteBuffer;
 import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.LinkOption;
 import java.util.ArrayDeque;
 import java.util.UUID;
 
@@ -431,14 +435,50 @@ final class NightlineBridge {
 		nextCareer();
 	}
 
+	// AtomicFile may restore an interrupted write from .bak inside openRead().
+	// Only a confirmed absence is a new player. An unreadable save stays intact.
+	private static String readCareer(AtomicFile file) throws IOException {
+		final FileInputStream stream;
+		try {
+			stream = file.openRead();
+		} catch (FileNotFoundException missing) {
+			File base = file.getBaseFile();
+			File parent = base.getParentFile();
+			if (parent != null && parent.isDirectory() &&
+					Files.notExists(base.toPath(), LinkOption.NOFOLLOW_LINKS) &&
+					Files.notExists(new File(base.getPath() + ".bak").toPath(), LinkOption.NOFOLLOW_LINKS) &&
+					Files.notExists(new File(base.getPath() + ".new").toPath(), LinkOption.NOFOLLOW_LINKS)) {
+				return "";
+			}
+			throw missing;
+		}
+		String text = read(stream);
+		File backup = new File(file.getBaseFile().getPath() + ".bak");
+		if (!Files.notExists(backup.toPath(), LinkOption.NOFOLLOW_LINKS)) {
+			throw new IOException("Unresolved career backup");
+		}
+		String trimmed = text.trim();
+		if (!trimmed.startsWith("{") || !trimmed.endsWith("}")) {
+			throw new IOException("Invalid career data");
+		}
+		return text;
+	}
+
 	private void runCareer(JSONObject action, String done) {
 		String old = "";
 		boolean deleting = "delete".equals(action.optString("op"));
-		boolean exists = career.getBaseFile().exists();
-		if (exists && !deleting) {
+		if (!deleting) {
 			try {
-				old = read(career.openRead());
-			} catch (IOException error) {
+				old = readCareer(career);
+				if (!old.isEmpty()) {
+					JSONObject snapshot = new JSONObject(old);
+					int version = snapshot.getInt("version");
+					if ((version != 1 && version != 2) || snapshot.getJSONArray("cars").length() == 0 ||
+							snapshot.getString("car").isEmpty()) {
+						throw new IOException("Invalid career structure");
+					}
+				}
+			} catch (IOException | JSONException | SecurityException error) {
 				Log.w(TAG, "career read", error);
 				careerDone(KEEP, careerError("save"));
 				return;
@@ -572,7 +612,7 @@ final class NightlineBridge {
 		try (InputStream in = source; ByteArrayOutputStream out = new ByteArrayOutputStream()) {
 			byte[] buffer = new byte[16384];
 			for (int n; (n = in.read(buffer)) >= 0; ) out.write(buffer, 0, n);
-			return new String(out.toByteArray(), StandardCharsets.UTF_8);
+			return StandardCharsets.UTF_8.newDecoder().decode(ByteBuffer.wrap(out.toByteArray())).toString();
 		}
 	}
 }

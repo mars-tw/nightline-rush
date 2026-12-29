@@ -37,8 +37,9 @@ writeFileSync(board,screen.replace(mode,'$1scaleAspectFill$2'))
 const info=join(folder,'NightlineRush-Info.plist')
 const ids=JSON.parse(read('store/skadnetwork.json'))
 if(!ids.includes('cstr6suwn9.skadnetwork')||ids.some(x=>! /^[a-z0-9]{10}\.skadnetwork$/.test(x)))throw Error('Invalid ad network list')
-const adKeys='<key>GADDelayAppMeasurementInit</key><true/>\n<key>SKAdNetworkItems</key><array>'+ids.map(x=>'<dict><key>SKAdNetworkIdentifier</key><string>'+x+'</string></dict>').join('')+'</array>\n'
-const plist=read(info).replace(/<key>GADDelayAppMeasurementInit<\/key><true\/>\n<key>SKAdNetworkItems<\/key><array>[\s\S]*?<\/array>\n/,'').replace(/<key>(?:NightlineSite|GADApplicationIdentifier)<\/key><string>[^<]*<\/string>\n?/g,'')
+const languages='<key>CFBundleLocalizations</key><array><string>zh-Hant</string><string>en</string><string>ja</string><string>ko</string><string>zh-Hans</string></array>\n'
+const adKeys=languages+'<key>GADDelayAppMeasurementInit</key><true/>\n<key>SKAdNetworkItems</key><array>'+ids.map(x=>'<dict><key>SKAdNetworkIdentifier</key><string>'+x+'</string></dict>').join('')+'</array>\n'
+const plist=read(info).replace(/<key>CFBundleLocalizations<\/key><array>[\s\S]*?<\/array>\n?/g,'').replace(/<key>GADDelayAppMeasurementInit<\/key><true\/>\n<key>SKAdNetworkItems<\/key><array>[\s\S]*?<\/array>\n/,'').replace(/<key>(?:NightlineSite|GADApplicationIdentifier)<\/key><string>[^<]*<\/string>\n?/g,'')
 writeFileSync(info,plist.replace(/<\/dict>\s*<\/plist>/,adKeys+settings.map(([k,v])=>'<key>'+k+'</key><string>'+v+'</string>').join('\n')+'\n</dict>\n</plist>'))
 const project=join(dir,'NightlineRush.xcodeproj/project.pbxproj')
 let pb=read(project)

@@ -1,38 +1,67 @@
-# Nightline Rush 21 · 第十秒
-
-[Android 隱私權政策](https://mars-tw.github.io/nightline-rush/android-privacy.html) · [Google Play Games integration](tools/play-games/)
-
-
-[八章單機戰役與建置說明](docs/BLACK21.md)
-
 # 夜線競速 · Nightline Rush
 
-從基隆港出發，駕駛日系改裝跑車和 GT 廠車挑戰山道。原創橫向 3D 賽車遊戲，包含六車競速、AI 補位、車庫、劇情、限定活動、配件和塗裝。
+開著剛交到你手上的跑車，從基隆港的第一個彎，一路追到台北高架橋下。
 
-## 本機試玩
+![夜線競速，雨後的基隆港](ios/launch.jpg)
 
-安裝 Godot 4.7.2 和 Node.js 24。將 Godot 加入 PATH，或將環境變數 `GODOT` 指向可執行檔。在專案根目錄執行以下指令。
+## 下載
 
-```sh
+[下載 Android 安裝檔](https://github.com/mars-tw/nightline-rush/releases/download/v1.1.3/nightline-rush-1.1.3-41.apk) · [遊戲介紹](https://mars-tw.github.io/nightline-rush/) · iPhone 版審查中
+
+Android 8.0 以上，使用 64 位元 ARM 處理器。請在手機下載 APK，依裝置提示完成安裝。這份開源版使用獨立的套件名稱和測試簽章，與商店版分開保存進度。換手機前可到「設定」複製備份碼，換到新的手機再貼上。
+
+## 手機畫面
+
+| 台北高架 | 基隆港 |
+| --- | --- |
+| ![高架橋下追上前車](docs/screens/taipei.webp) | ![夜雨裡駛過貨櫃吊臂](docs/screens/keelung.webp) |
+| 車庫彩繪 | 雪地長直線 |
+| ![車庫裡的專屬彩繪](docs/screens/wrap.webp) | ![雪松上方的極光](docs/screens/snow.webp) |
+
+## 今晚想怎麼跑？
+
+- **第一次開車**　車子會自動加速。用左手轉向，進彎前按住煞車甩尾，出彎滑到氮氣。熟悉操作後可以略過提示。
+- **和上次的自己比**　主線和一般自由賽會記下最長的連續無碰撞距離，下次回到相同賽道再挑戰。
+- **跑完三站看總分**　完成四場新手賽後，在「飆車世界」選「山海錦標賽」，從基隆港跑上阿里山，最後在台北決勝。
+- **把車改成你喜歡的樣子**　到車庫挑塗裝，換上不同輪圈，試駕後再決定要不要換零件。
+
+單人賽離線就能玩。設定裡可以跟隨手機語言，也可以選繁體中文、English、日本語、한국어 或簡體中文。你可以隨時選擇要不要看獎勵廣告。開源版只用測試廣告，沒有內購。[查看更新紀錄](CHANGELOG.md)
+
+## 自己編譯
+
+兩個平台共用 Godot 4.7.2 與同版匯出範本、Node.js 24、Python 3.11 以上。先在專案根目錄執行以下指令。
+
+~~~sh
 npm ci
 node tools/catalog.mjs
-godot --headless --path app --editor --import
-node server/preview.mjs --source --arcade
-```
+~~~
 
-試車車庫使用記憶體存檔。省略 `--arcade` 可以在本機保存生涯。電腦版用 A、D 轉向，S 煞車，空白鍵甩尾，Shift 噴氮氣。觸控版預設左手轉向、右手煞車，過彎時按住煞車甩尾，出彎可直接滑到氮氣。電腦試玩只模擬發券。
+### Android
 
-## 開發與測試
+安裝 JDK 17、Android SDK 36、對應的 Build Tools 及 Pillow。在 Godot 的編輯器設定指定 Java SDK 和 Android SDK，再設定 `GODOT` 與 `ANDROID_SOURCE`，分別指向 Godot 執行檔和 4.7.2 範本內的 `android_source.zip`。
 
-- [Godot 用戶端](app/) 包含場景、控制球、多點觸控、追車鏡頭和賽道。[伺服器](server/) 與 [iOS 端](ios/) 共用固定時間步長的比賽模擬。
-- 執行 `npm test` 驗證比賽、發券與存檔。設定 `GODOT` 後執行 `node tests/layout.mjs` 量每一頁的版面，再執行 `npm run skins` 核對造型來源。
-- Windows 可用 `pwsh -File tools/build.ps1 -Target Arcade` 建置。iOS 匯出使用 `-Target iOS`，在 macOS 用 Xcode 開啟匯出的專案。以自己的 Bundle ID、Apple Team 和描述檔簽章。
-- 本倉庫使用範例服務位址、Google 測試廣告單元及空白的 D1 設定。部署自己的後端前，請先更新 `wrangler.jsonc`、建立 D1、套用 `server/schema.sql` 並以 Wrangler 私密設定提供至少 32 字元的隨機 SIGNING_KEY。使用自己的廣告單元和回呼，確認驗證成功後才啟用 SSV_VERIFIED。請替換支援頁、隱私權、授權賣方和聯絡資料。範例設定關閉付費排位。正式帳號、憑證、簽章和玩家資料不在此處。
+~~~sh
+python -m pip install Pillow
+python android/build.py ../nightline-build --template "$ANDROID_SOURCE" --godot "$GODOT"
+~~~
 
-## 開源授權與造型投稿
+使用新的工作目錄。輸出為 `NightlineRush-unsigned.apk`，安裝前請用 Android SDK 的 `zipalign` 與 `apksigner` 對齊並以自己的金鑰簽署。開源 APK 使用 `org.example.nightlinerush`。預設保留 [Google Play Games 整合](tools/play-games/)，停用網路登入、成就、排行榜和雲端備份。若要自行啟用，請使用自己核准的 Play Games 設定和簽章，並確認套件名稱一致。
 
-程式、著色器與產生器採 [GNU AGPL 第 3 版](LICENSE)（AGPL-3.0-only）。若你修改程式並提供網路互動服務，請依授權條款第 13 條向使用者提供對應原始碼。
+### iPhone 和 iPad
 
-專案自有車體、原創圖像、貼紙、造型與塗裝資料採 [CC BY-SA 4.0](LICENSES/CC-BY-SA-4.0.txt)。署名 Nightline Rush / mars-tw，保留原作者資訊並標示修改。以權利人有權授權的部分為限。字型、引擎及其他第三方依各自授權，詳見 [來源說明](CREDITS.md)。名稱和商標不代表官方背書。
+在 macOS 安裝 Xcode 與 iOS 匯出範本。在新的工作副本執行以下指令，將 `GODOT` 指向 Godot 執行檔。
 
-**官方收錄新造型須附可編輯原檔。** 請閱讀[投稿規則](CONTRIBUTING.md)和[造型清單](skins/manifest.json)。如有程式碼與素材混合，生成邏輯適用 AGPL，造型內容和生成的美術素材適用 CC BY-SA。
+~~~sh
+mkdir -p release/ios
+"$GODOT" --headless --path app --editor --import
+"$GODOT" --headless --path app --export-release iOS ../release/ios/NightlineRush.xcodeproj
+node tools/native.mjs
+~~~
+
+開啟 `release/ios/NightlineRush.xcodeproj`，讓 Xcode 解析原生套件，換成自己的 Bundle ID、開發團隊與簽章。裝置需要 iOS 16.0 以上及 A12 以上晶片。預設的服務位址與廣告設定只供範例使用。
+
+## 授權與支援
+
+程式、著色器和產生工具採 [AGPL-3.0-only](LICENSE)。專案有權授權的自有車體、美術、貼紙和塗裝採 [CC BY-SA 4.0](LICENSES/CC-BY-SA-4.0.txt)，署名 Nightline Rush / mars-tw，改作時請標示變更。字型、引擎及其他第三方內容依[來源與授權](CREDITS.md)說明。造型投稿請附可編輯原檔，詳見[投稿規則](CONTRIBUTING.md)與[造型清單](skins/manifest.json)。
+
+[Android 隱私權政策](https://mars-tw.github.io/nightline-rush/android-privacy.html) · [遊戲支援](https://mars-tw.github.io/nightline-rush/support/) · [回報問題](https://github.com/mars-tw/nightline-rush/issues)

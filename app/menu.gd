@@ -560,6 +560,10 @@ func results(z,keep_upgrade_fx=false):
 		replay_button.size_flags_horizontal=Control.SIZE_FILL
 		replay_button.custom_minimum_size.x=84.
 	var outcome=k.say(left,t("過關了","Cleared") if z.ok else why(z),16 if is_defeat else 18,k.WHITE if z.ok else k.GOLD)
+	var invitation=g.clean_run.invitation(g.lang==1)
+	if invitation!="":k.say(left,invitation,16,k.LIME)
+	var clean=g.clean_run.summary(g.lang==1)
+	if clean!="":k.say(left,clean,15,k.AQUA)
 	var times=k.say(left,t("%.2f 秒   甩尾 %d 公尺   碰撞 %d 次","%.2f s   Drift %d m   Hits %d")%[z.time,z.drift,z.hits],14 if is_defeat else 15)
 	var got=g.gained
 	var gold_line=t("+%s 金幣","+%s credits")%g.comma(z.gold)+("  "+t("（雙倍加強）","(2x boost)") if bool(z.get("boosted",false)) else "")
@@ -665,10 +669,17 @@ func results(z,keep_upgrade_fx=false):
 	k.space(box)
 	var next=follow_up()
 	if next:
-		k.card(box,t("下一場","Next race"),next[0]+"   "+next[1],next[2],null,"","main",22,72)
+		# 亮框上下有光條。用一行置中的描邊字，賽道名稱放不下時只留動作。
+		var caption=next[0]
+		if next[2].get_method() in [&"go_race",&"details",&"resume"]:
+			caption=t("下一場","Next race")
+			var named=caption+"   "+next[1]
+			if g.UI.get_string_size(g.latin(named),HORIZONTAL_ALIGNMENT_LEFT,-1,20).x<=r.size.x-84.:
+				caption=named
+		k.key(box,caption,next[2],"main",20,72)
 		k.key(box,t("再跑一次","Run it again"),g.again)
 	else:
-		k.card(box,t("再跑一次","Race again"),t("馬上重新起跑","Straight back to the grid"),g.again,null,"","main",22,72)
+		k.key(box,t("再跑一次","Race again"),g.again,"main",20,72)
 		if g.m.kind=="open":k.key(box,t("換賽道","Change track") if g.m.id=="play6" else t("換賽道或玩法","Change track or mode"),free_run.bind(g.m.id=="play6"))
 	var low=k.line(box)
 	if got.get("cars",[]).size():k.key(low,t("開這台","Drive it"),func():g.act({"op":"drive","id":got.cars[0]},g.garage))
@@ -694,7 +705,10 @@ func podium_finish(z,returning):
 	var watch=k.key(line,t("看重播","Replay"),g.highlight.play.bind(g),"on",15,48)
 	watch.size_flags_horizontal=Control.SIZE_FILL
 	watch.custom_minimum_size.x=94.
-	var strip=k.panel(Rect2(view.position.x,view.end.y-45.,view.size.x,45.),0,Color("061124e6"),Color.TRANSPARENT,7)
+	var invitation=g.clean_run.invitation(g.lang==1)
+	var strip_h=64. if invitation!="" else 45.
+	var strip=k.panel(Rect2(view.position.x,view.end.y-strip_h,view.size.x,strip_h),0,Color("061124e6"),Color.TRANSPARENT,7)
+	if invitation!="":k.say(strip,invitation,16,k.LIME,1)
 	k.say(strip,t("%.2f 秒   甩尾 %d 公尺   碰撞 %d 次","%.2f s   Drift %d m   Hits %d")%[z.time,z.drift,z.hits],14,k.WHITE,1)
 	var box=k.panel(r,6,Color("081326f2"),Color.TRANSPARENT,10)
 	var info=k.scroll(box,5)
@@ -703,6 +717,8 @@ func podium_finish(z,returning):
 	var money="+"+g.credits(z.gold)
 	if z.get("boosted",false):money+=t("（已加倍）"," (boost included)")
 	if got.get("metal",0)>0:money+=t("    材料 +%d","    Materials +%d")%int(got.metal)
+	var clean=g.clean_run.summary(g.lang==1)
+	if clean!="":k.say(info,clean,16,k.AQUA)
 	var payout=k.say(info,money,17,k.WHITE)
 	if z.get("autoClaims",[]):k.say(info,t("任務獎勵已入帳","Task rewards collected"),14,k.LIME)
 	var extras=rewards(got)
@@ -822,6 +838,11 @@ func settings():
 	g.clear("settings")
 	k.frame(t("設定","Settings"),g.home)
 	var box=k.scroll(null,k.GAP,k.body)
+	k.say(box,g.Words.TITLE[g.Words.current],16,k.AQUA)
+	var locales=k.grid(box,3)
+	for index in [-1,0,1,2,3,4]:
+		var label=g.Words.NAMES[index] if index>=0 else g.Words.DEVICE[g.Words.current]
+		k.key(locales,label,g.language.bind(index),"on" if g.Words.choice==index else "plain",15,48)
 	k.volume_panel(box)
 	var rows=k.grid(box,3 if k.body.size.x>820 else 2)
 	k.key(rows,t("聲音：","Sound: ")+(t("開","On") if g.audio_on else t("關","Off")),func():g.toggle_audio();settings())
@@ -833,7 +854,6 @@ func settings():
 	k.key(rows,t("兌換碼","Redeem code"),redeem_page,"gold")
 	k.key(rows,t("試聽配樂","Music tracks"),music_room)
 	k.key(rows,t("觸控設定","Touch controls"),drive_settings)
-	k.key(rows,t("Language：English","語言：繁體中文"),g.language)
 	k.key(rows,t("備份碼，換手機用","Backup code"),backup)
 	k.key(rows,t("車手紀錄與結局","Driver record"),journal)
 	k.key(rows,t("隱私權與廣告","Privacy and ads"),privacy)

@@ -1,4 +1,5 @@
 extends RefCounted
+const Words=preload("res://world_locale.gd")
 const ROAD=preload("res://asphalt.gdshader")
 const Lamps36=preload("res://lamps36.gd")
 var cfg:Dictionary
@@ -266,7 +267,7 @@ func girder(d,mode):
 			plane(b+y*.25,b+y*.25+x*.20,b+y*1.19+x*.61,b+y*1.19+x*.41,color if v<4 else led)
 		var p=r+x*j*3.9-z*.2
 		plane(p-x*1.32-y*.03,p+x*1.32-y*.03,p+x*1.32+y*.05,p-x*1.32+y*.05,WHITE)
-	var names=["NIGHTLINE     "+("Start" if english else "起點"),"NIGHTLINE     "+("Finish" if english else "終點"),("Sector %d" if english else "第 %d 路段")%(1+int(d/416)),"NIGHTLINE   RUSH"]
+	var names=["NIGHTLINE     "+(Words.text("起點","Start",english)),"NIGHTLINE     "+(Words.text("終點","Finish",english)),(Words.text("第 %d 路段","Sector %d",english))%(1+int(d/416)),"NIGHTLINE   RUSH"]
 	if mode>=2&&cfg.has("sectors"):
 		var which=clampi(floori(d*5./cfg.length),0,4)
 		names[mode]=cfg.sectors[which].name[int(english)]
@@ -401,7 +402,7 @@ func challenge_marks(d,test):
 			plane(ptr+y*.52,ptr-y*.52,ptr-across*side*.62,ptr-across*side*.62,tint)
 		plane(base-across*width+4.02*y,base+across*width+4.02*y,base+across*width+4.24*y,base-across*width+4.24*y,tint)
 		long_panel(center(at_d),center(at_d+.53),across,right(at_d+.53),middle-width,.065,middle+width,.065,tint)
-		var name=("Gate" if english else "通過") if test.goal=="gate" else (("Drift" if english else "甩尾區") if test.goal=="zone" else "%d km/h"%int(test.speed))
+		var name=(Words.text("通過","Gate",english)) if test.goal=="gate" else ((Words.text("甩尾區","Drift",english)) if test.goal=="zone" else "%d km/h"%int(test.speed))
 		text_sign(at_d-.25,middle,4.76,name,.011,tint)
 
 # 只有基隆、台北的乾地原本帶潮氣。其餘新街區維持原天候，避免乾地額外繪製整個倒影視窗。
@@ -507,9 +508,9 @@ func campaign_gates(d,m):
 			var rim=p+Vector3.UP
 			plane(rim,rim+axis*.16,rim+axis*.16+Vector3.UP*1.77,rim+Vector3.UP*1.77,Color("34e3ff"))
 	var markers=[]
-	if m.proof>0:markers.append([m.proof,2.3 if m.story==2 else -2.3,3.3,Color("ffc443"),"Scan" if english else "掃描"])
-	if m.mode=="relay":markers.append([m.length*.5,0.,6.55,Color("bcfa52"),"Swap" if english else "換車"])
-	for z in m.zones:markers.append([z,0.,6.55,Color("68e8ff"),"Break through" if english else "衝過去"])
+	if m.proof>0:markers.append([m.proof,2.3 if m.story==2 else -2.3,3.3,Color("ffc443"),Words.text("掃描","Scan",english)])
+	if m.mode=="relay":markers.append([m.length*.5,0.,6.55,Color("bcfa52"),Words.text("換車","Swap",english)])
+	for z in m.zones:markers.append([z,0.,6.55,Color("68e8ff"),Words.text("衝過去","Break through",english)])
 	for gate in markers:
 		if gate[0]<d||gate[0]>=d+4:continue
 		var z=gate[0]

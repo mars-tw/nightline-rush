@@ -63,7 +63,7 @@ class RecoveryProbe {
             }
             String status;
             try {
-                String data=readCareer(file);
+                String data=readCareer(file,false);
                 status=data.isEmpty() ? "new" : "loaded";
             } catch(IOException | SecurityException bad) {
                 status="error";
@@ -76,7 +76,7 @@ class RecoveryProbe {
 `.replace('__READER__',reader).replace('__DECODER__',decoder)
 
 test('Android opens the atomic file first and keeps unreadable saves out of the write path',()=>{
-  assert.match(bridge,/old = readCareer\(career\);/)
+  assert.match(bridge,/old = readCareer\(career, importing\);/)
   assert.doesNotMatch(bridge,/getBaseFile\(\)\.exists\(\)/)
   assert.ok(bridge.indexOf('new JSONObject(old)')<bridge.indexOf('NL.career('))
   assert.match(bridge,/catch \(IOException \| JSONException \| SecurityException error\)[\s\S]*?careerDone\(KEEP, careerError\("save"\)\);\s*return;/)

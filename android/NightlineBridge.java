@@ -437,7 +437,7 @@ final class NightlineBridge {
 
 	// AtomicFile may restore an interrupted write from .bak inside openRead().
 	// Only a confirmed absence is a new player. An unreadable save stays intact.
-	private static String readCareer(AtomicFile file) throws IOException {
+	private static String readCareer(AtomicFile file, boolean importing) throws IOException {
 		final FileInputStream stream;
 		try {
 			stream = file.openRead();
@@ -454,11 +454,13 @@ final class NightlineBridge {
 		}
 		String text = read(stream);
 		File backup = new File(file.getBaseFile().getPath() + ".bak");
-		if (!Files.notExists(backup.toPath(), LinkOption.NOFOLLOW_LINKS)) {
+		File pending = new File(file.getBaseFile().getPath() + ".new");
+		if (!Files.notExists(backup.toPath(), LinkOption.NOFOLLOW_LINKS) ||
+				!Files.notExists(pending.toPath(), LinkOption.NOFOLLOW_LINKS)) {
 			throw new IOException("Unresolved career backup");
 		}
 		String trimmed = text.trim();
-		if (!trimmed.startsWith("{") || !trimmed.endsWith("}")) {
+		if (!importing && (!trimmed.startsWith("{") || !trimmed.endsWith("}"))) {
 			throw new IOException("Invalid career data");
 		}
 		return text;
@@ -467,22 +469,23 @@ final class NightlineBridge {
 	private void runCareer(JSONObject action, String done) {
 		String old = "";
 		boolean deleting = "delete".equals(action.optString("op"));
-		if (!deleting) {
-			try {
-				old = readCareer(career);
-				if (!old.isEmpty()) {
-					JSONObject snapshot = new JSONObject(old);
-					int version = snapshot.getInt("version");
-					if ((version != 1 && version != 2) || snapshot.getJSONArray("cars").length() == 0 ||
-							snapshot.getString("car").isEmpty()) {
-						throw new IOException("Invalid career structure");
-					}
+		// An explicit import validates the replacement in NL.career. The file must
+		// still be readable and recovery must be complete before we can replace it.
+		boolean importing = "import".equals(action.optString("op"));
+		try {
+			old = readCareer(career, importing);
+			if (!importing && !old.isEmpty()) {
+				JSONObject snapshot = new JSONObject(old);
+				int version = snapshot.getInt("version");
+				if ((version != 1 && version != 2) || snapshot.getJSONArray("cars").length() == 0 ||
+						snapshot.getString("car").isEmpty()) {
+					throw new IOException("Invalid career structure");
 				}
-			} catch (IOException | JSONException | SecurityException error) {
-				Log.w(TAG, "career read", error);
-				careerDone(KEEP, careerError("save"));
-				return;
 			}
+		} catch (IOException | JSONException | SecurityException error) {
+			Log.w(TAG, "career read", error);
+			careerDone(KEEP, careerError("save"));
+			return;
 		}
 		final String before = old;
 		String script = "NL.career(" + JSONObject.quote(old) + "," + action + "," + JSONObject.quote(UUID.randomUUID().toString())

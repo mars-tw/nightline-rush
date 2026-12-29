@@ -6,7 +6,7 @@
 
 ## 下載
 
-[下載 Android 安裝檔](https://github.com/mars-tw/nightline-rush/releases/download/v1.1.3-open.42/nightline-rush-1.1.3-42.apk) · [遊戲介紹](https://mars-tw.github.io/nightline-rush/) · iPhone 版審查中
+[下載 Android 安裝檔](https://github.com/mars-tw/nightline-rush/releases/download/v1.1.3-open.43/nightline-rush-1.1.3-43.apk) · [遊戲介紹](https://mars-tw.github.io/nightline-rush/) · iPhone 版審查中
 
 Android 8.0 以上，使用 64 位元 ARM 處理器。已安裝上一版的玩家可以直接更新，請保留原 App。請在手機下載 APK，依裝置提示完成安裝。這份開源版使用獨立的套件名稱和測試簽章，與商店版分開保存進度。換手機前可到「設定」複製備份碼，換到新的手機再貼上。
 

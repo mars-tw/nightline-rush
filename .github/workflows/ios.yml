@@ -100,7 +100,7 @@ jobs:
           npm ci --no-audit --no-fund
           node tools/catalog.mjs
           node tools/check-skins.mjs --tracked
-          NL_DURATION_RECEIPT=tests/duration37.receipt.json python3 -c "import subprocess; subprocess.run(['node','tests/duration31.mjs'], check=True, timeout=30)"
+          NL_DURATION_RECEIPT=tests/duration41.receipt.json python3 -c "import subprocess; subprocess.run(['node','tests/duration31.mjs'], check=True, timeout=30)"
           # One targeted contract check on retail. The device job reuses
           # the verified timing receipt and does not simulate these races.
           python3 -c "import subprocess; subprocess.run(['node','--test','--test-name-pattern=^(v30 wins|time-scaled|Black Apex|an existing build|the game runs without|every request the game sends)','tests/bridge-parity.test.mjs','tests/career31.test.mjs','tests/world31.test.mjs'],check=True,timeout=40)"

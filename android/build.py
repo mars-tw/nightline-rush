@@ -8,7 +8,7 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 PACKAGE = 'org.example.nightlinerush'
-VERSION_CODE = 42
+VERSION_CODE = 43
 
 
 def main():

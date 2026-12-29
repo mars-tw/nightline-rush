@@ -68,6 +68,7 @@ var studio_finish:ShaderMaterial
 var is_compatibility=false
 var scene_ready=false
 var audio_ready=false
+const Words=preload("res://world_locale.gd")
 var lang=0
 var current="boot"
 var site=POLICY.trim_suffix("/privacy")
@@ -129,6 +130,7 @@ var paused=false
 var sheet:Control
 var training=0
 var drill
+var clean_run=preload("res://steady_run.gd").new()
 var coach=-1
 var coach_time=0.
 var pad
@@ -142,8 +144,8 @@ var ad_attempt=0
 var erase={}
 
 func tr2(zh,en):
-	return zh if lang==0 else en
-func l(arr):return str(arr[lang])
+	return Words.text(zh,en,lang==1)
+func l(arr):return Words.pair(arr,lang==1)
 func num(x):return str(int(x)).pad_zeros(2)
 # 給人看的說法都集中在這裡。存檔、規則和素材用的代號照舊，但是不直接印到畫面上。
 const ORIGIN={
@@ -159,11 +161,11 @@ func comma(n):
 		out=","+s.right(3)+out;s=s.left(-3)
 	return s+out
 func credits(n):return tr2("金幣 ","Credits ")+comma(n)
-func placing(n):return tr2("第 %d 名"%int(n),["1st","2nd","3rd","4th","5th","6th"][clampi(int(n)-1,0,5)])
+func placing(n):return ["1st","2nd","3rd","4th","5th","6th"][clampi(int(n)-1,0,5)] if lang==1 else tr2("第 %d 名","Rank %d")%int(n)
 func paint_names():return tr2("原廠色|熔岩橘|海水綠|鈷藍|珍珠白|琥珀金|極光紫|曜石黑|櫻桃紅|螢光綠","Factory|Ember|Lagoon|Cobalt|Pearl|Amber|Ultraviolet|Obsidian|Cherry|Lime").split("|")
 func namecar(id):
 	var s=C.cars[id].name
-	return s if !lang else s.replace("赤焰 ","Blaze ").replace("夜鷹 ","Night ").replace("雪狼 ","Wolf ")
+	return tr2(s,s.replace("赤焰 ","Blaze ").replace("夜鷹 ","Night ").replace("雪狼 ","Wolf "))
 func goal(id,mission={}):
 	var drift_need=int(mission.get("driftGoal",100)) if mission is Dictionary else 100
 	var clean_max=int(mission.get("cleanMax",2)) if mission is Dictionary else 2
@@ -255,7 +257,7 @@ func _ready():
 	ui.mouse_filter=Control.MOUSE_FILTER_IGNORE
 	get_viewport().size_changed.connect(reflow)
 	for part in [loop,sound]:add_child(part)
-	if OS.get_name() in ["iOS","Android"]:lang=0 if OS.get_locale_language().begins_with("zh") else 1
+	lang=Words.startup()
 	var had_cfg=drive_config.load(DRIVE_PREFS)==OK
 	if had_cfg:
 		for option in preferences:
@@ -287,7 +289,6 @@ func _ready():
 	yard.scrap_tier=clampi(int(drive_config.get_value("garage","scrap_tier",0)),0,2)
 	audio_on=drive_config.get_value("audio","on",true)!=false
 	AudioServer.set_bus_mute(0,!audio_on)
-	if FileAccess.file_exists("user://lang.txt"):lang=int(FileAccess.get_file_as_string("user://lang.txt"))%2
 	reflow()
 	# 先畫一張便宜的標題，再載入字型、場景和聲音。
 	txt(0,kit.size.y*.5-52,kit.size.x,60,"NIGHTLINE RUSH",46,LIME,true,1)
@@ -752,7 +753,7 @@ func boot():
 	# 第一次打開直接開第一場，跑完才看到首頁。
 	await first_look()
 	if is_new():
-		m=missions.m01;mode="main";coach=0
+		m=missions.m01;mode="main"
 		go_race(m)
 	else:home()
 # 手機遇到一種新材質要當場編著色器，一種要 0.1 到 0.6 秒，關掉再開也可能要重編。
@@ -885,10 +886,8 @@ func requirements(v):
 	for id in v.requires:
 		if !p.wins.has(id):missing.append(l(missions[id].title))
 	return tr2("先完成「","Finish ")+("、" if !lang else " + ").join(missing)+("」" if !lang else "")
-func language():
-	lang=1-lang
-	var f=FileAccess.open("user://lang.txt",FileAccess.WRITE)
-	if f:f.store_string(str(lang));f.close()
+func language(index:int):
+	lang=Words.select_language(index)
 	settings()
 func toggle_audio():
 	audio_on=!audio_on
@@ -960,6 +959,9 @@ func start_race(loan):
 	if m.id=="m04"&&int(p.get("intro31",4))==3&&!p.get("introTuned",false):
 		menu.intro_tune()
 		return
+	# 新手中途離開，從首頁回第一場時也給相同提示，不多開一頁。
+	coach=0 if m.id=="m01"&&int(p.get("intro31",4))==0&&!replaying else -1
+	coach_time=0.
 	use_loan=loan
 	var action={"op":"start","id":m.id,"loan":loan,"track":track,"motion":3,"tour":1,"cornerAssist":bool(preferences.get("corner_assist",true)),"forecast":menu.forecast if m.kind=="open"&&!training else 0}
 	if m.has("duel34"):
@@ -1122,6 +1124,7 @@ func handle_packet(data):
 			player=int(data.you);snap=data.initial;elapsed=0;last_mask=-1;packet_age=0.
 			pos=snap.cars.duplicate(true)
 			countdown=data.delay/1000.0
+			if !replaying:clean_run.prepare(m,packet.cfg,training,drive_config)
 			clear("race")
 			show_world(true)
 			if !audio_ready:setup_audio()
@@ -1200,7 +1203,8 @@ func build_hud():
 	meta.place=txt(x+13,y+1,82,43,"1 / 6",27,WHITE,true)
 	var w=minf(250.,minf(kit.size.x*.34,2.*minf(mid-x-172.,kit.right()-mid-192.)))
 	kit.glass(Rect2(mid-w*.5,y,w,39))
-	meta.time=txt(mid-w*.5+4,y+2,w-8,26,"",15,WHITE,true,1)
+	var meters=maxi(0,int(packet.cfg.length-pos[player][0]))
+	meta.time=txt(mid-w*.5+4,y+2,w-8,26,tr2("還有 %d 公尺","%d m to go")%meters,16,WHITE,false,1)
 	if packet.cfg.has("duel34")||m.has("event35")||m.has("trial35")||m.has("cup37"):
 		duels.hud_tick=-1
 		duels.hud_tone=WHITE
@@ -1236,26 +1240,71 @@ func build_hud():
 	meta.launch32.add_theme_constant_override("outline_size",5)
 	meta.launch32.add_theme_color_override("font_outline_color",INK)
 	if coach>=0:
-		meta.coach_box=kit.glass(Rect2(mid-196,under+2,392,40))
-		meta.coach=txt(mid-186,under+4,372,34,"",17,GOLD,false,1)
+		var row_width=minf(354.,kit.right()-kit.left()-172.)
+		var left=mid-row_width*.5
+		meta.coach_box=kit.glass(Rect2(left,under+2,row_width-72.,45))
+		meta.coach=txt(left+6,under+2,row_width-84.,45,"",18,GOLD,false,1)
+		meta.coach_skip=kit.place(tr2("略過","Skip"),skip_coach,Rect2(left+row_width-66.,under+2,66.,45.),"quiet",15)
+	if clean_run.enabled&&!replaying:
+		var band=minf(264.,kit.right()-kit.left()-218.)
+		meta.steady_back=kit.glass(Rect2(mid-band*.5,under+2,band,38))
+		meta.steady=txt(mid-band*.5+4,under+2,band-8,38,"",16,AQUA,false,1)
+		meta.steady_back.hide()
+		meta.steady.hide()
 	pad=load("res://touch_drive.gd").new()
 	pad.english=lang==1
 	pad.pickup=packet.cfg.items
 	ui.add_child(pad)
 	pad.arrange(preferences,kit)
 	ui.move_child(b,-1)
+	teach(0.)
 # 第一場的教學，一次一行，做到了才換下一行。
+func skip_coach():
+	coach=-1
+	if is_instance_valid(pad):pad.lesson=""
+	for id in ["coach","coach_box","coach_skip"]:
+		if is_instance_valid(meta.get(id)):meta[id].hide()
+
+func steer_prompt():
+	if pad.style==2:return tr2("點左右箭頭轉向","Tap arrows to steer")
+	if pad.mirrored:return tr2("右下滑動轉向","Slide at bottom right")
+	return tr2("左下滑動轉向","Slide at bottom left")
+
 func teach(dt):
 	if coach<0||!meta.has("coach"):return
+	# 只拿真實操作推進提示，煞車輕點不算甩尾，沒油時不催玩家按氮氣。
 	var car=pos[player]
+	if countdown>0.:
+		if coach==0:
+			meta.coach.text=tr2("車會自動加速","Auto acceleration") if countdown>1.4 else steer_prompt()
+		pad.lesson="stick" if coach==0&&countdown<=1.4 else "countdown"
+		return
 	coach_time+=dt
-	var lines=[tr2("手指按住左邊，往左右滑，車子就會轉","Hold the left side and slide to steer"),tr2("進彎時按住右邊的「煞車」，車尾會甩出去","Hold Brake while turning to drift"),tr2("出彎放開煞車，按「氮氣」衝出去","Let go and hit Nitro on the way out"),tr2("就是這樣，衝到終點！","That’s it. Go for the line!")]
-	if countdown>0.:meta.coach.text=lines[0];return
-	var done=[mask&3!=0&&coach_time>1.2,car[10]>=10.,mask&16!=0,coach_time>3.][mini(coach,3)]
-	if done:coach+=1;coach_time=0.
-	if coach>3:
-		coach=-1;meta.coach.text="";meta.coach_box.visible=false
-	else:meta.coach.text=lines[coach]
+	var done=[(mask&3)!=0,pad.slide||car[10]>=1.,(mask&16)!=0||car[12]>0,coach_time>1.8][coach]
+	if done:
+		coach+=1
+		coach_time=0.
+	if coach>=4:
+		skip_coach()
+		return
+	pad.lesson=""
+	match coach:
+		0:
+			meta.coach.text=steer_prompt()
+			pad.lesson="stick"
+		1:
+			if car[2]<16.:
+				meta.coach.text=tr2("車會自動加速","Auto acceleration")
+			else:
+				meta.coach.text=tr2("轉彎時按住煞車","Hold Brake while turning")
+				pad.lesson="brake"
+		2:
+			if car[5]<1.45:
+				meta.coach.text=tr2("甩尾補充氮氣","Drift to refill nitro")
+			else:
+				meta.coach.text=tr2("放開煞車，點氮氣","Release Brake, tap Nitro")
+				pad.lesson="nitro"
+		3:meta.coach.text=tr2("衝向終點！","Head for the finish!")
 func controls(dt):
 	if !pad:return 0
 	var k=pos[player]
@@ -1417,6 +1466,19 @@ func road_radio(car):
 	meta.radio.text=name+"   "+words if words!="" else ""
 	meta.radio.modulate=tint
 	meta.radio.visible=countdown< -1.&&meta.get("hit_left",0.)<=0.
+func update_clean_run():
+	if !meta.has("steady")||replaying:return
+	# 只採 20 Hz 運算結果，不拿畫面外插值計距。
+	if countdown<=0.:
+		var row=snap.cars[player]
+		clean_run.sample(int(snap.tick),float(row[0]),int(row[11]))
+	var visible_hint=coach<0&&countdown<-.85&&(!meta.has("goal")||!meta.goal.visible)&&!meta.get("fork_hint",false)&&meta.get("hit_left",0.)<=0.
+	var line=clean_run.prompt(lang==1) if visible_hint else ""
+	meta.steady.visible=line!=""
+	meta.steady_back.visible=meta.steady.visible
+	if meta.steady.text!=line:meta.steady.text=line
+	meta.steady.modulate=LIME if clean_run.note=="won"&&clean_run.last_tick<clean_run.note_until else WHITE
+
 func render_race(dt):
 	if packet.cfg.has("black21"):
 		black.update_race()
@@ -1457,6 +1519,7 @@ func render_race(dt):
 		meta.hit_left=maxf(0.,meta.hit_left-dt)
 		meta.hit.modulate.a=minf(1.,meta.hit_left*6.)
 	if meta.has("radio"):road_radio(car)
+	update_clean_run()
 	if packet.cfg.items&&pad&&pad.items_banner():
 		if meta.has("radio")&&!meta.fork_hint:meta.radio.visible=false
 	if meta.has("lesson"):
@@ -1464,7 +1527,8 @@ func render_race(dt):
 		meta.lesson.text="%d / %d     %s"%[drill.score,drill.bends.size(),drill.prompt(car,lang==1)]
 		meta.lesson.modulate=Color("ffaf70") if drill.inside&&drill.dirty else (LIME if drill.inside&&(drill.boost if training==1 else drill.apex) else WHITE)
 	meta.place.text="%d / %d"%[snap.order.find(float(player))+1,pos.size()]
-	meta.time.text=tr2("%05.2f 秒   還有 %d 公尺","%05.2f s   %d m to go")%[snap.tick*.05,maxi(0,int(packet.cfg.length-car[0]))]
+	var remaining=maxi(0,int(packet.cfg.length-car[0]))
+	meta.time.text=tr2("還有 %d 公尺","%d m to go")%remaining if coach>=0||meta.time.size.x<186 else tr2("%05.2f 秒   還有 %d 公尺","%05.2f s   %d m to go")%[snap.tick*.05,remaining]
 	if m.has("cup37"):menu.cup.hud()
 	elif snap.has("duel34"):duels.hud()
 	elif snap.has("event35"):events.hud()
@@ -1489,7 +1553,7 @@ func render_race(dt):
 		if world.ride.route.night||world.ride.route.forecast:sound.wet=world.ride.route.rainfall
 		sound.drive(car,mask,power,dt,countdown,snap.tick-world.course.forks.broken_at<4)
 		pass_by()
-	meta.launch32.text=tr2("看到「衝！」再按氮氣","Tap nitro just after GO") if countdown>0.&&snap.tick==0 else (tr2("完美起步！","Perfect start!") if snap.get("perfect32",false) else "")
+	meta.launch32.text=tr2("看到「衝！」再按氮氣","Tap nitro just after GO") if coach<0&&countdown>0.&&snap.tick==0 else (tr2("完美起步！","Perfect start!") if snap.get("perfect32",false) else "")
 	meta.count.text=str(int(ceil(countdown))) if countdown>0 else (tr2("衝！","GO!") if countdown>-.8 else "")
 # 近身超車和被超過各有聲音。用前後距離變號判斷，離太遠的不算。
 var side_by=[]
@@ -1557,6 +1621,7 @@ func results():
 		black.running=false
 		black.results()
 		return
+	if !replaying:clean_run.finish(ctx.out,drive_config,DRIVE_PREFS)
 	coach=-1
 	sound.play("win" if ctx.out.ok else "lose")
 	stock()

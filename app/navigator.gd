@@ -1,4 +1,5 @@
 extends Control
+const Words=preload("res://world_locale.gd")
 # Both scales use the same metre grid as the chase camera; no screen-space estimate of a bend.
 const FONT=preload("res://art/Speed.ttf")
 const WHITE=Color("f8fafc")
@@ -149,7 +150,7 @@ func _draw():
 				stamp(LAMP,project(mark[0],mark[1] if test.goal=="gate" else 0.),12. if i==upcoming else 8.,c)
 	if full&&preview:
 		stamp(LAMP,overview[0],9.,LIME)
-		text_at(overview[0]+Vector2(-8,-8),"Start" if english else "起點",12,LIME)
+		text_at(overview[0]+Vector2(-8,-8),Words.text("起點","Start",english),12,LIME)
 	if full||config.length-d<245:stamp(FLAG,project(config.length),14.)
 	if !preview&&cars:
 		if config.has("black21"):
@@ -168,6 +169,6 @@ func _draw():
 			var fork_id=route.forks.active(i)
 			stamp(PIN,project(car[0],car[1] if fork_id else (car[1]*2.4 if !full else 0.),fork_id),13. if !full else 11.,Color("ff8a6c"),route.route_heading(car[0],fork_id)-(0. if full else route.route_heading(d)))
 		stamp(PIN,project(d,cars[own][1] if route.forks.current else (cars[own][1]*2.4 if !full else 0.),route.forks.current),17. if !full else 14.,LIME,route.route_heading(d) if full else 0.)
-	text_at(Vector2(8,size.y-6),("Course   %d m" if english else "全長   %d 公尺")%int(config.length) if preview else (("Whole course   %d%%" if english else "全程   %d%%")%clampi(int(d*100/config.length),0,100) if full else ("Next 200 m" if english else "前方 200 公尺")),12,WHITE)
+	text_at(Vector2(8,size.y-6),(Words.text("全長   %d 公尺","Course   %d m",english))%int(config.length) if preview else ((Words.text("全程   %d%%","Whole course   %d%%",english))%clampi(int(d*100/config.length),0,100) if full else (Words.text("前方 200 公尺","Next 200 m",english))),12,WHITE)
 	if !preview:
 		text_at(Vector2(size.x-13,size.y-4),"-" if full else "+",15,tint)

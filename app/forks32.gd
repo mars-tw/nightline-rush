@@ -1,4 +1,5 @@
 extends RefCounted
+const Words=preload("res://world_locale.gd")
 # The 65 arc samples come from the same physical road as replay. Keep the
 # original signed merge-lane coordinate until both ends have joined.
 const names=[["夜市後巷","Market alley"],["工地便道","Works access"],["隧道側門","Service tunnel"],["河床小徑","Riverbed"],["停車場坡道","Garage ramp"],["廢棄月台","Lost platform"]]
@@ -231,7 +232,7 @@ func bake(h,d,f):
 		if !f.hidden:
 			var n=Label3D.new()
 			n.font=preload("res://art/Noto.otf")
-			n.text=names[style][int(h.english)]+("  DRIFT" if h.english else "  甩尾") if f.drift else names[style][int(h.english)]
+			n.text=Words.pair(names[style],h.english)+(Words.text("  甩尾","  DRIFT",h.english)) if f.drift else Words.pair(names[style],h.english)
 			n.modulate=color
 			n.font_size=75;n.outline_size=14;n.pixel_size=.012 if !h.english else .0085
 			n.position=point(id,offset-.36,x,3.53)

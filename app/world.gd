@@ -1,4 +1,5 @@
 extends Node3D
+const Words=preload("res://world_locale.gd")
 # Road distance grows toward -Z. Mesh strips give the road, windows and cars a shared frame.
 var library: Dictionary
 var camera: Camera3D
@@ -473,7 +474,7 @@ func build_track():
 		box(gantry,Vector3(0,6.38,0),Vector3(15.35,1.36,.38),DARK)
 		box(gantry,Vector3(0,5.75,.21),Vector3(15,.095,.05),pal,true)
 		var label=Label3D.new()
-		label.text="NIGHTLINE     "+(("Start" if d==0 else "Finish") if english else ("起點" if d==0 else "終點"))
+		label.text="NIGHTLINE     "+(Words.text("起點","Start",english) if d==0 else Words.text("終點","Finish",english))
 		label.font=load("res://art/Speed.ttf")
 		label.font_size=110
 		label.pixel_size=.009
@@ -484,13 +485,12 @@ func build_track():
 
 # 車頂名牌。模擬端給的 alias 是代號，畫面上改放車手的名字。
 func racer(info,i):
-	var pick=1 if english else 0
-	if info.has("guest"):return str(library.guests[int(info.guest)].name[pick])
-	if info.get("police",false):return ["警車 %d","Police %d"][pick]%i
-	if !info.has("npc"):return ["玩家 %d","Player %d"][pick]%(i+1)
-	var who=str(library.npc[int(info.npc)].name[pick])
+	if info.has("guest"):return Words.pair(library.guests[int(info.guest)].name,english)
+	if info.get("police",false):return Words.pair(["警車 %d","Police %d"],english)%i
+	if !info.has("npc"):return Words.pair(["玩家 %d","Player %d"],english)%(i+1)
+	var who=Words.pair(library.npc[int(info.npc)].name,english)
 	if info.get("lead",false):return "#"+str(library.stories.roster[int(info.npc)].code)+"   "+who
-	if info.has("ally"):return (["隊友   ","Teammate   "] if info.ally else ["對手   ","Rival   "])[pick]+who
+	if info.has("ally"):return Words.pair(["隊友   ","Teammate   "] if info.ally else ["對手   ","Rival   "],english)+who
 	return who
 
 func race(data):

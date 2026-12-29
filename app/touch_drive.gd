@@ -1,4 +1,5 @@
 extends Control
+const Words=preload("res://world_locale.gd")
 # Each touch owns a control until release. The steering thumb can stray beyond its ring.
 const FAST=preload("res://art/Speed.ttf")
 const FONT=preload("res://art/Noto.otf")
@@ -23,6 +24,7 @@ var pickup=false
 var market
 var mask=0
 var fuel=0.
+var lesson:=""
 var hint=true
 
 func _ready():
@@ -243,6 +245,9 @@ func shine(dt):
 	for key in want:lit[key]=move_toward(lit[key],1. if want[key] else 0.,dt*(16. if want[key] else 7.))
 # half 是整張圖的一半相當於幾倍半徑。
 func dial(name,p,r,amount,on="",half=1.15,steering_key=false):
+	# 用原按鍵的發光圖引導，不加遮罩或第二組操作區。
+	if lesson==name||(lesson=="stick"&&steering_key):
+		amount=maxf(amount,.49+.25*sin(Time.get_ticks_msec()*.006))
 	var e=Vector2.ONE*r*half*(1.-.045*amount)
 	var alpha=lerpf(.38,.67,amount) if cockpit&&(name!="item"||steering_key) else 1.
 	draw_texture_rect(pic(name),Rect2(p-e,e*2.),false,Color(1.,1.,1.,alpha))
@@ -275,6 +280,11 @@ func items_tick(game,_dt):
 func items_banner():
 	return market!=null&&market.banner()
 
+func nitro_label():
+	# 第一次教出彎，讓按鍵和提示說的是同一個名字。
+	if exit_ready&&lesson!="nitro":return Words.text("出彎","Now",english)
+	return Words.text("氮氣","Nitro",english)
+
 func _draw():
 	if market:market.mist(self)
 	# The floating stick can start anywhere in the left input zone. In the
@@ -292,7 +302,7 @@ func _draw():
 		for sx in [-1,1]:
 			var p=hub+Vector2(sx*78.*s,0)
 			var down=lit.stick if sx*lock_direction>0 else 0.
-			dial("item",p,70.*s,down,"",1.15,cockpit)
+			dial("item",p,70.*s,down,"",1.15,true)
 			tick(p,0. if sx>0 else PI,54.*s,AQUA.lerp(WHITE,down))
 	if exit_ready:
 		var axis=(nitro-brake).normalized()
@@ -303,7 +313,7 @@ func _draw():
 	# 甩尾：外圈燈先跑滿，跑滿就是甩起來了。
 	if held>0.:leds("fuel_on",brake,91.*s,0,30 if slide else ceili(30.*minf(1.,held/.10)),GOLD)
 	dial("brake",brake,91.*s,lit.brake)
-	caption(brake,("Drift" if slide else "Brake") if english else ("甩尾" if slide else "煞車"),14 if cockpit else 19,GOLD.lerp(WHITE,.35) if mask&12 else WHITE)
+	caption(brake,Words.text("甩尾","Drift",english) if slide else Words.text("煞車","Brake",english),14 if cockpit else 19,GOLD.lerp(WHITE,.35) if mask&12 else WHITE)
 	# 氮氣：外圈三十格燈就是存量。
 	leds("fuel",nitro,78.*s,0,30,ring)
 	leds("fuel_on",nitro,78.*s,0,roundi(clampf(fuel,0.,100.)*.3),LIME if exit_ready else AQUA)
@@ -314,6 +324,6 @@ func _draw():
 	if exit_flash>0.:
 		var e=Vector2.ONE*(190.+(.44-exit_flash)*190.)*s
 		draw_texture_rect(pic("flare"),Rect2(nitro-e,e*2.),false,Color(LIME,exit_flash*1.8))
-	caption(nitro+Vector2(0,11 if cockpit else 15),("Now" if english else "出彎") if exit_ready else ("Nitro" if english else "氮氣"),14 if cockpit else 16,WHITE)
+	caption(nitro+Vector2(0,11 if cockpit else 15),nitro_label(),14 if cockpit else 16,WHITE)
 	if pickup&&market:market.draw(self)
-	if hint&&!cockpit:caption(stick-Vector2(0,148.*s),"Steer" if english else ("按左右轉向" if style==2 else "左右滑動轉向"),14,WHITE)
+	if hint&&!cockpit&&lesson=="":caption(stick-Vector2(0,148.*s),Words.text("按左右轉向" if style==2 else "左右滑動轉向","Steer",english),14,WHITE)

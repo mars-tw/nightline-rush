@@ -133,6 +133,23 @@ func score_rows(area):
 			g.txt(start+cell*j,yy,cell,h,v,14,tint if j==row.scores.size()-1 else k.HINT,false,1)
 		g.txt(start+cell*3,yy,cell,h,str(int(row.total)),17,k.LIME if seat==0 else k.GOLD,true,1)
 
+# 使用職涯引擎已排好的表，不重新估名次或改動存檔。
+func next_race_note(table):
+	if table.size()<2:return ""
+	var me=table.find_custom(func(r):return int(r.seat)==0)
+	if me<0:return ""
+	var gap=int(table[0].total)-int(table[me].total)
+	if me==0:
+		var margin=int(table[0].total)-int(table[1].total)
+		if margin==0:return t("並列積分，下一站搶在對手前面","Level on points. Finish ahead next race.")
+		return t("領先 %d 分，下一站守住第一","Leading by %d. Stay ahead next race.")%margin
+	if gap==0:return t("和第一名同分，下一站拚名次","Tied for first on points. Race for the lead.")
+	if gap>9:
+		var ahead=int(table[me-1].total)-int(table[me].total)
+		if ahead==0:return t("和前一名同分，下站拚名次","Tied with the driver ahead. Beat them next.")
+		return t("第 %d 名，和前一名差 %d 分","Place %d. Gap to the next driver: %d pts.")%[me+1,ahead]
+	return t("下站比第一名多拿 %d 分就追平","Gain %d points on the leader to draw level.")%gap
+
 func standings(z):
 	var viewing=!z.is_empty()
 	var failed=viewing&&!z.cup37.counted
@@ -176,7 +193,10 @@ func standings(z):
 	var help=Rect2(left.position.x,left.end.y-56.,left.size.x,56.)
 	var note=k.panel(help,0,Color("081326ec"),Color.TRANSPARENT,8)
 	var tip=t("同分時，看最後一站的名次。","A tie goes to the higher finisher in Taipei.") if final else g.l(TIPS[leg])
-	k.say(note,tip,14,k.WHITE,1).size_flags_vertical=Control.SIZE_EXPAND_FILL
+	if active()&&!failed:
+		var gap_text=next_race_note(g.ctx.get("cupTable37",[]))
+		if gap_text!="":tip=gap_text
+	k.say(note,tip,15,k.WHITE,1).size_flags_vertical=Control.SIZE_EXPAND_FILL
 	var controls=k.line(k.column(Rect2(k.body.position.x,k.body.end.y-k.HIT,k.body.size.x,k.HIT)))
 	k.key(controls,t("回首頁","Home"),g.home,"plain",15)
 	if replay:k.key(controls,t("看重播","Replay"),g.highlight.play.bind(g),"on",15)
@@ -217,7 +237,7 @@ func podium(z):
 		plinth.position=Vector2(x,base_y)
 		var title=g.txt(x+8,base_y+3,w-16,base_h-29.,g.placing(rank+1),21 if rank==0 else 17,tint,false,1)
 		var label=driver(seat)+"   "+t("%d 分","%d pts")%int(row.total)
-		g.txt(x+7,base_y+base_h-30,w-14,24,label,15,k.LIME if seat==0 else k.WHITE,false,1)
+		g.txt(x+7,base_y+base_h-30,w-14,24,label,17,k.LIME if seat==0 else k.WHITE,false,1)
 		var delay=(2-rank)*.09
 		k.illuminate(beat,portrait,delay)
 		k.illuminate(beat,title,delay+.03)

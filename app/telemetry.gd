@@ -1,4 +1,5 @@
 extends Control
+const Words=preload("res://world_locale.gd")
 const FAST=preload("res://art/Speed.ttf")
 const UI=preload("res://art/Noto.otf")
 const LIME=Color("d5fa43")
@@ -63,7 +64,7 @@ func shine(x,y,w,h,cells,from,to,tint):
 	if to<=from:return
 	draw_texture_rect_region(BAR_ON,Rect2(x+w*from/cells,y,w*(to-from)/cells,h),Rect2(from*20.,0.,(to-from)*20.,24.),tint)
 
-func say(zh,en):return en if english else zh
+func say(zh,en):return Words.text(zh,en,english)
 
 func word(x,y,t,s,c,font=FAST):
 	draw_string(font,Vector2(x+1,y+2),t,HORIZONTAL_ALIGNMENT_LEFT,-1,s,Color("040817dd"))

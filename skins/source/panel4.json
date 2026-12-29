@@ -1,0 +1,18 @@
+{
+  "file": "app/art/lacquer/panel4.png",
+  "author": "Nightline Rush / mars-tw",
+  "license": "CC-BY-SA-4.0",
+  "origin": "OpenAI image generation, native PNG master. No composited car render, no reference images.",
+  "size": [
+    1254,
+    1254
+  ],
+  "layout": "Four horizontal strips with equal height. Positions mapped in app/motors/film.gdshaderinc.",
+  "motifs": [
+    "waves",
+    "lightning",
+    "plum blossoms",
+    "silver scales"
+  ],
+  "prompt": "A premium game vehicle paint shop RASTER texture sheet. Exactly FOUR independent ultra-wide 4:1 horizontal strips flush in one SQUARE image, each occupying exactly one fourth from top to bottom. Each strip is an original monochrome motorsport livery in greyscale only, made to be dyed in the game shader. High definition artisanal painted brushwork, hyper-detailed, elegant diagonals sweeping from left to right. Draw artwork itself edge to edge. No cars, no wheels, no car shapes or objects, no panel shapes, no photographs or lighting, no borders, no letterforms or numbers, no logos, no visible watermark. No separation between strips. Perfectly flat albedo map. Rich varied textures, from carbon black to white highlights. Keep a calm clean medium-grey base visible at the edges of each strip.\nRow 1: Wind-torn broad bands of traditional Japanese great ocean waves with delicate foam and curling crests cutting diagonally across a pearl-grey background. Gravure etching detail, dark tide at the bottom right.\nRow 2: brushed metallic heat fracture and angular lightning streaks on dark gunmetal, ultra thin silver chrome calligraphic flicks with sharp white glints. A bold horizontal racing graphic.\nRow 3: white ornamental plum tree blossoms fluttering across a large dramatic ink wash, a dark cut branch falling from the right around an elegant central flower burst and fine flying white petals in tiny eddies, black and pale silver.\nRow 4: stylized intricate geometric fan-pattern scalloped samurai armor, rich silver and graphite grey, a wild slash of bright liquid silver sumi ink cutting diagonally from lower left to top right. Beautiful silver and black brush edges and premium engraved scale textures."
+}

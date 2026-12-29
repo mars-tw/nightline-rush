@@ -1,0 +1,58 @@
+{
+  "file": "app/art/lacquer/panel17.png",
+  "author": "Nightline Rush / mars-tw",
+  "license": "CC-BY-SA-4.0",
+  "origin": "OpenAI image generation, original unedited PNG. No reference images.",
+  "layout": "Four flat 4:1 paintings, top to bottom. Each image region belongs to one car. A null id marks the gallery banner only. Center X and Y are fractions of the strip.",
+  "strips": [
+    {
+      "id": "n1",
+      "name": [
+        "夜鷹掠月",
+        "Nighthawk"
+      ],
+      "focus": [
+        0.5,
+        0.58
+      ]
+    },
+    {
+      "id": "n2",
+      "name": [
+        "十二缸獄焰",
+        "V12 Inferno"
+      ],
+      "focus": [
+        0.42,
+        0.53
+      ]
+    },
+    {
+      "id": "n3",
+      "name": [
+        "雪境狼王",
+        "Snow Wolf"
+      ],
+      "focus": [
+        0.35,
+        0.41
+      ]
+    },
+    {
+      "id": "story0",
+      "name": [
+        "港灣燈塔",
+        "Harbor Beacon"
+      ],
+      "focus": [
+        0.49,
+        0.44
+      ]
+    }
+  ],
+  "prompt": "Production albedo texture atlas for a premium arcade racing game. SQUARE canvas, highest detail, exactly FOUR independent super-wide illustrations in a vertical stack. Each of the FOUR full-bleed horizontal strips occupies exactly 25% of the canvas height and 100% width. NO space, lettering, dividers, lines between rows or margins. It is essential that each of the four designs stays entirely within its quarter. Paint only the flat racing vinyl art itself, NO vehicles, mockups, wheels, lettering, racing numbers, badges, logos, signatures or watermarks. Beautiful original illustrations with the craft of premium GT race liveries and Japanese airbrush, precise layered printmaking, dimensional modeling, metallic highlights and crisp tactile material details. Vary the illustration style, composition, outline and negative space on each strip. A clear large central iconic subject in each band with an immediately legible silhouette, razor-sharp contours, exquisite brushwork and intricate details. CENTER the main subject's eye, head or icon EXACTLY halfway across the canvas and halfway up its own strip, occupying the central quarter of the WIDTH and 78% of the HEIGHT of that strip. Keep important details clear of all strip boundaries. Dramatic motion facing LEFT, art flowing right. Sweep the spectacular secondary details sideways right out to the ends, fading organically into the specified colored paint at both ends. No generic decal shapes. Strictly four even strips top to bottom in this order:\n1. A midnight nighthawk banking in silhouette directly towards us with silver edged extended wings, twin glowing amber eyes, tilted slim electric violet crescent and flying light beams against deep royal purple.\n2. A powerful roaring furnace with a twelve-piston engine block in dramatic foreshortening, chrome exhaust headers streaming incandescent white and gold flames and black char on vermilion.\n3. Howling silver arctic wolf with long whiskers and pale cyan eye, fur scattering into midnight pine silhouettes and slanted snow, jagged icy navy mountain ridges on white blue pearl.\n4. A tall ivory lighthouse with a red lantern at its top slicing a brilliant widening yellow beam through rolling cobalt waves and gulls under a sapphire sky.",
+  "size": [
+    1254,
+    1254
+  ]
+}

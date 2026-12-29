@@ -24,6 +24,7 @@ var course_z=Vector3.BACK
 var upcoming= -1
 var heading=0.
 var map_w=0.
+var out21=[]
 
 func bind(r,config_data,info=false):
 	route=r
@@ -33,9 +34,7 @@ func bind(r,config_data,info=false):
 	tint=route.color
 	mouse_filter=Control.MOUSE_FILTER_IGNORE if preview else Control.MOUSE_FILTER_STOP
 	clip_contents=true
-	if !preview:
-		position=Vector2(40,156)
-		size=Vector2(210,209)
+	texture_filter=TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 	rebuild()
 	return self
 
@@ -51,9 +50,9 @@ func rebuild():
 		var p=raw[i].rotated(ang)
 		bounds=Rect2(p,Vector2.ZERO) if !i else bounds.expand(p)
 	map_w=size.x
-	var margin=34. if preview else 24.
-	scale_map=minf((size.x-2*margin)/maxf(bounds.size.x,1.),(size.y-2*margin-17.)/maxf(bounds.size.y,1.))
-	offset=size*.5+Vector2(0,-5)-bounds.get_center()*scale_map
+	var margin=18. if preview else 14.
+	scale_map=minf((size.x-2*margin)/maxf(bounds.size.x,1.),maxf(12.,size.y-2*margin-6.)/maxf(bounds.size.y,1.))
+	offset=size*.5+Vector2(0,0)-bounds.get_center()*scale_map
 	for p in raw:overview.append(p.rotated(ang)*scale_map+offset)
 	heading=ang
 
@@ -68,33 +67,55 @@ func refresh(rows,index):
 	cars=rows
 	own=index
 	var player=rows[own]
-	here=route.center(player[0])
-	var dir=route.heading(player[0])
+	here=route.route_loc(player[0],player[1]) if route.forks.current else route.center(player[0])
+	var dir=route.route_heading(player[0])
 	course_x=Vector3(cos(dir),0,sin(dir))
 	course_z=Vector3(-sin(dir),0,cos(dir))
 	upcoming=int(player[26]) if player.size()>26 else -1
 	queue_redraw()
 
-func project(d,x=0.):
-	var point=route.loc(clampf(d,-15.,float(config.length)),x)
+func project(d,x=0.,branch=0):
+	var point=route.route_loc(clampf(d,-40.,float(config.length)),x,0.,branch)
 	if full:return Vector2(point.x,point.z).rotated(heading)*scale_map+offset
 	var delta=point-here
-	return Vector2(105,133)+Vector2(delta.dot(course_x),delta.dot(course_z))*.62
+	return size*Vector2(.5,.64)+Vector2(delta.dot(course_x),delta.dot(course_z))*size.x*.00295
 
+var english=false
 func text_at(p,s,sz,col):
 	draw_string(FONT,p,s,HORIZONTAL_ALIGNMENT_LEFT,-1,sz,col)
 
-func marker(p,r,c):
-	draw_circle(p,r+2.,Color("061021"),true,-1.,true)
-	draw_circle(p,r,c,true,-1.,true)
+const ROAD_ART=preload("res://art/ui/road.png")
+const PIN=preload("res://art/ui/pin.png")
+const LAMP=preload("res://art/ui/lamp.png")
+const FLAG=preload("res://art/ui/finish.png")
+const BOARD=preload("res://art/ui/hud.png")
+var board:StyleBoxTexture
+func stamp(tex,p,wide,c=Color.WHITE,turn=0.):
+	var box=Vector2(wide,wide*tex.get_height()/tex.get_width())
+	draw_set_transform(p,turn,Vector2.ONE)
+	draw_texture_rect(tex,Rect2(-box*.5,box),false,c)
+	draw_set_transform(Vector2.ZERO,0.,Vector2.ONE)
+# 沿著賽道貼一條路面圖。
+func ribbon(points,wide,c):
+	if points.size()<2:return
+	var sides=[]
+	for i in points.size():
+		var way:Vector2=points[mini(i+1,points.size()-1)]-points[maxi(i-1,0)]
+		if way.length()<.01:way=Vector2.UP
+		sides.append(way.normalized().orthogonal()*wide*.5)
+	for i in points.size()-1:
+		if points[i].distance_to(points[i+1])<.05:continue
+		# 四個點直接畫，不經過切三角形，急彎時面積變成零也不會出錯
+		draw_primitive(PackedVector2Array([points[i]-sides[i],points[i]+sides[i],points[i+1]+sides[i+1],points[i+1]-sides[i+1]]),PackedColorArray([c,c,c,c]),PackedVector2Array([Vector2(0.,0.),Vector2(1.,0.),Vector2(1.,1.),Vector2(0.,1.)]),ROAD_ART)
 
 func _draw():
 	if !route:return
 	if map_w!=size.x:rebuild()
-	draw_rect(Rect2(Vector2.ZERO,size),DARK)
-	var step=42 if preview else 29
-	for i in range(1,int(size.x),step):draw_line(Vector2(i,0),Vector2(i,size.y),Color("263d554b"),1.)
-	for j in range(1,int(size.y),step):draw_line(Vector2(0,j),Vector2(size.x,j),Color("263d554b"),1.)
+	if preview:
+		if !board:
+			board=StyleBoxTexture.new();board.texture=BOARD;board.set_texture_margin_all(30)
+			board.axis_stretch_horizontal=StyleBoxTexture.AXIS_STRETCH_MODE_TILE_FIT;board.axis_stretch_vertical=StyleBoxTexture.AXIS_STRETCH_MODE_TILE_FIT
+		draw_set_transform(Vector2.ZERO,0.,Vector2.ONE/3.);draw_style_box(board,Rect2(Vector2.ZERO,size*3.));draw_set_transform(Vector2.ZERO,0.,Vector2.ONE)
 	var line=PackedVector2Array()
 	var d=0. if preview||!cars else float(cars[own][0])
 	if full:line=overview
@@ -103,10 +124,15 @@ func _draw():
 			if d+u>config.length:
 				line.append(project(config.length));break
 			line.append(project(d+u))
-	if line.size()>1:
-		draw_polyline(line,Color("030814"),16. if preview else 11.,true)
-		draw_polyline(line,ROAD if !preview else tint.darkened(.60),11. if preview else 7.,true)
-		draw_polyline(line,tint,4. if preview else 2.4,true)
+	ribbon(line,7. if preview else (5. if full else 9.),tint.lerp(Color.WHITE,.25))
+	for path in route.forks.paths:
+		var branch=path.f
+		if branch.hidden&&route.forks.current!=branch.id:continue
+		if !full&&(branch.z>d+285.||branch.z+branch.span<d-65.):continue
+		var cut_line=PackedVector2Array()
+		for j in range(0,65,2):
+			cut_line.append(project(branch.z+branch.span*j/64.,branch.side*4.55,int(branch.id)))
+		ribbon(cut_line,3. if full else 5.,GOLD)
 	if config.has("challenge"):
 		var test=config.challenge
 		for i in test.marks.size():
@@ -118,34 +144,30 @@ func _draw():
 				if !full&&mark[1]<d-65:continue
 				var seg=PackedVector2Array()
 				for u in range(int(mark[0]),int(mark[1])+5,5):seg.append(project(minf(u,mark[1])))
-				draw_polyline(seg,Color("d597ff") if i>=upcoming else c,6.,true)
+				ribbon(seg,7. if full else 9.,Color("d07dff") if i>=upcoming else c)
 			else:
-				var lane=mark[1] if test.goal=="gate" else 0.
-				var pos=project(mark[0],lane)
-				marker(pos,7. if preview else 5.,c)
-				if i==upcoming:draw_arc(pos,9.,0.,TAU,16,WHITE,1.6,true)
-	if full:
-		marker(overview[0],6.,LIME)
-		if preview:text_at(overview[0]+Vector2(-15,-13),"START",16,LIME)
-	if full||config.length-d<245:
-		var end=project(config.length)
-		for a in 4:
-			for b in 3:draw_rect(Rect2(end+Vector2(5*a-10,5*b-7),Vector2(5,5)),WHITE if (a+b)%2 else Color("14182a"))
+				stamp(LAMP,project(mark[0],mark[1] if test.goal=="gate" else 0.),12. if i==upcoming else 8.,c)
+	if full&&preview:
+		stamp(LAMP,overview[0],9.,LIME)
+		text_at(overview[0]+Vector2(-8,-8),"Start" if english else "起點",12,LIME)
+	if full||config.length-d<245:stamp(FLAG,project(config.length),14.)
 	if !preview&&cars:
+		if config.has("black21"):
+			var b=config.black21
+			var targets=b.barriers.duplicate()
+			if b.proof>0:targets.append([b.proof,2.3 if b.story==2 else -2.3])
+			if b.mode=="relay":targets.append([b.length*.5,0.])
+			for z in b.zones:targets.append([z,0.])
+			for m in targets:
+				if m[0]<d||(!full&&m[0]>d+200.):continue
+				stamp(LAMP,project(m[0],m[1]*2.4 if !full else 0.),7. if full else 9.,GOLD if m[0]==b.proof else MINT)
 		for i in cars.size():
-			if i==own:continue
+			if i==own||i in out21:continue
 			var car=cars[i]
 			if !full&&(car[0]<d-62||car[0]>d+260):continue
-			var p=project(car[0],car[1]*2.4 if !full else 0.)
-			marker(p,4.7 if !full else 3.5,Color("ff7d63"))
-		var me=project(d,cars[own][1]*2.4 if !full else 0.)
-		var angle=route.heading(d) if full else 0.
-		var tri=PackedVector2Array()
-		for q in [Vector2(0,-12),Vector2(9,9),Vector2(0,5),Vector2(-9,9)]:tri.append(me+q.rotated(angle))
-		draw_colored_polygon(tri,LIME)
-		tri.append(tri[0]);draw_polyline(tri,Color("0b172d"),1.8,true)
-	draw_rect(Rect2(0,0,size.x,3),tint)
-	draw_rect(Rect2(0,size.y-29,size.x,29),Color("0b1629f8"))
-	text_at(Vector2(12,size.y-8),("ROUTE    /    %d M"%int(config.length)) if preview else ("FULL    /    %d %%"%clampi(int(d*100/config.length),0,100) if full else "RADAR    /    200 M"),17,WHITE)
+			var fork_id=route.forks.active(i)
+			stamp(PIN,project(car[0],car[1] if fork_id else (car[1]*2.4 if !full else 0.),fork_id),13. if !full else 11.,Color("ff8a6c"),route.route_heading(car[0],fork_id)-(0. if full else route.route_heading(d)))
+		stamp(PIN,project(d,cars[own][1] if route.forks.current else (cars[own][1]*2.4 if !full else 0.),route.forks.current),17. if !full else 14.,LIME,route.route_heading(d) if full else 0.)
+	text_at(Vector2(8,size.y-6),("Course   %d m" if english else "全長   %d 公尺")%int(config.length) if preview else (("Whole course   %d%%" if english else "全程   %d%%")%clampi(int(d*100/config.length),0,100) if full else ("Next 200 m" if english else "前方 200 公尺")),12,WHITE)
 	if !preview:
-		text_at(Vector2(size.x-34,size.y-6),"-" if full else "+",24,tint)
+		text_at(Vector2(size.x-13,size.y-4),"-" if full else "+",15,tint)

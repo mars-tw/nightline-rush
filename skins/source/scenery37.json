@@ -1,0 +1,112 @@
+{
+  "generator": "OpenAI built-in image_gen",
+  "model": "Requested gpt-image-2 in project instructions. The built-in tool did not report a model ID.",
+  "study": "沿用 docs/study35-scenery.md 的開源賽車沿線配置與燈光研究。將街區主景放在有視野的路段，在同側街屋、立燈、山林留出林窗。主景隨道路坡度與水面定位，沿線看台按路面取樣，直升機和煙火使用分格動畫。冷藍主光，右側暖琥珀補光。無外部美術或商標。",
+  "assets": [
+    {
+      "file": "app/art/terrain/midway371.png",
+      "columns": 3,
+      "tiles": [
+        "鮪魚冷庫",
+        "燈龍會館",
+        "山松茶樓",
+        "紅楓棧橋",
+        "波浪旅店",
+        "三帆船隊"
+      ],
+      "prompt": "Use case: stylized-concept. Create a production TRANSPARENT PNG texture atlas of exactly SIX brand new spectacular architectural landmarks for a premium street racing game, landscape 1536 x 1024. THREE equal columns, TWO equal rows, perfectly aligned square cells. One isolated detailed cutout in the center of each square, taking up 89 percent of the square. Leave generous clear transparent air all around each object on all sides. Entirely separated. Road-level camera, looking forward and subtly up at monumental buildings from a driver's eye level. Orthographic front elevations, slightly three-quarter view. Magnificent cinematic game environment artwork, cool blue twilight key light from high left, golden amber edge light from the right, beautiful luminous pin lights in windows, intricate realistic reflective textures illuminated in saturated accents for striking readable silhouettes. Landmarks sit directly on a flat bottom edge or their own rocks as specified. No backgrounds, no sky, no ground, no platforms, no roads, no external shadows, no pedestals, no badges, no grid outlines, no letters or numbers or signs whatsoever, no people, no trademarks or recognizable real buildings. The space between assets is alpha transparent. Nothing cropped. Top row left to right: 1. The giant arched roof of a dockside wholesale warehouse carries a giant iridescent golden tuna sculpture, amber chain lights, blue roofs and cold storage machinery. 2. Enormous floating paper lantern dragon sculpture in vermilion and gold, coiling high up over a lively cluster of lanterns suspended across a traditional Taiwanese harbor trading hall. 3. Towering centuries-old pine branching over the tiled carved roofs of a handsome scarlet cliffside tea house, gold maple foliage and a stone stairway.\nBottom row left to right: 4. A towering waterfall of fiery red maple leaves draped over a high curving timber lattice viaduct among near-black forest rocks with small ochre autumn shrubs. 5. Extraordinary luxury wave-shaped black glass hotel with tropical roof pools and giant fanning palm trees on a rough volcanic outcrop surrounded by splashing surf. 6. Triple white sailing yachts with translucent sunlight-gold and vermilion racing sails fanned dramatically, water breaking at the prows, on low ocean foam."
+    },
+    {
+      "file": "app/art/terrain/midway372.png",
+      "columns": 3,
+      "tiles": [
+        "藍頂鐘樓",
+        "花藤劇場",
+        "古木樹屋",
+        "銅管瀑布",
+        "紅舷救援船",
+        "烽火石堡"
+      ],
+      "prompt": "Use case: stylized-concept. Create a production TRANSPARENT PNG texture atlas of exactly SIX brand new spectacular architectural landmarks for a premium street racing game, landscape 1536 x 1024. THREE equal columns, TWO equal rows, perfectly aligned square cells. One isolated detailed cutout in the center of each square, taking up 89 percent of the square. Leave generous clear transparent air all around each object on all sides. Entirely separated. Road-level camera, looking forward and subtly up at monumental buildings from a driver's eye level. Orthographic front elevations, slightly three-quarter view. Magnificent cinematic game environment artwork, cool blue twilight key light from high left, golden amber edge light from the right, beautiful luminous pin lights in windows, intricate realistic reflective textures illuminated in saturated accents for striking readable silhouettes. Landmarks sit directly on a flat bottom edge or their own rocks as specified. No backgrounds, no sky, no ground, no platforms, no roads, no external shadows, no pedestals, no badges, no grid outlines, no letters or numbers or signs whatsoever, no people, no trademarks or recognizable real buildings. The space between assets is alpha transparent. Nothing cropped. Top row left to right: 1. A magnificent creamy stone clock tower and four attached hilltop houses with cobalt blue glazed domes and golden windows. 2. A marble arena of arched windows draped in vivid purple bougainvillea with tall cypresses, a lit golden central fountain before it. 3. A colossal ancient carved tree stump houses a cluster of warm glowing triangular mountain lodges with raised walkways among towering mossy evergreens.\nBottom row left to right: 4. High wooden flume carries a great gushing waterfall onto dark boulders among copper penstocks and mountain firs. 5. Giant rust red ocean rescue ship with glowing blue lights, winches, tall white masts, bow pushing through foam under a rainbow of illuminated signal pennants, waterline only. 6. Massive rocky sea stack split down the middle, on top a lonely abandoned stone fortress tower with an ice-blue beacon and wheeling gulls, surrounded at its foot by crashing whitecaps."
+    },
+    {
+      "file": "app/art/terrain/midway373.png",
+      "columns": 3,
+      "tiles": [
+        "重型堆高吊架",
+        "鋼塔煉油廠",
+        "雙峰藍冰瀑",
+        "晶柱冰宮",
+        "熔岩石柱",
+        "渾天儀"
+      ],
+      "prompt": "Use case: stylized-concept. Create a production TRANSPARENT PNG texture atlas of exactly SIX brand new spectacular architectural landmarks for a premium street racing game, landscape 1536 x 1024. THREE equal columns, TWO equal rows, perfectly aligned square cells. One isolated detailed cutout in the center of each square, taking up 89 percent of the square. Leave generous clear transparent air all around each object on all sides. Entirely separated. Road-level camera, looking forward and subtly up at monumental buildings from a driver's eye level. Orthographic front elevations, slightly three-quarter view. Magnificent cinematic game environment artwork, cool blue twilight key light from high left, golden amber edge light from the right, beautiful luminous pin lights in windows, intricate realistic reflective textures illuminated in saturated accents for striking readable silhouettes. Landmarks sit directly on a flat bottom edge or their own rocks as specified. No backgrounds, no sky, no ground, no platforms, no roads, no external shadows, no pedestals, no badges, no grid outlines, no letters or numbers or signs whatsoever, no people, no trademarks or recognizable real buildings. The space between assets is alpha transparent. Nothing cropped. Top row left to right: 1. Massive industrial gantry stacker of orange rusted steel struts hoisting a pair of giant dark blue intermodal cargo containers off a dock, work lights blaze. 2. Elaborate stacks of cylindrical chrome chemical processing towers with stairs, pipes and two burning gas flares, industrial amber lights on levels and glowing cyan safety rails. 3. Towering frozen waterfall of vivid deep turquoise, crystalline icicles hanging from twin snow-covered granite peaks.\nBottom row left to right: 4. Grand winter ice palace with translucent violet and blue faceted towers and warm flame light shining through its frost, snowdrifts at base. 5. Jagged otherworldly basalt columns split by brilliant amber glowing lava fissures, molten lava cascading down one side into a cluster of dark volcanic rocks. 6. Towering copper-bronze armillary astronomical instrument on the rooftop of a dark futuristic mountain observatory building illuminated by cold green spotlights, with rocks beneath it."
+    },
+    {
+      "file": "app/art/terrain/midway374.png",
+      "columns": 3,
+      "tiles": [
+        "雙索吊橋",
+        "鯨躍",
+        "高山雷達站",
+        "雪簷花谷",
+        "浮吊螺槳",
+        "白色渡輪"
+      ],
+      "prompt": "Use case: stylized-concept. Create a production TRANSPARENT PNG texture atlas of exactly SIX brand new spectacular architectural landmarks for a premium street racing game, landscape 1536 x 1024. THREE equal columns, TWO equal rows, perfectly aligned square cells. One isolated detailed cutout in the center of each square, taking up 89 percent of the square. Leave generous clear transparent air all around each object on all sides. Entirely separated. Road-level camera, looking forward and subtly up at monumental buildings from a driver's eye level. Orthographic front elevations, slightly three-quarter view. Magnificent cinematic game environment artwork, cool blue twilight key light from high left, golden amber edge light from the right, beautiful luminous pin lights in windows, intricate realistic reflective textures illuminated in saturated accents for striking readable silhouettes. Landmarks sit directly on a flat bottom edge or their own rocks as specified. No backgrounds, no sky, no ground, no platforms, no roads, no external shadows, no pedestals, no badges, no grid outlines, no letters or numbers or signs whatsoever, no people, no trademarks or recognizable real buildings. The space between assets is alpha transparent. Nothing cropped. Top row left to right: 1. Enormous slab of pale jagged marble streaked with silver, lush ferns and two dramatic rope footbridges suspended between twin peaks with a waterfall below. 2. A colossal humpback breaching, head and long white fin thrown high, silver rivulets along glossy turquoise skin, a cloud of foamy spray and crashing seawater at the base. 3. Enormous white and orange radar geodesic domes sitting on a snowy black mountain crag with weather antennae, snow fences, and blazing work lights.\nBottom row left to right: 4. An immense alpine snow cornice over a snowy cliff below, trees covered with snow, a cluster of pink wild rhododendron lit golden by sunlight and a tiny snowbound ski lodge glowing from within. 5. A floating harbor crane on a navy barge lifting a huge riveted golden ship's propeller from the water on chains, waves below. 6. A majestic white modern passenger ferry with three tiers of illuminated windows, red funnel and a line of orange lifeboats, three-quarter view of bow in whitecaps, waterline only."
+    },
+    {
+      "file": "app/art/terrain/midway375.png",
+      "columns": 3,
+      "tiles": [
+        "螺旋風場",
+        "海上音樂台",
+        "蒸汽火車",
+        "轉車庫",
+        "霓虹錦鯉商場",
+        "月牙天台"
+      ],
+      "prompt": "Use case: stylized-concept. Create a production TRANSPARENT PNG texture atlas of exactly SIX brand new spectacular architectural landmarks for a premium street racing game, landscape 1536 x 1024. THREE equal columns, TWO equal rows, perfectly aligned square cells. One isolated detailed cutout in the center of each square, taking up 89 percent of the square. Leave generous clear transparent air all around each object on all sides. Entirely separated. Road-level camera, looking forward and subtly up at monumental buildings from a driver's eye level. Orthographic front elevations, slightly three-quarter view. Magnificent cinematic game environment artwork, cool blue twilight key light from high left, golden amber edge light from the right, beautiful luminous pin lights in windows, intricate realistic reflective textures illuminated in saturated accents for striking readable silhouettes. Landmarks sit directly on a flat bottom edge or their own rocks as specified. No backgrounds, no sky, no ground, no platforms, no roads, no external shadows, no pedestals, no badges, no grid outlines, no letters or numbers or signs whatsoever, no people, no trademarks or recognizable real buildings. The space between assets is alpha transparent. Nothing cropped. Top row left to right: 1. A soaring showpiece offshore wind harvesting platform with three different-sized streamlined ivory vertical-axis helical turbines standing on an ocean rock, white surf around the base. 2. An opulent floating open-air concert pavilion of orange shell-shaped canopies, fan-shaped stage lights in pink and magenta, on a floating steel barge, water foaming at the base. 3. Huge roaring black and red steam locomotive emerging from a tunnel cut high through gray rock, an impressive billow of steam, tall conifers at the sides.\nBottom row left to right: 4. Grand timber railway turntable shed with distinctive triangular lattice gables, shining yellow circular windows and a historic teal brass railcar on a small segment of rail in front, mountain firs beside. 5. An extravagant high rise night bazaar with a gigantic luminous electric cyan and violet koi fish sculpture leaping from the curved tiled roofs, dripping amber lanterns and rain-lit windows. 6. A breathtaking spiral pair of curving jade glass skyscrapers with an immense illuminated crescent moon sky garden and a web of hanging pink wisteria."
+    },
+    {
+      "file": "app/art/terrain/midway376.png",
+      "columns": 3,
+      "tiles": [
+        "海上摩天輪",
+        "發射平台",
+        "懸崖山宮",
+        "花海熱氣球",
+        "章魚海洋館",
+        "琉璃魟魚會場"
+      ],
+      "prompt": "Use case: stylized-concept. Create a production TRANSPARENT PNG texture atlas of exactly SIX brand new spectacular architectural landmarks for a premium street racing game, landscape 1536 x 1024. THREE equal columns, TWO equal rows, perfectly aligned square cells. One isolated detailed cutout in the center of each square, taking up 89 percent of the square. Leave generous clear transparent air all around each object on all sides. Entirely separated. Road-level camera, looking forward and subtly up at monumental buildings from a driver's eye level. Orthographic front elevations, slightly three-quarter view. Magnificent cinematic game environment artwork, cool blue twilight key light from high left, golden amber edge light from the right, beautiful luminous pin lights in windows, intricate realistic reflective textures illuminated in saturated accents for striking readable silhouettes. Landmarks sit directly on a flat bottom edge or their own rocks as specified. No backgrounds, no sky, no ground, no platforms, no roads, no external shadows, no pedestals, no badges, no grid outlines, no letters or numbers or signs whatsoever, no people, no trademarks or recognizable real buildings. The space between assets is alpha transparent. Nothing cropped. Top row left to right: 1. An enormous glowing observation wheel with individual colored glass gondolas and star-shaped light motifs on a low floating amusement pier at night, ocean whitecaps at its waterline. 2. A monumental angular oceanic rocket launch platform, sleek white vertical space rocket surrounded by blue steel gantries and orange service lights above waves lapping at its base. 3. Massive split black green layered gorge cliff draped in trailing vines with a large terracotta temple nestled halfway up its sheer face, golden windows and mist.\nBottom row left to right: 4. Festive cluster of six majestic tethered hot-air balloons of different heights with jewel-toned geometric woven patterns lit from within, over a rocky mountain outcrop covered in daylilies and silvergrass. 5. A giant illuminated crimson octopus sculpture perches on top of a translucent blue cylindrical marine science hall, encircling the facade with its curved neon-edged arms. 6. A gigantic artificial stingray of gold and amethyst stained glass suspended on steel trusses over a glossy black indoor arena with sweeping sails for a roof, shining magenta facade lights."
+    },
+    {
+      "file": "app/art/terrain/grandstand37.png",
+      "columns": 2,
+      "tiles": [
+        "紅旗露天看台",
+        "藍棚看台",
+        "攝影席",
+        "紫棚看台"
+      ],
+      "prompt": "Use case: stylized-concept. A production transparent PNG atlas of FOUR distinct race spectator grandstands. Perfectly square canvas 1536 x 1536 with FOUR EQUAL QUADRANTS. Each quadrant contains ONE wide grandstand, landscape 2.1 to 1. Align them to the center of each quadrant with large air gaps on all sides and between. Pure TRANSPARENT for ALL background, no grid, no road, no ground. Eye-level straight-on front elevation, as seen when standing on a race track directly facing the audience through a telephoto lens. Each grandstand is a self-contained complete metal structure, short legs on the corners, balcony handrails with colorful blank banners, three to five ranks of enthusiastic fans of mixed genders raising their arms, recording on phones, holding luminous light sticks and small unmarked pennants. Crowd seen from a distance, entirely anonymous and small. Baked cinematic AAA photoreal 3D game artwork. Blue twilight key light from upper left, gold edge light from right, bright race lights, rich saturated accents, weathered surfaces. Silhouettes crisp against the transparency. NO text or numbers of any sort, NO logos or signage, NO cars, NO sky, no brands, no real structures. Upper left: outdoor open seating with red banners and crimson triangular pennants, spotlights. Upper right: sleek futuristic canopy sweeping up in an arc, electric turquoise rails and cyan pennants. Lower left: outdoor open seating with yellow and black checkered flags and golden banners, small camera operators on a raised media platform. Lower right: fuchsia-lit bleachers under a striped fabric tent canopy, violet pennants and glowing light sticks."
+    },
+    {
+      "file": "app/art/terrain/helicopter37.png",
+      "columns": 2,
+      "tiles": [
+        "轉播直升機六格"
+      ],
+      "prompt": "Use case: stylized-concept. A production transparent PNG ANIMATION SPRITE SHEET for a race game of a single news helicopter hovering and filmed from the ground. Portrait canvas 1024 x 1536. EXACTLY SIX FRAMES in a mathematically regular grid of TWO EQUAL COLUMNS and THREE EQUAL ROWS. Each frame contains the same exact detailed vermilion-red and pearl white helicopter with a dark tinted panoramic cockpit, dark exposed skids, gimbal video camera under the nose, navigation lights, tail rotor and fast turning long main rotor. Shown from a low-angle three-quarter view with the nose pointing down and left and tail boom rising to the right. Same size and orientation, same three-quarter angle and same center in all six frames, the rotor blades turn in incremental phases from frame to frame, bright flashing strobe on the belly in just one frame, rotor tips motion blurred. No other differences from frame to frame. Realistic 3D racing game lighting with cool blue top light and amber rim from the right at twilight. EACH FRAME exactly 512 pixels wide and 512 pixels high, helicopter only 445 pixels wide and 230 high, centered exactly in each square with transparent air all around it. Crisp isolated cutouts with all blades and landing skids fully in view. No cast shadows or grid lines, no background, no marks, no numbers, no text, no logos, no brands, no people. All empty areas transparent."
+    },
+    {
+      "file": "app/art/terrain/fireworks37.png",
+      "columns": 3,
+      "tiles": [
+        "煙火九格"
+      ],
+      "prompt": "Use case: stylized-concept. Production transparent background PNG animation VFX atlas of ONE stunning Japanese ornamental chrysanthemum firework peony blooming over time, for a high end racing game. Exactly THREE equally spaced columns and THREE equally spaced rows of nine animation frames, square canvas. The only subject is the SAME ONE firework in nine consecutive timed phases of its life: from tiny white ignition spark, to great vivid golden starburst, to gorgeous rich double flowering crown of golden trails filled with bright fuchsia and icy cyan stars, to graceful thin falling sparkling golden trails which fade to just a few isolated embers. TOP ROW left to right: 1 tiny white spark at center. 2 small golden burst. 3 quarter-sized white-gold burst with pink tips. MIDDLE ROW: 4 half-sized gold peony tipped with pink sparks. 5 full size lush pink and gold with a cyan inner burst. 6 full size with golden fronds trailing down a little, crackling terminal sparks. BOTTOM ROW: 7 descending cascades of gold and amber fragments. 8 dimming arcs of trailing embers. 9 just a few drifting embers. Every frame is EXACTLY centered in its own perfect square. NEVER fill its square beyond 85 percent, leave transparent margins, never overlap. Perfectly aligned 3 by 3 grid, no captions, no grid lines, no background, no haze, no sky or ground, no shadows. Pure transparent alpha space around and between all the sparks. Sharp photoreal pyro VFX with bright defined filaments and sharp points of light."
+    }
+  ]
+}

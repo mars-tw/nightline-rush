@@ -1,0 +1,418 @@
+{
+ "set": "night",
+ "name": "夜線競速",
+ "key": "A 小調",
+ "music": {},
+ "ambience": {
+  "engine_low": {
+   "file": "engine_low",
+   "seconds": 4.014603,
+   "pad": 0,
+   "use": "一般車引擎，低轉（錄音的基準 27.4 赫茲）",
+   "base": 27.4
+  },
+  "engine_mid": {
+   "file": "engine_mid",
+   "seconds": 4.0,
+   "pad": 0,
+   "use": "一般車引擎，中轉（基準 45 赫茲）",
+   "base": 45
+  },
+  "engine_high": {
+   "file": "engine_high",
+   "seconds": 4.0,
+   "pad": 0,
+   "use": "一般車引擎，高轉（基準 100 赫茲）",
+   "base": 100
+  },
+  "top_low": {
+   "file": "top_low",
+   "seconds": 4.0,
+   "pad": 0,
+   "use": "頂級車引擎，低轉（基準 60 赫茲）",
+   "base": 60
+  },
+  "top_mid": {
+   "file": "top_mid",
+   "seconds": 4.0,
+   "pad": 0,
+   "use": "頂級車引擎，中轉（基準 130 赫茲）",
+   "base": 130
+  },
+  "top_high": {
+   "file": "top_high",
+   "seconds": 4.0,
+   "pad": 0,
+   "use": "頂級車引擎，高轉尖叫（基準 260 赫茲）",
+   "base": 260
+  },
+  "drift_loop": {
+   "file": "drift_loop",
+   "seconds": 3.6,
+   "pad": 0,
+   "use": "甩尾時持續播，音量跟滑動量走"
+  },
+  "road_wet": {
+   "file": "road_wet",
+   "seconds": 6.0,
+   "pad": 0,
+   "use": "濕路面的輪胎聲，音量跟車速走"
+  },
+  "wind_fast": {
+   "file": "wind_fast",
+   "seconds": 8.0,
+   "pad": 0,
+   "use": "高速風切，時速 120 以上才進來"
+  },
+  "rain": {
+   "file": "rain",
+   "seconds": 24.0,
+   "pad": 0,
+   "use": "比賽時的雨"
+  },
+  "rain_roof": {
+   "file": "rain_roof",
+   "seconds": 24.0,
+   "pad": 0,
+   "use": "車庫、選單：雨打在車窗和屋頂"
+  },
+  "scrape_loop": {
+   "file": "scrape_loop",
+   "seconds": 3.4,
+   "pad": 0,
+   "use": "貼著護欄磨，火花同時出現"
+  }
+ },
+ "sfx": {
+  "engine_start": {
+   "files": ["engine_start_1.ogg", "engine_start_2.ogg", "engine_start_3.ogg"],
+   "pitch": 0.05,
+   "gain": 1.5,
+   "voices": 1,
+   "gap": 0.04,
+   "duck": 0,
+   "hit_at": [0.024, 0.024, 0.024],
+   "use": "一般車發動"
+  },
+  "top_start": {
+   "files": ["top_start_1.ogg", "top_start_2.ogg", "top_start_3.ogg"],
+   "pitch": 0.05,
+   "gain": 1.5,
+   "voices": 1,
+   "gap": 0.04,
+   "duck": 0,
+   "hit_at": [0.51, 0.509, 0.515],
+   "use": "頂級車發動、轟一下油門"
+  },
+  "backfire": {
+   "files": ["backfire_1.ogg", "backfire_2.ogg", "backfire_3.ogg", "backfire_4.ogg"],
+   "pitch": 0.05,
+   "gain": 1.5,
+   "voices": 2,
+   "gap": 0.12,
+   "duck": 0,
+   "hit_at": [0.003, 0.003, 0.009, 0.006],
+   "use": "收油、降檔時排氣管啪啪響（頂級車）"
+  },
+  "shift_up": {
+   "files": ["shift_up_1.ogg", "shift_up_2.ogg", "shift_up_3.ogg", "shift_up_4.ogg"],
+   "pitch": 0.05,
+   "gain": 1.5,
+   "voices": 1,
+   "gap": 0.2,
+   "duck": 0,
+   "hit_at": [0.015, 0.01, 0.045, 0.012],
+   "use": "升檔頓一下"
+  },
+  "shift_down": {
+   "files": ["shift_down_1.ogg", "shift_down_2.ogg", "shift_down_3.ogg"],
+   "pitch": 0.05,
+   "gain": 1.5,
+   "voices": 1,
+   "gap": 0.2,
+   "duck": 0,
+   "hit_at": [0.021, 0.02, 0.026],
+   "use": "降檔補油"
+  },
+  "drift_start": {
+   "files": ["drift_start_1.ogg", "drift_start_2.ogg", "drift_start_3.ogg", "drift_start_4.ogg"],
+   "pitch": 0.05,
+   "gain": 1.5,
+   "voices": 1,
+   "gap": 0.25,
+   "duck": 0,
+   "hit_at": [0.09, 0.039, 0.116, 0.145],
+   "use": "甩尾開始那一下"
+  },
+  "drift_end": {
+   "files": ["drift_end_1.ogg", "drift_end_2.ogg", "drift_end_3.ogg"],
+   "pitch": 0.05,
+   "gain": 1.5,
+   "voices": 1,
+   "gap": 0.04,
+   "duck": 0,
+   "hit_at": [0.049, 0.051, 0.049],
+   "use": "輪胎重新咬住地面"
+  },
+  "brake": {
+   "files": ["brake_1.ogg", "brake_2.ogg", "brake_3.ogg"],
+   "pitch": 0.05,
+   "gain": 1.5,
+   "voices": 1,
+   "gap": 0.4,
+   "duck": 0,
+   "hit_at": [0.003, 0.068, 0.137],
+   "use": "急煞"
+  },
+  "thunder": {
+   "files": ["thunder_1.ogg", "thunder_2.ogg", "thunder_3.ogg"],
+   "pitch": 0.05,
+   "gain": 1.5,
+   "voices": 1,
+   "gap": 8,
+   "duck": 0,
+   "hit_at": [0.329, 0.256, 0.289],
+   "use": "遠雷，一場最多兩次"
+  },
+  "splash": {
+   "files": ["splash_1.ogg", "splash_2.ogg", "splash_3.ogg", "splash_4.ogg"],
+   "pitch": 0.05,
+   "gain": 1.5,
+   "voices": 2,
+   "gap": 0.12,
+   "duck": 0,
+   "hit_at": [0.003, 0.002, 0.0, 0.003],
+   "use": "輾過水窪"
+  },
+  "crash_heavy": {
+   "files": ["crash_heavy_1.ogg", "crash_heavy_2.ogg", "crash_heavy_3.ogg", "crash_heavy_4.ogg"],
+   "pitch": 0.05,
+   "gain": 1.5,
+   "voices": 2,
+   "gap": 0.15,
+   "duck": 4,
+   "hit_at": [0.01, 0.07, 0.069, 0.027],
+   "use": "正面撞上"
+  },
+  "crash_light": {
+   "files": ["crash_light_1.ogg", "crash_light_2.ogg", "crash_light_3.ogg", "crash_light_4.ogg"],
+   "pitch": 0.05,
+   "gain": 1.5,
+   "voices": 3,
+   "gap": 0.12,
+   "duck": 1,
+   "hit_at": [0.006, 0.018, 0.0, 0.001],
+   "use": "側邊擦撞、車碰車"
+  },
+  "scrape": {
+   "files": ["scrape_1.ogg", "scrape_2.ogg", "scrape_3.ogg"],
+   "pitch": 0.05,
+   "gain": 1.5,
+   "voices": 2,
+   "gap": 0.15,
+   "duck": 0,
+   "hit_at": [0.001, 0.071, 0.09],
+   "use": "擦到護欄一下"
+  },
+  "cone": {
+   "files": ["cone_1.ogg", "cone_2.ogg", "cone_3.ogg"],
+   "pitch": 0.05,
+   "gain": 1.5,
+   "voices": 3,
+   "gap": 0.04,
+   "duck": 0,
+   "hit_at": [0.09, 0.0, 0.0],
+   "use": "撞飛路錐、小東西"
+  },
+  "charge_1": {
+   "files": ["charge_1_1.ogg", "charge_1_2.ogg", "charge_1_3.ogg"],
+   "pitch": 0,
+   "gain": 0,
+   "voices": 1,
+   "gap": 0.04,
+   "duck": 0,
+   "hit_at": [0.002, 0.003, 0.003],
+   "use": "甩尾蓄到第 1 段（光帶變琥珀色）"
+  },
+  "charge_2": {
+   "files": ["charge_2_1.ogg", "charge_2_2.ogg", "charge_2_3.ogg"],
+   "pitch": 0,
+   "gain": 0,
+   "voices": 1,
+   "gap": 0.04,
+   "duck": 0,
+   "hit_at": [0.001, 0.002, 0.002],
+   "use": "甩尾蓄到第 2 段（光帶變藍色）"
+  },
+  "charge_3": {
+   "files": ["charge_3_1.ogg", "charge_3_2.ogg", "charge_3_3.ogg"],
+   "pitch": 0,
+   "gain": 0,
+   "voices": 1,
+   "gap": 0.04,
+   "duck": 0,
+   "hit_at": [0.0, 0.0, 0.001],
+   "use": "甩尾蓄到第 3 段（光帶變紫色）"
+  },
+  "boost": {
+   "files": ["boost_1.ogg", "boost_2.ogg", "boost_3.ogg"],
+   "pitch": 0.05,
+   "gain": 1.5,
+   "voices": 1,
+   "gap": 0.04,
+   "duck": 2,
+   "hit_at": [0.016, 0.034, 0.01],
+   "use": "甩尾放開衝出去、氮氣"
+  },
+  "near_miss": {
+   "files": ["near_miss_1.ogg", "near_miss_2.ogg", "near_miss_3.ogg"],
+   "pitch": 0.05,
+   "gain": 1.5,
+   "voices": 2,
+   "gap": 0.3,
+   "duck": 0,
+   "hit_at": [0.14, 0.14, 0.148],
+   "use": "貼著車過去、超車"
+  },
+  "rival_pass": {
+   "files": ["rival_pass_1.ogg", "rival_pass_2.ogg", "rival_pass_3.ogg"],
+   "pitch": 0.05,
+   "gain": 1.5,
+   "voices": 2,
+   "gap": 0.6,
+   "duck": 0,
+   "hit_at": [0.668, 0.686, 0.988],
+   "use": "對手從旁邊超過"
+  },
+  "count_tick": {
+   "files": ["count_tick_1.ogg", "count_tick_2.ogg", "count_tick_3.ogg"],
+   "pitch": 0,
+   "gain": 0,
+   "voices": 1,
+   "gap": 0.04,
+   "duck": 0,
+   "hit_at": [0.002, 0.0, 0.004],
+   "use": "倒數 3、2、1"
+  },
+  "count_go": {
+   "files": ["count_go_1.ogg", "count_go_2.ogg", "count_go_3.ogg"],
+   "pitch": 0,
+   "gain": 0,
+   "voices": 1,
+   "gap": 0.04,
+   "duck": 3,
+   "hit_at": [0.004, 0.002, 0.002],
+   "use": "衝！"
+  },
+  "lap": {
+   "files": ["lap_1.ogg", "lap_2.ogg", "lap_3.ogg"],
+   "pitch": 0,
+   "gain": 0,
+   "voices": 1,
+   "gap": 0.04,
+   "duck": 0,
+   "hit_at": [0.163, 0.162, 0.162],
+   "use": "過一圈、過檢查點"
+  },
+  "win": {
+   "files": ["win_1.ogg", "win_2.ogg", "win_3.ogg"],
+   "pitch": 0,
+   "gain": 0,
+   "voices": 1,
+   "gap": 0.04,
+   "duck": 9,
+   "hit_at": [0.91, 0.917, 0.917],
+   "use": "第一名"
+  },
+  "lose": {
+   "files": ["lose_1.ogg", "lose_2.ogg", "lose_3.ogg"],
+   "pitch": 0,
+   "gain": 0,
+   "voices": 1,
+   "gap": 0.04,
+   "duck": 9,
+   "hit_at": [1.025, 0.271, 0.647],
+   "use": "沒進名次"
+  },
+  "ui_tap": {
+   "files": ["ui_tap_1.ogg", "ui_tap_2.ogg", "ui_tap_3.ogg"],
+   "pitch": 0,
+   "gain": 0,
+   "voices": 2,
+   "gap": 0.04,
+   "duck": 0,
+   "hit_at": [0.001, 0.001, 0.001],
+   "use": "任何按鈕按下"
+  },
+  "ui_confirm": {
+   "files": ["ui_confirm_1.ogg", "ui_confirm_2.ogg", "ui_confirm_3.ogg"],
+   "pitch": 0,
+   "gain": 0,
+   "voices": 2,
+   "gap": 0.04,
+   "duck": 0,
+   "hit_at": [0.071, 0.072, 0.071],
+   "use": "確認、出發"
+  },
+  "ui_back": {
+   "files": ["ui_back_1.ogg", "ui_back_2.ogg", "ui_back_3.ogg"],
+   "pitch": 0,
+   "gain": 0,
+   "voices": 2,
+   "gap": 0.04,
+   "duck": 0,
+   "hit_at": [0.061, 0.061, 0.061],
+   "use": "返回、關閉"
+  },
+  "ui_no": {
+   "files": ["ui_no_1.ogg", "ui_no_2.ogg", "ui_no_3.ogg"],
+   "pitch": 0,
+   "gain": 0,
+   "voices": 1,
+   "gap": 0.25,
+   "duck": 0,
+   "hit_at": [0.002, 0.003, 0.002],
+   "use": "不能按、錢不夠"
+  },
+  "coin": {
+   "files": ["coin_1.ogg", "coin_2.ogg", "coin_3.ogg", "coin_4.ogg", "coin_5.ogg"],
+   "pitch": 0,
+   "gain": 0,
+   "voices": 3,
+   "gap": 0.05,
+   "duck": 0,
+   "hit_at": [0.001, 0.001, 0.001, 0.0, 0.0],
+   "use": "金幣入帳"
+  },
+  "wrench": {
+   "files": ["wrench_1.ogg", "wrench_2.ogg", "wrench_3.ogg"],
+   "pitch": 0.05,
+   "gain": 1.5,
+   "voices": 1,
+   "gap": 0.04,
+   "duck": 0,
+   "hit_at": [0.33, 0.33, 0.33],
+   "use": "改裝：棘輪扳手、鎖緊"
+  },
+  "car_door": {
+   "files": ["car_door_1.ogg", "car_door_2.ogg", "car_door_3.ogg"],
+   "pitch": 0.05,
+   "gain": 1.5,
+   "voices": 1,
+   "gap": 0.04,
+   "duck": 0,
+   "hit_at": [0.072, 0.058, 0.072],
+   "use": "換車、上車"
+  },
+  "unlock": {
+   "files": ["unlock_1.ogg", "unlock_2.ogg", "unlock_3.ogg"],
+   "pitch": 0,
+   "gain": 0,
+   "voices": 1,
+   "gap": 0.04,
+   "duck": 6,
+   "hit_at": [0.458, 0.458, 0.464],
+   "use": "拿到新車：鐵捲門拉起"
+  }
+ }
+}

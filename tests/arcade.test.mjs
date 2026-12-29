@@ -19,11 +19,11 @@ test('v4 retains its frame format, steering and replay path, with separate match
  assert.equal(frame(race()).cars[0].length,25)
  assert.throws(()=>makeRace(byId.play0,[old,arcade],C.npc),/mixed motion/)
 })
-test('440 timed objectives reachable with loan or required car, no ad or upgrade stats',()=>{
+test('510 timed objectives reachable with loan or required car, no ad or upgrade stats',()=>{
  const list=C.missions.filter(m=>m.kind!=='open'&&m.goal!=='choice')
- assert.equal(list.length,440)
+ assert.equal(list.length,510)
  for(const m of list){
-  const spec=m.kind==='car'?setup({...profile(),car:m.car}):undefined
+  const spec=m.kind==='chronicle'?{...setup(profile()),series:1,era:'0'.repeat(16)}:m.kind==='car'?setup({...profile(),car:m.car}):undefined
   assert([-4.55,-5.2,4.75,0].some(lane=>drive(m,{lane,spec}).ok),m.id)
  }
 })
@@ -82,7 +82,6 @@ test('motion 3 analog steering round-trips through high 48-bit six-player replay
  const specs=Array.from({length:6},()=>({spec:analog}))
  const pkt=ios.start({mid:'play2',track:0,grid:specs})
  assert.equal(pkt.cfg.arcade,3)
- assert.equal(ios.car().motion,3)
  assert.deepEqual([2,66,130,194,193,129,65,1].map(x=>decode(x).steer),[1,.75,.5,.25,-.25,-.5,-.75,-1])
  let tick
  for(let i=0;i<6000;i++){

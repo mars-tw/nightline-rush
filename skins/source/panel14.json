@@ -1,0 +1,58 @@
+{
+  "file": "app/art/lacquer/panel14.png",
+  "author": "Nightline Rush / mars-tw",
+  "license": "CC-BY-SA-4.0",
+  "origin": "OpenAI image generation, original unedited PNG. No reference images.",
+  "layout": "Four flat 4:1 paintings, top to bottom. Each image region belongs to one car. A null id marks the gallery banner only. Center X and Y are fractions of the strip.",
+  "strips": [
+    {
+      "id": "w13",
+      "name": [
+        "極地長毛象",
+        "Ice Mammoth"
+      ],
+      "focus": [
+        0.41,
+        0.47
+      ]
+    },
+    {
+      "id": "w14",
+      "name": [
+        "霜雪雙刀",
+        "Frost Blades"
+      ],
+      "focus": [
+        0.5,
+        0.51
+      ]
+    },
+    {
+      "id": "w15",
+      "name": [
+        "黑曜渡鴉",
+        "Obsidian Raven"
+      ],
+      "focus": [
+        0.36,
+        0.46
+      ]
+    },
+    {
+      "id": "w16",
+      "name": [
+        "地心岩柱",
+        "Basalt Spires"
+      ],
+      "focus": [
+        0.48,
+        0.5
+      ]
+    }
+  ],
+  "prompt": "Production albedo texture atlas for a premium arcade racing game. SQUARE canvas, highest detail, exactly FOUR independent super-wide illustrations in a vertical stack. Each of the FOUR full-bleed horizontal strips occupies exactly 25% of the canvas height and 100% width. NO space, lettering, dividers, lines between rows or margins. It is essential that each of the four designs stays entirely within its quarter. Paint only the flat racing vinyl art itself, NO vehicles, mockups, wheels, lettering, racing numbers, badges, logos, signatures or watermarks. Beautiful original illustrations with the craft of premium GT race liveries and Japanese airbrush, precise layered printmaking, dimensional modeling, metallic highlights and crisp tactile material details. Vary the illustration style, composition, outline and negative space on each strip. A clear large central iconic subject in each band with an immediately legible silhouette, razor-sharp contours, exquisite brushwork and intricate details. CENTER the main subject's eye, head or icon EXACTLY halfway across the canvas and halfway up its own strip, occupying the central quarter of the WIDTH and 78% of the HEIGHT of that strip. Keep important details clear of all strip boundaries. Dramatic motion facing LEFT, art flowing right. Sweep the spectacular secondary details sideways right out to the ends, fading organically into the specified colored paint at both ends. No generic decal shapes. Strictly four even strips top to bottom in this order:\n1. An ivory tusked black woolly mammoth charging in silhouette across a cracked ice shelf, carved ancient Inuit-inspired ink texture with acid lime sky.\n2. Two intersecting long blue ice crystal katana blades with elaborate snowy hilts, explosive white frozen powder and fractured frost splinters across a cobalt blue ground.\n3. A raven's glossy black head in profile with an intense narrow amber eye, disintegrating wing edges into razor-like obsidian flakes, very bold Japanese ink over snow white pearl paint.\n4. Giant dark prism spires of volcanic obsidian basalt bursting through a geometric field of fractured cyan glass, black faceted reflections and deep azure speed lines on turquoise blue.",
+  "size": [
+    1254,
+    1254
+  ]
+}

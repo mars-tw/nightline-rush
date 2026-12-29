@@ -6,3 +6,5 @@
 *.mp3 binary
 *.blend binary
 *.cmd text eol=crlf
+# Keep the generated street mesh index byte-identical to the exported resource.
+app/data/quarters29.json -text whitespace=cr-at-eol

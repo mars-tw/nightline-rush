@@ -1,0 +1,58 @@
+{
+  "file": "app/art/lacquer/panel9.png",
+  "author": "Nightline Rush / mars-tw",
+  "license": "CC-BY-SA-4.0",
+  "origin": "OpenAI image generation, original unedited PNG. No reference images.",
+  "layout": "Four flat 4:1 paintings, top to bottom. Each image region belongs to one car. A null id marks the gallery banner only. Center X and Y are fractions of the strip.",
+  "strips": [
+    {
+      "id": "c17",
+      "name": [
+        "雷帝戰鼓",
+        "Thunder Drum"
+      ],
+      "focus": [
+        0.48,
+        0.49
+      ]
+    },
+    {
+      "id": "c18",
+      "name": [
+        "冬至日晷",
+        "Gilded Dial"
+      ],
+      "focus": [
+        0.5,
+        0.51
+      ]
+    },
+    {
+      "id": "c19",
+      "name": [
+        "熔核火蠑",
+        "Fire Salamander"
+      ],
+      "focus": [
+        0.34,
+        0.47
+      ]
+    },
+    {
+      "id": "c20",
+      "name": [
+        "遠洋風帆",
+        "Red Spinnaker"
+      ],
+      "focus": [
+        0.44,
+        0.55
+      ]
+    }
+  ],
+  "prompt": "Production albedo texture atlas for a premium arcade racing game. SQUARE canvas, highest detail, exactly FOUR independent super-wide illustrations in a vertical stack. Each of the FOUR full-bleed horizontal strips occupies exactly 25% of the canvas height and 100% width. NO space, lettering, dividers, lines between rows or margins. It is essential that each of the four designs stays entirely within its quarter. Paint only the flat racing vinyl art itself, NO vehicles, mockups, wheels, lettering, racing numbers, badges, logos, signatures or watermarks. Beautiful original illustrations with the craft of premium GT race liveries and Japanese airbrush, precise layered printmaking, dimensional modeling, metallic highlights and crisp tactile material details. Vary the illustration style, composition, outline and negative space on each strip. A clear large central iconic subject in each band with an immediately legible silhouette, razor-sharp contours, exquisite brushwork and intricate details. CENTER the main subject's eye, head or icon EXACTLY halfway across the canvas and halfway up its own strip, occupying the central quarter of the WIDTH and 78% of the HEIGHT of that strip. Keep important details clear of all strip boundaries. Dramatic motion facing LEFT, art flowing right. Sweep the spectacular secondary details sideways right out to the ends, fading organically into the specified colored paint at both ends. No generic decal shapes. Strictly four even strips top to bottom in this order:\n1. An airborne thunder deity's black lacquer taiko drum with a golden three-comma crest, frayed red ropes hurtling into purple storm clouds and forked lightning on warm orange-yellow.\n2. Decadent Art Deco rising half-sun with a gold sundial casting deep aubergine shadows, radial brass fans layered with geometric lavender arches on rich violet.\n3. Salamander with a jet black body and glowing yellow speckles lunging with a curled tail through orange volcanic cinders and molten cracks on vivid acid chartreuse.\n4. A fast ocean racing sloop heeling hard, sweeping triangular scarlet spinnaker sails silhouetted against a navy wind rose, drawing long navy pen strokes and silver sea spray on pearl white.",
+  "size": [
+    1254,
+    1254
+  ]
+}

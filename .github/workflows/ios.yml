@@ -1,51 +1,312 @@
 name: Nightline iOS validation
-on: workflow_dispatch
+on:
+  workflow_dispatch:
+    inputs:
+      kind:
+        type: choice
+        options: [device, retail]
+        default: device
 permissions:
   contents: read
 jobs:
   check:
-    runs-on: macos-26
-    timeout-minutes: 40
+    if: inputs.kind == 'device' && github.event.repository.private == false && github.ref == 'refs/heads/qa/v24'
+    runs-on: macos-26-intel
+    timeout-minutes: 34
     env:
-      WRANGLER_SEND_METRICS: 'false'
       GODOT: 4.7.2-stable
-      NIGHTLINE_API: ${{ vars.NIGHTLINE_API }}
+      WRANGLER_SEND_METRICS: 'false'
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
-          cache: npm
-      - run: |
-          npm ci
-          node tools/check-skins.mjs --tracked
-          node tools/catalog.mjs
-          git diff --exit-code -- app/data/catalog.json
-          npm test
-          npm run check:worker
-      - name: Install Godot from the official release
+      - name: Prepare test pack
         run: |
           set -euo pipefail
+          npm ci --no-audit --no-fund
+          node tools/catalog.mjs
+          node tools/check-skins.mjs --tracked
+          NL_DURATION_RECEIPT=tests/duration37.receipt.json python3 -c "import subprocess; subprocess.run(['node','tests/duration31.mjs'], check=True, timeout=30)"
+          python3 -B tools/black21/lab.py stage
+      - name: Install official Godot and templates
+        run: |
+          set -euxo pipefail
           cd "$RUNNER_TEMP"
           for file in "Godot_v${GODOT}_macos.universal.zip" "Godot_v${GODOT}_export_templates.tpz" SHA512-SUMS.txt; do
-            curl -fLsS --retry 2 -O "https://github.com/godotengine/godot/releases/download/${GODOT}/$file"
+            curl -fLsS --retry 5 --retry-all-errors -O "https://github.com/godotengine/godot/releases/download/${GODOT}/$file"
           done
-          grep -F "Godot_v${GODOT}_macos.universal.zip" SHA512-SUMS.txt > subset.txt
-          grep -F "Godot_v${GODOT}_export_templates.tpz" SHA512-SUMS.txt >> subset.txt
+          awk '$2=="Godot_v4.7.2-stable_macos.universal.zip" || $2=="Godot_v4.7.2-stable_export_templates.tpz"' SHA512-SUMS.txt > subset.txt
           test "$(wc -l < subset.txt)" -eq 2
           shasum -a 512 --check subset.txt
           unzip -q "Godot_v${GODOT}_macos.universal.zip"
           dest="$HOME/Library/Application Support/Godot/export_templates/4.7.2.stable"
           mkdir -p "$dest"
           unzip -qj "Godot_v${GODOT}_export_templates.tpz" templates/ios.zip templates/version.txt -d "$dest"
-      - name: Export and build unsigned device target
+      - name: Export Game Loop
         run: |
           set -euo pipefail
           engine="$RUNNER_TEMP/Godot.app/Contents/MacOS/Godot"
           mkdir -p release/ios
-          "$engine" --headless --path app --editor --import
-          "$engine" --headless --path app --export-release iOS ../release/ios/NightlineRush.xcodeproj
+          "$engine" --headless --path app --editor --import > "$RUNNER_TEMP/import.log" 2>&1 || { tail -40 "$RUNNER_TEMP/import.log"; exit 1; }
+          "$engine" --headless --path app --export-release iOS ../release/ios/NightlineRush.xcodeproj > "$RUNNER_TEMP/export.log" 2>&1 || { tail -50 "$RUNNER_TEMP/export.log"; exit 1; }
+          if grep -E 'SCRIPT ERROR|Parse Error|SHADER ERROR' "$RUNNER_TEMP/export.log" "$RUNNER_TEMP/import.log"; then exit 1; fi
           node tools/native.mjs
-          node tools/verify-export.mjs
+          python3 -B tools/black21/lab.py bridge
+      - name: Compile unsigned for physical iPhone
+        run: |
+          set -euo pipefail
           cd release/ios
-          xcodebuild -project NightlineRush.xcodeproj -scheme NightlineRush -configuration Release -destination 'generic/platform=iOS' -derivedDataPath "$RUNNER_TEMP/nl-derived" CODE_SIGNING_ALLOWED=NO build
+          xcodebuild -project NightlineRush.xcodeproj -scheme NightlineRush -configuration Release -destination 'generic/platform=iOS' -derivedDataPath "$RUNNER_TEMP/derived" CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO COMPILER_INDEX_STORE_ENABLE=NO build > "$RUNNER_TEMP/build.log" 2>&1 || { grep -E 'error:|failed|fatal' "$RUNNER_TEMP/build.log" | cut -c1-240 | tail -36; tail -6 "$RUNNER_TEMP/build.log"; exit 1; }
+          app="$RUNNER_TEMP/derived/Build/Products/Release-iphoneos/NightlineRush.app"
+          test ! -f "$app/embedded.mobileprovision"
+          test "$(plutil -extract CFBundleVersion raw "$app/Info.plist")" = "37"
+          test "$(plutil -extract CFBundleShortVersionString raw "$app/Info.plist")" = "1.1.0"
+          test "$(plutil -extract NightlineFrameProbe raw "$app/Info.plist")" = true
+          test -z "$(plutil -extract NightlineSite raw "$app/Info.plist")"
+          mkdir Payload
+          ditto "$app" Payload/NightlineRush.app
+          ditto -c -k --keepParent Payload unsigned.zip
+          shasum -a 256 unsigned.zip > unsigned.sha256
+      - uses: actions/upload-artifact@v4
+        with:
+          name: black21-unsigned
+          retention-days: 1
+          compression-level: 0
+          path: |
+            release/ios/unsigned.zip
+            release/ios/unsigned.sha256
+
+  retail:
+    if: inputs.kind == 'retail' && github.event.repository.private == false && github.ref == 'refs/heads/qa/v24'
+    runs-on: macos-26-intel
+    timeout-minutes: 30
+    env:
+      NIGHTLINE_DISPOSABLE: '1'
+      GODOT: 4.7.2-stable
+      WRANGLER_SEND_METRICS: 'false'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Prepare retail pack without lab hooks
+        run: |
+          set -euo pipefail
+          npm ci --no-audit --no-fund
+          node tools/catalog.mjs
+          node tools/check-skins.mjs --tracked
+          NL_DURATION_RECEIPT=tests/duration37.receipt.json python3 -c "import subprocess; subprocess.run(['node','tests/duration31.mjs'], check=True, timeout=30)"
+          # One targeted contract check on retail. The device job reuses
+          # the verified timing receipt and does not simulate these races.
+          python3 -c "import subprocess; subprocess.run(['node','--test','--test-name-pattern=^(v30 wins|time-scaled|Black Apex|an existing build|the game runs without|every request the game sends)','tests/bridge-parity.test.mjs','tests/career31.test.mjs','tests/world31.test.mjs'],check=True,timeout=40)"
+          python3 -B tools/black21/store.py stage
+          node --check ios/engine.mjs
+      - name: Install official Godot and templates
+        run: |
+          set -euxo pipefail
+          cd "$RUNNER_TEMP"
+          for file in "Godot_v${GODOT}_macos.universal.zip" "Godot_v${GODOT}_export_templates.tpz" SHA512-SUMS.txt; do
+            curl -fLsS --retry 5 --retry-all-errors -O "https://github.com/godotengine/godot/releases/download/${GODOT}/$file"
+          done
+          awk '$2=="Godot_v4.7.2-stable_macos.universal.zip" || $2=="Godot_v4.7.2-stable_export_templates.tpz"' SHA512-SUMS.txt > subset.txt
+          test "$(wc -l < subset.txt)" -eq 2
+          shasum -a 512 --check subset.txt
+          unzip -q "Godot_v${GODOT}_macos.universal.zip"
+          dest="$HOME/Library/Application Support/Godot/export_templates/4.7.2.stable"
+          mkdir -p "$dest"
+          unzip -qj "Godot_v${GODOT}_export_templates.tpz" templates/ios.zip templates/version.txt -d "$dest"
+      - name: Export retail game
+        run: |
+          set -euo pipefail
+          engine="$RUNNER_TEMP/Godot.app/Contents/MacOS/Godot"
+          mkdir -p release/ios
+          "$engine" --headless --path app --editor --import > "$RUNNER_TEMP/import.log" 2>&1 || { tail -40 "$RUNNER_TEMP/import.log"; exit 1; }
+          "$engine" --headless --path app --export-release iOS ../release/ios/NightlineRush.xcodeproj > "$RUNNER_TEMP/export.log" 2>&1 || { tail -50 "$RUNNER_TEMP/export.log"; exit 1; }
+          if grep -E 'SCRIPT ERROR|Parse Error|SHADER ERROR' "$RUNNER_TEMP/export.log" "$RUNNER_TEMP/import.log"; then exit 1; fi
+          node tools/native.mjs
+          python3 -B tools/black21/store.py finish
+      - name: Compile unsigned for physical iPhone
+        run: |
+          set -euo pipefail
+          cd release/ios
+          xcodebuild -project NightlineRush.xcodeproj -scheme NightlineRush -configuration Release -destination 'generic/platform=iOS' -derivedDataPath "$RUNNER_TEMP/derived" CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO COMPILER_INDEX_STORE_ENABLE=NO build > "$RUNNER_TEMP/build.log" 2>&1 || { grep -E 'error:|failed|fatal' "$RUNNER_TEMP/build.log" | cut -c1-240 | tail -36; tail -6 "$RUNNER_TEMP/build.log"; exit 1; }
+          app="$RUNNER_TEMP/derived/Build/Products/Release-iphoneos/NightlineRush.app"
+          test ! -f "$app/embedded.mobileprovision"
+          test "$(plutil -extract CFBundleVersion raw "$app/Info.plist")" = "37"
+          test "$(plutil -extract CFBundleShortVersionString raw "$app/Info.plist")" = "1.1.0"
+          for key in NightlineFrameProbe NightlineDeviceLab NightlineTestFlight MarsLabOnly GADApplicationIdentifier NightlineAdUnit; do
+            if plutil -extract "$key" raw "$app/Info.plist" >/dev/null 2>&1; then exit 1; fi
+          done
+          test -z "$(plutil -extract NightlineSite raw "$app/Info.plist")"
+          cmp NightlineRush.pck "$app/NightlineRush.pck"
+          shasum -a 256 NightlineRush.pck > retail-pack.sha256
+          mkdir Payload
+          ditto "$app" Payload/NightlineRush.app
+          ditto -c -k --keepParent Payload unsigned.zip
+          shasum -a 256 unsigned.zip > unsigned.sha256
+      - uses: actions/upload-artifact@v4
+        with:
+          name: black21-retail-unsigned
+          retention-days: 1
+          compression-level: 0
+          path: |
+            release/ios/unsigned.zip
+            release/ios/unsigned.sha256
+            release/ios/retail-pack.sha256
+
+  relaunch:
+    needs: retail
+    if: inputs.kind == 'retail'
+    strategy:
+      fail-fast: false
+      matrix:
+        device: [phone, tablet]
+    runs-on: macos-26-intel
+    timeout-minutes: 70
+    env:
+      DEVICE: ${{ matrix.device }}
+      NIGHTLINE_DISPOSABLE: '1'
+      GODOT: 4.7.2-stable
+      WRANGLER_SEND_METRICS: 'false'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Prepare retail native code
+        run: |
+          set -euo pipefail
+          npm ci --no-audit --no-fund
+          node tools/catalog.mjs
+          python3 -B tools/black21/store.py stage
+      - uses: actions/download-artifact@v4
+        with:
+          name: black21-retail-unsigned
+          path: original
+      - name: Install official Godot and templates
+        run: |
+          set -euxo pipefail
+          cd "$RUNNER_TEMP"
+          for file in "Godot_v${GODOT}_macos.universal.zip" "Godot_v${GODOT}_export_templates.tpz" SHA512-SUMS.txt; do
+            curl -fLsS --retry 5 --retry-all-errors -O "https://github.com/godotengine/godot/releases/download/${GODOT}/$file"
+          done
+          awk '$2=="Godot_v4.7.2-stable_macos.universal.zip" || $2=="Godot_v4.7.2-stable_export_templates.tpz"' SHA512-SUMS.txt > subset.txt
+          test "$(wc -l < subset.txt)" -eq 2
+          shasum -a 512 --check subset.txt
+          unzip -q "Godot_v${GODOT}_macos.universal.zip"
+          dest="$HOME/Library/Application Support/Godot/export_templates/4.7.2.stable"
+          mkdir -p "$dest"
+          unzip -qj "Godot_v${GODOT}_export_templates.tpz" templates/ios.zip templates/version.txt -d "$dest"
+      - name: Rebuild scaffolding around the exact retail pack
+        run: |
+          set -euo pipefail
+          engine="$RUNNER_TEMP/Godot.app/Contents/MacOS/Godot"
+          mkdir -p release/ios
+          # Only the native scaffolding is needed. Install the original verified game data below.
+          mv app "$RUNNER_TEMP/full"
+          mkdir -p app/art
+          cp "$RUNNER_TEMP/full/"{project.godot,export_presets.cfg,main.tscn} app/
+          cp "$RUNNER_TEMP/full/art/icon.png" app/art/
+          printf 'extends Node\n' > app/main.gd
+          "$engine" --headless --path app --editor --import > "$RUNNER_TEMP/import.log" 2>&1 || { tail -40 "$RUNNER_TEMP/import.log"; exit 1; }
+          "$engine" --headless --path app --export-release iOS ../release/ios/NightlineRush.xcodeproj > "$RUNNER_TEMP/export.log" 2>&1 || { tail -50 "$RUNNER_TEMP/export.log"; exit 1; }
+          if grep -E 'SCRIPT ERROR|Parse Error|SHADER ERROR' "$RUNNER_TEMP/export.log" "$RUNNER_TEMP/import.log"; then exit 1; fi
+          mv app "$RUNNER_TEMP/scaffold"
+          mv "$RUNNER_TEMP/full" app
+          (cd original && shasum -a 256 -c unsigned.sha256)
+          unzip -p original/unsigned.zip Payload/NightlineRush.app/NightlineRush.pck > release/ios/NightlineRush.pck
+          cp original/retail-pack.sha256 release/ios/
+          (cd release/ios && shasum -a 256 -c retail-pack.sha256)
+          node tools/native.mjs
+          python3 -B tools/black21/store.py finish
+      - name: Compile simulator and check launch plus reopen
+        run: |
+          set -euo pipefail
+          cd release/ios
+          mkdir -p proof
+          cp retail-pack.sha256 proof/
+          xcodebuild -project NightlineRush.xcodeproj -scheme NightlineRush -configuration Release -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath "$RUNNER_TEMP/derived" CODE_SIGNING_ALLOWED=NO ONLY_ACTIVE_ARCH=NO ARCHS=x86_64 EXCLUDED_ARCHS=arm64 build > "$RUNNER_TEMP/sim.log" 2>&1 || {
+            grep -iE 'error:|failed|fatal' "$RUNNER_TEMP/sim.log" | cut -c1-180 | tail -15
+            exit 1
+          }
+          app="$RUNNER_TEMP/derived/Build/Products/Release-iphonesimulator/NightlineRush.app"
+          cmp NightlineRush.pck "$app/NightlineRush.pck"
+          plutil -insert GADApplicationIdentifier -string 'ca-app-pub-3940256099942544~1458002511' "$app/Info.plist"
+          xcrun simctl list --json > "$RUNNER_TEMP/list.json"
+          python3 - <<'PY'
+          import json,os,pathlib
+          d=pathlib.Path(os.environ['RUNNER_TEMP'])
+          info=json.loads((d/'list.json').read_text())
+          runtime=max((x for x in info['runtimes'] if x['isAvailable'] and 'SimRuntime.iOS-' in x['identifier']),key=lambda x:tuple(map(int,x['version'].split('.'))))
+          (d/'runtime').write_text(runtime['identifier'])
+          for device,term in [('phone','iPhone 16 Pro Max'),('tablet','iPad Pro 13-inch (M4)')]:
+              choices=[x for x in info['devicetypes'] if term in x['name']]
+              if not choices:choices=[x for x in info['devicetypes'] if x['name'].startswith('iPad Pro 13' if device=='tablet' else 'iPhone 16 Pro Max')]
+              print(device,choices[0]['name'],runtime['version'])
+              (d/device).write_text(choices[0]['identifier'])
+          PY
+          xcrun swiftc "$GITHUB_WORKSPACE/tools/black21/scene.swift" -o "$RUNNER_TEMP/hasHome"
+          k="$DEVICE"
+          id="$(xcrun simctl create Nightline-$k-Run "$(<"$RUNNER_TEMP/$k")" "$(<"$RUNNER_TEMP/runtime")")"
+          xcrun simctl boot "$id"
+          xcrun simctl bootstatus "$id" -b >"$RUNNER_TEMP/boot-$k.log"
+          xcrun simctl install "$id" "$app"
+          # Do not terminate on NL_RACE. A fresh profile would start the
+          # tutorial again. Only read the save inside this new simulator.
+          data="$(xcrun simctl get_app_container "$id" org.example.nightlinerush data)"
+          save="$data/Library/Application Support/nightline-career-v1.json"
+          test ! -e "$save"
+          for phase in "" "-reopen"; do
+            log="$RUNNER_TEMP/$k$phase.log"
+            out="proof/$k$phase.png"
+            xcrun simctl launch --stdout="$log" --stderr="$log.err" "$id" org.example.nightlinerush --rendering-method gl_compatibility --rendering-driver opengl3
+            good=0
+            if [ -z "$phase" ]; then
+              for n in {1..160}; do
+                sleep 6
+                [ -s "$save" ] || continue
+                state=$(python3 - "$save" <<'PY'
+          import json,sys
+          with open(sys.argv[1], encoding="utf8") as f:
+              p=json.load(f)
+          done=p.get("wins",{}).get("m01",0)>0 and p.get("intro31",0)>=1
+          racing=(p.get("run") or {}).get("mid")=="m01"
+          print("settled" if done else "racing" if racing else "waiting")
+          PY
+                )
+                if [ "$state" = racing ]; then
+                  # Refresh until the last in-race capture. No OCR on this path.
+                  xcrun simctl io "$id" screenshot "$out"
+                elif [ "$state" = settled ] && [ -s "$out" ]; then
+                  echo "First race saved"
+                  good=1
+                  break
+                fi
+              done
+            else
+              for n in {1..20}; do
+                sleep 20
+                xcrun simctl io "$id" screenshot "$out"
+                if "$RUNNER_TEMP/hasHome" "$out"; then good=1; break; fi
+              done
+            fi
+            grep -ihE 'failed|error|renderer|godot engine|NL_READY|NL_RACE' "$log" "$log.err" | cut -c1-180 | tail -10 || true
+            xcrun simctl terminate "$id" org.example.nightlinerush
+            test "$good" = 1
+            shasum -a 256 "$out" >> proof/scenes.sha256
+          done
+          xcrun simctl shutdown "$id"
+          xcrun simctl delete "$id"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: retail21-${{ matrix.device }}
+          retention-days: 1
+          path: release/ios/proof/

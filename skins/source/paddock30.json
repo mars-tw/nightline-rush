@@ -1,0 +1,71 @@
+{
+ "license": "CC-BY-SA-4.0",
+ "artist": "Nightline Rush / OpenAI image_gen",
+ "requested_model": "gpt-image-2",
+ "reported_slug": null,
+ "template": "Make ONE precision 3 by 2 sprite texture atlas for a luxury Japanese arcade street-racing game. Landscape 1536x1024, completely filled by exactly six equal SQUARE illustrations, in three columns and two rows, no gutters, no borders, no labels, zero typography. ALL SIX separate connected-theme pieces are richly inked professional anime key visuals for collectible motorsport decals, premium printed silkscreen finish, beautiful eyes, emphatic silhouettes and expressive cel shading with vivid graphic backlight. Clean two-tone shadows, crisp micro-detail in textile and chrome. Each square full bleed, complete within its own cell with its own graphic illustrative background. Same wholly original adult driver (~29) with consistent features and jacket across the sheet. SUBJECT. \nTop left: half-body portrait from the waist up, determined, turning towards camera, arms crossed. Top middle: half-body holding their racing helmet under one arm, laughing with eyes crinkled in delight. Top right: same racer face and chest, chagrined, furrowed brow, looking aside, gloved hand at neck. \nBottom left: spectacular detailed painted animal mascot emblem lunging towards us with energetic trails, without human. Bottom middle: closeup evocative custom full-face racing helmet side view with the same animal airbrushed on the shell and a mirrored visor, no human. Bottom right: Legendary wrap, THE most beautiful dramatic close-up of the driver, face centered within this cell, hair windswept at race speed, luminous eyes in focus, throwing a knowing glance over the shoulder, with the mascot alongside and ribbons of color streaking out of the frame. \nEnsure each of 6 independent compositions reads as a bold small collectible. Different angle, expression and pose for each. NEVER put text, words, kanji, signatures, numbers, logos, watermarks, or real brands anywhere. No famous character resemblance. No car mockup. No white margins. Hard divisions exactly at 1/3 and 2/3 width and half height.",
+ "sheets": [
+  {
+   "file": "app/art/paddock/driver1.png",
+   "SUBJECT": "A Taiwanese woman with a jagged short vermilion pixie bob, single gold feather hairclip, amber eyes, ivory and vermilion track suit. Mascot a fire kestrel. Cinnabar, saffron, charcoal and ivory with burning feathers."
+  },
+  {
+   "file": "app/art/paddock/driver2.png",
+   "SUBJECT": "A dark-skinned male night driver with a high knot of long tight blue braids, dimple, mint jacket with silver trim and navy collar. Mascot a bioluminescent manta ray. Teal, ultramarine, pearl and luminous spearmint, sweeping waves."
+  },
+  {
+   "file": "app/art/paddock/driver3.png",
+   "SUBJECT": "A fierce woman with a sweeping plum side braid and lime rectangular glasses, orchid jacket with black padded shoulders. Mascot a green orchid mantis. Acid lime, violet, orchid, black; folded leaves."
+  },
+  {
+   "file": "app/art/paddock/driver4.png",
+   "SUBJECT": "A lean male driver with bronze skin, copper buzz cut with shaved part, freckles, yellow scarf, graphite and golden jacket. Mascot a jaguar. Golden yellow, ivory, burnt orange and graphite race checks."
+  },
+  {
+   "file": "app/art/paddock/driver5.png",
+   "SUBJECT": "A freckled woman with a long cream-white high ponytail, pale blue jacket with quilted collar, dark blue undercut at temple. Mascot a snow leopard. Glacial cyan, bright cobalt, aquamarine and ivory, snow crystals."
+  },
+  {
+   "file": "app/art/paddock/driver6.png",
+   "SUBJECT": "A strong broad-shouldered man with wavy ink-black hair, curled short beard, orange mechanical ear protector headset round his neck, red and black pit suit. Mascot a charging red bison. Red ochre, blaze orange, gunmetal and pale sand; sparks and lava."
+  },
+  {
+   "file": "app/art/paddock/driver7.png",
+   "SUBJECT": "A woman with two long mint rope braids, orange goggles pushed up on head, yellow windbreaker racing jacket. Mascot a small hummingbird. Seafoam mint, ultramarine, golden orange, candy color zip trails and flowers."
+  },
+  {
+   "file": "app/art/paddock/driver8.png",
+   "SUBJECT": "A handsome man with sleek swept-back silver hair, olive skin, dark red brows, a burgundy driver jacket with gold collar. Mascot a black raven. Mulberry, blood red, metallic gold, coal; falling gilded plumage."
+  },
+  {
+   "file": "app/art/paddock/driver9.png",
+   "SUBJECT": "A Taiwanese woman with shoulder-length dark blue waves, a single pale pink streak, two coral star hair clips, pink and blue rally suit. Mascot a translucent bell jellyfish. Fuchsia, indigo, cyan and coral pink; glittering tentacles."
+  },
+  {
+   "file": "app/art/paddock/driver10.png",
+   "SUBJECT": "A man with dark umber skin, voluminous sunset-orange curls, round clear aviator glasses and turquoise high collar, white driving suit. Mascot a golden dragonfly. Tangerine, jade, petrol green, ivory, iridescent shards."
+  },
+  {
+   "file": "app/art/paddock/driver11.png",
+   "SUBJECT": "An athletic woman with cropped lilac curls with shaved sides, silver earrings and blue mechanic jacket. Mascot a storm wolf. Electric violet, azure, silver and navy; lightning."
+  },
+  {
+   "file": "app/art/paddock/driver12.png",
+   "SUBJECT": "A middle aged man, weathered tan face, long greying black ponytail, moustache and a jade driver jacket with contrasting orange racing cuffs. Mascot a celestial koi. Deep emerald, scarlet, vermilion and gold; wave crests."
+  }
+ ],
+ "layout": {
+  "columns": 3,
+  "rows": 2,
+  "poses": [
+   "ready",
+   "ahead",
+   "beaten",
+   "mascot",
+   "helmet",
+   "wrap"
+  ],
+  "rimInset": 0.013
+ },
+ "flurries": "Game VFX photographic texture, square 1:1. A professional film-compositing overlay of real powder snow flurries, suspended in air, photographed against an entirely flat pure black (#000000) studio void. Fill the entire tile evenly edge to edge with 650 randomly dispersed illuminated tiny, irregular soft white flecks of powder snow particles. Random orientation, subtle wind to the right, freeze-frame. Tiny near and far flecks, most particles are 3 to 7 pixels, only a few softer out-of-focus 12-pixel clumps. Pure black negative space over 94% of frame. Truly seamless tile, all edges have the same density as the middle. Sparse, granular, cinematic, fine detail. No stars, no sparkles, no snowflake symbols, no ornaments, no bokeh circles, no glowing orbs, no landscape, no weather scenery or clouds, no gradient, no ground, no horizon, absolutely no text. White on pure BLACK, opaque background."
+}

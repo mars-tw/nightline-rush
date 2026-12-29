@@ -4,10 +4,14 @@ uniform sampler2D atlas:source_color,filter_linear_mipmap,repeat_disable;
 uniform sampler2D skyline:source_color,filter_linear_mipmap,repeat_disable;
 uniform vec3 haze:source_color;
 uniform vec3 sky_params;
+uniform float snow_level=0.;
+uniform float salt=0.;
 varying float depth;
 varying vec3 point;
 varying vec3 sun;
+#include "res://underside.gdshaderinc"
 void vertex(){
+ VERTEX=above_road(VERTEX,MODEL_MATRIX,CAMERA_VISIBLE_LAYERS);
  point=(MODEL_MATRIX*vec4(VERTEX,1.)).xyz;
  depth=length(point-CAMERA_POSITION_WORLD);
  sun=vec3(-.48,.75,-.44);
@@ -31,14 +35,19 @@ void fragment(){
   vec2 q=vec2(st.x*.139,st.y*.166+.15*sin(st.x*.32));
   vec3 rock=sample_tile(q,vec2(1.,0.));
   float noise=sample_tile(q*.28+1.75,vec2(1.,0.)).g;
-  float brightness=.19+noise*1.47+facing*.11+.067*pole;
-  surface=rock*vec3(.52,.68,.87)*brightness;
+  float shelf=smoothstep(.10,.67,N.y+.46*noise);
+  float brightness=.32+noise*1.64+facing*.18+.097*pole;
+  vec3 leaf=mix(vec3(.29,.51,.36),vec3(.74,.71,.65),salt);
+  surface=rock*mix(vec3(.61,.70,.86),leaf,shelf*.73)*brightness;
+  surface+=vec3(.073,.048,.026)*shelf*(.46+noise)*max(.0,facing);
   surface+=vec3(.056,.064,.103)*max(N.y,0.)*.37;
   surface*=.48+.52*smoothstep(-.5,3.6,st.y);
  }else if(kind<1.5){
   vec3 snow=sample_tile(st*.095,vec2(0.,1.));
-  float shade=.29+.06*sin(st.x*.6)+.11*facing+.17*pole;
-  surface=snow*vec3(.61,.73,.94)*shade;
+  vec3 outcrop=sample_tile(st*vec2(.127,.195),vec2(1.,0.));
+  float cap=smoothstep(.33,.82,N.y+.47*outcrop.g-.11*sin(st.x*.84+st.y));
+  float shade=.45+.09*sin(st.x*.6)+.17*facing+.20*pole;
+  surface=mix(outcrop*vec3(.40,.57,.77),snow*vec3(.67,.84,1.)*shade,cap);
   surface*=.46+.54*smoothstep(-.3,1.6,st.y);
  }else if(kind<2.5){
   vec3 concrete=sample_tile(vec2(st.x*.206,st.y*.34),vec2(1.));
@@ -46,6 +55,7 @@ void fragment(){
   float edge=smoothstep(.55,.62,st.y);
   surface=concrete*vec3(.26,.34,.48)*(.48+.62*edge+.22*facing+pole*.54)*(.4+.6*seam);
   surface+=vec3(.012,.029,.045)*(1.-smoothstep(0.,.64,st.y));
+  surface+=vec3(.32,.42,.53)*snow_level*edge*max(N.y,0.)*concrete.r;
  }else if(kind<3.5){
   // Corrugated steel, corner posts and gasket seals in local panel coordinates.
   float corr=smoothstep(.13,.24,abs(fract(st.x*4.3)-.5));
@@ -66,15 +76,23 @@ void fragment(){
   surface=textureLod(skyline,vec2(1.-abs(mod(u,2.)-1.),clamp(sky_params.x-ray.y*.8+sin(point.x*1.4)*.01,.18,.89)),2.1).rgb;
   surface*=vec3(.36,.43,.55)*(.9+.17*sin(point.z*4.1+34.*rip));
   surface+=vec3(.003,.013,.026);
- }else if(kind<5.5){
-  vec2 unit=st*vec2(.64,.34);
-  float id=rand2(floor(unit)+UV2.y);
-  vec2 ledge=abs(fract(unit)-.5);
-  float glass=(1.-smoothstep(.38,.45,ledge.x))*(1.-smoothstep(.21,.28,ledge.y));
-  float shine=step(.63,id)*glass;
-  surface=vec3(.007,.014,.026)*(.67+.5*glass+.35*sin(floor(st.x*.14)));
-  surface+=shine*mix(vec3(.37,.48,.68),vec3(.74,.48,.22),step(.77,id))*(id-.6)*1.9;
-  surface*=.65+.28*abs(facing);
+ }else if(kind>6.5){
+  // 隧道：下半面貼淺色小磁磚，上面是有水漬的水泥，頂燈每 8 公尺照亮一段。st.y 是沿著牆面往上的公尺數
+  vec3 concrete=sample_tile(st*vec2(.125,.19),vec2(1.));
+  float stain=sample_tile(st*vec2(.043,.09)+.37,vec2(1.)).g;
+  vec2 cell=st*vec2(2.5,5.);
+  vec2 thin=max(fwidth(cell),vec2(.0001));
+  vec2 joint=smoothstep(vec2(.5)-vec2(.045,.09)-thin,vec2(.5)-vec2(.02,.04),abs(fract(cell)-.5));
+  // 磁磚小到快一個像素時收掉接縫，開車才不會閃
+  float grout=max(joint.x,joint.y)*(1.-smoothstep(.25,.7,max(thin.x,thin.y)));
+  float ceramic=(1.-smoothstep(3.55,3.6,st.y));
+  vec3 tile=vec3(.50,.55,.55)*(.78+.22*rand2(floor(cell)+3.))*(1.-.5*grout);
+  tile*=mix(.42,1.,smoothstep(.12,.62,stain+st.y*.10));   // 車輪帶起來的髒水積在下面
+  vec3 face=mix(concrete*vec3(.62,.70,.80)*(.55+.9*stain),tile,ceramic);
+  float tube=exp(-abs(mod(st.x+4.,8.)-4.)*.42);
+  float up=smoothstep(-.5,6.4,st.y)*(1.-.72*smoothstep(7.4,8.2,st.y));
+  float seam=smoothstep(.006,.02,abs(fract(st.x/8.+.5)-.5));
+  surface=face*(.10+.16*up+(.14+.42*up)*tube)*vec3(.92,1.,1.10)*(.45+.55*seam);
  }else{
   float wet=sample_tile(st*.32,vec2(1.)).g;
   float rim=pow(1.-max(0.,dot(N,V)),3.);

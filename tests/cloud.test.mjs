@@ -38,6 +38,9 @@ test('Worker + D1 local integration: auth, CAS inventory, duplicate protection, 
   assert((await send({op:'previewAd'})).error)
   assert.equal((await send({op:'adIntent'})).error,'ads_unavailable')
   assert.equal((await send({op:'board'})).rows.length,0)
+  // 同一位玩家一分鐘只收一則不當廣告回報
+  assert((await send({op:'report'})).p);assert.equal((await send({op:'report'})).error,'cooldown')
+  assert.equal((await db.prepare('SELECT count(*) AS n FROM reports').first()).n,1)
   const run=await send({op:'start',id:'play2',track:1})
   assert.equal(run.out?.transport,'gamekit')
   assert((await send({op:'finish',key:run.out.key,place:1,inputs:[[0,1]],proofs:[run.out.peer]})).error)
@@ -63,10 +66,10 @@ test('Local isolated SSV: signature, ticket credit exactly once, spend and coold
  const {privateKey,publicKey}=generateKeyPairSync('ec',{namedCurve:'P-256'})
  const pub=publicKey.export({type:'spki',format:'der'}).toString('base64')
  const script=buildSync({entryPoints:['server/worker.mjs'],bundle:true,platform:'neutral',external:['node:crypto'],format:'esm',write:false}).outputFiles[0].text
- const key=crypto.randomUUID(),uid='local-ssv-test'
+ const key=crypto.randomUUID(),uid='local-ssv-test';let asked=0
  const env=new Miniflare(convertV4MiniflareOptions({modules:true,script,compatibilityDate:'2026-09-01',compatibilityFlags:['nodejs_compat'],
    d1Databases:['DB'],durableObjects:{GRID:{className:'RaceGrid',useSQLite:true}},
-   outboundService:async req=>{assert.equal(req.url,'https://www.gstatic.com/admob/reward/verifier-keys.json');return Response.json({keys:[{keyId:42,base64:pub}]})},
+   outboundService:async req=>{asked++;assert.equal(req.url,'https://www.gstatic.com/admob/reward/verifier-keys.json');return Response.json({keys:[{keyId:42,base64:pub}]})},
    bindings:{SIGNING_KEY:key,BUNDLE_ID:'org.example.nightlinerush',FIRST_MONDAY:'2026-12-14T00:00:00.000Z',RANKED_BUDGET:'0',SSV_VERIFIED:'true',AD_UNIT:'local/0001',AD_REWARD:'ticket'}}))
  try{
   const db=await env.getD1Database('DB')
@@ -90,6 +93,9 @@ test('Local isolated SSV: signature, ticket credit exactly once, spend and coold
   assert.equal(spent.p.wallet[3],0)
   assert.equal((await send({op:'adIntent'})).error,'cooldown')
   assert.equal((await db.prepare('SELECT count(*) as n FROM ad_receipts').first()).n,1)
+  // 亂填金鑰編號不能讓服務一直往外要金鑰
+  const before=asked;for(let i=0;i<5;i++)assert.equal((await env.dispatchFetch(url.replace('key_id=42','key_id='+(100+i)))).status,400)
+  assert.equal(asked,before)
  }finally{await env.dispose()}
 })
 
@@ -133,6 +139,60 @@ test('Game Center transport with budget zero: six signed peers replay a race, no
    assert((await p.send(a)).error)
   }
   assert.deepEqual(places.sort(),[1,2,3,4,5,6])
+  const rev={motion:3,tour:1,series:1}
+  const demo=peers[0],stock=profile()
+  stock.cars.push('ace01');stock.car='ace01'
+  await db.prepare('UPDATE profiles SET content=? WHERE id=?').bind(JSON.stringify(stock),demo.uid).run()
+  const classic=await demo.send({op:'profile',tour:1})
+  assert.equal(classic.p.car,'c01');assert(!classic.p.cars.includes('ace01'))
+  assert(!classic.allowed.includes('heat0'));assert(!classic.series)
+  assert.equal((await demo.send({op:'start',id:'play0',track:12,motion:3,tour:1})).error,'locked')
+  assert.equal((await demo.send({...rev,op:'profile'})).p.car,'ace01')
+  for(let i=0;i<peers.length;i++){
+   const p=peers[i],kit=[i+1,i%4,2,1,1]
+   const view=await p.send({...rev,op:'bodykit',id:i===0?'ace01':'c06',kit})
+   assert.deepEqual(view.p.bodykits[view.p.car],kit)
+   const run=(await p.send({...rev,op:'start',id:'play2',track:14})).out
+   assert.equal(run.transport,'gamekit')
+   assert.deepEqual(run.spec.kit,kit)
+   p.run=run
+  }
+  const grid=sim.start({mid:'play2',track:14,grid:peers.map(p=>p.run)})
+  assert.equal(grid.cfg.series,1)
+  assert.equal(new Set(grid.grid.map(x=>x.kit.join('/'))).size,6)
+  let done
+  for(let i=0;i<6000&&!done?.end;i++)done=sim.advance([0,2,i<10?4:1,8,16,32])
+  assert(done.end&&done.state.cars.every(k=>k[13]>0))
+  const signed=peers.map(p=>p.run.peer),results=[]
+  for(const p of peers){
+   await db.prepare("UPDATE profiles SET content=json_set(content,'$.run.ts',?) WHERE id=?").bind(Date.now()-done.state.tick*50,p.uid).run()
+   const answer=await p.send({...rev,op:'finish',key:p.run.key,inputs:done.inputs,proofs:signed})
+   assert.equal(answer.error,undefined)
+   assert.equal(answer.p.rating,1000)
+   results.push(answer.out.place)
+  }
+  assert.deepEqual(results.sort(),[1,2,3,4,5,6])
+  const chapter={...rev,chronicle:1}
+  const owner=profile()
+  owner.cars.push('legend15');owner.car='legend15'
+  owner.wins.d011=1
+  await db.prepare('UPDATE profiles SET content=? WHERE id=?').bind(JSON.stringify(owner),demo.uid).run()
+  const oldView=await demo.send({...rev,op:'profile'})
+  assert(!oldView.p.cars.includes('legend15')&&!oldView.chronicle)
+  assert(!oldView.allowed.includes('d012'))
+  assert.equal((await demo.send({...rev,op:'drive',id:'legend15'})).error,'locked')
+  assert.equal((await demo.send({...rev,op:'start',id:'d012'})).error,'locked')
+  const modernView=await demo.send({...chapter,op:'profile'})
+  assert(modernView.chronicle&&modernView.allowed.includes('d012'))
+  assert.equal(modernView.p.car,'legend15')
+  const storyStart=(await demo.send({...chapter,op:'start',id:'d012'})).out
+  assert.equal(storyStart.spec.era[1],'1')
+  assert.equal(storyStart.transport,'solo')
+  assert.equal((await demo.send({...chapter,op:'start',id:'d014'})).error,'locked')
+  const newGrid=await Promise.all(peers.map(p=>p.send({...chapter,op:'start',id:'play2',track:7})))
+  assert(newGrid.every(row=>row.out.spec.era==='0'.repeat(16)))
+  assert.equal(sim.start({mid:'play2',track:7,grid:newGrid.map(r=>r.out)}).grid.length,6)
+  assert.throws(()=>sim.start({mid:'play2',track:7,grid:[newGrid[0].out,peers[1].run]}),/mixed/)
   assert.equal((await db.prepare('SELECT count(*) AS n FROM room_budget').first()).n,0)
  }finally{await env.dispose()}
 })

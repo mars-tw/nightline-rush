@@ -1,0 +1,92 @@
+{
+  "project": "Nightline Rush",
+  "author": "Nightline Rush / mars-tw",
+  "license": "CC-BY-SA-4.0",
+  "generation": {
+    "tool": "OpenAI image_gen",
+    "requestedModel": "gpt-image-2",
+    "returnedModelId": null,
+    "transparentBackground": true,
+    "disclosure": "No model ID exposed. No exclusive claim to raw generated artwork."
+  },
+  "projection": "Retain the original alpha channel and full-size texture. See app/landmarks35.gd for the pixel boundaries, world-space survey and per-track layout. No third-party graphics.",
+  "layers": [
+    {
+      "file": "app/art/terrain/landmark351.png",
+      "columns": 2,
+      "tiles": [
+        "基隆魚市",
+        "榛山紅楓",
+        "白石城拱廊",
+        "港口吊臂",
+        "極光冰川",
+        "雲杉鐵橋"
+      ],
+      "prompt": "Use case: stylized-concept. Production alpha-cutout atlas for a premium cinematic street racing game. One square PNG texture sheet. 2 columns and 3 rows, EXACTLY SIX distinct freestanding wide bridge structures, one centered inside each equal cell, generous transparent gutters between and around. Strict direct front orthographic architectural elevation, facing head-on, equal horizontal scale, no perspective road, no side views. Each structure spans a very LARGE OPEN TRANSPARENT VOID below (width 58 percent of structure, height 50 percent of structure) clear for vehicles driving underneath. Both feet touch the same imaginary baseline. No ground and no base across the bottom of the opening. Full silhouettes, nothing cut off. Absolutely no words, letters, numbers, graphics, signs, logos, people, real landmarks or recognizable brands. All architecture original. Nighttime wet surfaces with cool blue top light and soft amber bounce, highly detailed atmospheric AAA 3D realism, beautiful vibrant rim-lit silhouettes, intricate weathering, glossy accents, bright pin lights with minimal glow. Transparent background between objects and inside every opening. No borders or grid lines. \nTop left: fantastical Taiwanese waterfront fish market gateway, very festive, glazed turquoise rooftops, enormous three-dimensional orange carp curling over it with luminous scales, hanging rows of red lanterns, crates on sides.\nTop right: hillside red lacquered Japanese wooden torii, thick straw rope, white paper streamers, brilliant red maple tree branches growing from both ends.\nMiddle left: an old Mediterranean white limestone viaduct with a beautiful huge Roman arch portal and a sun drenched, terracotta-roofed hill town above the arch, cypress, geraniums on balconies.\nMiddle right: rust-red industrial container port gantry crane over a road, yellow safety beacons, winch truss and cables, maintenance cabin on one side, stacks of shipping containers only at outer feet, wide open center.\nBottom left: spectacular translucent aquamarine ice arch made of towering snow covered arctic glacier slabs with sparkling icicles.\nBottom right: weathered trestle bridge over ravine with a petite vintage maroon forest train seen in side view crossing it, a little steam, cedar sprigs, moss on stone abutments. Keep the entire tunnel-like passage under each of these six bridges transparent."
+    },
+    {
+      "file": "app/art/terrain/landmark352.png",
+      "columns": 3,
+      "tiles": [
+        "金岸浪頭",
+        "松林水車",
+        "霧灣燈塔",
+        "黑峰天文站",
+        "蘇花潮洞",
+        "合歡救援站"
+      ],
+      "prompt": "Use case: stylized-concept. One production PNG transparent texture sheet of SIX spectacular isolated scenic miniatures, for a cinematic street racing game. Landscape canvas 3:2. Arrange as an evenly aligned 3-column by 2-row array of equal squares with AIR between all assets and outer margins. Each miniature occupies 86 percent of its square, photographed from low road level head on, perfectly upright, fully visible and uncropped. Transparent background inside and outside all scenery, no bases, no vignettes, no grid or border. Cool blue top light and amber rim lighting at twilight, detailed premium AAA 3D realism with baked shadows, dramatic silhouettes, clear legible highlights and vibrant color. No text, numbers, signs, real landmarks, trademarks, people or brand marks. All original designs. Ground level FRONT view, NOT isometric.\nTop row, left to right:\n1. Towering transparent turquoise curling ocean breaker, intricate foamy spray curling high toward the right over rugged black volcanic rocks, tropical palms at the left foot of the rocks. A sliver of sunset gold on the churning foam.\n2. Magnificent Alpine timber watermill with a giant wooden paddlewheel on its facade, moss, pumpkin lantern patio lights, dark green conifers and a splash of crystalline river water below the wheel.\n3. Dramatic red and white striped lighthouse glowing on a mossy seaside crag, steps down to fishing cottages below, whitecaps at base, gulls. No light beam.\nBottom row, left to right:\n4. High altitude radio telescope station on a jagged near-black peak. Monumental parabolic radar dish tilted up, orange antenna lights and clustered research buildings, violet rock surfaces.\n5. Towering craggy green limestone sea stack with a natural arch, a burst of white ocean blowhole spray bursting up on its right, wavelets splashing against honey-brown stone at the bottom.\n6. A mountain rescue cableway station with steep yellow snowbound gable roofs, soaring communications mast, gondola cabins, snow drifts and a group of bristly snow laden pines. Tiny lit warm windows. No logo."
+    },
+    {
+      "file": "app/art/terrain/landmark353.png",
+      "columns": 2,
+      "tiles": [
+        "南港貨輪",
+        "風弦紅帆",
+        "午夜蝶橋",
+        "星港煙火",
+        "花蓮飛瀑",
+        "環灣水族館"
+      ],
+      "prompt": "Use case: stylized-concept. One production transparent PNG atlas for a premium cinematic street racing game. EXACTLY SIX spectacular isolated environmental landmarks in a very neat 2 column by 3 row grid on an almost square canvas. Each asset is wide 3:2 aspect, perfectly centered in its own cell, fully visible, cleanly separated with enough transparent gutters and margin. Road-level front elevation views, NO platform, NO border or grid lines. Cool blue top light, warm amber rim lighting on wet surfaces, intricate realistic materials with bright specular highlights, striking silhouettes and vibrant color. Photoreal AAA digital environment art. Transparent background around and between all objects and openings. No lettering, numbers, signs, people, logos, actual landmarks or real brands. All original designs.\nTop left: a majestic huge ocean freighter carrying stacks of multicolored cargo containers, rust-red hull, white superstructure and amber work lights, blue hour, view from slightly ahead of starboard side, tiny waves and foam at the waterline.\nTop right: a magnificent red-sailed wooden three-masted Chinese junk, billowing crimson batten sails rim-lit in the golden hour, barely a splash of waves under the hull. Side profile. \nMiddle left: head-on elevation of a glamorous futuristic raised city skywalk with a huge luminous iridescent electric blue butterfly light sculpture on top of it, wings spread, and a cluster of sleek high rises on both sides. Wide open transparent space underneath this bridge for a road, clear for half its total height and 60 percent of its width. \nMiddle right: A dramatic, lush multicolor fireworks finale of gold, magenta and teal chrysanthemum peonies exploding high over a low cluster of modern coastal office buildings at night. Magnificent cascading trails, brilliant colors, a few wisps of illuminated smoke. No sky at all, isolated on transparency.\nBottom left: enormous lush cliff face towering above the road, a high silvery waterfall cascading down a rugged mossy marble rock face split into three rivulets, cedars and drifting mist.\nBottom right: imposing aquarium showpiece entrance arch over a city street. Giant luminous cobalt whale shark sculpture with spotted skin, diving toward the viewer, mounted on top of a broad curved bridge. Bioluminescent jellyfish decorate both columns, curved magenta neon trim. Direct front elevation. Very wide empty transparent opening for the road across 60 percent of its width and 50 percent of its height. No ground at bottom."
+    },
+    {
+      "file": "app/art/terrain/landmark354.png",
+      "columns": 4,
+      "tiles": [
+        "海鮮攤",
+        "石燈籠紅楓",
+        "椰子樹",
+        "石雕噴泉",
+        "柴棚",
+        "漁網",
+        "堆高機",
+        "碎冰",
+        "玄武岩",
+        "漁船",
+        "蒸籠攤",
+        "蕨叢"
+      ],
+      "prompt": "Use case: stylized-concept. Production transparent PNG atlas of twelve richly detailed freestanding roadside set-pieces, for AAA street racing game. Wide landscape canvas. Exactly FOUR equal columns and THREE equal rows. Each isolated object lives inside its own square, with a fully transparent 8 percent margin ON ALL SIDES. Orthographic eye-level front elevation view for all assets. Cool blue top light, warm amber bounce, vivid glints, dramatic silhouettes, luminous windows, reflective wet surfaces, rich realistic weathered detail, cinematic dusk lighting. No ground, no bases, no shadows outside shapes, no road or sky, no borders, no text, no numbers, no characters, no brands, no people, no logos. \nTOP ROW left to right: an old outdoor night market seafood cart lit by a crimson paper lantern with a striped awning and crates of fish; a small red maple tree and traditional stone garden lantern on mossy rocks; two curving palm trees on a tiny outcrop of lush tropical foliage; cypress trees flanking an aged ochre stone garden fountain with purple flowers.\nMIDDLE ROW left to right: winter stack of cut pine logs under a wooden pitched roof with amber lantern and snowy shrubs; a pile of weathered fishing nets, orange buoys and lobster pots on a wooden dock; heavy industrial yellow wheeled forklift carrying a wooden pallet of crates; a mound of fractured sharp blue ice crystals on snow rocks.\nBOTTOM ROW left to right: three jagged black basalt spires with vivid green clumps of seagrass; a tiny red fishing trawler with a mast and amber cabin lights; futuristic bright magenta neon dumpling stall rooftop with traditional curved tiles and yellow lanterns; large cluster of green ferns with falling hanging vines and a dark tree stump. Clear gaps between all twelve."
+    },
+    {
+      "file": "app/art/terrain/landmark355.png",
+      "columns": 4,
+      "tiles": [
+        "瞭望臺",
+        "氣象站",
+        "雪屋",
+        "貨櫃",
+        "風車",
+        "平交道",
+        "蝶飾",
+        "拖船",
+        "溪石",
+        "章魚攤",
+        "海礁",
+        "帆船"
+      ],
+      "prompt": "Use case: stylized-concept. A TRANSPARENT BACKGROUND image containing 12 separated isolated PNG cutouts. Every gap between objects is fully alpha-transparent. NO white anywhere behind the objects. Do NOT draw lines or a grid. Scenic props for a AAA racing game. Wide landscape transparent canvas. EXACTLY FOUR COLUMNS and THREE ROWS of uniform square cells. Each asset perfectly isolated in its own square, 8 percent transparent margin above, below, and both sides; no overlap. Front elevation from street level. Blue hour, beautiful cool top light, warm amber accents and vivid reflections in wet surfaces, intricate photorealistic detail and distinctive silhouette. No ground, no shadows outside shape, no backdrop, no borders, no road or sky, no text, people, logos, numbers, signs, or brand marks.\nTOP row from left to right: A pine forest ranger's timber watchtower with a steep black tiled roof and illuminated windows up a spiral wooden staircase; a cluster of thin metal weather monitoring antennas with red beacons growing out of dark rocks; a tiny snowbound alpine lodge, snow covered gables and warm window lights; stacked colorful rusty steel cargo containers viewed diagonally from the front.\nMIDDLE row from left to right: A rustic wooden windmill island with four sails and ocean foam on a barnacled rock base; a rustic black and red timber railway crossing hut flanked by yellow wildflowers, windows glowing amber; beautiful glossy abstract iridescent blue and violet butterfly garden sculpture on an elaborate flower bed with pink hydrangeas; an unmanned emergency rescue tugboat with vivid safety orange hull, white cabin, pin lights.\nBOTTOM row from left to right: a stone cairn with grasses and miniature waterfall tumbling down lush green moss; a Japanese outdoor string lantern octopus food stall with a big pink octopus sculpture on its red roof; a group of jagged gray cliff rocks with white foaming surf; one elegant sailboat with twin pale ivory sails, warm deck lights and a dark blue hull. Twelve separate transparent-background cutouts. Empty areas must be completely transparent."
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "license": "CC-BY-SA-4.0",
+  "author": "Nightline Rush / mars-tw",
+  "tool": "OpenAI image_gen",
+  "requestedModel": "gpt-image-2",
+  "returnedModelId": null,
+  "prompt": "Square, seamless tileable PBR texture for water beads on car clearcoat, a precise tangent-space normal map for a game shader, OpenGL +Y. Perfect flat solid periwinkle RGB(128,128,255) between droplets. Top-down orthographic, no scene, no perspective, no text. Several hundred randomly scattered convex spherical-cap water droplets in an organic rain distribution, a mix of tiny beads, medium near-round drops, and a few slightly irregular larger drops, largest about 4 percent of width. 70 percent of area should be flat normal between droplets. Every bead side facing left tinted cyan, right tinted pink, top green-blue, bottom purple, neutral flat blue at the peak. Seamless to all 4 edges. Raw RGB normal map only, no lighting, no cast shadows, no specular, no borders, no gradients on the flat background.",
+  "path": "app/art/terrain/beads36.png",
+  "sha256": "bed99a861086f091f5f4b7ca3377e3999371572ace11fb32de700f14325da457",
+  "application": "Linear XY slope on participant lacquer, course atlas and sky supply refracted highlights. Original texture."
+}

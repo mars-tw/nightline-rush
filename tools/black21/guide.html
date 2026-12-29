@@ -1,0 +1,40 @@
+<!doctype html><html lang="zh-Hant"><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第十秒｜黑峰密令・戰役手冊</title><style>
+@font-face{font-family:track;src:url("../../app/art/Speed.ttf")}*{box-sizing:border-box}body{margin:0;background:#080d15;color:#edf4fd;font:16px/1.65 system-ui,"Microsoft JhengHei",sans-serif}main{width:min(1240px,100%);margin:auto;padding:18px 28px 60px}
+header,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header{padding:4px 0 20px;border-bottom:1px solid #273243}
+small,.muted{color:#a7b8ce}button,select{font:inherit;color:#c3d2e3;border:1px solid #2b3850;background:#151f31;cursor:pointer;padding:10px 16px;min-height:47px;border-radius:5px}
+button:hover,button:focus-visible{border-color:#62e6fb;color:#fff}button[aria-pressed=true]{background:#d0fa66;border-color:#d0fa66;color:#0b151b;font-weight:700}
+b,.yellow{color:#ffd484}a{color:#90ecff}h1,h2,h3,p{margin:0}h1{font-size:clamp(27px,4vw,52px);line-height:1.25}h2{font-size:22px}h3{font-size:18px}p{margin:8px 0 14px}strong{color:#d0fa66}
+.brand{font:23px track,system-ui;letter-spacing:1px;color:#d0fa66}.code{font:18px track,system-ui;color:#84e7fa;letter-spacing:1px}
+nav{margin:18px 0;display:flex;gap:7px;overflow:auto;padding:0 0 6px}nav button{min-width:112px;flex:1;font-size:14px;padding:9px 7px;white-space:nowrap}
+.hero{position:relative;isolation:isolate;overflow:hidden;border-radius:9px;padding:32px;min-height:245px;display:flex;flex-direction:column;justify-content:center;background:#121c2c}.art{position:absolute;z-index:-2;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;filter:saturate(.97)}.hero:after{content:'';z-index:-1;position:absolute;inset:0;background:linear-gradient(90deg,#060b15f5,#060b15a8 39%,transparent 77%),linear-gradient(0deg,#060b15af,transparent)}
+.hero span{font-weight:650}.hero .code{font-size:20px;color:#d0fa66}.hero h1{margin:10px 0}.hero p{max-width:530px;text-shadow:1px 1px 4px #000}
+.box{background:#111b2a;border:1px solid #233047;padding:22px;border-radius:8px;margin:16px 0}.grid{display:grid;grid-template-columns:minmax(0,57fr) minmax(0,43fr);gap:18px}aside .box{background:#0f1825}
+.stages{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:17px}.stages button{text-align:left;padding:12px;font-size:15px}.stages button span{display:block;font-size:13px;opacity:.83;margin:3px 0 0 28px}
+.line{display:grid;grid-template-columns:83px 1fr;align-items:center;gap:15px;margin:11px 0;border-bottom:1px solid #202e42;padding:0 0 12px}.face{aspect-ratio:1;background-size:400% 400%;border-radius:5px}.line p{margin:3px 0}.line small{font-size:13px;line-height:1.4;display:block}.prize{display:grid;grid-template-columns:59px 1fr;gap:15px;margin:12px 0;padding:10px 0;border-bottom:1px solid #293649}.prize span{font-size:23px;color:#f1be68}
+details{padding:12px 0}summary{cursor:pointer;color:#8be9ff}summary:hover{color:white}footer{border-top:1px solid #28394c;padding-top:18px;font-size:14px;color:#b0bfd1}
+@media(max-width:830px){main{padding:15px}.grid{display:block}.hero{min-height:225px;padding:22px}.box{padding:15px}.line{grid-template-columns:68px 1fr}.stages button{padding:8px}.hero:after{background:linear-gradient(90deg,#060b15db,#060b1570)}}@media(max-width:420px){.stages{grid-template-columns:1fr}.hero h1{font-size:25px}}
+</style>
+<main><header><div class="brand">NIGHTLINE RUSH　/　21</div><b>第十秒　黑峰密令　｜　戰役手冊</b><small>本機生涯　·　80 關　·　24 場精英</small></header>
+<nav id="tabs" aria-label="章節"></nav><div id="body"></div>
+<footer>戰役進度與 Game Center 分開。每日委託於台灣時間 00:00 刷新。<br><a href="mission-audit.json">iOS 競賽程式回放紀錄</a>　·　<a href="../../docs/BLACK21.md">建置與玩法說明</a>　·　美術依 CC BY-SA 4.0 授權</footer>
+</main><script>
+const data=/*DATA21*/;
+const $=id=>document.getElementById(id),n=v=>String(v).padStart(2,'0');
+const tips=['通過一道藍門時至少保持 87 km/h。追兵逼近時別被兩台車圍住五秒。','三人同隊，依名次合計 10、7、5、3、2、1 分。分數相同由頭車決勝。','每 30 秒淘汰一輛，最後五秒會顯示倒數。避開紅色路障，撐過五輪。','在時限內送達，普通難度保住 55% 完整度，精英須保住 74%。','選兩台不同的車，中點交棒會暫停計時 1.2 秒。普通前三、精英前二。','依關卡測極速、直線煞車、有效甩尾和碰撞。車庫會顯示修復進度。','情節委託可連續通關。輪替委託每天另有三份，每份 1,700 CR 與 6 份材料。','普通挑戰打進前三、精英拿第一。最後要和軒割單挑。'];
+function show(c,j=0){
+ const a=data.acts[c],car=data.cars[c],i=c*10+j,s=data.stages[i],p=car.livery;
+ const detail=(who,expression,words)=>'<div class="line"><div class="face" role="img" aria-label="'+data.cast[who][0]+'" style="background-image:url(../../app/art/black21/cast'+Math.floor(who/4)+'.png);background-position:'+expression*100/3+'% '+(who%4)*100/3+'%"></div><div><b>'+data.cast[who][0]+'</b><p>'+words[0]+'</p><small>'+words[1]+'</small></div></div>';
+ $('tabs').innerHTML=data.acts.map((v,k)=>'<button onclick="show('+k+')" aria-pressed="'+(c===k)+'">'+n(k+1)+'　'+v.mode[0]+'</button>').join('');
+ $('body').innerHTML='<div class="hero"><div class="art" style="background:url(../../app/art/lacquer/panel'+p.panel+'.png) center '+p.row*100/3+'% / 100% 400%"></div><span class="code">ACT　'+n(c+1)+'　　 /　　 '+a.mode[1].toUpperCase()+'</span><h1>'+a.name[0]+'</h1><span>'+car.name+'　 /　 PI '+car.pi+'</span><p>'+tips[c]+'</p></div>'+
+ '<div class="grid"><section><div class="box"><h2>任務與組件</h2><small>點關卡看目標路線與雙語對話。每關首次達標固定取得一件。</small><div class="stages">'+Array.from({length:10},(_,k)=>'<button aria-pressed="'+(j===k)+'" onclick="show('+c+','+k+')">'+n(k+1)+'　'+data.stages[c*10+k].title[0]+'<span>'+data.pieces[k][0]+'</span></button>').join('')+'</div></div>'+
+ '<div class="box"><div class="row"><h2>'+n(j+1)+'　'+s.title[0]+'</h2><small>'+data.tests.filter(r=>r.index===i&&!r.elite).map(r=>data.routes[r.track]).join(' → ')+'</small></div><p class="code">'+s.title[1]+'</p>'+
+ s.lines.map((words,k)=>(k===3?'<details><summary>展開賽後劇情</summary>':'')+detail(a.actors[k%2],[0,1,2,0,0,3][k],words)).join('')+'</details></div></section>'+
+ '<aside><div class="box"><h2>組車圖鑑　/　'+car.name+'</h2><p>'+car.shell.name[0]+'　·　'+p.name[0]+'</p><small>車長 '+car.shell.length+' cm　/　軸距 '+car.shell.base+' cm　/　車寬 '+car.shell.width+' cm</small><p>打完十關到組裝工坊交車。保留車庫現有配件。取得三星可解鎖該關的車身外觀。</p></div>'+
+ '<div class="box"><h2>精英掉落</h2>'+data.parts.slice(c*3,c*3+3).map(v=>'<div class="prize"><span>'+n(v.level%10+1)+'</span><div><strong>'+v.name[0]+'</strong><br><small>'+data.slots[v.slot]+'　/　'+v.mods.map(m=>["起步","出彎","雨地","轉向","制動","氮氣","甩尾"][m[0]]+' +'+(m[1]/10).toFixed(1)+'%').join('、')+'</small></div></div>').join('')+
+ '<p>各場達標後抽取一次，掉落率 25%。連續三場未得，下一場達標保證取得。重複轉為 12 份材料。</p></div>'+
+ '<div class="box"><h2>第八關　/　取證路線</h2><p>'+a.options[0][0]+'　→　左側金門<br>'+a.options[1][0]+'　→　右側金門</p><details><summary>揭示證物</summary>'+a.proof[0]+'</details></div>'+
+ '<div class="box"><h2>結局檔案</h2><p>八章全通可自由重選。隱藏路線需要八份證據、八台完整限定車及至少 180 顆星。</p>'+data.endings.map(e=>'<details><summary>'+e[0][0]+'</summary>'+e.slice(1).map(text=>'<p>'+text[0]+'</p>').join('')+'</details>').join('')+'</div></aside></div>';
+}
+show(0);
+</script></html>

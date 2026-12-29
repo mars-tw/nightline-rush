@@ -10,16 +10,16 @@ import {runInNewContext} from 'node:vm'
 import {buildSync} from 'esbuild'
 const epoch=Date.UTC(2026,11,20),c=current(epoch)
 const spec={...setup(profile()),motion:3,tour:1}
-test('12 route presets and three new arcs have exact map previews, geometry and reachable markers',()=>{
- assert.equal(C.places.length,12);assert.equal(C.missions.length,447);assert.equal(Object.keys(C.cars).length,68)
+test('18 route presets and three new arcs have exact map previews, geometry and reachable markers',()=>{
+ assert.equal(C.places.length,18);assert.equal(C.missions.length,517);assert.equal(Object.keys(C.cars).length,95)
  const layouts=new Set()
  for(const district of C.tour){
   assert.equal(C.cars[district.car].source,'tour')
-  for(const suffix of ['','_run']){
-   const mesh=readFileSync('app/motors/'+district.car+suffix+'.glb')
+  {
+   const mesh=readFileSync('app/motors/cars/'+district.car+'.glb')
    assert.equal(mesh.readUInt32LE(8),mesh.length)
    const header=JSON.parse(mesh.subarray(20,20+mesh.readUInt32LE(12)).toString())
-   for(const name of ['FrontL','FrontR','RearL','RearR','Coachwork'])assert(header.nodes.some(x=>x.name===name))
+   for(const name of ['FrontL','FrontR','RearL','RearR','Coachwork','RoadBody'])assert(header.nodes.some(x=>x.name===name))
   }
   layouts.add(JSON.stringify(district.bends.slice(0,4)))
   for(const id of district.ids){
@@ -101,7 +101,7 @@ test('both branch orders, saved progress, 36 stars, duplicate replay, no ad and 
  const part=saved.parts[0]
  assert.equal(run({op:'tune',id:part.id,mode:'equip'}).payload.p.equip[part.slot],part.id)
  assert.equal(run({op:'delete'}).data,'')
- assert.equal(run({op:'profile'}).payload.p.car,'c01')
+ assert.equal(run({op:'profile'}).payload.p.car,'c06')
 })
 test('old profiles migrate without loss, failure records remain separate, tour cars are excluded from draws',()=>{
  const p=profile();p.version=1;delete p.tour;p.gold=7421
@@ -134,8 +134,8 @@ test('app runtime with no Node globals supports offline draw, story, items and r
  assert.equal(state.payload.p.draws,100)
  let isolated=boot()
  assert.equal(isolated.deviceAction(state.data,{op:'profile'},'b',epoch).payload.p.wallet[0],0)
- for(const op of ['previewAd','adIntent','demoReward','identity'])assert.equal(isolated.deviceAction(state.data,{op},'b',epoch).error,'online')
- for(const id of ['play1','play2'])assert.equal(isolated.deviceAction(state.data,{op:'start',id},'b',epoch).error,'online')
+ for(const op of ['previewAd','adIntent','demoReward','identity'])assert.equal(isolated.deviceAction(state.data,{op},'b',epoch).error,'invalid')
+ for(const id of ['play1','play2'])assert.equal(isolated.deviceAction(state.data,{op:'start',id},'b',epoch).error,'invalid')
  assert.equal(isolated.deviceAction('{invalid',{op:'profile'},'b',epoch).error,'save')
  assert.equal(isolated.deviceAction(state.data,{op:'start',id:'m01',motion:3},'b',epoch).payload.out.mid,'m01')
  for(let track=0;track<12;track++){

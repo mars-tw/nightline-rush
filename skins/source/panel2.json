@@ -1,0 +1,64 @@
+{
+  "file": "app/art/lacquer/panel2.png",
+  "author": "Nightline Rush / mars-tw",
+  "license": "CC-BY-SA-4.0",
+  "origin": "OpenAI image generation, native PNG master. No composited car render, no reference images.",
+  "size": [
+    1254,
+    1254
+  ],
+  "layout": "Four horizontal strips with equal height. Positions mapped in app/motors/film.gdshaderinc.",
+  "motifs": [
+    "panther",
+    "owl",
+    "lion",
+    "fox"
+  ],
+  "prompt": "A production texture atlas of 4 original illustrated motorsport wrap paint artworks for Nightline Rush. Generate a SQUARE image at the highest available resolution. STRICT LAYOUT: exactly FOUR independent equal-height full-width horizontal panoramic strips stacked flush from top edge to bottom edge. One strip occupies each exact vertical quarter of the canvas. No dividers or borders. Each is a continuous full-bleed panoramic 4:1 racing graphic. This image will be sampled directly as a digital albedo texture. Draw ONLY the artwork. No cars, wheels, vehicle silhouettes, panel outlines or photos of vehicles, no mockups. No lettering, no numbers, no logos, no typography, no signatures, no watermarks, no brand marks. Each band has one distinctive beautifully rendered emblematic focal subject with finely detailed graphic illustration and dramatic asymmetric speed trails, traditional East Asian brush art meets polished modern professional GT endurance team paint design. Expansive elegant negative spaces, rich near-black shading, exquisite contours, restrained screenprint halftones and very thin pinstripes. In each band put the subject's head or emblem EXACTLY ON THE CENTRAL DOOR AREA at 50% horizontal, midway between the top and bottom of that strip, occupying about the central 24% width; keep the subject's critical details away from all edges. Face toward the LEFT, trailing dramatic sweeping graphics toward the right and thinner filaments extending left. Allow the base color to show on both ends. No scenery or photographic lighting, no 3D mockup, no plain generic geometric stickers. Sharp deliberate values, AAA vehicle customization game asset. Each strip independent, do not bleed between strips. The four different horizontal bands from top to bottom are:\n1 / Kinetic predatory panther's head with piercing aqua eyes formed of inky black, ultraviolet and hot magenta brushwork, dissolving into fine cyan pixel dust on a saturated magenta field.\n2 / Majestic snowy owl with blue eyes and wings of many intricately engraved feathers, ice white and dark steel blue Art Deco tapered speed blades on pearl white.\n3 / Roaring heraldic lion head with flowing molten gold mane and intricate black shadow inking, fine regal laurel flourishes on oxblood and deep scarlet.\n4 / A stylized mountain fox, alert sharp ears and billowing multiple white and lavender tails in a cobalt and violet ink storm, turquoise accents and falling lilac petals on royal purple.",
+  "strips": [
+    {
+      "id": "legend08",
+      "name": [
+        "霓虹黑豹",
+        "Neon Panther"
+      ],
+      "focus": [
+        0.47,
+        0.49
+      ]
+    },
+    {
+      "id": "legend09",
+      "name": [
+        "冰羽雪鴞",
+        "Frost Owl"
+      ],
+      "focus": [
+        0.47,
+        0.49
+      ]
+    },
+    {
+      "id": "legend10",
+      "name": [
+        "王冠金獅",
+        "Crowned Lion"
+      ],
+      "focus": [
+        0.47,
+        0.49
+      ]
+    },
+    {
+      "id": "legend11",
+      "name": [
+        "九尾白狐",
+        "Nine Tails"
+      ],
+      "focus": [
+        0.47,
+        0.49
+      ]
+    }
+  ]
+}

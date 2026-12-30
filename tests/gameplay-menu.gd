@@ -65,6 +65,9 @@ func run():
 	check(Words.text("前方匯入主線","Merge") == "前方汇入主线", "road sign")
 	check(Words.text("用配件券（%d 張）","Use parts") % 6 == "用配件券（6 张）", "voucher count")
 
+	# The headless window can start at 64x64, below the second button.
+	root.size = Vector2i(667, 375)
+	ui.size = Vector2(root.size)
 	root.add_child(ui)
 	var kit = Kit.new()
 	kit.g = self
@@ -77,6 +80,12 @@ func run():
 		var rect = button.get_global_rect()
 		check(rect.size.x >= 48 and rect.size.y >= 48, "target size")
 		var corner = rect.position + Vector2(1,rect.size.y - 2)
+		check(root.get_visible_rect().has_point(corner), "outside fixture " + button.text)
+		var hover = InputEventMouseMotion.new()
+		hover.position = corner
+		hover.global_position = corner
+		root.push_input(hover, true)
+		await process_frame
 		var before = taps
 		for down in [true,false]:
 			var event = InputEventMouseButton.new()
@@ -86,7 +95,7 @@ func run():
 			event.global_position = corner
 			root.push_input(event,true)
 			await process_frame
-		check(taps == before + 1, "edge press")
+		check(taps == before + 1, "edge press %s at %s, viewport %s" % [button.text,corner,root.size])
 	ui.queue_free()
 	if not errors.is_empty():
 		printerr(errors)

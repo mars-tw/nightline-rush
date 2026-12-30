@@ -1,0 +1,48 @@
+name: Gameplay check
+on:
+  push:
+    branches:
+      - qa/gameplay-20261230
+permissions:
+  contents: read
+jobs:
+  check:
+    if: github.event.repository.private == false && github.ref == 'refs/heads/qa/gameplay-20261230'
+    runs-on: ubuntu-latest
+    timeout-minutes: 9
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /app/*.gd
+            /app/data/catalog.json
+            /app/item32.gdshader
+            /app/art/Noto.otf
+            /app/art/ui/
+            /app/art/items32/night_market.png
+            /tests/menu-labels.test.mjs
+            /tests/gameplay-menu.gd
+            /tests/gameplay-menu.py
+      - name: Check the menu bindings and five dictionaries
+        run: node --test tests/menu-labels.test.mjs
+      - name: Verify Godot and exercise the public menu
+        shell: bash
+        run: |
+          set -euo pipefail
+          version=4.7.2-stable
+          binary="Godot_v${version}_linux.x86_64"
+          url="https://github.com/godotengine/godot/releases/download/$version"
+          (
+            cd "$RUNNER_TEMP"
+            curl -fsSL --retry 2 -O "$url/$binary.zip"
+            curl -fsSL --retry 2 -O "$url/SHA512-SUMS.txt"
+            awk -v f="$binary.zip" '$2==f {print}' SHA512-SUMS.txt > release.sha512
+            test "$(wc -l < release.sha512)" -eq 1
+            sha512sum --check release.sha512
+            unzip -q "$binary.zip" "$binary"
+            chmod +x "$binary"
+          )
+          python3 -B tests/gameplay-menu.py "$RUNNER_TEMP/$binary"

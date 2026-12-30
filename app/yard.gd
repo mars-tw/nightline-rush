@@ -713,7 +713,7 @@ func show_decal_pool(v,box):
 	var showcase_id="d"+str(78+6*((int(g.ctx.week.id)-1)%10))
 	k.picture(head,decal_tex(showcase_id),64)
 	var wcol=k.stack(head,2)
-	k.key(wcol,t("車手系列・預覽整車塗裝","Preview driver wraps"),print_album,"on",15,44)
+	k.key(wcol,t("車手系列・預覽整車塗裝","Preview driver wraps"),print_album,"on",15)
 	k.say(wcol,t("普通 %d%% · 稀有 %d%% · 史詩 %d%% · 傳說 %d%%","Common %d%% · Rare %d%% · Epic %d%% · Legendary %d%%")%[int(r[0]),int(r[1]),int(r[2]),int(r[3])],13,k.GOLD)
 	k.say(v,t("最多再抽 %d 次出傳說（%d / 60），%d 次內出稀有以上。單抽和十連一起算。","Legendary in ≤%d (%d / 60), Rare+ in ≤%d. Singles and ten-pulls count.")%[pity_left,pity_cur,10-int(p.get("commonRun",0))],14,k.LIME)
 	k.say(v,t("抽到重複自動轉成貼紙碎片（目前 %d 碎片），可換指定痛貼。普通獎含小金幣、材料、小貼紙、車牌框、喇叭聲與氮氣色。","Duplicates convert to Decal Shards (%d owned) to redeem any decal. Common prizes include credits, materials, mini stickers, plate frames, horns & nitro flames.")%shards,13,k.HINT)

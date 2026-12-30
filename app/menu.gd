@@ -69,7 +69,7 @@ func home():
 	if intro>=4:
 		# 保留自選賽道入口。快速開賽沿用本次選的路線，恢復該路線預設天氣。
 		var quick_width=clampf((k.right()-x)*.235,122.,202.)
-		var rows_world=[t("六車競速　·　自由選賽道","Six cars · Pick a route"),t("飆車世界","Race World"),t("山海錦標賽　·　追逐與甩尾","Coast Cup · Pursuit · Drift"),t("18 條賽道　·　單機","18 tracks · Offline")]
+		var rows_world=[t("六車競速　·　自由選賽道","Six-car race · Pick a track"),t("飆車世界","Race World"),t("山海錦標賽　·　追逐與甩尾","Coast Cup · Pursuit · Drift"),t("18 條賽道　·　單機","18 tracks · Offline")]
 		k.poster(Rect2(x,low-card_h,k.right()-x-quick_width-k.GAP,card_h),photo(g.track),rows_world,t("進入","Enter"),world_lobby,rows_world[1])
 		var quick=k.column(Rect2(k.right()-quick_width,low-card_h,quick_width,card_h),k.GAP)
 		k.key(quick,t("直接開跑","Quick race"),quick_race,"main",17,(card_h-k.GAP)*.5)
@@ -126,8 +126,8 @@ func world_lobby():
 	var page=k.column(k.body)
 	var cards=k.grid(page,3)
 	var h=minf(k.body.size.y-k.HIT-k.GAP,480.)
-	k.scene_card(cards,photo(g.track),t("六車競速","Six-car race"),t("你和 5 位電腦車手\n自選賽道、天氣和車款","You and 5 computer drivers\nChoose a track, weather and car"),world_mode.bind("play0"),k.LIME,h)
-	k.scene_card(cards,photo(14),t("同級追逐","Equal cars"),t("六台車性能相同\n靠走線和氮氣搶第一","Six equal cars\nTime your nitro to take the lead"),world_mode.bind("play5"),k.AQUA,h)
+	k.scene_card(cards,photo(g.track),l(FREE["play0"]),t("你和 5 位電腦車手\n自選賽道、天氣和車款","You and 5 computer drivers\nChoose a track, weather and car"),world_mode.bind("play0"),k.LIME,h)
+	k.scene_card(cards,photo(14),l(FREE["play5"]),t("六台車性能相同\n靠走線和氮氣搶第一","Six equal cars\nTime your nitro to take the lead"),world_mode.bind("play5"),k.AQUA,h)
 	k.scene_card(cards,photo(13),t("山海錦標賽","Coast Cup"),cup.teaser(),cup.enter,k.GOLD,h)
 	var links=k.grid(page,4)
 	k.key(links,t("追逐與甩尾","Pursuit & drift"),g.events.enter,"main",15)
@@ -197,7 +197,7 @@ func races():
 	var h=minf(k.body.size.y-k.HIT-k.GAP,480.)
 	k.scene_card(row,photo(clampi(int((g.p.cursor-1)/10),0,8)),t("主線","Story"),t("生涯第 %d 關，共 80 關\n巡迴、車手列傳、挑戰賽、黑峰密令","Career race %d of 80\nTour, stories, rival keys and Black Apex")%mini(80,int(g.p.cursor)),route,k.LIME,h)
 	k.scene_card(row,photo(int(now[0].ch) if now else 9),t("每週","Weekly"),t("%s週\n過了 %d 場，共 %d 場\n賽季 %d 分","%s week\n%d of %d cleared\nSeason points %d")%[l(week.theme),done,now.size(),int(g.p.season.points)],listing.bind("event"),k.GOLD,h)
-	k.scene_card(row,photo(12),t("自由跑","Free run"),t("%d 條賽道隨便挑\n六車練習、同級追逐、道具賽、計時賽、彎道特訓","Pick any of %d tracks\nPractice, equal cars, items, timed runs and drills")%g.C.places.size(),free_run,k.AQUA,h)
+	k.scene_card(row,photo(12),t("自由跑","Free run"),t("%d 條賽道隨便挑\n六車競速、同級追逐、道具賽、計時賽、彎道特訓","Pick any of %d tracks\nSix-car race, equal cars, items, time trial and drills")%g.C.places.size(),free_run,k.AQUA,h)
 	k.key(page,t("衝刺賽　約 45 秒","Sprint · About 45 seconds"),free_run.bind(true),"plain",16)
 func route():
 	g.clear("route")
@@ -294,7 +294,19 @@ func zero():
 	return g.ZERO
 
 # 自由跑：四種玩法、18 條賽道
-const FREE=[["play0",["六車自由練習","Six-car practice"]],["play5",["同級追逐","Equal cars"]],["play3",["道具賽","Items"]],["play4",["計時賽","Time trial"]]]
+# 大廳、選單、載入與結算共用顯示名，賽事資料與舊成績仍用原本的 id。
+const FREE={
+	"play0":["六車競速","Six-car race"],
+	"play5":["同級追逐","Equal cars"],
+	"play3":["道具賽","Items"],
+	"play4":["計時賽","Time trial"]
+}
+func race_title(mission):
+	return l(FREE.get(mission.id,mission.title))
+func change_track():
+	if FREE.has(g.m.id):free_id=g.m.id
+	free_run(g.m.id=="play6")
+
 func free_run(sprint=false):
 	g.training=0;g.drill=null
 	g.clear("free")
@@ -307,7 +319,7 @@ func free_run(sprint=false):
 	var left=k.scroll(null,k.GAP,k.rest(r))
 	if !sprint:
 		var modes=k.grid(left,2)
-		for f in FREE:k.key(modes,l(f[1]),func():free_id=f[0];free_run(),"on" if f[0]==free_id else "plain",16)
+		for id in FREE:k.key(modes,l(FREE[id]),world_mode.bind(id),"on" if id==free_id else "plain",16)
 	var info32=g.C.roads.routes[g.track]
 	k.say(left,duration32(v)+"   ·   "+l(info32.difficulty)+"   ·   "+t("%s 公尺","%s m")%g.comma(v.length),16,k.LIME)
 	if v.id=="play3":k.say(left,t("切線撞亮箱，最多存兩件。按道具就能用。","Hit glowing boxes. Hold two. Tap to use."),15)
@@ -542,7 +554,7 @@ func results(z,keep_upgrade_fx=false):
 		podium_finish(z,keep_upgrade_fx)
 		return
 	scene(g.track if g.m.kind=="open" else int(g.m.ch))
-	k.frame(l(g.m.title),null,-1)
+	k.frame(race_title(g.m),null,-1)
 	var is_defeat=!z.ok&&!(g.training&&g.drill)
 	var r=k.side(.54,324.) if is_defeat else k.side(.50,310.)
 	var left_area=k.rest(r)
@@ -680,7 +692,7 @@ func results(z,keep_upgrade_fx=false):
 		k.key(box,t("再跑一次","Run it again"),g.again)
 	else:
 		k.key(box,t("再跑一次","Race again"),g.again,"main",20,72)
-		if g.m.kind=="open":k.key(box,t("換賽道","Change track") if g.m.id=="play6" else t("換賽道或玩法","Change track or mode"),free_run.bind(g.m.id=="play6"))
+		if g.m.kind=="open":k.key(box,t("換賽道","Change track"),change_track)
 	var low=k.line(box)
 	if got.get("cars",[]).size():k.key(low,t("開這台","Drive it"),func():g.act({"op":"drive","id":got.cars[0]},g.garage))
 	k.key(low,t("升級配件","Upgrade"),g.yard.tuning)
@@ -691,7 +703,7 @@ func podium_finish(z,returning):
 		if n is TextureRect:n.visible=false
 	g.highlight.settle(g,.265)
 	g.shade(Color("040c1b19"),Color("081020ab"))
-	k.frame(l(g.m.title),null,-1)
+	k.frame(race_title(g.m),null,-1)
 	var r=k.side(.47,290.)
 	var view=k.rest(r)
 	var win=int(z.place)==1
@@ -737,7 +749,7 @@ func podium_finish(z,returning):
 	k.key(action,t("再跑一次","Again"),g.again,"plain" if next else "main",16,51)
 	var nav=k.line(box)
 	if got.get("cars",[]):k.key(nav,t("開這台","Drive it"),func():g.act({"op":"drive","id":got.cars[0]},g.garage),"gold",13)
-	elif g.m.kind=="open":k.key(nav,t("換賽道","Track"),free_run.bind(g.m.id=="play6"),"plain",14)
+	elif g.m.kind=="open":k.key(nav,t("換賽道","Change track"),change_track,"plain",14)
 	elif g.m.kind=="event":k.key(nav,t("每週賽事","Weekly"),listing.bind("event"),"plain",14)
 	k.key(nav,t("升級配件","Upgrade"),g.yard.tuning,"plain",14)
 	k.key(nav,t("回首頁","Home"),g.home,"plain",14)

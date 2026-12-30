@@ -936,7 +936,7 @@ func next_up():
 			if ctx.allowed.has(id)&&!p.wins.has(id):return [tr2("車手挑戰賽","Rival keys"),l(missions[id].title),go_race.bind(missions[id])]
 	var n=black.frontier()
 	if n<80:return [tr2("黑峰密令","Black Apex"),black.stage_name(n),black.resume.bind(n),C.black21.stages[n]]
-	return [tr2("自由跑","Free run"),l(missions.play5.title)+"   "+l(C.places[track]),go_race.bind(missions.play5)]
+	return [tr2("自由跑","Free run"),menu.race_title(missions.play5)+"   "+l(C.places[track]),go_race.bind(missions.play5)]
 # 主線不再借滿配車，開自己的車跑；只有劇情或特定模式才開放借車。
 func can_borrow(v):return v.kind in ["apex","tech","side","event","special","tour"]
 func better_loan(v):return can_borrow(v)&&int(ctx.setup.pi)<mini(1000,int(v.pi))
@@ -983,7 +983,7 @@ func connect_race():
 	packet={}
 	menu.scene(track if m.kind=="open" else int(m.ch))
 	var v=kit.column(Rect2(kit.left()+14,kit.size.y*.24,kit.right()-kit.left()-28,kit.size.y*.6),10)
-	kit.say(v,l(m.title) if !black.running else black.stage_name(black.index),24,LIME)
+	kit.say(v,menu.race_title(m) if !black.running else black.stage_name(black.index),24,LIME)
 	kit.say(v,tr2("正在暖胎，馬上就好…","Warming the tyres…"),16,WHITE)
 	if m.kind=="open":kit.say(v,tr2("對手是電腦車手","Computer opponents"),16,AQUA)
 	if m.kind!="open":kit.say(v,tr2("目標：","Goal: ")+(objective(m) if m.has("challenge") else goal(m.goal,m)),16,GOLD)
@@ -1014,7 +1014,7 @@ func leave_race():
 	elif m.kind=="chronicle":book.open_stage(int(m.stage))
 	elif m.kind=="contract":tour.contracts()
 	elif m.kind=="tour":tour.tour_map()
-	elif m.kind=="open":menu.free_run(m.id=="play6")
+	elif m.kind=="open":menu.change_track()
 	elif is_new():home()
 	else:details(m)
 
@@ -1242,9 +1242,9 @@ func build_hud():
 	if coach>=0:
 		var row_width=minf(354.,kit.right()-kit.left()-172.)
 		var left=mid-row_width*.5
-		meta.coach_box=kit.glass(Rect2(left,under+2,row_width-72.,45))
-		meta.coach=txt(left+6,under+2,row_width-84.,45,"",18,GOLD,false,1)
-		meta.coach_skip=kit.place(tr2("略過","Skip"),skip_coach,Rect2(left+row_width-66.,under+2,66.,45.),"quiet",15)
+		meta.coach_box=kit.glass(Rect2(left,under+2,row_width-74.,kit.HIT))
+		meta.coach=txt(left+6,under+2,row_width-86.,kit.HIT,"",18,GOLD,false,1)
+		meta.coach_skip=kit.place(tr2("略過","Skip"),skip_coach,Rect2(left+row_width-66.,under+2,66.,kit.HIT),"quiet",15)
 	if clean_run.enabled&&!replaying:
 		var band=minf(264.,kit.right()-kit.left()-218.)
 		meta.steady_back=kit.glass(Rect2(mid-band*.5,under+2,band,38))
